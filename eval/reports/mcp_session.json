@@ -1,0 +1,46 @@
+{
+ "recorded": true,
+ "transport": "MCP over stdio",
+ "synthetic": true,
+ "request": "Paris, Rome and Barcelona for 9 nights, 2 adults, budget 5 lakh rupees, flexible by 2 days, love museums",
+ "apply_repair_refused_without_token": true,
+ "steps": [
+  {
+   "tool": "tools/list",
+   "arguments": {},
+   "is_error": false,
+   "reply": "apply_repair, book_trip, cancel_item, check_itinerary, explain_options, get_booking, get_trip, get_vouchers, hold_trip, plan_trip, propose_repair, simulate_disruption"
+  },
+  {
+   "tool": "plan_trip",
+   "arguments": {
+    "request": "Paris, Rome and Barcelona for 9 nights, 2 adults, budget 5 lakh rupees, flexible by 2 days, love museums"
+   },
+   "is_error": false,
+   "reply": "cheapest: INR 261,360, 14/14 checks passed; best_experience: INR 298,140, 14/14 checks passed"
+  },
+  {
+   "tool": "propose_repair",
+   "arguments": {
+    "booking_id": "BK-0001",
+    "disruption": {
+     "kind": "city_closed",
+     "city": "PAR",
+     "start": "2027-06-14",
+     "end": "2027-06-16"
+    }
+   },
+   "is_error": false,
+   "reply": "status ok, proposal RP-0001, 4 items kept, 8 changed, 14/14 checks passed"
+  },
+  {
+   "tool": "apply_repair",
+   "arguments": {
+    "proposal_id": "RP-0001",
+    "approval_token": ""
+   },
+   "is_error": true,
+   "reply": "approval_required: approval token required"
+  }
+ ]
+}

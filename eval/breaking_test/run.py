@@ -1,0 +1,144 @@
+"""Run the breaking test.
+
+  uv run --package sutra-eval python -m breaking_test.run                 # SUTRA (+ baseline if configured)
+  uv run --package sutra-eval python -m breaking_test.run --regenerate    # redraw the 50 requests
+  uv run --package sutra-eval python -m breaking_test.run --sutra-only
+
+The LLM-only baseline runs only when .env holds LLM_PROVIDER/LLM_MODEL/LLM_API_KEY. Otherwise
+it is reported as NOT RUN: no baseline number is ever invented.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import statistics
+import time
+from collections import defaultdict
+from pathlib import Path
+
+import ortools
+from sutra_checker import Checker
+from sutra_inventory.tools import load_default
+from sutra_solver.engine import Engine
+
+from breaking_test.baseline import run_baseline
+from breaking_test.llm import LLM, config_from_env
+from breaking_test.report import write_reports
+from breaking_test.requests import (REQUESTS_PATH, SEED, Request, apply_injections, generate, load_requests,
+                                    save_requests)
+from breaking_test.scoring import (Verdict, counts, verdict_for_declared_infeasible, verdict_for_plan,
+                                   violations_by_constraint)
+
+ROOT = Path(__file__).resolve().parents[2]
+REPORT_DIR = ROOT / "eval" / "reports"
+RUNS_DIR = REPORT_DIR / "breaking_test_runs"
+
+
+def load_dotenv(path: Path) -> None:
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if "=" in line and not line.lstrip().startswith("#"):
+            key, _, value = line.partition("=")
+            os.environ.setdefault(key.strip(), value.strip())
+
+
+def run_sutra(req: Request, engine: Engine) -> tuple[Verdict, float, int | None, bool]:
+    started = time.perf_counter()
+    resp = engine.plan(req.spec)
+    latency = time.perf_counter() - started
+    if resp.status == "ok":
+        checker = Checker(engine.inv)  # a fresh checker re-judges every plan the engine returned
+        verdicts = [verdict_for_plan(checker, itn, req.spec) for itn in resp.itineraries]
+        bad = next((v for v in verdicts if v.outcome != "valid"), None)
+        return (bad or Verdict("valid")), latency, min(i.total_cost for i in resp.itineraries), resp.escalated
+    if resp.status == "infeasible":
+        return verdict_for_declared_infeasible(req.expected, resp.note), latency, None, resp.escalated
+    return Verdict("no_answer", [], resp.note), latency, None, resp.escalated
+
+
+def summarise(verdicts: list[Verdict], model: str, extra: dict | None = None) -> dict:
+    return {"model": model, "counts": counts(verdicts), "violations_by_constraint": violations_by_constraint(verdicts),
+            **(extra or {})}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--regenerate", action="store_true")
+    parser.add_argument("--sutra-only", action="store_true")
+    args = parser.parse_args()
+    load_dotenv(ROOT / ".env")
+
+    if args.regenerate or not REQUESTS_PATH.exists():
+        print("generating 50 requests (CP-SAT decides ground truth; takes a few minutes)...")
+        save_requests(generate())
+    reqs = load_requests()
+    inv = load_default()
+    engines: dict[str, Engine] = {"": Engine(inv)}
+
+    def engine_for(req: Request) -> Engine:
+        key = repr(req.injections)
+        if key not in engines:
+            engines[key] = Engine(apply_injections(inv, req.injections))
+        return engines[key]
+
+    rows, sutra_verdicts, latencies, escalations = [], [], [], 0
+    for req in reqs:
+        verdict, latency, cost, escalated = run_sutra(req, engine_for(req))
+        escalations += escalated
+        sutra_verdicts.append(verdict)
+        latencies.append(latency)
+        rows.append({"id": req.id, "tier": req.tier, "expected": req.expected, "sutra": verdict.outcome,
+                     "sutra_failed": verdict.failed_ids, "sutra_cheapest_cost": cost, "sutra_latency_s": round(latency, 2), "sutra_escalated": escalated})
+        print(f"{req.id} {req.tier:>2} expected={req.expected:<10} sutra={verdict.outcome:<18} {latency:5.2f}s")
+
+    by_tier: dict[str, list[Verdict]] = defaultdict(list)
+    for req, v in zip(reqs, sutra_verdicts):
+        by_tier[req.tier].append(v)
+    sorted_lat = sorted(latencies)
+    systems = {"sutra": summarise(sutra_verdicts, f"OR-Tools CP-SAT {ortools.__version__} + independent checker", {
+        "escalated_requests": escalations,
+        "latency_s": {"median": round(statistics.median(latencies), 2),
+                      "p95": round(sorted_lat[int(0.95 * (len(sorted_lat) - 1))], 2), "max": round(max(latencies), 2)}})}
+
+    cfg = None if args.sutra_only else config_from_env()
+    if cfg is None:
+        reason = ("--sutra-only" if args.sutra_only else
+                  "no LLM_PROVIDER/LLM_MODEL/LLM_API_KEY in .env; set them and rerun to fill the baseline")
+        systems["llm_single"] = systems["llm_corrected"] = {"status": "not_run", "reason": reason}
+    else:
+        llm, singles, corrected, tin, tout = LLM(cfg), [], [], 0, 0
+        for req, row in zip(reqs, rows):
+            res = run_baseline(req, engine_for(req).inv, Checker(engine_for(req).inv), llm, RUNS_DIR)
+            singles.append(res.single)
+            corrected.append(res.corrected)
+            tin, tout = tin + res.input_tokens, tout + res.output_tokens
+            row.update({"llm_single": res.single.outcome, "llm_single_failed": res.single.failed_ids,
+                        "llm_corrected": res.corrected.outcome, "llm_corrected_failed": res.corrected.failed_ids,
+                        "llm_attempts": res.attempts})
+            print(f"{req.id} llm single={res.single.outcome:<18} corrected={res.corrected.outcome}")
+        systems["llm_single"] = summarise(singles, cfg.model, {"input_tokens": tin, "output_tokens": tout})
+        systems["llm_corrected"] = summarise(corrected, f"{cfg.model} (up to 3 self-corrections)")
+
+    sc = systems["sutra"]["counts"]
+    n = len(reqs)
+    claim = (f"On {n} hard synthetic requests ({sum(r.expected == 'infeasible' for r in reqs)} deliberately impossible), "
+             f"SUTRA gave {sc['valid']} valid plans and {sc['correct_infeasible']} correct 'no valid trip' answers, "
+             f"{sc['invalid']} invalid plans (independent checker, simulated inventory).")
+    if systems["llm_single"].get("status") == "not_run":
+        claim += " LLM-only baseline: NOT RUN yet (no API key configured), so no comparison is claimed."
+    else:
+        s, c = systems["llm_single"]["counts"], systems["llm_corrected"]["counts"]
+        claim += (f" {cfg.model} alone: {s['valid']} valid, {s['correct_infeasible']} correct infeasible, {s['invalid']} invalid "
+                  f"(single attempt); {c['valid']} valid, {c['invalid']} invalid with up to 3 self-corrections.")
+    data = {"seed": SEED, "requests": n, "inventory": {"synthetic": True, "seed": inv.seed},
+            "expected": {k: sum(r.expected == k for r in reqs) for k in ("feasible", "infeasible")},
+            "systems": systems, "sutra_by_tier": {t: counts(v) for t, v in by_tier.items()}, "claim": claim,
+            "per_request": rows}
+    write_reports(REPORT_DIR, data)
+    print("\n" + claim + f"\nreports written to {REPORT_DIR}")
+
+
+if __name__ == "__main__":
+    main()

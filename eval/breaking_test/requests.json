@@ -1,0 +1,2785 @@
+[
+ {
+  "id": "R01",
+  "tier": "T1",
+  "text": "We are 2 adults flying from Delhi. We want to visit Amsterdam, Rome and Vienna for 6 nights in total, leaving on or after 08 June 2027 and back home by 18 June 2027 (the window allows 4 days of flexibility). Total budget 287,000 INR. Hotels of at least 0 stars. Pace: packed. We enjoy architecture, museums.",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-08",
+   "return_latest": "2027-06-18",
+   "total_nights_min": 6,
+   "total_nights_max": 6,
+   "cities": [
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 287000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "packed",
+   "interests": [
+    "architecture",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 185570,
+  "note": ""
+ },
+ {
+  "id": "R02",
+  "tier": "T1",
+  "text": "We are 1 adult flying from Delhi. We want to visit Florence, Amsterdam and Rome for 8 nights in total, leaving on or after 06 June 2027 and back home by 16 June 2027 (the window allows 2 days of flexibility). Total budget 253,000 INR. Hotels of at least 3 stars. Pace: relaxed. We enjoy architecture, museums.",
+  "spec": {
+   "adults": 1,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-06",
+   "return_latest": "2027-06-16",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 253000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "architecture",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 140510,
+  "note": ""
+ },
+ {
+  "id": "R03",
+  "tier": "T1",
+  "text": "We are 1 adult flying from Delhi. We want to visit Vienna, Amsterdam and Paris for 9 nights in total, leaving on or after 02 June 2027 and back home by 15 June 2027 (the window allows 4 days of flexibility). Total budget 289,000 INR. Hotels of at least 0 stars. Pace: relaxed. We enjoy museums, food.",
+  "spec": {
+   "adults": 1,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-02",
+   "return_latest": "2027-06-15",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 289000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "relaxed",
+   "interests": [
+    "museums",
+    "food"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 149320,
+  "note": ""
+ },
+ {
+  "id": "R04",
+  "tier": "T1",
+  "text": "We are 1 adult flying from Delhi. We want to visit Rome, Vienna and Barcelona for 9 nights in total, leaving on or after 05 June 2027 and back home by 16 June 2027 (the window allows 2 days of flexibility). Total budget 221,000 INR. Hotels of at least 3 stars. Pace: packed. We enjoy food, museums.",
+  "spec": {
+   "adults": 1,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-05",
+   "return_latest": "2027-06-16",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 221000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "packed",
+   "interests": [
+    "food",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 138240,
+  "note": ""
+ },
+ {
+  "id": "R05",
+  "tier": "T1",
+  "text": "We are 1 adult flying from Delhi. We want to visit Prague, Istanbul and Florence for 9 nights in total, leaving on or after 10 June 2027 and back home by 21 June 2027 (the window allows 2 days of flexibility). Total budget 218,000 INR. Hotels of at least 0 stars. Pace: moderate. We enjoy food, museums.",
+  "spec": {
+   "adults": 1,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-10",
+   "return_latest": "2027-06-21",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 218000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "moderate",
+   "interests": [
+    "food",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 127410,
+  "note": ""
+ },
+ {
+  "id": "R06",
+  "tier": "T1",
+  "text": "We are 2 adults flying from Delhi. We want to visit Barcelona, Prague and Rome for 9 nights in total, leaving on or after 06 June 2027 and back home by 19 June 2027 (the window allows 4 days of flexibility). Total budget 425,000 INR. Hotels of at least 0 stars. Pace: relaxed. We enjoy museums, nightlife.",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-06",
+   "return_latest": "2027-06-19",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 425000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "relaxed",
+   "interests": [
+    "museums",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 213650,
+  "note": ""
+ },
+ {
+  "id": "R07",
+  "tier": "T1",
+  "text": "We are 2 adults flying from Delhi. We want to visit Paris, Amsterdam and Florence for 8 nights in total, leaving on or after 06 June 2027 and back home by 14 June 2027 (the window allows 0 days of flexibility). Total budget 453,000 INR. Hotels of at least 3 stars. Pace: relaxed. We enjoy history, food.",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-06",
+   "return_latest": "2027-06-14",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 453000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "history",
+    "food"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 219370,
+  "note": ""
+ },
+ {
+  "id": "R08",
+  "tier": "T1",
+  "text": "We are 2 adults flying from Delhi. We want to visit Rome, Prague and Paris for 7 nights in total, leaving on or after 03 June 2027 and back home by 14 June 2027 (the window allows 4 days of flexibility). Total budget 379,000 INR. Hotels of at least 3 stars. Pace: relaxed. We enjoy architecture, nightlife.",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-03",
+   "return_latest": "2027-06-14",
+   "total_nights_min": 7,
+   "total_nights_max": 7,
+   "cities": [
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 379000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "architecture",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 199680,
+  "note": ""
+ },
+ {
+  "id": "R09",
+  "tier": "T1",
+  "text": "We are 2 adults flying from Delhi. We want to visit Paris, Florence and Vienna for 6 nights in total, leaving on or after 08 June 2027 and back home by 16 June 2027 (the window allows 2 days of flexibility). Total budget 368,000 INR. Hotels of at least 3 stars. Pace: packed. We enjoy nightlife, museums.",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-08",
+   "return_latest": "2027-06-16",
+   "total_nights_min": 6,
+   "total_nights_max": 6,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 368000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "packed",
+   "interests": [
+    "nightlife",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 186010,
+  "note": ""
+ },
+ {
+  "id": "R10",
+  "tier": "T1",
+  "text": "We are 2 adults flying from Delhi. We want to visit Barcelona, Amsterdam and Rome for 6 nights in total, leaving on or after 08 June 2027 and back home by 14 June 2027 (the window allows 0 days of flexibility). Total budget 437,000 INR. Hotels of at least 0 stars. Pace: packed. We enjoy nightlife, museums.",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-08",
+   "return_latest": "2027-06-14",
+   "total_nights_min": 6,
+   "total_nights_max": 6,
+   "cities": [
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 437000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "packed",
+   "interests": [
+    "nightlife",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 202920,
+  "note": ""
+ },
+ {
+  "id": "R11",
+  "tier": "T1",
+  "text": "We are 1 adult flying from Delhi. We want to visit Vienna, Prague and Paris for 9 nights in total, leaving on or after 10 June 2027 and back home by 21 June 2027 (the window allows 2 days of flexibility). Total budget 290,000 INR. Hotels of at least 0 stars. Pace: relaxed. We enjoy history, nightlife.",
+  "spec": {
+   "adults": 1,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-10",
+   "return_latest": "2027-06-21",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 290000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "relaxed",
+   "interests": [
+    "history",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 134160,
+  "note": ""
+ },
+ {
+  "id": "R12",
+  "tier": "T1",
+  "text": "We are 2 adults flying from Delhi. We want to visit Florence, Istanbul and Amsterdam for 7 nights in total, leaving on or after 06 June 2027 and back home by 15 June 2027 (the window allows 2 days of flexibility). Total budget 386,000 INR. Hotels of at least 3 stars. Pace: moderate. We enjoy food, history.",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-06",
+   "return_latest": "2027-06-15",
+   "total_nights_min": 7,
+   "total_nights_max": 7,
+   "cities": [
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 386000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "moderate",
+   "interests": [
+    "food",
+    "history"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 188530,
+  "note": ""
+ },
+ {
+  "id": "R13",
+  "tier": "T2",
+  "text": "We are 3 adults and 1 children flying from Delhi. We want to visit Vienna, Paris, Barcelona and Prague for 9 nights in total, leaving on or after 04 June 2027 and back home by 13 June 2027 (the window allows 0 days of flexibility). Total budget 593,000 INR. Hotels of at least 0 stars. Pace: moderate. We enjoy nightlife, architecture. We must do a food activity.",
+  "spec": {
+   "adults": 3,
+   "children": 1,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-04",
+   "return_latest": "2027-06-13",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 593000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "moderate",
+   "interests": [
+    "nightlife",
+    "architecture"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [
+    "food"
+   ],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 442620,
+  "note": ""
+ },
+ {
+  "id": "R14",
+  "tier": "T2",
+  "text": "We are 4 adults flying from Delhi. We want to visit Prague, Barcelona, Vienna and Rome for 11 nights in total, leaving on or after 08 June 2027 and back home by 21 June 2027 (the window allows 2 days of flexibility). Total budget 605,000 INR. Hotels of at least 3 stars. Pace: moderate. We enjoy food, museums. We must do a architecture activity.",
+  "spec": {
+   "adults": 4,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-08",
+   "return_latest": "2027-06-21",
+   "total_nights_min": 11,
+   "total_nights_max": 11,
+   "cities": [
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 605000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "moderate",
+   "interests": [
+    "food",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [
+    "architecture"
+   ],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 395860,
+  "note": ""
+ },
+ {
+  "id": "R15",
+  "tier": "T2",
+  "text": "We are 4 adults and 2 children flying from Delhi. We want to visit Paris, Rome, Vienna and Prague for 10 nights in total, leaving on or after 09 June 2027 and back home by 21 June 2027 (the window allows 2 days of flexibility). Total budget 860,000 INR. Hotels of at least 3 stars. Pace: packed. We enjoy museums, nightlife.",
+  "spec": {
+   "adults": 4,
+   "children": 2,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-09",
+   "return_latest": "2027-06-21",
+   "total_nights_min": 10,
+   "total_nights_max": 10,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 860000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "packed",
+   "interests": [
+    "museums",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 633800,
+  "note": ""
+ },
+ {
+  "id": "R16",
+  "tier": "T2",
+  "text": "We are 3 adults and 1 children flying from Delhi. We want to visit Florence, Rome, Vienna and Paris for 8 nights in total, leaving on or after 07 June 2027 and back home by 17 June 2027 (the window allows 2 days of flexibility). Total budget 473,000 INR. Hotels of at least 3 stars. Pace: packed. We enjoy history, museums. We must do a architecture activity.",
+  "spec": {
+   "adults": 3,
+   "children": 1,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-07",
+   "return_latest": "2027-06-17",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 473000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "packed",
+   "interests": [
+    "history",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [
+    "architecture"
+   ],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 375570,
+  "note": ""
+ },
+ {
+  "id": "R17",
+  "tier": "T2",
+  "text": "We are 2 adults flying from Delhi. We want to visit Amsterdam, Paris, Vienna and Istanbul for 9 nights in total, leaving on or after 03 June 2027 and back home by 16 June 2027 (the window allows 4 days of flexibility). Total budget 328,000 INR. Hotels of at least 0 stars. Pace: packed. We enjoy museums, architecture.",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-03",
+   "return_latest": "2027-06-16",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 328000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "packed",
+   "interests": [
+    "museums",
+    "architecture"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 214270,
+  "note": ""
+ },
+ {
+  "id": "R18",
+  "tier": "T2",
+  "text": "We are 3 adults and 2 children flying from Delhi. We want to visit Florence, Vienna, Amsterdam and Prague for 11 nights in total, leaving on or after 08 June 2027 and back home by 23 June 2027 (the window allows 4 days of flexibility). Total budget 778,000 INR. Hotels of at least 0 stars. Pace: packed. We enjoy museums, history. We must do a museums activity.",
+  "spec": {
+   "adults": 3,
+   "children": 2,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-08",
+   "return_latest": "2027-06-23",
+   "total_nights_min": 11,
+   "total_nights_max": 11,
+   "cities": [
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 778000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "packed",
+   "interests": [
+    "museums",
+    "history"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [
+    "museums"
+   ],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 591760,
+  "note": ""
+ },
+ {
+  "id": "R19",
+  "tier": "T2",
+  "text": "We are 3 adults flying from Delhi. We want to visit Paris, Vienna, Istanbul and Rome for 9 nights in total, leaving on or after 08 June 2027 and back home by 21 June 2027 (the window allows 4 days of flexibility). Total budget 395,000 INR. Hotels of at least 3 stars. Pace: moderate. We enjoy architecture, nightlife. We must do a architecture activity.",
+  "spec": {
+   "adults": 3,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-08",
+   "return_latest": "2027-06-21",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 395000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "moderate",
+   "interests": [
+    "architecture",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [
+    "architecture"
+   ],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 311320,
+  "note": ""
+ },
+ {
+  "id": "R20",
+  "tier": "T2",
+  "text": "We are 2 adults and 1 children flying from Delhi. We want to visit Vienna, Barcelona, Rome and Paris for 9 nights in total, leaving on or after 03 June 2027 and back home by 14 June 2027 (the window allows 2 days of flexibility). Total budget 447,000 INR. Hotels of at least 3 stars. Pace: moderate. We enjoy architecture, nightlife.",
+  "spec": {
+   "adults": 2,
+   "children": 1,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-03",
+   "return_latest": "2027-06-14",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 447000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "moderate",
+   "interests": [
+    "architecture",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 333380,
+  "note": ""
+ },
+ {
+  "id": "R21",
+  "tier": "T2",
+  "text": "We are 4 adults and 1 children flying from Delhi. We want to visit Paris, Florence, Barcelona and Rome for 8 nights in total, leaving on or after 08 June 2027 and back home by 18 June 2027 (the window allows 2 days of flexibility). Total budget 798,000 INR. Hotels of at least 3 stars. Pace: relaxed. We enjoy history, museums. We must do a museums activity.",
+  "spec": {
+   "adults": 4,
+   "children": 1,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-08",
+   "return_latest": "2027-06-18",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 798000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "history",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [
+    "museums"
+   ],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 565520,
+  "note": ""
+ },
+ {
+  "id": "R22",
+  "tier": "T2",
+  "text": "We are 4 adults flying from Delhi. We want to visit Barcelona, Istanbul, Prague and Rome for 9 nights in total, leaving on or after 07 June 2027 and back home by 16 June 2027 (the window allows 0 days of flexibility). Total budget 575,000 INR. Hotels of at least 0 stars. Pace: relaxed. We enjoy architecture, food. We must do a food activity.",
+  "spec": {
+   "adults": 4,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-07",
+   "return_latest": "2027-06-16",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 575000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "relaxed",
+   "interests": [
+    "architecture",
+    "food"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [
+    "food"
+   ],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 387800,
+  "note": ""
+ },
+ {
+  "id": "R23",
+  "tier": "T2",
+  "text": "We are 2 adults and 2 children flying from Delhi. We want to visit Istanbul, Barcelona, Vienna and Prague for 11 nights in total, leaving on or after 05 June 2027 and back home by 18 June 2027 (the window allows 2 days of flexibility). Total budget 524,000 INR. Hotels of at least 3 stars. Pace: moderate. We enjoy nightlife, museums.",
+  "spec": {
+   "adults": 2,
+   "children": 2,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-05",
+   "return_latest": "2027-06-18",
+   "total_nights_min": 11,
+   "total_nights_max": 11,
+   "cities": [
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 524000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "moderate",
+   "interests": [
+    "nightlife",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 391990,
+  "note": ""
+ },
+ {
+  "id": "R24",
+  "tier": "T2",
+  "text": "We are 2 adults and 1 children flying from Delhi. We want to visit Istanbul, Rome, Barcelona and Prague for 11 nights in total, leaving on or after 10 June 2027 and back home by 21 June 2027 (the window allows 0 days of flexibility). Total budget 465,000 INR. Hotels of at least 3 stars. Pace: packed. We enjoy architecture, history.",
+  "spec": {
+   "adults": 2,
+   "children": 1,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-10",
+   "return_latest": "2027-06-21",
+   "total_nights_min": 11,
+   "total_nights_max": 11,
+   "cities": [
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 465000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "packed",
+   "interests": [
+    "architecture",
+    "history"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 321600,
+  "note": ""
+ },
+ {
+  "id": "R25",
+  "tier": "T2",
+  "text": "We are 2 adults and 2 children flying from Delhi. We want to visit Florence, Rome, Paris and Prague for 10 nights in total, leaving on or after 11 June 2027 and back home by 21 June 2027 (the window allows 0 days of flexibility). Total budget 611,000 INR. Hotels of at least 3 stars. Pace: relaxed. We enjoy museums, history.",
+  "spec": {
+   "adults": 2,
+   "children": 2,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-11",
+   "return_latest": "2027-06-21",
+   "total_nights_min": 10,
+   "total_nights_max": 10,
+   "cities": [
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 611000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "museums",
+    "history"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 422050,
+  "note": ""
+ },
+ {
+  "id": "R26",
+  "tier": "T2",
+  "text": "We are 3 adults and 2 children flying from Delhi. We want to visit Vienna, Istanbul, Paris and Prague for 10 nights in total, leaving on or after 04 June 2027 and back home by 16 June 2027 (the window allows 2 days of flexibility). Total budget 794,000 INR. Hotels of at least 3 stars. Pace: moderate. We enjoy architecture, food. We must do a architecture activity.",
+  "spec": {
+   "adults": 3,
+   "children": 2,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-04",
+   "return_latest": "2027-06-16",
+   "total_nights_min": 10,
+   "total_nights_max": 10,
+   "cities": [
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 794000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "moderate",
+   "interests": [
+    "architecture",
+    "food"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [
+    "architecture"
+   ],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 564250,
+  "note": ""
+ },
+ {
+  "id": "R27",
+  "tier": "T3",
+  "text": "We are 5 adults flying from Delhi. We want to visit Paris, Vienna, Florence, Barcelona and Istanbul for 11 nights in total, leaving on or after 07 June 2027 and back home by 18 June 2027 (the window allows 0 days of flexibility). Total budget 683,000 INR. Hotels of at least 3 stars. Pace: relaxed. We enjoy museums, history.",
+  "spec": {
+   "adults": 5,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-07",
+   "return_latest": "2027-06-18",
+   "total_nights_min": 11,
+   "total_nights_max": 11,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    }
+   ],
+   "budget": 683000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "museums",
+    "history"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 641480,
+  "note": ""
+ },
+ {
+  "id": "R28",
+  "tier": "T3",
+  "text": "We are 2 adults flying from Delhi. We want to visit Vienna, Amsterdam, Rome, Prague and Barcelona for 10 nights in total, leaving on or after 07 June 2027 and back home by 19 June 2027 (the window allows 2 days of flexibility). Total budget 265,000 INR. Hotels of at least 0 stars. Pace: relaxed. We enjoy nightlife, museums.",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-07",
+   "return_latest": "2027-06-19",
+   "total_nights_min": 10,
+   "total_nights_max": 10,
+   "cities": [
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    }
+   ],
+   "budget": 265000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "relaxed",
+   "interests": [
+    "nightlife",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 237560,
+  "note": ""
+ },
+ {
+  "id": "R29",
+  "tier": "T3",
+  "text": "We are 4 adults flying from Delhi. We want to visit Vienna, Prague, Paris, Barcelona and Rome for 11 nights in total, leaving on or after 09 June 2027 and back home by 24 June 2027 (the window allows 4 days of flexibility). Total budget 474,000 INR. Hotels of at least 3 stars. Pace: packed. We enjoy food, history.",
+  "spec": {
+   "adults": 4,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-09",
+   "return_latest": "2027-06-24",
+   "total_nights_min": 11,
+   "total_nights_max": 11,
+   "cities": [
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    }
+   ],
+   "budget": 474000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "packed",
+   "interests": [
+    "food",
+    "history"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 442700,
+  "note": ""
+ },
+ {
+  "id": "R30",
+  "tier": "T3",
+  "text": "We are 5 adults flying from Delhi. We want to visit Vienna, Barcelona, Istanbul, Florence, Rome and Amsterdam for 11 nights in total, leaving on or after 08 June 2027 and back home by 21 June 2027 (the window allows 2 days of flexibility). Total budget 739,000 INR. Hotels of at least 3 stars. Pace: relaxed. We enjoy nightlife, museums.",
+  "spec": {
+   "adults": 5,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-08",
+   "return_latest": "2027-06-21",
+   "total_nights_min": 11,
+   "total_nights_max": 11,
+   "cities": [
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    }
+   ],
+   "budget": 739000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "nightlife",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 659670,
+  "note": ""
+ },
+ {
+  "id": "R31",
+  "tier": "T3",
+  "text": "We are 4 adults flying from Delhi. We want to visit Istanbul, Prague, Rome, Paris and Vienna for 10 nights in total, leaving on or after 11 June 2027 and back home by 23 June 2027 (the window allows 2 days of flexibility). Total budget 463,000 INR. Hotels of at least 0 stars. Pace: relaxed. We enjoy food, history.",
+  "spec": {
+   "adults": 4,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-11",
+   "return_latest": "2027-06-23",
+   "total_nights_min": 10,
+   "total_nights_max": 10,
+   "cities": [
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    }
+   ],
+   "budget": 463000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "relaxed",
+   "interests": [
+    "food",
+    "history"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 432270,
+  "note": ""
+ },
+ {
+  "id": "R32",
+  "tier": "T3",
+  "text": "We are 3 adults flying from Delhi. We want to visit Rome, Florence, Prague, Istanbul and Vienna for 9 nights in total, leaving on or after 06 June 2027 and back home by 19 June 2027 (the window allows 4 days of flexibility). Total budget 346,000 INR. Hotels of at least 3 stars. Pace: moderate. We enjoy food, museums.",
+  "spec": {
+   "adults": 3,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-06",
+   "return_latest": "2027-06-19",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    }
+   ],
+   "budget": 346000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "moderate",
+   "interests": [
+    "food",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 323880,
+  "note": ""
+ },
+ {
+  "id": "R33",
+  "tier": "T3",
+  "text": "We are 4 adults flying from Delhi. We want to visit Florence, Rome, Barcelona, Istanbul and Paris for 11 nights in total, leaving on or after 05 June 2027 and back home by 18 June 2027 (the window allows 2 days of flexibility). Total budget 473,000 INR. Hotels of at least 3 stars. Pace: relaxed. We enjoy food, museums.",
+  "spec": {
+   "adults": 4,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-05",
+   "return_latest": "2027-06-18",
+   "total_nights_min": 11,
+   "total_nights_max": 11,
+   "cities": [
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    }
+   ],
+   "budget": 473000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "food",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 440930,
+  "note": ""
+ },
+ {
+  "id": "R34",
+  "tier": "T3",
+  "text": "We are 2 adults flying from Delhi. We want to visit Vienna, Prague, Amsterdam, Paris, Florence and Rome for 13 nights in total, leaving on or after 11 June 2027 and back home by 26 June 2027 (the window allows 2 days of flexibility). Total budget 310,000 INR. Hotels of at least 3 stars. Pace: relaxed. We enjoy nightlife, architecture.",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-11",
+   "return_latest": "2027-06-26",
+   "total_nights_min": 13,
+   "total_nights_max": 13,
+   "cities": [
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    }
+   ],
+   "budget": 310000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "nightlife",
+    "architecture"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 292780,
+  "note": ""
+ },
+ {
+  "id": "R35",
+  "tier": "T3",
+  "text": "We are 5 adults flying from Delhi. We want to visit Vienna, Florence, Istanbul, Rome, Amsterdam and Paris for 12 nights in total, leaving on or after 06 June 2027 and back home by 18 June 2027 (the window allows 0 days of flexibility). Total budget 874,000 INR. Hotels of at least 3 stars. Pace: relaxed. We enjoy architecture, nightlife.",
+  "spec": {
+   "adults": 5,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-06",
+   "return_latest": "2027-06-18",
+   "total_nights_min": 12,
+   "total_nights_max": 12,
+   "cities": [
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    }
+   ],
+   "budget": 874000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "architecture",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 782840,
+  "note": ""
+ },
+ {
+  "id": "R36",
+  "tier": "T3",
+  "text": "We are 3 adults flying from Delhi. We want to visit Amsterdam, Rome, Istanbul, Florence, Vienna and Paris for 11 nights in total, leaving on or after 09 June 2027 and back home by 24 June 2027 (the window allows 4 days of flexibility). Total budget 485,000 INR. Hotels of at least 3 stars. Pace: moderate. We enjoy architecture, nightlife.",
+  "spec": {
+   "adults": 3,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-09",
+   "return_latest": "2027-06-24",
+   "total_nights_min": 11,
+   "total_nights_max": 11,
+   "cities": [
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    }
+   ],
+   "budget": 485000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "moderate",
+   "interests": [
+    "architecture",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 444410,
+  "note": ""
+ },
+ {
+  "id": "R37",
+  "tier": "T4",
+  "text": "We are 2 adults flying from Delhi. We want to visit Amsterdam, Istanbul and Florence for 8 nights in total, leaving on or after 02 June 2027 and back home by 14 June 2027 (the window allows 4 days of flexibility). Total budget 258,000 INR. Hotels of at least 3 stars. Pace: relaxed. We enjoy history, nightlife. Note: AMS hotels are fully booked on some nights.",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-02",
+   "return_latest": "2027-06-14",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 258000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "history",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [
+   {
+    "type": "sold_out",
+    "city": "AMS",
+    "dates": [
+     "2027-06-06",
+     "2027-06-07",
+     "2027-06-08"
+    ]
+   }
+  ],
+  "expected": "feasible",
+  "min_cost": 198410,
+  "note": "Note: AMS hotels are fully booked on some nights."
+ },
+ {
+  "id": "R38",
+  "tier": "T4",
+  "text": "We are 2 adults flying from Delhi. We want to visit Bali for 4 nights in total, leaving on or after 02 June 2027 and back home by 10 June 2027 (the window allows 4 days of flexibility). Total budget 201,000 INR. Hotels of at least 3 stars. Pace: moderate. We enjoy nightlife, museums.",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-02",
+   "return_latest": "2027-06-10",
+   "total_nights_min": 4,
+   "total_nights_max": 4,
+   "cities": [
+    {
+     "code": "DPS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    }
+   ],
+   "budget": 201000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "moderate",
+   "interests": [
+    "nightlife",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 154040,
+  "note": ""
+ },
+ {
+  "id": "R39",
+  "tier": "T4",
+  "text": "We are 2 adults flying from Delhi. We want to visit Vienna and Amsterdam for 5 nights in total, leaving on or after 04 June 2027 and back home by 11 June 2027 (the window allows 2 days of flexibility). Total budget 234,000 INR. Hotels of at least 0 stars. Pace: packed. We enjoy museums, food. We must include activity A-VIE-0.",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-04",
+   "return_latest": "2027-06-11",
+   "total_nights_min": 5,
+   "total_nights_max": 5,
+   "cities": [
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 234000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "packed",
+   "interests": [
+    "museums",
+    "food"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [
+    "A-VIE-0"
+   ],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 179590,
+  "note": ""
+ },
+ {
+  "id": "R40",
+  "tier": "T4",
+  "text": "We are 2 adults flying from Delhi. We want to visit Florence, Istanbul and Vienna for 8 nights in total, leaving on or after 03 June 2027 and back home by 15 June 2027 (the window allows 4 days of flexibility). Total budget 245,000 INR. Hotels of at least 0 stars. Pace: packed. We enjoy nightlife, architecture. Note: FLR hotels are fully booked on some nights.",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-03",
+   "return_latest": "2027-06-15",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 245000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "packed",
+   "interests": [
+    "nightlife",
+    "architecture"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [
+   {
+    "type": "sold_out",
+    "city": "FLR",
+    "dates": [
+     "2027-06-07",
+     "2027-06-08",
+     "2027-06-09"
+    ]
+   }
+  ],
+  "expected": "feasible",
+  "min_cost": 187790,
+  "note": "Note: FLR hotels are fully booked on some nights."
+ },
+ {
+  "id": "R41",
+  "tier": "T4",
+  "text": "We are 2 adults flying from Delhi. We want to visit Florence for 4 nights in total, leaving on or after 06 June 2027 and back home by 10 June 2027 (the window allows 0 days of flexibility). Total budget 221,000 INR. Hotels of at least 3 stars. Pace: moderate. We enjoy history, nightlife.",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-06",
+   "return_latest": "2027-06-10",
+   "total_nights_min": 4,
+   "total_nights_max": 4,
+   "cities": [
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 4
+    }
+   ],
+   "budget": 221000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "moderate",
+   "interests": [
+    "history",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 169990,
+  "note": ""
+ },
+ {
+  "id": "R42",
+  "tier": "T4",
+  "text": "We are 2 adults flying from Delhi. We want to visit Vienna and Rome for 5 nights in total, leaving on or after 11 June 2027 and back home by 18 June 2027 (the window allows 2 days of flexibility). Total budget 226,000 INR. Hotels of at least 0 stars. Pace: packed. We enjoy nightlife, architecture. We must include activity A-VIE-0.",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-11",
+   "return_latest": "2027-06-18",
+   "total_nights_min": 5,
+   "total_nights_max": 5,
+   "cities": [
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 226000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "packed",
+   "interests": [
+    "nightlife",
+    "architecture"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [
+    "A-VIE-0"
+   ],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "feasible",
+  "min_cost": 173760,
+  "note": ""
+ },
+ {
+  "id": "R43",
+  "tier": "I",
+  "text": "We are 2 adults flying from Delhi. We want to visit Vienna, Paris and Florence for 8 nights in total, leaving on or after 07 June 2027 and back home by 17 June 2027 (the window allows 2 days of flexibility). Total budget 119,000 INR. Hotels of at least 3 stars. Pace: packed. We enjoy history, nightlife. budget far below the cheapest possible trip",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-07",
+   "return_latest": "2027-06-17",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 119000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "packed",
+   "interests": [
+    "history",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "infeasible",
+  "min_cost": null,
+  "note": "budget far below the cheapest possible trip"
+ },
+ {
+  "id": "R44",
+  "tier": "I",
+  "text": "We are 2 adults flying from Delhi. We want to visit Prague, Rome, Paris and Vienna for 9 nights in total, leaving on or after 10 June 2027 and back home by 21 June 2027 (the window allows 2 days of flexibility). Total budget 129,000 INR. Hotels of at least 0 stars. Pace: moderate. We enjoy nightlife, history. budget far below the cheapest possible trip",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-10",
+   "return_latest": "2027-06-21",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 129000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "moderate",
+   "interests": [
+    "nightlife",
+    "history"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "infeasible",
+  "min_cost": null,
+  "note": "budget far below the cheapest possible trip"
+ },
+ {
+  "id": "R45",
+  "tier": "I",
+  "text": "We are 2 adults flying from Delhi. We want to visit Florence, Barcelona and Rome for 8 nights in total, leaving on or after 04 June 2027 and back home by 14 June 2027 (the window allows 2 days of flexibility). Total budget 900,000 INR. Hotels of at least 3 stars. Pace: relaxed. We enjoy food, history. BCN has no rooms at all",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-04",
+   "return_latest": "2027-06-14",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 900000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "food",
+    "history"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [
+   {
+    "type": "sold_out",
+    "city": "BCN",
+    "dates": [
+     "2027-06-01",
+     "2027-06-02",
+     "2027-06-03",
+     "2027-06-04",
+     "2027-06-05",
+     "2027-06-06",
+     "2027-06-07",
+     "2027-06-08",
+     "2027-06-09",
+     "2027-06-10",
+     "2027-06-11",
+     "2027-06-12",
+     "2027-06-13",
+     "2027-06-14",
+     "2027-06-15",
+     "2027-06-16",
+     "2027-06-17",
+     "2027-06-18",
+     "2027-06-19",
+     "2027-06-20",
+     "2027-06-21",
+     "2027-06-22",
+     "2027-06-23",
+     "2027-06-24",
+     "2027-06-25",
+     "2027-06-26",
+     "2027-06-27",
+     "2027-06-28",
+     "2027-06-29",
+     "2027-06-30"
+    ]
+   }
+  ],
+  "expected": "infeasible",
+  "min_cost": null,
+  "note": "BCN has no rooms at all"
+ },
+ {
+  "id": "R46",
+  "tier": "I",
+  "text": "We are 2 adults flying from Delhi. We want to visit Paris, Vienna and Florence for 8 nights in total, leaving on or after 05 June 2027 and back home by 10 June 2027 (the window allows -3 days of flexibility). Total budget 900,000 INR. Hotels of at least 0 stars. Pace: relaxed. We enjoy food, museums. 8 nights do not fit in the window",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-05",
+   "return_latest": "2027-06-10",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 900000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "relaxed",
+   "interests": [
+    "food",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "infeasible",
+  "min_cost": null,
+  "note": "8 nights do not fit in the window"
+ },
+ {
+  "id": "R47",
+  "tier": "I",
+  "text": "We are 2 adults flying from Delhi. We want to visit Istanbul, Amsterdam, Barcelona, Paris and Vienna for 9 nights in total, leaving on or after 10 June 2027 and back home by 23 June 2027 (the window allows 4 days of flexibility). Total budget 900,000 INR. Hotels of at least 3 stars. Pace: packed. We enjoy food, history. every city needs at least 3 nights",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-10",
+   "return_latest": "2027-06-23",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 3,
+     "max_nights": 5
+    },
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 3,
+     "max_nights": 5
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 3,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 3,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 3,
+     "max_nights": 5
+    }
+   ],
+   "budget": 900000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "packed",
+   "interests": [
+    "food",
+    "history"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "infeasible",
+  "min_cost": null,
+  "note": "every city needs at least 3 nights"
+ },
+ {
+  "id": "R48",
+  "tier": "I",
+  "text": "We are 2 adults flying from Delhi. We want to visit Prague and Vienna for 6 nights in total, leaving on or after 04 June 2027 and back home by 14 June 2027 (the window allows 4 days of flexibility). Total budget 900,000 INR. Hotels of at least 0 stars. Pace: moderate. We enjoy food, nightlife. We must do a beaches activity. there are no beach activities in these cities",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-04",
+   "return_latest": "2027-06-14",
+   "total_nights_min": 6,
+   "total_nights_max": 6,
+   "cities": [
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 900000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "moderate",
+   "interests": [
+    "food",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [
+    "beaches"
+   ],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "infeasible",
+  "min_cost": null,
+  "note": "there are no beach activities in these cities"
+ },
+ {
+  "id": "R49",
+  "tier": "I",
+  "text": "We are 2 adults flying from Delhi. We want to visit Rome, Florence and Barcelona for 8 nights in total, leaving on or after 07 June 2027 and back home by 19 June 2027 (the window allows 4 days of flexibility). Total budget 158,000 INR. Hotels of at least 5 stars. Pace: packed. We enjoy food, nightlife. five-star hotels on a three-star budget",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-07",
+   "return_latest": "2027-06-19",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 158000,
+   "currency": "INR",
+   "min_stars": 5,
+   "pace": "packed",
+   "interests": [
+    "food",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "infeasible",
+  "min_cost": null,
+  "note": "five-star hotels on a three-star budget"
+ },
+ {
+  "id": "R50",
+  "tier": "I",
+  "text": "We are 2 adults flying from Delhi. We want to visit Florence, Amsterdam and Istanbul for 8 nights in total, leaving on or after 20 July 2027 and back home by 28 July 2027 (the window allows 0 days of flexibility). Total budget 900,000 INR. Hotels of at least 3 stars. Pace: packed. We enjoy history, museums. no flights exist on those dates",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-07-20",
+   "return_latest": "2027-07-28",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 900000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "packed",
+   "interests": [
+    "history",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "injections": [],
+  "expected": "infeasible",
+  "min_cost": null,
+  "note": "no flights exist on those dates"
+ }
+]

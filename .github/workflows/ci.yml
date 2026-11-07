@@ -1,0 +1,48 @@
+name: ci
+
+# Windows only, by decision D-015. Nothing here deploys or uses a secret: the mock LLM and synthetic inventory need neither.
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: gateway/go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Python tests (solver, checker, inventory, eval)
+        shell: pwsh
+        run: |
+          uv sync --all-packages
+          uv run pytest -q --ignore=eval/tests/test_journeys.py
+
+      - name: Go tests
+        shell: pwsh
+        working-directory: gateway
+        run: |
+          go vet ./...
+          go test ./...
+
+      - name: Web typecheck, tests, build
+        shell: pwsh
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npx tsc --noEmit
+          npx vitest run
+          npm run build
+
+      - name: Demo journeys J1 to J5 (offline, mock LLM)
+        shell: pwsh
+        run: scripts\test-journeys.ps1

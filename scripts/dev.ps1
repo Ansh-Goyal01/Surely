@@ -17,7 +17,8 @@ if (-not (Test-Path .env)) {
     Write-Host 'Created .env from .env.example (no secrets in it).'
 }
 Get-Content .env | ForEach-Object {
-    if ($_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)=(.*)$') {
+    # A value already set in this process (e.g. scripts\demo.ps1 pinning LLM_PROVIDER=mock) wins over .env.
+    if ($_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)=(.*)$' -and -not [Environment]::GetEnvironmentVariable($Matches[1], 'Process')) {
         [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2].Trim(), 'Process')
     }
 }

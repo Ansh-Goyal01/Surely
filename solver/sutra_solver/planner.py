@@ -59,6 +59,7 @@ class RepairContext:
     now: date
     locked_flights: frozenset[str] = frozenset()
     locked_hotels: frozenset[str] = frozenset()
+    locked_activities: frozenset[str] = frozenset()
     banned_flights: frozenset[str] = frozenset()
     pen_flight: dict[str, int] = field(default_factory=dict)
     pen_stay: dict[str, int] = field(default_factory=dict)
@@ -124,6 +125,30 @@ class _Build:
         self._hotels()
         self._activities()
         self._prepare_objective()
+
+    def add_baseline_hint(self) -> None:
+        """Repair warm start: the current booking, which is already close to a valid plan."""
+        rp, D = self.rp, self.D
+        assert rp is not None
+        on = {leg.flight_id for leg in rp.baseline.flights}
+        sleeps = {(c, d): 0 for c in self.stay_codes for d in range(D)}
+        for st in rp.baseline.stays:
+            for i in range((st.check_out - st.check_in).days):
+                d = (st.check_in - self.days[0]).days + i
+                if 0 <= d < D and (st.city, d) in sleeps:
+                    sleeps[(st.city, d)] = 1
+        for d in range(D):
+            if all(sleeps[(c, d)] == 0 for c in self.stay_codes):
+                sleeps[(self.home, d)] = 1
+        for key, val in sleeps.items():
+            self.m.add_hint(self.loc[key], val)
+        for fid, var in self.y.items():
+            self.m.add_hint(var, 1 if fid in on else 0)
+        base_hotels = {st.hotel_id for st in rp.baseline.stays}
+        for hid, var in self.z.items():
+            self.m.add_hint(var, 1 if hid in base_hotels else 0)
+        for c in self.rules:
+            self.m.add_hint(self.visited[c], 1 if any(st.city == c for st in rp.baseline.stays) else 0)
 
     def exclude(self, sig: tuple[str, ...]) -> None:
         """No-good cut: forbid any plan whose flights contain this whole flight set."""
@@ -232,7 +257,7 @@ class _Build:
                 for d, day in enumerate(self.days):
                     if d == 0 or day.weekday() not in a.open_weekdays:
                         continue
-                    if self.rp and (day - self.rp.now).days < a.booking_cutoff_days:
+                    if self.rp and day >= self.rp.now and (day - self.rp.now).days < a.booking_cutoff_days:
                         continue
                     for slot, (s0, s1) in SLOTS.items():
                         start = datetime.combine(day, max(s0, a.open_from))
@@ -331,6 +356,8 @@ class _Build:
             key = (a.activity_id, (a.day - self.days[0]).days, slot_of(a.start_local))
             base_acts.add(key)
             kept = self.act.get(key, 0)
+            if a.day < rp.now or a.activity_id in rp.locked_activities:  # consumed or locked: cannot change
+                m.add(kept == 1) if key in self.act else m.add(False)
             penalty += (1 - kept) * rp.pen_activity.get(a.activity_id, 0)
             changes += 1 - kept
         changes += sum(v for key, v in self.act.items() if key not in base_acts)
@@ -406,6 +433,8 @@ def plan(spec: TripSpec, cat: Catalog, mode: Mode = "utility", *, time_limit: fl
     started = _time.perf_counter()
     build = _Build(spec, cat, weights, repair)
     build.build(mode, exclude)
+    if repair is not None:
+        build.add_baseline_hint()
     return _solve(build, build.m, mode, time_limit, workers, started, presolve)
 
 

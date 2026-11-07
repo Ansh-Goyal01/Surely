@@ -24,6 +24,8 @@ type Config struct {
 	SolverURL string
 	// Client is optional; a client with a short timeout is used when nil.
 	Client *http.Client
+	// Mount is optional: it registers further routes (REST API, MCP) on the same mux.
+	Mount func(*http.ServeMux)
 }
 
 type gateway struct {
@@ -43,6 +45,9 @@ func New(cfg Config) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", g.healthz)
 	mux.HandleFunc("GET /api/hello", g.hello)
+	if cfg.Mount != nil {
+		cfg.Mount(mux)
+	}
 	return mux
 }
 

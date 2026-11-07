@@ -1,5 +1,26 @@
 # Demo script
 
-> Stub, filled in Phase 6: a 2-3 minute script and a 5-minute finale script with exact clicks and inputs.
+Everything runs offline on one Windows machine with the mock LLM and synthetic inventory. Start it with `scripts\demo.ps1` (opens `http://127.0.0.1:5173/story`); stop with Ctrl+C. Press **Shift+R** in the Copilot before each run to reset the seeded state. Add `?demo=safe` to any URL to switch off every WebGL/warp/scrub effect if a projector or laptop struggles.
 
-Journeys: J1 Plan, J2 Refine, J3 Disrupt, J4 Headless, J5 Service (see `SUTRA_PROMPT.md`).
+**Say what is on screen.** The planner is time-limited, so a price can differ by a few percent between runs; read figures off the screen rather than from this script. Say "simulated" and "synthetic inventory" whenever you show a number.
+
+## 2 to 3 minute script (the Copilot, journeys J1, J3, J5)
+1. Open `http://127.0.0.1:5173/app`. Point at the banner: *synthetic inventory, simulated*.
+2. **J1 Plan.** Click the first example chip ("4 cities in Europe, 10 nights…"), click **Compile**. Read the three boxes: *what I understood*, *I assumed*, and (a few seconds later) a follow-up question with its measured saving. Click **Plan this trip**.
+3. The options unfold (up to three: cheapest, best experience, most flexible). Read one column: total, route, free-cancellation items, "14/14 ✓". Click the **Cheapest** column: the proof card lists every check with its value.
+4. In the booking panel click **Approve and hold**, then **Approve and book**. Vouchers appear beside each item. Say: the buttons are the human approval step; an assistant can never press them.
+5. **J3 Disrupt.** In *Disruption console* leave "City closed" and Paris selected (dates default to the Paris stay), click **Inject and propose a repair**. Read the guard banner (severity, money at risk), then the repair: *Kept* and *Rerouted* stamps, penalties, price change, the three-policy comparison and the repair proof card.
+6. Click **Approve repair**. The board flips and new vouchers appear.
+7. **J5 Service.** In *Ask about this booking* type "what's my hotel's cancellation deadline in Paris?" The answer cites the booking. Then ask "what is the wifi password at the hotel?" and show it answers *not in the booking record*.
+
+## 5 minute finale script
+1. **Story (90 s).** Open `/story` (use a private window so the preloader plays). The preloader counts to the share of the 50 hard requests SUTRA answered correctly, from the report. Scroll: the window opens, "Chatbots guess trips. SUTRA proves them.", the evidence strip. Say clearly that 0.6% and 44.4% are *published, not ours* (their sources are not yet verified, see `docs/CITATIONS.md`), and that the LLM-only baseline has not been run so no head-to-head is claimed.
+2. **Copilot (2 min).** Run steps 2 to 6 above. Mention the audit trail: `GET /api/audit`.
+3. **Refinement, J2.** Plan "Paris, Rome and Barcelona for 9 nights, 2 adults, budget ₹5 lakh", then type "swap Barcelona for Florence and add a cooking class" in *Change something*. Optional: use the Amsterdam wording and show SUTRA saying there is *no valid trip* and why, with measured fixes (cooking classes exist only in Barcelona, Bali, Florence and Kyoto in this inventory).
+4. **Evidence (60 s).** Click **Evidence**. Impact simulation: of the affected trips SUTRA repair kept all of them and most of their value, against the assumed manual rebook and cancel-and-refund. Say the 45-minute manual time is an assumption. Say the targets we missed: plan median 10 s vs 2 s, repair median 3.8 s vs 1 s.
+5. **Headless, J4 (60 s).** Back on `/story`, scroll to *Any AI assistant can call it. None can approve it.* This is a real recorded MCP session: `plan_trip`, `propose_repair`, then `apply_repair` refused without a token. To show it live: `scripts\record-mcp.ps1`, or add the server to Claude Desktop or Claude Code with `docs/MCP.md`.
+
+## Before presenting
+- `scripts\test-journeys.ps1` should report 6 passed (J1 to J5, plus the infeasible J2 wording) and exit 0.
+- `eval/reports/mcp_session.json` is committed; re-run `scripts\record-mcp.ps1` (with the stack up) to refresh it.
+- Placeholder images are labelled "PLACEHOLDER" until real photos are added (D-020).

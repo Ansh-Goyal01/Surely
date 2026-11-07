@@ -28,3 +28,20 @@ Advisor Copilot UI (React + TypeScript)      Claude / ChatGPT / any MCP client
 | `sutra_checker` | independent H1-H12 checker | `sutra_models` only |
 
 See `docs/DECISIONS.md` for why.
+
+## As built (Phases 1 to 6)
+**Request path.** `web` -> `gateway` -> `solver`. The gateway's `core.App` is the single application service; the REST handlers (`internal/api`) and the MCP tools (`internal/mcpserver`) are thin adapters over it, so approval tokens, idempotency and the audit log live in exactly one place.
+
+| Layer | Package | Role |
+|---|---|---|
+| Intake | `gateway/internal/intake`, `internal/llm` | language -> `llm.Fields` (JSON-validated, one retry) -> defaults announced as assumptions -> TripSpec validated by the solver -> follow-up questions from solver-probed relaxations |
+| Approval | `internal/approval` | one-use tokens bound to an action and a resource; issued only by `POST /api/approvals` (the human step) |
+| Sagas | `internal/saga`, `internal/trips`, `internal/booking` | hold, confirm, cancel and repair-apply as idempotent steps with compensation; a mock supplier stands in for the real one |
+| Booking Q&A | `internal/qa` | answers only from the booking record |
+| Planning | `solver/sutra_solver/planner.py` | CP-SAT model; up to 3 modes (cheapest, utility, flexible); fast-then-escalate time limits |
+| Proof | `solver/sutra_checker` | independent H1 to H12 checker; imports only `sutra_models` |
+| Guard and repair | `guard.py`, `disruption.py`, `repair.py`, `policies.py` | affected items, severity, lock-first penalty-aware re-solve, comparison with cancel-and-refund and a naive re-plan |
+| Relaxations | `relax.py` | probes what would make a request feasible or cheaper; reports only found or proven-infeasible variants |
+| Evaluation | `eval/` | `breaking_test`, `impact_sim`, `mcp_session`, journey tests; every UI statistic is read from `eval/reports/*.json` through `GET /api/reports/{name}` |
+
+**Web.** `/app` is the Copilot (chat, options, departure board, booking, disruption console, repair diff, evidence). `/story` is one scroll of GSAP scenes. Both read SUTRA's numbers from the gateway; the only typed-in figures are the literature ones (0.6%, 44.4%), shown as "published, not ours" and listed in `docs/CITATIONS.md`. Motion respects `prefers-reduced-motion` and `?demo=safe`.

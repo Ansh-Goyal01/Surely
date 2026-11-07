@@ -1,0 +1,67 @@
+# SUTRA
+
+**Complex trips, compiled and kept alive.** A neuro-symbolic trip engine for TBO VoyageHack 4.0 (Virtual Travel Agent and Travel Agent Copilot track). An LLM turns a request into a typed spec; a CP-SAT solver builds only itineraries that satisfy every hard constraint; an independent checker writes a proof card for each; a guard detects disruptions; a penalty-aware repair re-solves with booked items locked and executes the change as a safe saga after an advisor approves. Everything is also exposed headlessly as MCP tools.
+
+> **Everything here is simulated.** All inventory, prices, bookings and vouchers are synthetic and seeded. No real TBO API is called (`TBOProvider` is a documented stub). Every number below comes from a seeded script in `eval/` with a saved report in `eval/reports/`; published figures are labelled "published, not ours" in `docs/CITATIONS.md`.
+
+## Run it (Windows, PowerShell)
+Prerequisites already on this machine: Python 3.12 + [uv](https://docs.astral.sh/uv/), Node 24, Go 1.27. Nothing is installed system-wide: dependencies live in `.venv`, `web\node_modules` and the Go module cache.
+
+```powershell
+scripts\demo.ps1               # solver :8001, gateway :8080, web :5173; opens http://127.0.0.1:5173/story
+scripts\test-journeys.ps1      # starts the stack, runs the five demo journeys, stops it (exit 0 = all pass)
+scripts\record-mcp.ps1         # records a real MCP session (stack must be running)
+```
+Offline by default: `LLM_PROVIDER=mock` is a deterministic rule-based parser, so no key or network is needed. `Shift+R` in the Copilot resets the seeded state; add `?demo=safe` to a URL to disable WebGL/warp/scrub effects. Scripts for the demo: `docs/DEMO.md`.
+
+## What it does, against the problem statement
+| The agent should | Where in SUTRA |
+|---|---|
+| understand preferences, budget, dates, constraints in natural conversation | Copilot chat: `POST /api/intake`, confirmation of what was understood and assumed |
+| ask relevant follow-up questions | `POST /api/intake/questions`: relaxations probed with the real solver, each with its measured effect (indicative) |
+| recommend destinations | `POST /api/recommend` (explainable ranking); the intake picks cities when only a count is given. The `/story` destination arc is browsable; a `/app` destination list is not built yet |
+| build itineraries combining hotels, flights, transfers, sightseeing | CP-SAT planner: up to 3 diverse options, each checked H1 to H12 |
+| discover and compare options | three-option view, `POST /api/trips/{id}/explain`, MCP `explain_options` |
+| validate prices and availability | checker rules H7 (seats, rooms) and H12 (prices equal inventory) on every itinerary |
+| estimate total trip cost | every option carries its total; items listed with amounts |
+| refine itineraries dynamically | `POST /api/intake/refine` then re-plan |
+| post-booking: confirmations, vouchers, questions | booking view with vouchers; `POST /api/trips/{id}/ask` answers only from the booking |
+| cancellations, modifications, rebooking, disruptions | cancel one item (approved), disruption console, guard, penalty-aware repair, apply as a saga |
+| explain options and implications | option cards, proof cards, repair comparison against cancel-and-refund and a naive re-plan |
+| seek confirmation before any consequential action | hold, book, cancel and apply-repair all need a one-use approval token issued by a human; MCP has no token-issuing tool |
+
+## Results (all simulated; reproduce with the scripts)
+**Breaking test** (`uv run --package sutra-eval python -m breaking_test.run`, seed 20261107, report `eval/reports/breaking_test.md`): on 50 hard synthetic requests (8 deliberately impossible), SUTRA gave **40 valid plans, 8 correct "no valid trip" answers, 0 invalid plans, and no answer on 2**, judged by an independent checker. **The LLM-only baseline has not been run** (it needs an API key), so there is no SUTRA-versus-LLM comparison and none is claimed.
+
+**Impact simulation** (`uv run --package sutra-eval python -m impact_sim.run`, report `eval/reports/impact_sim.md`): 499 synthetic trips, "Paris closed 15 to 17 June 2027". 59 trips were affected. SUTRA repair kept all 59 and 99.0% of their booked value, versus 88.1% of trips and 83.1% of value for an assumed manual rebook and 0% for cancel-and-refund. Penalties paid: 3,071,150 INR for SUTRA against 10,350,430 INR for cancel-and-refund. The manual-rebook model and its 45-minute handling time are assumptions (`docs/ASSUMPTIONS.md`).
+
+**Timings, measured on one Windows 11 laptop, and targets missed:** plan latency median 10.0 s, p95 19.1 s (target 2 s); repair proposal median 3.8 s (target 1 s). Solves are time-limited and not proven optimal, so "cheapest" prices vary a few percent between runs.
+
+**Tests:** Python 68, Go (6 packages), web 4, plus six journey tests (`scripts\test-journeys.ps1`). The checker has unit, property (Hypothesis) and mutation tests.
+
+## Architecture
+```
+Advisor Copilot (React + TS)         Claude / ChatGPT / any MCP client
+        | REST + SSE                         | MCP (stdio + streamable HTTP)
+        +------------> Go gateway <----------+   orchestration, sagas, idempotency, audit, LLM client
+                            | HTTP/JSON
+                   Python solver service          OR-Tools CP-SAT planner, repair, guard, independent checker
+                            |
+                   InventoryProvider              SyntheticProvider (seeded)  |  TBOProvider (stub)
+```
+The checker (`solver/sutra_checker`) imports only shared types, never solver code, so "0 invalid plans" is meaningful. Details and reasons: `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`. API: `docs/API.md`. MCP: `docs/MCP.md`.
+
+## Limitations (also in `docs/ASSUMPTIONS.md` and `docs/DECISIONS.md`)
+- Synthetic inventory covers June 2027 only; the impact simulation is one month of departures, not a quarter.
+- Latency targets for plan and repair are not met; solves are time-limited, not proven optimal.
+- No LLM baseline yet; the mock LLM is the demo default and is never used as a baseline.
+- The `/story` page is a simplified build of the UI addendum: images are labelled placeholders, W1 uses the SVG-filter form, W2 and the WebGL warps are not built, and no Lighthouse run or side-by-side fidelity recordings exist. See D-020.
+- The MCP server is verified with our own recorded client, not yet from Claude Desktop or Claude Code.
+- Literature figures (0.6%, 44.4%, 97 to 98%) are not yet verified against their sources.
+- Windows only by decision (D-015).
+
+## How TBO would plug in real inventory
+`inventory/sutra_inventory/provider.py` defines the `InventoryProvider` interface the solver reads through. `TBOProvider` (`tbo.py`) is a stub whose `describe()` raises `NotImplementedError`: no TBO endpoint, field or behaviour has been invented. Plugging in means implementing that interface (cities, flights with minimum connection times, hotels with last-cancellation dates, transfers, activities) against TBO's documented APIs once real documentation and credentials exist. Holds, confirmations and cancellations go through the `Supplier` interface in `gateway/internal/booking`, currently a mock; a real supplier implements the same interface, and the saga, idempotency and approval layers stay unchanged.
+
+## Layout
+`gateway/` Go REST, SSE, MCP, sagas, LLM client | `solver/` planner, repair, guard, checker | `models/` shared types | `inventory/` synthetic generator, fixtures, TBO stub | `web/` React app (`/story`, `/app`) | `eval/` breaking test, impact sim, MCP recorder, journey tests, reports | `docs/` | `scripts/` PowerShell runners.

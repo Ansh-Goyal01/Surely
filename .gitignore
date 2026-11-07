@@ -32,6 +32,9 @@ web/dist/
 *.exe
 *.test
 
+# breaking-test prompts/replies (large; the aggregate report is committed)
+/eval/reports/breaking_test_runs/
+
 # editors, os, logs
 .vscode/
 .idea/

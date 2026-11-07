@@ -1,8 +1,52 @@
 # Gateway API
 
-> Status: Phase 0. Expanded in Phase 4 (REST + SSE).
+REST and Server-Sent Events on `http://127.0.0.1:8080` (the web app reaches it through the Vite proxy at `/api`). MCP lives on the same process: see `docs/MCP.md`. All inventory, prices and bookings are **simulated**. Money is integer rupees; dates are ISO (`2027-06-10`).
 
+Errors share one shape: `{"error": "<code>", "detail": "<message>"}`. Codes: `bad_request` 400, `approval_required` 403, `not_found` 404, `wrong_state` 409, `invalid_request` 422, `upstream_error` 502.
+
+## Health and housekeeping
 | Method | Path | Description |
 |---|---|---|
-| GET | `/healthz` | gateway liveness: `{"status":"ok","service":"gateway"}` |
-| GET | `/api/hello` | gateway status plus the solver's `/health`; `502` with an error body if the solver is unreachable |
+| GET | `/healthz` | gateway liveness |
+| GET | `/api/hello` | gateway status plus the solver's `/health`; 502 if the solver is unreachable |
+| GET | `/api/meta` | `{today, llm, synthetic, note}`: the demo clock policies are evaluated against, the LLM provider in use |
+| POST | `/api/demo/reset` | restore the seeded demo state (bookings, approvals, audit log) |
+| GET | `/api/audit` | every step taken so far (saga steps, approvals, refusals) |
+| GET | `/api/events` | the same audit log as Server-Sent Events (`event: ready`, then one `data:` line per entry) |
+| GET | `/api/reports/{name}` | a saved evaluation report: `breaking_test.json`, `impact_sim.json`, `mcp_session.json` (and the `.md` / `.svg` files). 404 with a "run its eval script" message if not generated |
+
+## Intake ("Compile")
+| Method | Path | Body | Returns |
+|---|---|---|---|
+| POST | `/api/intake` | `{text}` | `Draft`: `{fields, spec, understood[], assumptions[], missing[], errors[], ready, source}` |
+| POST | `/api/intake/refine` | `{draft, text}` | the updated `Draft` ("swap Barcelona for Florence and add a cooking class") |
+| POST | `/api/intake/questions` | `{draft}` | `{questions: [{id, text, relaxation, saving}]}`: relaxations probed with the real solver (several seconds); the saving is indicative |
+
+The LLM only maps words to fields. Its reply is schema-validated, retried once with the error, and otherwise the draft asks the user to rephrase. `source` names the provider (`mock` offline).
+
+## Planning
+| Method | Path | Body | Returns |
+|---|---|---|---|
+| POST | `/api/plan` | `{spec}` | `{status: ok\|infeasible\|unknown, options[], relaxations[], timings, escalated, invalid, note, synthetic}`; each option is a stored, quoted booking with its itinerary and proof card (`checks_passed` / `checks_total`) |
+| POST | `/api/check` | `{itinerary, spec}` | the independent checker's proof card |
+| POST | `/api/recommend` | `{origin, interests, month, travellers, budget, nights, limit}` | ranked destinations with reasons |
+| GET | `/api/cities` | | `[{code, name, country}]` |
+
+`options` holds up to 3 diverse itineraries (cheapest, best_experience, most_flexible); modes that converge on one itinerary are merged. `infeasible` comes with measured `relaxations`.
+
+## Bookings and actions
+| Method | Path | Description |
+|---|---|---|
+| GET | `/api/trips`, `/api/trips/{id}` | bookings with items, statuses, cancellation policies and vouchers |
+| POST | `/api/trips/{id}/ask` | `{question}` -> `{text, grounded, sources}`, answered only from the booking; "not in the booking record" otherwise |
+| POST | `/api/trips/{id}/explain` | `{booking_ids?}` -> `{text}` comparing options in words |
+| POST | `/api/approvals` | **the human step.** `{action, resource, approver}` -> `{approval_token, expires_at}`. Deliberately not an MCP tool |
+| POST | `/api/trips/{id}/hold` | action `hold_trip`, resource = booking id |
+| POST | `/api/trips/{id}/book` | action `book_trip`, resource = booking id; issues vouchers |
+| POST | `/api/trips/{id}/cancel` | action `cancel_item`, resource = `booking:item`; body adds `item_id` |
+| POST | `/api/disruptions` | `{trip_id, disruption}` -> `{proposal_id, status, alert, proposal, comparison, seconds}`. Read-only: nothing changes until the repair is applied |
+| POST | `/api/repairs/{proposal_id}/apply` | action `apply_repair`, resource = proposal id |
+
+Every action body is `{approval_token, idempotency_key}`. A token is valid for exactly one action on exactly one resource; a missing, expired or mismatched token is refused with `403 approval_required`. Actions run as sagas: any failing step compensates back to the last consistent state, and a repeated idempotency key never executes twice.
+
+Disruption kinds: `city_closed {city, start, end}`, `flight_cancelled {flight_ids}`, `hotel_overbooked {hotel_ids}`, `supplier_failure {flight_ids, hotel_ids}`.

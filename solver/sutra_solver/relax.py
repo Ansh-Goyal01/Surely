@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 
 from sutra_models import Relaxation, TripSpec
@@ -31,14 +32,33 @@ def _variants(spec: TripSpec) -> list[tuple[str, TripSpec]]:
     return out
 
 
-def probe(spec: TripSpec, cat: Catalog, *, time_limit: float = 0.5, workers: int = 8) -> list[Relaxation]:
-    """Cheapest-plan cost under each relaxation, ranked feasible-first then by cost."""
-    base = plan(spec, cat, "cheapest", time_limit=time_limit, workers=workers)
+PROBE_THREADS = 4  # variants solved concurrently; each solve gets PROBE_WORKERS CP-SAT workers
+PROBE_WORKERS = 2
+
+
+def _solve(spec: TripSpec, cat: Catalog, time_limit: float):
+    # Same settings as the planner's fast path: presolve alone can eat a short budget on multi-city trips.
+    return plan(spec, cat, "cheapest", time_limit=time_limit, workers=PROBE_WORKERS, presolve=False)
+
+
+def probe(spec: TripSpec, cat: Catalog, *, time_limit: float = 2.0, workers: int = 8) -> list[Relaxation]:
+    """Cheapest-plan cost under each relaxation, ranked feasible-first then by cost.
+
+    Only what the solver established is reported: a plan was found (feasible), or CP-SAT proved there is none
+    (infeasible). A variant that is still undecided at the time limit is left out, never reported as infeasible.
+    `workers` is kept for API compatibility; the variants share the machine instead (PROBE_THREADS x PROBE_WORKERS).
+    """
+    variants = _variants(spec)
+    with ThreadPoolExecutor(max_workers=PROBE_THREADS) as pool:
+        base_future = pool.submit(_solve, spec, cat, time_limit)
+        outs = list(pool.map(lambda v: _solve(v[1], cat, time_limit), variants))
+        base = base_future.result()
     base_cost = base.itinerary.total_cost if base.itinerary else None
     results: list[Relaxation] = []
-    for label, variant in _variants(spec):
-        out = plan(variant, cat, "cheapest", time_limit=time_limit, workers=workers)
+    for (label, _variant), out in zip(variants, outs):
         cost = out.itinerary.total_cost if out.itinerary else None
+        if cost is None and out.status != "INFEASIBLE":
+            continue  # undecided: not evidence of anything
         saving = base_cost - cost if base_cost is not None and cost is not None else None
         results.append(Relaxation(label=label, feasible=cost is not None, min_cost=cost, saving=saving))
     results.sort(key=lambda r: (not r.feasible, r.min_cost if r.min_cost is not None else 10**12))
