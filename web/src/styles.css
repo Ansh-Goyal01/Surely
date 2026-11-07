@@ -1,0 +1,86 @@
+:root {
+  --cream: #f8f4e7;
+  --burgundy: #722f37;
+  --rose: #d7a7b1; /* accent only: never for small text */
+  --rule: 1px solid var(--burgundy);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--burgundy);
+  font-family: "Archivo Variable", system-ui, sans-serif;
+  font-stretch: 100%;
+}
+
+/* OCR-B is added in Phase 5; until then codes use the system monospace. */
+.code {
+  font-family: "OCR-B", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 8vw, 6rem) 1.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 1.5rem;
+  font-size: 0.8rem;
+}
+
+h1 {
+  margin: 0 0 3rem;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 1.05;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+  border-bottom: var(--rule);
+}
+
+.status-up {
+  font-weight: 700;
+}
+
+.status-down {
+  background: var(--rose);
+  padding: 0 0.5rem;
+}
+
+.note {
+  margin: 1.25rem 0 0;
+  font-size: 0.9rem;
+}
+
+.retry {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: var(--rule);
+  background: transparent;
+  color: var(--burgundy);
+  cursor: pointer;
+}
+
+.retry:hover,
+.retry:focus-visible {
+  background: var(--burgundy);
+  color: var(--cream);
+}

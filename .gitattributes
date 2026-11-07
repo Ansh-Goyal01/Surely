@@ -1,0 +1,4 @@
+# Shell scripts must stay LF or bash on Linux/macOS fails with "\r: command not found".
+*.sh text eol=lf
+# Everything else: let git normalise line endings per platform.
+* text=auto

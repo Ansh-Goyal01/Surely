@@ -1,0 +1,41 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# purchased reference files, never committed (licence)
+/design-refs/
+
+# local-only fidelity recordings embed third-party preview videos
+/docs/media/fidelity/
+
+# agent skill installs are symlinks (break on Windows clones); skills-lock.json is the manifest
+/.agents/
+/.claude/skills/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+*.egg-info/
+
+# node
+node_modules/
+web/dist/
+*.tsbuildinfo
+
+# go
+/gateway/bin/
+*.exe
+*.test
+
+# editors, os, logs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+.run/

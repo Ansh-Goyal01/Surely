@@ -1,0 +1,3 @@
+# Virtual uv workspace root: no project here, just the member list.
+[tool.uv.workspace]
+members = ["solver", "inventory"]
