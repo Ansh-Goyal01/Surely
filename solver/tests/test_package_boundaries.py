@@ -26,5 +26,5 @@ def test_checker_never_imports_the_solver():
 
 
 def test_models_import_neither_solver_nor_checker():
-    imports = imported_top_level_packages(SOLVER_ROOT / "sutra_models")
+    imports = imported_top_level_packages(SOLVER_ROOT.parent / "models" / "sutra_models")
     assert imports.isdisjoint({"sutra_solver", "sutra_checker"})

@@ -1,0 +1,24 @@
+[project]
+name = "sutra-eval"
+version = "0.1.0"
+description = "SUTRA evaluation: breaking test (SUTRA vs LLM-only) and impact simulation"
+requires-python = ">=3.12,<3.13"
+dependencies = ["sutra-models", "sutra-inventory", "sutra-solver", "httpx>=0.27"]
+
+[tool.uv.sources]
+sutra-models = { workspace = true }
+sutra-inventory = { workspace = true }
+sutra-solver = { workspace = true }
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["breaking_test", "impact_sim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

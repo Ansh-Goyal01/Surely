@@ -3,7 +3,10 @@ name = "sutra-inventory"
 version = "0.0.1"
 description = "SUTRA inventory providers: SyntheticProvider (default) and a TBOProvider stub"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = ["sutra-models"]
+
+[tool.uv.sources]
+sutra-models = { workspace = true }
 
 [dependency-groups]
 dev = [
