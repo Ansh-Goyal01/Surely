@@ -8,6 +8,7 @@ breaking test reports the baseline as NOT RUN: it never fabricates a baseline re
 from __future__ import annotations
 
 import os
+import re
 import time
 from dataclasses import dataclass
 
@@ -24,6 +25,27 @@ TIMEOUT_S = 300
 RETRY_STATUSES = {429, 500, 502, 503, 504}
 MAX_RETRIES = 6
 BACKOFF_S = 10.0
+# A per-minute limit asks for seconds; a daily quota asks for hours (free-tier Gemini: 20 requests per model per
+# day, "retry in 17h"). Waiting that long inside one run helps nobody, so the run stops and resumes another day.
+MAX_WAIT_S = 300.0
+
+
+class QuotaExhausted(RuntimeError):
+    """The provider's quota is used up for longer than MAX_WAIT_S. Rerun with --resume once it resets."""
+
+    def __init__(self, retry_after_s: float | None) -> None:
+        when = f"in about {retry_after_s / 3600:.1f} h" if retry_after_s else "later"
+        super().__init__(f"LLM quota exhausted; it resets {when}")
+        self.retry_after_s = retry_after_s
+
+
+def retry_delay_s(r: httpx.Response) -> float | None:
+    """How long the provider asks us to wait: Retry-After header, else Google's RetryInfo.retryDelay ("21s")."""
+    header = r.headers.get("retry-after", "")
+    if header.replace(".", "", 1).isdigit():
+        return float(header)
+    m = re.search(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"', r.text)
+    return float(m.group(1)) if m else None
 
 
 def post_with_retry(url: str, *, headers: dict[str, str], json: dict, sleep=time.sleep) -> httpx.Response:
@@ -35,11 +57,13 @@ def post_with_retry(url: str, *, headers: dict[str, str], json: dict, sleep=time
                 raise
             sleep(BACKOFF_S * 2 ** attempt)
             continue
+        delay = retry_delay_s(r) if r.status_code == 429 else None
+        if r.status_code == 429 and ("PerDay" in r.text or (delay is not None and delay > MAX_WAIT_S)):
+            raise QuotaExhausted(delay)
         if r.status_code not in RETRY_STATUSES or attempt == MAX_RETRIES:
             r.raise_for_status()
             return r
-        retry_after = r.headers.get("retry-after", "")
-        sleep(float(retry_after) if retry_after.replace(".", "", 1).isdigit() else BACKOFF_S * 2 ** attempt)
+        sleep(delay if delay is not None else BACKOFF_S * 2 ** attempt)
     raise AssertionError("unreachable")
 
 

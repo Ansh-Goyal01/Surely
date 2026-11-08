@@ -60,9 +60,11 @@ export function Chat({ onPlanned }: { onPlanned: (plan: PlanOut, draft: Draft) =
           placeholder={draft ? REFINE_EXAMPLE : EXAMPLES[0]} />
         <div className="actions">
           <button type="submit" className="btn" disabled={busy !== null || !text.trim()}>{busy === "read" ? "Reading…" : draft ? "Update" : "Compile"}</button>
-          {!draft && EXAMPLES.map((ex) => (
-            <button key={ex} type="button" className="chip code" onClick={() => setText(ex)}>{ex.slice(0, 34)}…</button>))}
-          {draft && <button type="button" className="chip code" onClick={() => setText(REFINE_EXAMPLE)}>Try: {REFINE_EXAMPLE}</button>}
+        </div>
+        <div className="examples">
+          <span className="code">TRY</span>
+          {(draft ? [REFINE_EXAMPLE] : EXAMPLES).map((ex) => (
+            <button key={ex} type="button" className="chip code" onClick={() => setText(ex)}>{ex}</button>))}
         </div>
       </form>
 
@@ -76,7 +78,7 @@ export function Chat({ onPlanned }: { onPlanned: (plan: PlanOut, draft: Draft) =
             <h3>I still need</h3><ul>{draft.missing?.map((m) => <li key={m}>{m}</li>)}</ul></>}
           {(draft.errors?.length ?? 0) > 0 && <ul className="error" role="alert">{draft.errors?.map((m) => <li key={m}>{m}</li>)}</ul>}
           {questions.map((q) => (
-            <p key={q.id} className="question">{q.text}{q.saving ? <span className="code"> (saves {inr(q.saving)})</span> : null}</p>))}
+            <p key={q.id} className="question">{q.text}{q.saving && !q.text.includes(inr(q.saving)) ? <span className="code"> (saves {inr(q.saving)})</span> : null}</p>))}
           <button type="button" className="btn" disabled={!draft.ready || busy !== null} onClick={plan}>
             {busy === "plan" ? "Solving…" : "Plan this trip"}
           </button>

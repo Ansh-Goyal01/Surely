@@ -5,8 +5,8 @@
 | System | Model | valid plan | correctly declared infeasible | invalid plan | wrongly declared infeasible | no answer |
 |---|---|---|---|---|---|---|
 | sutra | OR-Tools CP-SAT 9.15.6755 + independent checker | 41 | 8 | 0 | 0 | 1 |
-| llm_single | NOT RUN: gemini-flash-latest stopped after 6 of 50 requests (partial answers listed separately, not compared) | | | | | |
-| llm_corrected | NOT RUN: gemini-flash-latest stopped after 6 of 50 requests (partial answers listed separately, not compared) | | | | | |
+| llm_single | NOT RUN: gemini-flash-latest reached its daily quota after 6 of 50 requests (partial answers listed separately, not compared) | | | | | |
+| llm_corrected | NOT RUN: gemini-flash-latest reached its daily quota after 6 of 50 requests (partial answers listed separately, not compared) | | | | | |
 
 **Partial baseline (not a comparison):** saved gemini-flash-latest answers for 6 of 50 requests (T1: 6). Single attempt: valid plan 6, correctly declared infeasible 0, invalid plan 0, wrongly declared infeasible 0, no answer 0. After self-correction: valid plan 6, correctly declared infeasible 0, invalid plan 0, wrongly declared infeasible 0, no answer 0.
 

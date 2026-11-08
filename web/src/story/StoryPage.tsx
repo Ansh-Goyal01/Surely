@@ -34,7 +34,7 @@ export default function StoryPage() {
       <div className="cloudshade" aria-hidden="true"><i></i><i></i></div>
 
       <nav className="nav" aria-label="Main">
-        <a className="brand" href="#top" aria-label="SUTRA, back to top">SUTRA <small lang="hi">सूत्र</small></a>
+        <a className="brand" href="#top">SUTRA <small lang="hi">सूत्र</small><span className="sr-only">, back to top</span></a>
         <ul>
           <li><a href="#story">Story</a></li>
           <li><a href="#steps">How it works</a></li>
@@ -229,7 +229,7 @@ export default function StoryPage() {
               <h2 className="d">Where do you want to go?</h2>
               <p>The Copilot ranks destinations with an explainable recommender: interests, season and flight from DEL, scored against the budget.</p>
             </div>
-            <div className="strip" tabIndex={0} aria-label="Destination cards, scroll sideways">
+            <div className="strip" role="region" tabIndex={0} aria-label="Destination cards, scroll sideways">
               <a className="card" href="#copilot"><div className="ph"><img data-img="kyoto" src={IMG.kyoto} alt="A five-storey pagoda in morning mist, framed by red maple leaves" /><span className="num">Japan</span></div><h3>Kyoto</h3><span className="where">Temples and tea houses</span><p>Morning mist over the hills and maples turning red.</p></a>
               <a className="card" href="#copilot"><div className="ph"><img data-img="istanbul" src={IMG.istanbul} alt="A mosque silhouetted at sunset across the water, with a ferry and gulls" /><span className="num">Türkiye</span></div><h3>Istanbul</h3><span className="where">Two continents</span><p>Domes and minarets across the water, a ferry ride apart.</p></a>
               <a className="card" href="#copilot"><div className="ph"><img data-img="amsterdam" src={IMG.amsterdam} alt="Canal houses with lit windows reflected in a canal, bicycles on a bridge railing" /><span className="num">Netherlands</span></div><h3>Amsterdam</h3><span className="where">Canals and museums</span><p>Gabled houses, lit windows and a city that cycles.</p></a>
@@ -252,7 +252,7 @@ export default function StoryPage() {
               </div>
               <div className="console">
                 <div className="bar"><i></i><i></i><i></i><span>sutra mcp</span></div>
-                <pre id="console" aria-label="MCP session log"></pre>
+                <pre id="console" role="log" aria-label="MCP session log"></pre>
               </div>
             </div>
           </section>

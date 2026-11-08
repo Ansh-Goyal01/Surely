@@ -174,17 +174,22 @@ export class Sky {
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, makeNoiseTex(gl));
     gl.uniform1i(this.u.uNoise, 0);
-    this.resize();
-    this.ro = new ResizeObserver(() => this.resize());
+    // The observer reports the canvas size as part of the normal layout pass (it fires once on observe), so the
+    // sky never forces a synchronous layout of the whole page while it is being built (Lighthouse: forced reflow).
+    this.ro = new ResizeObserver(([entry]) => {
+      this.cssSize = { w: entry.contentRect.width, h: entry.contentRect.height };
+      this.resize();
+    });
     this.ro.observe(canvas);
   }
 
+  private cssSize: { w: number; h: number } | null = null;
+
   resize(): void {
-    if (this.failed || !this.gl) return;
-    const r = this.canvas.getBoundingClientRect();
+    if (this.failed || !this.gl || !this.cssSize) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(2, Math.round(r.width * dpr * this.scale));
-    const h = Math.max(2, Math.round(r.height * dpr * this.scale));
+    const w = Math.max(2, Math.round(this.cssSize.w * dpr * this.scale));
+    const h = Math.max(2, Math.round(this.cssSize.h * dpr * this.scale));
     if (this.canvas.width !== w || this.canvas.height !== h) {
       this.canvas.width = w; this.canvas.height = h;
     }

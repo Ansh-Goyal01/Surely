@@ -13,5 +13,7 @@ export default defineConfig({
     strictPort: true,
     proxy: { "/api": GATEWAY_URL },
   },
+  // `npm run preview` serves the production build (used for Lighthouse) with the same gateway proxy.
+  preview: { host: "127.0.0.1", port: 4173, strictPort: true, proxy: { "/api": GATEWAY_URL } },
   test: { environment: "node" },
 });

@@ -64,7 +64,7 @@ function FlapText({ text, width }: { text: string; width: number }) {
 export function Board({ rows, caption }: { rows: BoardRow[]; caption?: string }) {
   if (rows.length === 0) return <p className="code note">Nothing on the board yet: plan a trip first.</p>;
   return (
-    <table className="board" aria-label={caption ?? "Itinerary departure board"}>
+    <div className="board-wrap"><table className="board" aria-label={caption ?? "Itinerary departure board"}>
       <thead className="code">
         <tr>
           <th scope="col">DATE</th>
@@ -83,7 +83,7 @@ export function Board({ rows, caption }: { rows: BoardRow[]; caption?: string })
           </tr>
         ))}
       </tbody>
-    </table>
+    </table></div>
   );
 }
 
@@ -91,14 +91,17 @@ const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "
 const dayLabel = (iso: string) => `${iso.slice(8, 10)} ${MONTHS[Number(iso.slice(5, 7)) - 1]}`;
 const nightsBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
 
-/** Board rows for an itinerary. `kept` and `rerouted` hold hotel ids and decide the status column. */
+/** The board's word for a booking status: a quote reads QUOTED, never BOOKED. */
+export const statusLabel = (status: string): string => (status === "confirmed" ? "BOOKED" : status.toUpperCase());
+
+/** Board rows for an itinerary. `kept` and `rerouted` hold hotel ids; other stays show `base` (the booking status). */
 export function boardRows(itn: Itinerary, names: Record<string, string>, kept: Set<string> = new Set(),
-                          rerouted: Set<string> = new Set()): BoardRow[] {
+                          rerouted: Set<string> = new Set(), base = "BOOKED"): BoardRow[] {
   return [...itn.stays]
     .sort((a, b) => a.check_in.localeCompare(b.check_in))
     .map((s) => ({
       key: s.hotel_id, date: dayLabel(s.check_in), city: names[s.city] ?? s.city,
       nights: String(nightsBetween(s.check_in, s.check_out)),
-      status: rerouted.has(s.hotel_id) ? "REROUTED" : kept.has(s.hotel_id) ? "KEPT ✓" : "BOOKED",
+      status: rerouted.has(s.hotel_id) ? "REROUTED" : kept.has(s.hotel_id) ? "KEPT ✓" : base,
     }));
 }

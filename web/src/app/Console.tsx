@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 
 import { api, ApiError, inr, type Booking, type Disruption, type Item, type SimOut } from "../api";
-import { Board, boardRows } from "./Board";
+import { Board, boardRows, statusLabel } from "./Board";
+import { humanDate, humanLabel } from "./format";
 import { ProofCardView, Stamp } from "./ProofCard";
 
 const message = (e: unknown) => (e instanceof ApiError ? e.message : "Something went wrong. Try again.");
@@ -25,11 +26,11 @@ function ItemRow({ item, onCancel }: { item: Item; onCancel?: () => void }) {
   return (
     <li className={`item item-${item.status}`}>
       <span className="code item-kind">{item.kind.toUpperCase()}</span>
-      <span className="item-label">{item.label}</span>
+      <span className="item-label" title={item.label}>{humanLabel(item.label)}</span>
       <span className="item-amount">{inr(item.amount)}</span>
       <span className="code item-status">{item.status.toUpperCase()}</span>
       <span className="code item-policy">
-        {p ? (p.non_refundable ? "NON-REFUNDABLE" : p.free_until ? `FREE CANCEL TO ${p.free_until}` : "NO FREE CANCEL") : ""}
+        {p ? (p.non_refundable ? "NON-REFUNDABLE" : p.free_until ? `FREE CANCEL TO ${humanDate(p.free_until).toUpperCase()}` : "NO FREE CANCEL") : ""}
         {p && p.penalty_now > 0 ? ` · PENALTY NOW ${inr(p.penalty_now)}` : ""}
       </span>
       {item.voucher && <span className="code item-voucher">VOUCHER {item.voucher}</span>}
@@ -89,7 +90,8 @@ export function BookingPanel({ booking, names, onChange }: {
         <h2>{booking.id}</h2>
         <span className="code">{booking.status.toUpperCase()} · {inr(booking.total)} · SIMULATED</span>
       </header>
-      <Board rows={boardRows(booking.itinerary, names)} caption={`Departure board for ${booking.id}`} />
+      <Board rows={boardRows(booking.itinerary, names, new Set(), new Set(), statusLabel(booking.status))}
+        caption={`Departure board for ${booking.id}`} />
       <ul className="items">
         {booking.items.map((i) => <ItemRow key={i.id} item={i} onCancel={() => cancel(i)} />)}
       </ul>

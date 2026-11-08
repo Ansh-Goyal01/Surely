@@ -50,13 +50,23 @@ a { color: inherit; }
 .shell { min-height: 100vh; }
 .topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; padding: 0.9rem var(--gap); border-bottom: var(--rule); }
 .brand { font-weight: 800; font-stretch: 125%; text-decoration: none; letter-spacing: 0.06em; }
-.topbar nav { display: flex; gap: 1.25rem; font-size: 0.85rem; }
-.topbar nav button { all: unset; cursor: pointer; padding: 0.15rem 0; border-bottom: 2px solid transparent; }
+.topbar nav { display: flex; align-items: center; gap: 1.25rem; font-size: 0.85rem; }
+/* The demo date arrives from /api/meta after first paint; its slot is reserved (10 monospace characters) so the
+   header does not grow and push the page down when it lands (Lighthouse CLS on phones). */
+.banner .today { display: inline-block; min-width: calc(10ch + 0.4em); }
+.topbar nav button { all: unset; cursor: pointer; }
+/* Buttons and the STORY link share one box so they sit on the same baseline. */
+.topbar nav button, .topbar nav a { display: inline-block; padding: 0.15rem 0; line-height: 1.4; border-bottom: 2px solid transparent; text-decoration: none; color: var(--burgundy); }
+.topbar nav button:hover, .topbar nav a:hover { border-bottom-color: var(--rose); }
 .topbar nav button[aria-current="true"] { border-bottom-color: var(--burgundy); }
-.topbar nav a { text-decoration: none; }
+/* `all: unset` above also removes the focus ring, so it is restored explicitly. */
+.topbar nav button:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 2px; }
 .banner { margin-left: auto; font-size: 0.72rem; }
 .banner-error { margin: 0; padding: 0.7rem var(--gap); background: var(--rose); }
-.stack { max-width: 62rem; margin: 0 auto; padding: var(--gap); display: grid; gap: var(--gap); }
+/* minmax(0, 1fr) and min-width: 0 let wide content (the departure board) scroll inside its own box on a phone,
+   instead of stretching the grid column and widening the whole page. */
+.stack { max-width: 62rem; margin: 0 auto; padding: var(--gap); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+.stack > * { min-width: 0; }
 .section-title { margin-bottom: 1rem; }
 
 .panel { border-top: var(--rule); padding-top: 1rem; }
@@ -81,6 +91,17 @@ textarea { resize: vertical; }
 .btn-ghost { background: transparent; color: var(--burgundy); }
 .btn-ghost:hover:not(:disabled) { background: var(--burgundy); color: var(--cream); }
 .chip, .link { font-size: 0.72rem; cursor: pointer; background: transparent; color: var(--burgundy); border: var(--rule); padding: 0.35rem 0.6rem; }
+.chip:hover { background: var(--burgundy); color: var(--cream); }
+.examples { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0.5rem 0.75rem; margin-top: 0.9rem; }
+.examples > .code { font-size: 0.72rem; }
+.examples .chip { grid-column: 2; justify-self: start; white-space: normal; text-align: left; line-height: 1.5; }
+.howto { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); border-top: var(--rule); }
+.howto li { padding: 1rem 1.25rem 1.1rem 0; }
+.howto li + li { padding-left: 1.25rem; border-left: var(--rule); }
+.howto b { display: block; margin-bottom: 0.35rem; font-weight: 800; font-stretch: 112%; }
+.howto .code { display: block; font-size: 0.72rem; margin-bottom: 0.6rem; }
+.howto p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+@media (max-width: 40rem) { .howto li + li { padding-left: 0; border-left: 0; border-top: var(--rule); } }
 .link { border: 0; text-decoration: underline; padding: 0; }
 .error { color: var(--burgundy); border: var(--rule); padding: 0.5rem 0.8rem; background: rgba(215, 167, 177, 0.35); }
 .ok { border: var(--rule); padding: 0.5rem 0.8rem; font-weight: 700; }
@@ -147,12 +168,21 @@ textarea { resize: vertical; }
 .board th { text-align: left; font-size: 0.7rem; padding: 0.3rem 0.6rem 0.3rem 0; border-bottom: var(--rule); }
 .board td { padding: 0.4rem 0.6rem 0.4rem 0; border-bottom: var(--rule); }
 .board .plate { background: var(--rose); padding-left: 0.5rem; }
-.flap-text { display: inline-flex; gap: 2px; }
-.flap { display: inline-block; min-width: 1ch; perspective: 300px; }
+/* A split-flap tile: burgundy face, cream letter, a hairline where the two halves meet. Sized in em so every
+   letter fits its tile whatever the font's width axis does. */
+.board-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.board td { white-space: nowrap; }
+.flap-text { display: inline-flex; gap: 2px; vertical-align: middle; }
+.flap { display: inline-block; perspective: 300px; }
 .flap-face {
-  display: inline-block; width: 1.15ch; text-align: center; background: var(--cream); border: 1px solid var(--burgundy);
+  display: inline-grid; place-items: center; width: 1.05em; height: 1.45em; font-size: 0.95rem; line-height: 1;
+  color: var(--cream); border-radius: 2px;
+  background: linear-gradient(var(--burgundy) 0 49.5%, var(--burgundy-deep) 49.5% 50.5%, var(--burgundy) 50.5%);
   transform-origin: 50% 50%; animation: flip 70ms ease-in;
 }
+.board .plate { background: transparent; padding-left: 0; }
+.board .plate .flap-face { background: linear-gradient(var(--rose) 0 49.5%, #c48f9b 49.5% 50.5%, var(--rose) 50.5%); color: var(--burgundy); }
+@media (max-width: 40rem) { .flap-face { font-size: 0.78rem; } }
 @keyframes flip { from { transform: rotateX(-90deg); } to { transform: rotateX(0); } }
 
 @media (max-width: 40rem) {
@@ -160,6 +190,7 @@ textarea { resize: vertical; }
   .proof-detail { grid-column: 1 / -1; }
   .item { grid-template-columns: 1fr auto; }
   .item > .item-kind { grid-column: 1 / -1; }
+  .item > .item-policy, .item > .item-voucher { grid-column: 1 / -1; }
   .banner { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

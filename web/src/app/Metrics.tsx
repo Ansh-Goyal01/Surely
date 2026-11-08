@@ -36,6 +36,18 @@ export function targetVerdict(lat: { median: number; p95: number }, targetS: num
   return lat.p95 <= targetS ? "met" : "met at the median, not at p95";
 }
 
+/** Systems with results, plus each distinct "not run" reason once (both LLM rows share it when the baseline did not run). */
+function distinctRows(systems: BreakingReport["systems"]) {
+  const seen = new Set<string>();
+  return Object.entries(systems).filter(([, s]) => {
+    if (s.counts) return true;
+    const key = s.reason ?? "";
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 const SYSTEM_LABEL: Record<string, string> = { sutra: "SUTRA", llm_single: "LLM only (1 attempt)", llm_corrected: "LLM only (3 self-corrections)" };
 const POLICY_LABEL = { cancel_refund: "Cancel and refund", manual_rebook: "Manual rebook (assumed)", sutra_repair: "SUTRA repair" } as const;
 
@@ -53,10 +65,10 @@ export function Metrics() {
         <p>{breaking.data.claim}</p>
         <table className="compare code">
           <thead><tr><th>SYSTEM</th><th>VALID</th><th>CORRECTLY INFEASIBLE</th><th>INVALID</th><th>NO ANSWER</th></tr></thead>
-          <tbody>{Object.entries(breaking.data.systems).map(([k, s]) => s.counts ? (
+          <tbody>{distinctRows(breaking.data.systems).map(([k, s]) => s.counts ? (
             <tr key={k}><td>{SYSTEM_LABEL[k] ?? k}</td><td>{s.counts.valid}</td><td>{s.counts.correct_infeasible}</td><td>{s.counts.invalid}</td><td>{s.counts.no_answer}</td></tr>
           ) : (
-            <tr key={k}><td>{SYSTEM_LABEL[k] ?? k}</td><td colSpan={4}>NOT RUN: {s.reason}</td></tr>))}</tbody>
+            <tr key={k}><td>{k.startsWith("llm") ? "LLM only" : SYSTEM_LABEL[k] ?? k}</td><td colSpan={4}>NOT RUN: {s.reason}</td></tr>))}</tbody>
         </table>
         {breaking.data.systems.sutra?.latency_s && (
           <p className="code note">SUTRA plan latency on this machine: median {breaking.data.systems.sutra.latency_s.median}s, p95 {breaking.data.systems.sutra.latency_s.p95}s (target 2s: {targetVerdict(breaking.data.systems.sutra.latency_s, 2)}).</p>)}

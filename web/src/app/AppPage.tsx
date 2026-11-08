@@ -63,7 +63,7 @@ export function AppPage() {
           <button type="button" aria-current={tab === "evidence"} onClick={() => setTab("evidence")}>EVIDENCE</button>
           <Link to="/story">STORY</Link>
         </nav>
-        <span className="code banner">SYNTHETIC INVENTORY · SIMULATED{today ? ` · TODAY ${today}` : ""} · SHIFT+R RESETS</span>
+        <span className="code banner">SYNTHETIC INVENTORY · SIMULATED · TODAY <span className="today">{today}</span> · SHIFT+R RESETS</span>
       </header>
 
       {offline && <p role="alert" className="error banner-error">{offline}</p>}
@@ -71,6 +71,16 @@ export function AppPage() {
       {tab === "evidence" ? <main className="stack"><Metrics /></main> : (
         <main className="stack">
           <Chat key={resetKey} onPlanned={(p, d) => { setPlan(p); setDraft(d); setSelected(null); setBooking(null); setSim(null); }} />
+
+          {!plan && (
+            <ol className="howto" aria-label="How SUTRA works">
+              <li><span className="code">01 · READ</span><b>Describe it in your words</b>
+                <p>The language model only reads your request. You confirm what it understood before anything is planned.</p></li>
+              <li><span className="code">02 · PROVE</span><b>Get up to three proven options</b>
+                <p>A constraint solver builds each plan and an independent checker proves all twelve hard rules on it.</p></li>
+              <li><span className="code">03 · APPROVE</span><b>Book and repair with your approval</b>
+                <p>Holds, bookings and repairs each need your one-time approval. If a disruption hits, SUTRA proposes a proven repair.</p></li>
+            </ol>)}
 
           {plan && plan.status !== "ok" && (
             <section className="panel" role="status" aria-label="No valid trip">

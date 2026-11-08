@@ -29,11 +29,11 @@
   },
   "llm_single": {
    "status": "not_run",
-   "reason": "gemini-flash-latest stopped after 6 of 50 requests (partial answers listed separately, not compared)"
+   "reason": "gemini-flash-latest reached its daily quota after 6 of 50 requests (partial answers listed separately, not compared)"
   },
   "llm_corrected": {
    "status": "not_run",
-   "reason": "gemini-flash-latest stopped after 6 of 50 requests (partial answers listed separately, not compared)"
+   "reason": "gemini-flash-latest reached its daily quota after 6 of 50 requests (partial answers listed separately, not compared)"
   }
  },
  "llm_partial": {
@@ -106,7 +106,12 @@
    "sutra_failed": [],
    "sutra_cheapest_cost": 185570,
    "sutra_latency_s": 1.68,
-   "sutra_escalated": false
+   "sutra_escalated": false,
+   "llm_single": "valid",
+   "llm_single_failed": [],
+   "llm_corrected": "valid",
+   "llm_corrected_failed": [],
+   "llm_attempts": 1
   },
   {
    "id": "R02",
@@ -116,7 +121,12 @@
    "sutra_failed": [],
    "sutra_cheapest_cost": 140510,
    "sutra_latency_s": 1.84,
-   "sutra_escalated": false
+   "sutra_escalated": false,
+   "llm_single": "valid",
+   "llm_single_failed": [],
+   "llm_corrected": "valid",
+   "llm_corrected_failed": [],
+   "llm_attempts": 1
   },
   {
    "id": "R03",
@@ -126,7 +136,12 @@
    "sutra_failed": [],
    "sutra_cheapest_cost": 164700,
    "sutra_latency_s": 1.86,
-   "sutra_escalated": false
+   "sutra_escalated": false,
+   "llm_single": "valid",
+   "llm_single_failed": [],
+   "llm_corrected": "valid",
+   "llm_corrected_failed": [],
+   "llm_attempts": 1
   },
   {
    "id": "R04",
@@ -136,7 +151,12 @@
    "sutra_failed": [],
    "sutra_cheapest_cost": 147820,
    "sutra_latency_s": 1.77,
-   "sutra_escalated": false
+   "sutra_escalated": false,
+   "llm_single": "valid",
+   "llm_single_failed": [],
+   "llm_corrected": "valid",
+   "llm_corrected_failed": [],
+   "llm_attempts": 1
   },
   {
    "id": "R05",
@@ -146,7 +166,12 @@
    "sutra_failed": [],
    "sutra_cheapest_cost": 144020,
    "sutra_latency_s": 1.83,
-   "sutra_escalated": false
+   "sutra_escalated": false,
+   "llm_single": "valid",
+   "llm_single_failed": [],
+   "llm_corrected": "valid",
+   "llm_corrected_failed": [],
+   "llm_attempts": 1
   },
   {
    "id": "R06",
@@ -156,7 +181,12 @@
    "sutra_failed": [],
    "sutra_cheapest_cost": 222850,
    "sutra_latency_s": 1.86,
-   "sutra_escalated": false
+   "sutra_escalated": false,
+   "llm_single": "valid",
+   "llm_single_failed": [],
+   "llm_corrected": "valid",
+   "llm_corrected_failed": [],
+   "llm_attempts": 1
   },
   {
    "id": "R07",
