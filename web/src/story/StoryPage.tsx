@@ -5,7 +5,7 @@ import "./story.css";
 import { Fragment, useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 
-import { IMG } from "./content";
+import { CITE, IMG } from "./content";
 import { initStory } from "./story";
 
 // Markup ported word for word from handoff/sutra-story/story.html (the approved design).
@@ -87,10 +87,11 @@ export default function StoryPage() {
               <figure><img data-img="florence" data-par="" src={IMG.florence} alt="Florence at sunset from above: the cathedral dome, bell tower and Palazzo Vecchio over terracotta rooftops" /><figcaption>Florence, a stop on a 4-city request</figcaption></figure>
             </div>
             <div className="stats" id="stats">
-              <div className="stat"><b data-count="0.6" data-dec="1">0.6%</b><p>GPT-4 alone, fully valid plans, TravelPlanner benchmark.<span className="who">Published, not ours.</span></p></div>
-              <div className="stat"><b data-count="44.4" data-dec="1">44.4%</b><p>Best multi-agent LLM system at ICLR 2026.<span className="who">Published, not ours.</span></p></div>
+              <div className="stat"><b data-count="0.6" data-dec="1">0.6%</b><p>GPT-4 alone, plans meeting every constraint, TravelPlanner benchmark.<span className="who">Published, not ours: <a href={CITE.travelPlanner} target="_blank" rel="noopener noreferrer">Xie et al., ICML 2024</a></span></p></div>
+              <div className="stat"><b data-count="44.4" data-dec="1">44.4%</b><p>ATLAS, a multi-agent LLM system, on the TravelPlanner validation set (35.0% on its test set).<span className="who">Published, not ours: <a href={CITE.atlas} target="_blank" rel="noopener noreferrer">Choi et al., ICLR 2026</a></span></p></div>
               <div className="stat ours"><b><span className="u" data-count="96" data-dec="0">96%</span></b><p>SUTRA on 50 hard synthetic requests: a valid plan or a proof that none exists. The LLM-only baseline has not been run, so no like-for-like claim is made.<span className="who">Measured by us on simulated inventory: eval/reports/breaking_test.json</span></p></div>
             </div>
+            <p className="cite">Solver-backed planners report far higher TravelPlanner scores: 97.9% on its 1,000-task test set (<a href={CITE.openSymbolic} target="_blank" rel="noopener noreferrer">OpenSymbolicAI, self-reported</a>) and 97.0% for GPT-4 with an SMT solver plus a JSON pre-step, 93.9% headline (<a href={CITE.hao} target="_blank" rel="noopener noreferrer">Hao et al.</a>). Published, not ours; TravelPlanner is a different benchmark from our synthetic one.</p>
           </section>
 
           {/* ============ CITY WALL ============ */}

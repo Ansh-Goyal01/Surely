@@ -132,6 +132,9 @@ body.story-body{margin:0;background:var(--haze);color:var(--night);font-family:v
 .story .stat.ours b span.u{box-shadow:inset 0 -.09em 0 var(--marigold)}
 .story .stat p{margin:16px 0 0;font-size:16px;line-height:1.5;color:var(--muted);max-width:30ch}
 .story .stat .who{display:block;margin-top:8px;font:600 13px/1.3 var(--display);color:var(--night)}
+/* source links for the published figures (docs/CITATIONS.md); not in the handoff, added when the figures were verified */
+.story .stat .who a,.story .cite a{color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.story .cite{max-width:62em;margin:28px 0 0;font:500 14px/1.55 var(--display);color:var(--muted)}
 @media (max-width:900px){.story .proof{grid-template-columns:1fr}.story .proof figure{aspect-ratio:4/3}.story .stats{grid-template-columns:1fr}}
 
 /* ============ CITY WALL ============ */

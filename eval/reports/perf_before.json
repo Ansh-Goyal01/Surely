@@ -1,0 +1,1663 @@
+{
+ "label": "before",
+ "synthetic": true,
+ "machine": {
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpus": 12,
+  "python": "3.12.10"
+ },
+ "inventory_fetch": {
+  "load_fixture_s": 0.034,
+  "build_index_s": 0.044,
+  "flights": 8098,
+  "hotels": 48,
+  "activities": 96,
+  "per_request_when_warm_s": 0.0
+ },
+ "cold_start": {
+  "warmup_at_startup": false,
+  "runs": 3,
+  "port_open_s": 1.545,
+  "first_plan_s": 1.649,
+  "second_plan_s": 1.534,
+  "third_plan_s": 1.522,
+  "start_to_first_answer_s": 3.194
+ },
+ "intake": {
+  "mock": {
+   "provider": "mock",
+   "model": "mock",
+   "latency_s": {
+    "n": 10,
+    "median": 0.005,
+    "mean": 0.006,
+    "p95": 0.017,
+    "max": 0.017
+   },
+   "failures": 0,
+   "errors": [],
+   "solver_calls_s": {
+    "/spec/validate": {
+     "n": 5,
+     "median": 0.003,
+     "mean": 0.003,
+     "p95": 0.004,
+     "max": 0.004
+    },
+    "/recommend": {
+     "n": 5,
+     "median": 0.005,
+     "mean": 0.005,
+     "p95": 0.006,
+     "max": 0.006
+    }
+   }
+  },
+  "llm": {
+   "provider": "openai",
+   "model": "gemini-flash-latest",
+   "latency_s": {
+    "n": 0
+   },
+   "failures": 3,
+   "errors": [
+    "llm request failed: Post \"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions\": context deadline ex"
+   ],
+   "solver_calls_s": {}
+  }
+ },
+ "plan": {
+  "requests": 50,
+  "outcomes": {
+   "valid": 42,
+   "correct_infeasible": 8,
+   "wrong_infeasible": 0,
+   "invalid_feasible_claim": 0,
+   "no_answer": 0
+  },
+  "invalid_itineraries": 0,
+  "escalated": 12,
+  "wall_s": {
+   "n": 50,
+   "median": 2.085,
+   "mean": 4.742,
+   "p95": 14.526,
+   "max": 14.991
+  },
+  "stages": {
+   "checker": {
+    "n": 50,
+    "median": 0.004,
+    "mean": 0.004,
+    "p95": 0.007,
+    "max": 0.01
+   },
+   "escalation_model_build": {
+    "n": 50,
+    "median": 0.0,
+    "mean": 0.12,
+    "p95": 0.617,
+    "max": 0.734
+   },
+   "escalation_solve_alternatives": {
+    "n": 50,
+    "median": 0.0,
+    "mean": 1.264,
+    "p95": 6.371,
+    "max": 6.444
+   },
+   "escalation_solve_cheapest": {
+    "n": 50,
+    "median": 0.0,
+    "mean": 1.285,
+    "p95": 6.092,
+    "max": 6.116
+   },
+   "model_build": {
+    "n": 50,
+    "median": 0.339,
+    "mean": 0.329,
+    "p95": 0.611,
+    "max": 0.906
+   },
+   "probe": {
+    "n": 50,
+    "median": 0.0,
+    "mean": 0.533,
+    "p95": 3.409,
+    "max": 6.354
+   },
+   "solve_alternatives": {
+    "n": 50,
+    "median": 0.814,
+    "mean": 0.526,
+    "p95": 0.951,
+    "max": 1.067
+   },
+   "solve_cheapest": {
+    "n": 50,
+    "median": 0.764,
+    "mean": 0.676,
+    "p95": 0.87,
+    "max": 0.94
+   }
+  },
+  "rows": [
+   {
+    "id": "R01",
+    "tier": "T1",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.846,
+    "total_s": 1.845,
+    "stages": {
+     "model_build": 0.2308,
+     "solve_cheapest": 0.7729,
+     "solve_alternatives": 0.8318,
+     "checker": 0.0074
+    },
+    "cheapest_cost": 192100
+   },
+   {
+    "id": "R02",
+    "tier": "T1",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.825,
+    "total_s": 1.825,
+    "stages": {
+     "model_build": 0.2318,
+     "solve_cheapest": 0.7587,
+     "solve_alternatives": 0.8301,
+     "checker": 0.0028
+    },
+    "cheapest_cost": 140510
+   },
+   {
+    "id": "R03",
+    "tier": "T1",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 2,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 2.114,
+    "total_s": 2.114,
+    "stages": {
+     "model_build": 0.4433,
+     "solve_cheapest": 0.7748,
+     "solve_alternatives": 0.8887,
+     "checker": 0.0033
+    },
+    "cheapest_cost": 178010
+   },
+   {
+    "id": "R04",
+    "tier": "T1",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.956,
+    "total_s": 1.955,
+    "stages": {
+     "model_build": 0.2848,
+     "solve_cheapest": 0.7782,
+     "solve_alternatives": 0.8855,
+     "checker": 0.005
+    },
+    "cheapest_cost": 147260
+   },
+   {
+    "id": "R05",
+    "tier": "T1",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.826,
+    "total_s": 1.825,
+    "stages": {
+     "model_build": 0.2136,
+     "solve_cheapest": 0.7644,
+     "solve_alternatives": 0.8382,
+     "checker": 0.0066
+    },
+    "cheapest_cost": 132290
+   },
+   {
+    "id": "R06",
+    "tier": "T1",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.983,
+    "total_s": 1.982,
+    "stages": {
+     "model_build": 0.3417,
+     "solve_cheapest": 0.7492,
+     "solve_alternatives": 0.8873,
+     "checker": 0.0027
+    },
+    "cheapest_cost": 242890
+   },
+   {
+    "id": "R07",
+    "tier": "T1",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.785,
+    "total_s": 1.784,
+    "stages": {
+     "model_build": 0.1487,
+     "solve_cheapest": 0.816,
+     "solve_alternatives": 0.8132,
+     "checker": 0.0044
+    },
+    "cheapest_cost": 219370
+   },
+   {
+    "id": "R08",
+    "tier": "T1",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.959,
+    "total_s": 1.959,
+    "stages": {
+     "model_build": 0.3403,
+     "solve_cheapest": 0.7543,
+     "solve_alternatives": 0.8594,
+     "checker": 0.0026
+    },
+    "cheapest_cost": 221280
+   },
+   {
+    "id": "R09",
+    "tier": "T1",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 2.027,
+    "total_s": 2.026,
+    "stages": {
+     "model_build": 0.2157,
+     "solve_cheapest": 0.9399,
+     "solve_alternatives": 0.8662,
+     "checker": 0.003
+    },
+    "cheapest_cost": 188480
+   },
+   {
+    "id": "R10",
+    "tier": "T1",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.607,
+    "total_s": 1.607,
+    "stages": {
+     "model_build": 0.1466,
+     "solve_cheapest": 0.691,
+     "solve_alternatives": 0.7636,
+     "checker": 0.0042
+    },
+    "cheapest_cost": 202920
+   },
+   {
+    "id": "R11",
+    "tier": "T1",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.867,
+    "total_s": 1.867,
+    "stages": {
+     "model_build": 0.254,
+     "solve_cheapest": 0.7606,
+     "solve_alternatives": 0.8419,
+     "checker": 0.0079
+    },
+    "cheapest_cost": 152490
+   },
+   {
+    "id": "R12",
+    "tier": "T1",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.724,
+    "total_s": 1.723,
+    "stages": {
+     "model_build": 0.1425,
+     "solve_cheapest": 0.7846,
+     "solve_alternatives": 0.7894,
+     "checker": 0.0055
+    },
+    "cheapest_cost": 190980
+   },
+   {
+    "id": "R13",
+    "tier": "T2",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.876,
+    "total_s": 1.876,
+    "stages": {
+     "model_build": 0.2633,
+     "solve_cheapest": 0.7555,
+     "solve_alternatives": 0.8473,
+     "checker": 0.0065
+    },
+    "cheapest_cost": 446130
+   },
+   {
+    "id": "R14",
+    "tier": "T2",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": true,
+    "wall_s": 14.117,
+    "total_s": 14.117,
+    "stages": {
+     "model_build": 0.405,
+     "solve_cheapest": 0.7635,
+     "escalation_model_build": 0.4861,
+     "escalation_solve_cheapest": 6.0814,
+     "escalation_solve_alternatives": 6.3713,
+     "checker": 0.0032
+    },
+    "cheapest_cost": 393460
+   },
+   {
+    "id": "R15",
+    "tier": "T2",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 2,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 2.165,
+    "total_s": 2.165,
+    "stages": {
+     "model_build": 0.4173,
+     "solve_cheapest": 0.8039,
+     "solve_alternatives": 0.939,
+     "checker": 0.0022
+    },
+    "cheapest_cost": 773050
+   },
+   {
+    "id": "R16",
+    "tier": "T2",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 2.089,
+    "total_s": 2.088,
+    "stages": {
+     "model_build": 0.358,
+     "solve_cheapest": 0.7737,
+     "solve_alternatives": 0.9508,
+     "checker": 0.0042
+    },
+    "cheapest_cost": 384360
+   },
+   {
+    "id": "R17",
+    "tier": "T2",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.994,
+    "total_s": 1.994,
+    "stages": {
+     "model_build": 0.3569,
+     "solve_cheapest": 0.766,
+     "solve_alternatives": 0.8652,
+     "checker": 0.0032
+    },
+    "cheapest_cost": 247590
+   },
+   {
+    "id": "R18",
+    "tier": "T2",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 2,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 2.207,
+    "total_s": 2.207,
+    "stages": {
+     "model_build": 0.4606,
+     "solve_cheapest": 0.7894,
+     "solve_alternatives": 0.9489,
+     "checker": 0.0039
+    },
+    "cheapest_cost": 725450
+   },
+   {
+    "id": "R19",
+    "tier": "T2",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 2,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 2.227,
+    "total_s": 2.227,
+    "stages": {
+     "model_build": 0.4292,
+     "solve_cheapest": 0.777,
+     "solve_alternatives": 1.0128,
+     "checker": 0.0036
+    },
+    "cheapest_cost": 353260
+   },
+   {
+    "id": "R20",
+    "tier": "T2",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 2.126,
+    "total_s": 2.126,
+    "stages": {
+     "model_build": 0.3923,
+     "solve_cheapest": 0.8001,
+     "solve_alternatives": 0.9292,
+     "checker": 0.0024
+    },
+    "cheapest_cost": 344890
+   },
+   {
+    "id": "R21",
+    "tier": "T2",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.971,
+    "total_s": 1.971,
+    "stages": {
+     "model_build": 0.3369,
+     "solve_cheapest": 0.743,
+     "solve_alternatives": 0.8833,
+     "checker": 0.0051
+    },
+    "cheapest_cost": 628950
+   },
+   {
+    "id": "R22",
+    "tier": "T2",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 2.055,
+    "total_s": 2.055,
+    "stages": {
+     "model_build": 0.3042,
+     "solve_cheapest": 0.8704,
+     "solve_alternatives": 0.8729,
+     "checker": 0.0055
+    },
+    "cheapest_cost": 404900
+   },
+   {
+    "id": "R23",
+    "tier": "T2",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 2.082,
+    "total_s": 2.082,
+    "stages": {
+     "model_build": 0.4051,
+     "solve_cheapest": 0.747,
+     "solve_alternatives": 0.9209,
+     "checker": 0.0056
+    },
+    "cheapest_cost": 468950
+   },
+   {
+    "id": "R24",
+    "tier": "T2",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.931,
+    "total_s": 1.93,
+    "stages": {
+     "model_build": 0.3214,
+     "solve_cheapest": 0.7523,
+     "solve_alternatives": 0.8476,
+     "checker": 0.0061
+    },
+    "cheapest_cost": 326980
+   },
+   {
+    "id": "R25",
+    "tier": "T2",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 2.158,
+    "total_s": 2.158,
+    "stages": {
+     "model_build": 0.3624,
+     "solve_cheapest": 0.8775,
+     "solve_alternatives": 0.9111,
+     "checker": 0.0035
+    },
+    "cheapest_cost": 487220
+   },
+   {
+    "id": "R26",
+    "tier": "T2",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 2.146,
+    "total_s": 2.146,
+    "stages": {
+     "model_build": 0.4905,
+     "solve_cheapest": 0.7532,
+     "solve_alternatives": 0.895,
+     "checker": 0.0044
+    },
+    "cheapest_cost": 652160
+   },
+   {
+    "id": "R27",
+    "tier": "T3",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": true,
+    "wall_s": 13.807,
+    "total_s": 13.807,
+    "stages": {
+     "model_build": 0.3478,
+     "solve_cheapest": 0.7803,
+     "escalation_model_build": 0.3555,
+     "escalation_solve_cheapest": 6.0774,
+     "escalation_solve_alternatives": 6.2349,
+     "checker": 0.0043
+    },
+    "cheapest_cost": 631820
+   },
+   {
+    "id": "R28",
+    "tier": "T3",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": true,
+    "wall_s": 13.848,
+    "total_s": 13.848,
+    "stages": {
+     "model_build": 0.3696,
+     "solve_cheapest": 0.7503,
+     "escalation_model_build": 0.36,
+     "escalation_solve_cheapest": 6.0714,
+     "escalation_solve_alternatives": 6.2505,
+     "checker": 0.0048
+    },
+    "cheapest_cost": 237560
+   },
+   {
+    "id": "R29",
+    "tier": "T3",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": true,
+    "wall_s": 14.526,
+    "total_s": 14.525,
+    "stages": {
+     "model_build": 0.5893,
+     "solve_cheapest": 0.8389,
+     "escalation_model_build": 0.5617,
+     "escalation_solve_cheapest": 6.0811,
+     "escalation_solve_alternatives": 6.4437,
+     "checker": 0.002
+    },
+    "cheapest_cost": 452710
+   },
+   {
+    "id": "R30",
+    "tier": "T3",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 2,
+    "invalid": 0,
+    "escalated": true,
+    "wall_s": 14.542,
+    "total_s": 14.541,
+    "stages": {
+     "model_build": 0.7234,
+     "solve_cheapest": 0.8173,
+     "escalation_model_build": 0.6165,
+     "escalation_solve_cheapest": 6.0429,
+     "escalation_solve_alternatives": 6.3228,
+     "checker": 0.0042
+    },
+    "cheapest_cost": 647900
+   },
+   {
+    "id": "R31",
+    "tier": "T3",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 2,
+    "invalid": 0,
+    "escalated": true,
+    "wall_s": 14.151,
+    "total_s": 14.15,
+    "stages": {
+     "model_build": 0.4644,
+     "solve_cheapest": 0.783,
+     "escalation_model_build": 0.4669,
+     "escalation_solve_cheapest": 6.1163,
+     "escalation_solve_alternatives": 6.3107,
+     "checker": 0.0012
+    },
+    "cheapest_cost": 400680
+   },
+   {
+    "id": "R32",
+    "tier": "T3",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 2,
+    "invalid": 0,
+    "escalated": true,
+    "wall_s": 14.341,
+    "total_s": 14.341,
+    "stages": {
+     "model_build": 0.4665,
+     "solve_cheapest": 0.8151,
+     "escalation_model_build": 0.6188,
+     "escalation_solve_cheapest": 6.0647,
+     "escalation_solve_alternatives": 6.3666,
+     "checker": 0.003
+    },
+    "cheapest_cost": 296630
+   },
+   {
+    "id": "R33",
+    "tier": "T3",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": true,
+    "wall_s": 14.119,
+    "total_s": 14.119,
+    "stages": {
+     "model_build": 0.4615,
+     "solve_cheapest": 0.7938,
+     "escalation_model_build": 0.4913,
+     "escalation_solve_cheapest": 6.0835,
+     "escalation_solve_alternatives": 6.2748,
+     "checker": 0.0052
+    },
+    "cheapest_cost": 428590
+   },
+   {
+    "id": "R34",
+    "tier": "T3",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": true,
+    "wall_s": 14.991,
+    "total_s": 14.991,
+    "stages": {
+     "model_build": 0.9065,
+     "solve_cheapest": 0.8539,
+     "escalation_model_build": 0.7342,
+     "escalation_solve_cheapest": 6.0917,
+     "escalation_solve_alternatives": 6.3827,
+     "checker": 0.0098
+    },
+    "cheapest_cost": 308090
+   },
+   {
+    "id": "R35",
+    "tier": "T3",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": true,
+    "wall_s": 14.132,
+    "total_s": 14.132,
+    "stages": {
+     "model_build": 0.4535,
+     "solve_cheapest": 0.7844,
+     "escalation_model_build": 0.5144,
+     "escalation_solve_cheapest": 6.1004,
+     "escalation_solve_alternatives": 6.2656,
+     "checker": 0.0041
+    },
+    "cheapest_cost": 724680
+   },
+   {
+    "id": "R36",
+    "tier": "T3",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 2.534,
+    "total_s": 2.533,
+    "stages": {
+     "model_build": 0.6108,
+     "solve_cheapest": 0.8437,
+     "solve_alternatives": 1.0674,
+     "checker": 0.0059
+    },
+    "cheapest_cost": 470380
+   },
+   {
+    "id": "R37",
+    "tier": "T4",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 2,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.766,
+    "total_s": 1.765,
+    "stages": {
+     "model_build": 0.1872,
+     "solve_cheapest": 0.7436,
+     "solve_alternatives": 0.8252,
+     "checker": 0.0057
+    },
+    "cheapest_cost": 198410
+   },
+   {
+    "id": "R38",
+    "tier": "T4",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 2,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 0.437,
+    "total_s": 0.437,
+    "stages": {
+     "model_build": 0.0934,
+     "solve_cheapest": 0.169,
+     "solve_alternatives": 0.1694,
+     "checker": 0.0038
+    },
+    "cheapest_cost": 154040
+   },
+   {
+    "id": "R39",
+    "tier": "T4",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 2,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.228,
+    "total_s": 1.228,
+    "stages": {
+     "model_build": 0.1142,
+     "solve_cheapest": 0.3962,
+     "solve_alternatives": 0.7123,
+     "checker": 0.0031
+    },
+    "cheapest_cost": 179590
+   },
+   {
+    "id": "R40",
+    "tier": "T4",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 3,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.792,
+    "total_s": 1.792,
+    "stages": {
+     "model_build": 0.2172,
+     "solve_cheapest": 0.7513,
+     "solve_alternatives": 0.8155,
+     "checker": 0.0053
+    },
+    "cheapest_cost": 187790
+   },
+   {
+    "id": "R41",
+    "tier": "T4",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 2,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 0.169,
+    "total_s": 0.169,
+    "stages": {
+     "model_build": 0.0418,
+     "solve_cheapest": 0.0476,
+     "solve_alternatives": 0.0753,
+     "checker": 0.0035
+    },
+    "cheapest_cost": 169990
+   },
+   {
+    "id": "R42",
+    "tier": "T4",
+    "expected": "feasible",
+    "status": "ok",
+    "outcome": "valid",
+    "options": 2,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.376,
+    "total_s": 1.376,
+    "stages": {
+     "model_build": 0.1079,
+     "solve_cheapest": 0.5579,
+     "solve_alternatives": 0.7076,
+     "checker": 0.0015
+    },
+    "cheapest_cost": 173760
+   },
+   {
+    "id": "R43",
+    "tier": "I",
+    "expected": "infeasible",
+    "status": "infeasible",
+    "outcome": "correct_infeasible",
+    "options": 0,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 3.944,
+    "total_s": 3.944,
+    "stages": {
+     "model_build": 0.204,
+     "solve_cheapest": 0.4541,
+     "checker": 0.0,
+     "probe": 3.2835
+    },
+    "cheapest_cost": null
+   },
+   {
+    "id": "R44",
+    "tier": "I",
+    "expected": "infeasible",
+    "status": "infeasible",
+    "outcome": "correct_infeasible",
+    "options": 0,
+    "invalid": 0,
+    "escalated": true,
+    "wall_s": 9.208,
+    "total_s": 9.208,
+    "stages": {
+     "model_build": 0.3921,
+     "solve_cheapest": 0.754,
+     "escalation_model_build": 0.3505,
+     "escalation_solve_cheapest": 1.828,
+     "checker": 0.0,
+     "probe": 5.8783
+    },
+    "cheapest_cost": null
+   },
+   {
+    "id": "R45",
+    "tier": "I",
+    "expected": "infeasible",
+    "status": "infeasible",
+    "outcome": "correct_infeasible",
+    "options": 0,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 3.598,
+    "total_s": 3.598,
+    "stages": {
+     "model_build": 0.2026,
+     "solve_cheapest": 0.1896,
+     "checker": 0.0,
+     "probe": 3.2036
+    },
+    "cheapest_cost": null
+   },
+   {
+    "id": "R46",
+    "tier": "I",
+    "expected": "infeasible",
+    "status": "infeasible",
+    "outcome": "correct_infeasible",
+    "options": 0,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 2.932,
+    "total_s": 2.932,
+    "stages": {
+     "model_build": 0.1567,
+     "solve_cheapest": 0.1322,
+     "checker": 0.0,
+     "probe": 2.6418
+    },
+    "cheapest_cost": null
+   },
+   {
+    "id": "R47",
+    "tier": "I",
+    "expected": "infeasible",
+    "status": "infeasible",
+    "outcome": "correct_infeasible",
+    "options": 0,
+    "invalid": 0,
+    "escalated": true,
+    "wall_s": 9.661,
+    "total_s": 9.661,
+    "stages": {
+     "model_build": 0.4689,
+     "solve_cheapest": 0.7638,
+     "escalation_model_build": 0.4331,
+     "escalation_solve_cheapest": 1.6302,
+     "checker": 0.0,
+     "probe": 6.3541
+    },
+    "cheapest_cost": null
+   },
+   {
+    "id": "R48",
+    "tier": "I",
+    "expected": "infeasible",
+    "status": "infeasible",
+    "outcome": "correct_infeasible",
+    "options": 0,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 1.585,
+    "total_s": 1.584,
+    "stages": {
+     "model_build": 0.2436,
+     "solve_cheapest": 0.0148,
+     "checker": 0.0,
+     "probe": 1.3239
+    },
+    "cheapest_cost": null
+   },
+   {
+    "id": "R49",
+    "tier": "I",
+    "expected": "infeasible",
+    "status": "infeasible",
+    "outcome": "correct_infeasible",
+    "options": 0,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 4.138,
+    "total_s": 4.137,
+    "stages": {
+     "model_build": 0.2743,
+     "solve_cheapest": 0.4516,
+     "checker": 0.0,
+     "probe": 3.4085
+    },
+    "cheapest_cost": null
+   },
+   {
+    "id": "R50",
+    "tier": "I",
+    "expected": "infeasible",
+    "status": "infeasible",
+    "outcome": "correct_infeasible",
+    "options": 0,
+    "invalid": 0,
+    "escalated": false,
+    "wall_s": 0.635,
+    "total_s": 0.634,
+    "stages": {
+     "model_build": 0.0644,
+     "solve_cheapest": 0.005,
+     "checker": 0.0,
+     "probe": 0.5646
+    },
+    "cheapest_cost": null
+   }
+  ]
+ },
+ "repair": {
+  "cases": 24,
+  "statuses": {
+   "ok": 24
+  },
+  "wall_s": {
+   "n": 24,
+   "median": 4.784,
+   "mean": 4.436,
+   "p95": 5.762,
+   "max": 5.935
+  },
+  "proposal_s": {
+   "n": 24,
+   "median": 3.632,
+   "mean": 3.16,
+   "p95": 4.002,
+   "max": 4.044
+  },
+  "stages": {
+   "checker": {
+    "n": 24,
+    "median": 0.006,
+    "mean": 0.006,
+    "p95": 0.009,
+    "max": 0.01
+   },
+   "comparison_wait": {
+    "n": 24,
+    "median": 0.0,
+    "mean": 0.049,
+    "p95": 0.532,
+    "max": 0.629
+   },
+   "disruption_index": {
+    "n": 24,
+    "median": 0.152,
+    "mean": 0.157,
+    "p95": 0.206,
+    "max": 0.218
+   },
+   "guard": {
+    "n": 24,
+    "median": 0.001,
+    "mean": 0.001,
+    "p95": 0.001,
+    "max": 0.001
+   },
+   "model_build": {
+    "n": 24,
+    "median": 1.47,
+    "mean": 1.454,
+    "p95": 2.147,
+    "max": 2.282
+   },
+   "penalties": {
+    "n": 24,
+    "median": 0.001,
+    "mean": 0.001,
+    "p95": 0.001,
+    "max": 0.001
+   },
+   "repair_spec": {
+    "n": 24,
+    "median": 0.005,
+    "mean": 0.005,
+    "p95": 0.007,
+    "max": 0.007
+   },
+   "solve": {
+    "n": 24,
+    "median": 3.257,
+    "mean": 2.739,
+    "p95": 3.388,
+    "max": 3.426
+   }
+  },
+  "quality": {
+   "penalties_paid_total": 1400000,
+   "changes_total": 201,
+   "price_delta_total": 1054670
+  },
+  "rows": [
+   {
+    "trip_id": "T001",
+    "status": "ok",
+    "wall_s": 5.506,
+    "proposal_s": 3.885,
+    "stages": {
+     "guard": 0.0007,
+     "disruption_index": 0.1576,
+     "penalties": 0.0006,
+     "repair_spec": 0.005,
+     "model_build": 1.9936,
+     "solve": 3.3071,
+     "comparison_wait": 0.0003,
+     "checker": 0.0085
+    },
+    "penalties_paid": 37320,
+    "changes": 11,
+    "price_delta": 100820
+   },
+   {
+    "trip_id": "T002",
+    "status": "ok",
+    "wall_s": 4.727,
+    "proposal_s": 3.553,
+    "stages": {
+     "guard": 0.0006,
+     "disruption_index": 0.2058,
+     "penalties": 0.0004,
+     "repair_spec": 0.004,
+     "model_build": 1.2108,
+     "solve": 3.2703,
+     "comparison_wait": 0.0003,
+     "checker": 0.0056
+    },
+    "penalties_paid": 98060,
+    "changes": 12,
+    "price_delta": 70250
+   },
+   {
+    "trip_id": "T029",
+    "status": "ok",
+    "wall_s": 4.651,
+    "proposal_s": 3.51,
+    "stages": {
+     "guard": 0.0002,
+     "disruption_index": 0.1754,
+     "penalties": 0.0006,
+     "repair_spec": 0.0068,
+     "model_build": 1.1776,
+     "solve": 3.2568,
+     "comparison_wait": 0.0003,
+     "checker": 0.0063
+    },
+    "penalties_paid": 36530,
+    "changes": 7,
+    "price_delta": 26300
+   },
+   {
+    "trip_id": "T031",
+    "status": "ok",
+    "wall_s": 5.066,
+    "proposal_s": 3.714,
+    "stages": {
+     "guard": 0.0007,
+     "disruption_index": 0.1675,
+     "penalties": 0.0007,
+     "repair_spec": 0.0066,
+     "model_build": 1.6334,
+     "solve": 3.2358,
+     "comparison_wait": 0.0003,
+     "checker": 0.0031
+    },
+    "penalties_paid": 19680,
+    "changes": 8,
+    "price_delta": 14750
+   },
+   {
+    "trip_id": "T033",
+    "status": "ok",
+    "wall_s": 2.531,
+    "proposal_s": 1.203,
+    "stages": {
+     "guard": 0.0007,
+     "disruption_index": 0.1714,
+     "penalties": 0.0005,
+     "repair_spec": 0.0049,
+     "model_build": 1.4797,
+     "solve": 0.8456,
+     "comparison_wait": 0.0003,
+     "checker": 0.0081
+    },
+    "penalties_paid": 119120,
+    "changes": 8,
+    "price_delta": 85750
+   },
+   {
+    "trip_id": "T042",
+    "status": "ok",
+    "wall_s": 5.762,
+    "proposal_s": 4.044,
+    "stages": {
+     "guard": 0.0007,
+     "disruption_index": 0.1786,
+     "penalties": 0.0007,
+     "repair_spec": 0.0054,
+     "model_build": 2.1469,
+     "solve": 3.3876,
+     "comparison_wait": 0.0002,
+     "checker": 0.0036
+    },
+    "penalties_paid": 48120,
+    "changes": 8,
+    "price_delta": 25860
+   },
+   {
+    "trip_id": "T067",
+    "status": "ok",
+    "wall_s": 4.967,
+    "proposal_s": 3.656,
+    "stages": {
+     "guard": 0.0006,
+     "disruption_index": 0.2185,
+     "penalties": 0.0005,
+     "repair_spec": 0.0052,
+     "model_build": 1.4613,
+     "solve": 3.2572,
+     "comparison_wait": 0.0002,
+     "checker": 0.0024
+    },
+    "penalties_paid": 76240,
+    "changes": 3,
+    "price_delta": -53270
+   },
+   {
+    "trip_id": "T074",
+    "status": "ok",
+    "wall_s": 5.243,
+    "proposal_s": 3.773,
+    "stages": {
+     "guard": 0.0006,
+     "disruption_index": 0.146,
+     "penalties": 0.0002,
+     "repair_spec": 0.0029,
+     "model_build": 1.6846,
+     "solve": 3.3736,
+     "comparison_wait": 0.0002,
+     "checker": 0.0049
+    },
+    "penalties_paid": 60780,
+    "changes": 8,
+    "price_delta": 34200
+   },
+   {
+    "trip_id": "T085",
+    "status": "ok",
+    "wall_s": 3.445,
+    "proposal_s": 2.065,
+    "stages": {
+     "guard": 0.0004,
+     "disruption_index": 0.178,
+     "penalties": 0.0006,
+     "repair_spec": 0.006,
+     "model_build": 1.5239,
+     "solve": 1.7096,
+     "comparison_wait": 0.0002,
+     "checker": 0.0044
+    },
+    "penalties_paid": 88260,
+    "changes": 8,
+    "price_delta": 45200
+   },
+   {
+    "trip_id": "T088",
+    "status": "ok",
+    "wall_s": 4.842,
+    "proposal_s": 3.686,
+    "stages": {
+     "guard": 0.0007,
+     "disruption_index": 0.147,
+     "penalties": 0.0007,
+     "repair_spec": 0.0051,
+     "model_build": 1.3972,
+     "solve": 3.2572,
+     "comparison_wait": 0.0003,
+     "checker": 0.0039
+    },
+    "penalties_paid": 40300,
+    "changes": 5,
+    "price_delta": -3110
+   },
+   {
+    "trip_id": "T090",
+    "status": "ok",
+    "wall_s": 4.458,
+    "proposal_s": 3.57,
+    "stages": {
+     "guard": 0.0002,
+     "disruption_index": 0.1315,
+     "penalties": 0.0002,
+     "repair_spec": 0.0017,
+     "model_build": 1.0318,
+     "solve": 3.2623,
+     "comparison_wait": 0.0002,
+     "checker": 0.0082
+    },
+    "penalties_paid": 24170,
+    "changes": 9,
+    "price_delta": 45360
+   },
+   {
+    "trip_id": "T093",
+    "status": "ok",
+    "wall_s": 5.505,
+    "proposal_s": 4.002,
+    "stages": {
+     "guard": 0.0006,
+     "disruption_index": 0.1428,
+     "penalties": 0.0005,
+     "repair_spec": 0.0039,
+     "model_build": 1.9656,
+     "solve": 3.3549,
+     "comparison_wait": 0.0003,
+     "checker": 0.0057
+    },
+    "penalties_paid": 20340,
+    "changes": 12,
+    "price_delta": 57740
+   },
+   {
+    "trip_id": "T103",
+    "status": "ok",
+    "wall_s": 1.682,
+    "proposal_s": 0.854,
+    "stages": {
+     "guard": 0.0005,
+     "disruption_index": 0.162,
+     "penalties": 0.0002,
+     "repair_spec": 0.006,
+     "model_build": 0.5232,
+     "solve": 0.3307,
+     "comparison_wait": 0.6289,
+     "checker": 0.0062
+    },
+    "penalties_paid": 21560,
+    "changes": 7,
+    "price_delta": 83180
+   },
+   {
+    "trip_id": "T112",
+    "status": "ok",
+    "wall_s": 1.496,
+    "proposal_s": 0.797,
+    "stages": {
+     "guard": 0.0002,
+     "disruption_index": 0.1418,
+     "penalties": 0.0005,
+     "repair_spec": 0.0049,
+     "model_build": 0.4728,
+     "solve": 0.3237,
+     "comparison_wait": 0.532,
+     "checker": 0.0061
+    },
+    "penalties_paid": 0,
+    "changes": 7,
+    "price_delta": 57290
+   },
+   {
+    "trip_id": "T122",
+    "status": "ok",
+    "wall_s": 3.244,
+    "proposal_s": 2.257,
+    "stages": {
+     "guard": 0.0005,
+     "disruption_index": 0.1297,
+     "penalties": 0.0004,
+     "repair_spec": 0.0042,
+     "model_build": 1.0722,
+     "solve": 2.013,
+     "comparison_wait": 0.0003,
+     "checker": 0.0027
+    },
+    "penalties_paid": 141360,
+    "changes": 4,
+    "price_delta": -4650
+   },
+   {
+    "trip_id": "T133",
+    "status": "ok",
+    "wall_s": 4.725,
+    "proposal_s": 3.63,
+    "stages": {
+     "guard": 0.0007,
+     "disruption_index": 0.1135,
+     "penalties": 0.0006,
+     "repair_spec": 0.0073,
+     "model_build": 1.3108,
+     "solve": 3.2618,
+     "comparison_wait": 0.0002,
+     "checker": 0.0066
+    },
+    "penalties_paid": 6470,
+    "changes": 13,
+    "price_delta": 52940
+   },
+   {
+    "trip_id": "T165",
+    "status": "ok",
+    "wall_s": 4.844,
+    "proposal_s": 3.635,
+    "stages": {
+     "guard": 0.0005,
+     "disruption_index": 0.1627,
+     "penalties": 0.0006,
+     "repair_spec": 0.0047,
+     "model_build": 1.3766,
+     "solve": 3.2733,
+     "comparison_wait": 0.0001,
+     "checker": 0.0039
+    },
+    "penalties_paid": 142080,
+    "changes": 7,
+    "price_delta": 39570
+   },
+   {
+    "trip_id": "T167",
+    "status": "ok",
+    "wall_s": 5.518,
+    "proposal_s": 3.818,
+    "stages": {
+     "guard": 0.0008,
+     "disruption_index": 0.1435,
+     "penalties": 0.0007,
+     "repair_spec": 0.0069,
+     "model_build": 2.0086,
+     "solve": 3.3227,
+     "comparison_wait": 0.0001,
+     "checker": 0.0032
+    },
+    "penalties_paid": 141360,
+    "changes": 10,
+    "price_delta": 47280
+   },
+   {
+    "trip_id": "T173",
+    "status": "ok",
+    "wall_s": 5.297,
+    "proposal_s": 3.78,
+    "stages": {
+     "guard": 0.0004,
+     "disruption_index": 0.1474,
+     "penalties": 0.0004,
+     "repair_spec": 0.0039,
+     "model_build": 1.859,
+     "solve": 3.2446,
+     "comparison_wait": 0.0002,
+     "checker": 0.0067
+    },
+    "penalties_paid": 69780,
+    "changes": 6,
+    "price_delta": 8870
+   },
+   {
+    "trip_id": "T187",
+    "status": "ok",
+    "wall_s": 5.935,
+    "proposal_s": 4.0,
+    "stages": {
+     "guard": 0.0007,
+     "disruption_index": 0.1828,
+     "penalties": 0.0006,
+     "repair_spec": 0.0041,
+     "model_build": 2.2822,
+     "solve": 3.4257,
+     "comparison_wait": 0.0001,
+     "checker": 0.0065
+    },
+    "penalties_paid": 60780,
+    "changes": 15,
+    "price_delta": 99500
+   },
+   {
+    "trip_id": "T192",
+    "status": "ok",
+    "wall_s": 4.969,
+    "proposal_s": 3.733,
+    "stages": {
+     "guard": 0.0005,
+     "disruption_index": 0.1415,
+     "penalties": 0.0002,
+     "repair_spec": 0.003,
+     "model_build": 1.5524,
+     "solve": 3.2404,
+     "comparison_wait": 0.0003,
+     "checker": 0.0077
+    },
+    "penalties_paid": 34420,
+    "changes": 8,
+    "price_delta": 43200
+   },
+   {
+    "trip_id": "T193",
+    "status": "ok",
+    "wall_s": 4.535,
+    "proposal_s": 3.475,
+    "stages": {
+     "guard": 0.0005,
+     "disruption_index": 0.1756,
+     "penalties": 0.0004,
+     "repair_spec": 0.0036,
+     "model_build": 1.1174,
+     "solve": 3.2009,
+     "comparison_wait": 0.0003,
+     "checker": 0.0067
+    },
+    "penalties_paid": 16410,
+    "changes": 5,
+    "price_delta": 44590
+   },
+   {
+    "trip_id": "T196",
+    "status": "ok",
+    "wall_s": 4.411,
+    "proposal_s": 3.433,
+    "stages": {
+     "guard": 0.0004,
+     "disruption_index": 0.1269,
+     "penalties": 0.0006,
+     "repair_spec": 0.0056,
+     "model_build": 1.042,
+     "solve": 3.1956,
+     "comparison_wait": 0.0002,
+     "checker": 0.0099
+    },
+    "penalties_paid": 37300,
+    "changes": 10,
+    "price_delta": 60640
+   },
+   {
+    "trip_id": "T198",
+    "status": "ok",
+    "wall_s": 3.113,
+    "proposal_s": 1.762,
+    "stages": {
+     "guard": 0.0006,
+     "disruption_index": 0.121,
+     "penalties": 0.0007,
+     "repair_spec": 0.0051,
+     "model_build": 1.5764,
+     "solve": 1.3756,
+     "comparison_wait": 0.0003,
+     "checker": 0.0055
+    },
+    "penalties_paid": 59560,
+    "changes": 10,
+    "price_delta": 72410
+   }
+  ]
+ }
+}

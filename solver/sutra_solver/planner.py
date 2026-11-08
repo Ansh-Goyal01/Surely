@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import os
 import time as _time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -21,6 +22,7 @@ from ortools.sat.python import cp_model
 from sutra_models import ActivityItem, FlightLeg, Itinerary, StayItem, TransferItem, TripSpec
 
 from sutra_solver.catalog import Catalog
+from sutra_solver.profiling import stage
 from sutra_solver.utility import (
     Weights,
     free_cancellation_items,
@@ -32,7 +34,13 @@ from sutra_solver.utility import (
 SLOTS = {"AM": (time(9, 0), time(13, 30)), "PM": (time(14, 0), time(19, 0))}
 PACE_CAP = {"relaxed": 1, "moderate": 2, "packed": 2}
 VEHICLE_SIZE = 4
+CPUS = os.cpu_count() or 8
 ROUTE_DAY_CAP = 3  # flights kept per (origin, dest, day); the generator makes 3, so nothing is pruned
+# Pruned candidate set (top-K): tried first because it solves much faster. A pruned model is a subset of the
+# full one, so a plan it finds is a real plan, but "infeasible" is only ever concluded from the full model.
+PRUNED_ROUTE_DAY_CAP = 2  # cheapest flights kept per (origin, dest, day)
+PRUNED_HOTELS = 3  # per city: the cheapest, plus the best-rated
+PRUNED_ACTIVITIES = 4  # per city: required ones first, then matching interests, then the cheapest
 Mode = Literal["cheapest", "utility", "flex", "repair"]
 LABEL = {"cheapest": "cheapest", "utility": "best_experience", "flex": "most_flexible", "repair": "repaired"}
 
@@ -64,6 +72,9 @@ class RepairContext:
     pen_flight: dict[str, int] = field(default_factory=dict)
     pen_stay: dict[str, int] = field(default_factory=dict)
     pen_activity: dict[str, int] = field(default_factory=dict)
+    # Re-solve only the affected part of the trip: outside [first, last] every day keeps its booked night,
+    # flights and activities (fixed variables). None: the whole trip may change.
+    free_window: tuple[date, date] | None = None
 
 
 @dataclass
@@ -76,9 +87,11 @@ class Outcome:
 
 
 class _Build:
-    def __init__(self, spec: TripSpec, cat: Catalog, w: Weights, rp: RepairContext | None) -> None:
+    def __init__(self, spec: TripSpec, cat: Catalog, w: Weights, rp: RepairContext | None,
+                 prune: bool = False) -> None:
         self.spec, self.cat, self.w, self.rp = spec, cat, w, rp
-        self.route_day_cap = ROUTE_DAY_CAP
+        self.prune = prune
+        self.route_day_cap = PRUNED_ROUTE_DAY_CAP if prune else ROUTE_DAY_CAP
         self.m = cp_model.CpModel()
         n = (spec.return_latest - spec.depart_earliest).days + 1
         self.days = [spec.depart_earliest + timedelta(i) for i in range(n)]
@@ -101,6 +114,17 @@ class _Build:
         self.act: dict[tuple[str, int, str], Any] = {}
         self.nights: dict[str, Any] = {}
         self.visited: dict[str, Any] = {}
+        # Repair neighbourhood: days outside the free window only get variables for what is booked on them.
+        self.fixed_days: set[int] = set()
+        self.base_flights: set[str] = set()
+        self.base_acts: set[tuple[str, int, str]] = set()
+        if rp is not None:
+            self.base_flights = {leg.flight_id for leg in rp.baseline.flights}
+            self.base_acts = {(a.activity_id, (a.day - self.days[0]).days, slot_of(a.start_local))
+                              for a in rp.baseline.activities}
+            if rp.free_window is not None:
+                first, last = rp.free_window
+                self.fixed_days = {d for d, day in enumerate(self.days) if day < first or day > last}
 
     # ---- location helpers ------------------------------------------------------------
     def prev(self, c: str, d: int):
@@ -126,11 +150,17 @@ class _Build:
         self._activities()
         self._prepare_objective()
 
-    def add_baseline_hint(self) -> None:
-        """Repair warm start: the current booking, which is already close to a valid plan."""
+    def fix(self, var, value: int) -> None:
+        """Fix a variable in the model itself (its domain becomes {value}) rather than adding a constraint:
+        with presolve off, CP-SAT then never branches on it."""
+        domain = self.m.proto.variables[var.index].domain
+        domain.clear()
+        domain.extend([value, value])
+
+    def _baseline_sleeps(self) -> dict[tuple[str, int], int]:
+        """Where the booked trip sleeps each night (home when no stay covers the night)."""
         rp, D = self.rp, self.D
         assert rp is not None
-        on = {leg.flight_id for leg in rp.baseline.flights}
         sleeps = {(c, d): 0 for c in self.stay_codes for d in range(D)}
         for st in rp.baseline.stays:
             for i in range((st.check_out - st.check_in).days):
@@ -140,6 +170,14 @@ class _Build:
         for d in range(D):
             if all(sleeps[(c, d)] == 0 for c in self.stay_codes):
                 sleeps[(self.home, d)] = 1
+        return sleeps
+
+    def add_baseline_hint(self) -> None:
+        """Repair warm start: the current booking (a complete assignment), which is already close to a valid plan."""
+        rp = self.rp
+        assert rp is not None
+        on = {leg.flight_id for leg in rp.baseline.flights}
+        sleeps = self._baseline_sleeps()
         for key, val in sleeps.items():
             self.m.add_hint(self.loc[key], val)
         for fid, var in self.y.items():
@@ -147,8 +185,27 @@ class _Build:
         base_hotels = {st.hotel_id for st in rp.baseline.stays}
         for hid, var in self.z.items():
             self.m.add_hint(var, 1 if hid in base_hotels else 0)
+        for (hid, d), var in self.wv.items():
+            self.m.add_hint(var, 1 if hid in base_hotels and sleeps[(self.cat.hotel[hid].city, d)] else 0)
+        base_acts = {(a.activity_id, (a.day - self.days[0]).days, slot_of(a.start_local)) for a in rp.baseline.activities}
+        for key, var in self.act.items():
+            self.m.add_hint(var, 1 if key in base_acts else 0)
         for c in self.rules:
             self.m.add_hint(self.visited[c], 1 if any(st.city == c for st in rp.baseline.stays) else 0)
+
+    def fix_outside_window(self) -> None:
+        """Re-solve only the affected part of the trip: every day outside the free window keeps its booked night,
+        its booked flights (and no others) and its booked activities, as fixed variables."""
+        sleeps = self._baseline_sleeps()
+        for d in self.fixed_days:
+            for c in self.stay_codes:
+                self.fix(self.loc[(c, d)], sleeps[(c, d)])
+            for f in self.cat.flights_by_date.get(self.days[d], []):
+                if f.id in self.y:  # only booked flights were created on these days
+                    self.fix(self.y[f.id], 1)
+        for key, var in self.act.items():
+            if key[1] in self.fixed_days:  # only booked activities were created on these days
+                self.fix(var, 1)
 
     def exclude(self, sig: tuple[str, ...]) -> None:
         """No-good cut: forbid any plan whose flights contain this whole flight set."""
@@ -161,6 +218,8 @@ class _Build:
         for d, day in enumerate(self.days):
             per_route: dict[tuple[str, str], list] = {}
             for f in self.cat.flights_by_date.get(day, []):
+                if d in self.fixed_days and f.id not in self.base_flights:
+                    continue  # outside the repair window only the booked flights exist
                 if (f.origin in self.nodes and f.dest in self.nodes and f.seats_left >= self.trav
                         and f.id not in banned and f.arr_local.date() == day):
                     per_route.setdefault((f.origin, f.dest), []).append(f)
@@ -223,6 +282,8 @@ class _Build:
         hotel_coefs: list[int] = []
         for c in self.rules:
             hs = [h for h in self.cat.hotels_by_city[c] if soft_stars or h.stars >= spec.min_stars]
+            if self.prune:
+                hs = self._top_hotels(hs)
             for h in hs:
                 self.z[h.id] = m.new_bool_var(f"z_{h.id}")
             m.add(sum(self.z[h.id] for h in hs) == self.visited[c])
@@ -249,17 +310,44 @@ class _Build:
                             m.add_bool_or([~self.y[f.id], ~here, ~self.z[h.id]])
         self.hotel_cost = _WS(hotel_terms, hotel_coefs)
 
+    def _mean_rate(self, h) -> float:
+        rates = [h.rate[d.isoformat()] for d in self.days if d.isoformat() in h.rate]
+        return sum(rates) / len(rates) if rates else math.inf
+
+    def _top_hotels(self, hs: list) -> list:
+        """Top-K hotels in one city: the cheapest over the trip window, plus the best-rated one."""
+        if len(hs) <= PRUNED_HOTELS:
+            return hs
+        by_rate = sorted(hs, key=self._mean_rate)
+        keep = by_rate[: PRUNED_HOTELS - 1]
+        best = max(hs, key=lambda h: (h.stars, -self._mean_rate(h)))
+        keep.append(best if best not in keep else by_rate[PRUNED_HOTELS - 1])
+        return keep
+
+    def _candidate_activities(self, city: str) -> list:
+        """All activities in a city, or with pruning the top-K: required ones (by id or tag) always, then those
+        matching the traveller's interests, then the cheapest."""
+        acts = self.cat.activities_by_city[city]
+        if not self.prune or len(acts) <= PRUNED_ACTIVITIES:
+            return acts
+        spec = self.spec
+        must = [a for a in acts if a.id in spec.required_activity_ids or a.tag in spec.required_activity_tags]
+        rest = sorted((a for a in acts if a not in must), key=lambda a: (a.tag not in spec.interests, a.price))
+        return must + rest[: max(0, PRUNED_ACTIVITIES - len(must))]
+
     def _activities(self) -> None:
         m, spec = self.m, self.spec
         cap = PACE_CAP[spec.pace]
         for c in self.rules:
-            for a in self.cat.activities_by_city[c]:
+            for a in self._candidate_activities(c):
                 for d, day in enumerate(self.days):
                     if d == 0 or day.weekday() not in a.open_weekdays:
                         continue
                     if self.rp and day >= self.rp.now and (day - self.rp.now).days < a.booking_cutoff_days:
                         continue
                     for slot, (s0, s1) in SLOTS.items():
+                        if d in self.fixed_days and (a.id, d, slot) not in self.base_acts:
+                            continue  # outside the repair window only the booked activities exist
                         start = datetime.combine(day, max(s0, a.open_from))
                         end = start + timedelta(minutes=a.duration_min)
                         if end.date() != day or end.time() > min(s1, a.open_to):
@@ -327,7 +415,7 @@ class _Build:
         penalty, changes = 0, 0
         base_flights = {leg.flight_id for leg in rp.baseline.flights}
         for fid in rp.locked_flights:
-            m.add(self.y[fid] == 1) if fid in self.y else m.add(False)
+            self.fix(self.y[fid], 1) if fid in self.y else m.add(False)
         for leg in rp.baseline.flights:
             kept = self.y.get(leg.flight_id, 0)
             penalty += (1 - kept) * rp.pen_flight.get(leg.flight_id, 0)
@@ -346,8 +434,11 @@ class _Build:
                 for x in ws:
                     m.add(kept <= x)
                 m.add(kept >= sum(ws) - (len(ws) - 1))
-                if st.hotel_id in rp.locked_hotels:
-                    m.add(kept == 1)
+                if st.hotel_id in rp.locked_hotels:  # a locked stay: the stay and each of its nights are fixed
+                    self.fix(kept, 1)
+                    self.fix(self.z[st.hotel_id], 1)
+                    for x in ws:
+                        self.fix(x, 1)
             penalty += (1 - kept) * rp.pen_stay.get(st.hotel_id, 0)
             changes += 1 - kept
         changes += sum(v for hid, v in self.z.items() if hid not in base_hotels)
@@ -357,7 +448,7 @@ class _Build:
             base_acts.add(key)
             kept = self.act.get(key, 0)
             if a.day < rp.now or a.activity_id in rp.locked_activities:  # consumed or locked: cannot change
-                m.add(kept == 1) if key in self.act else m.add(False)
+                self.fix(self.act[key], 1) if key in self.act else m.add(False)
             penalty += (1 - kept) * rp.pen_activity.get(a.activity_id, 0)
             changes += 1 - kept
         changes += sum(v for key, v in self.act.items() if key not in base_acts)
@@ -428,14 +519,20 @@ def _solve(build: _Build, model: cp_model.CpModel, mode: Mode, time_limit: float
 
 def plan(spec: TripSpec, cat: Catalog, mode: Mode = "utility", *, time_limit: float = 1.0,
          weights: Weights = Weights(), repair: RepairContext | None = None,
-         exclude: tuple[tuple[str, ...], ...] = (), workers: int = 8, presolve: bool = True) -> Outcome:
-    """Solve one objective (used by relaxation probing and repair)."""
+         exclude: tuple[tuple[str, ...], ...] = (), workers: int = 8, presolve: bool = True,
+         prune: bool = False) -> Outcome:
+    """Solve one objective (used by relaxation probing and repair). CP-SAT returns the best plan found
+    within `time_limit` (FEASIBLE) even when it has not proven it optimal."""
     started = _time.perf_counter()
-    build = _Build(spec, cat, weights, repair)
-    build.build(mode, exclude)
-    if repair is not None:
-        build.add_baseline_hint()
-    return _solve(build, build.m, mode, time_limit, workers, started, presolve)
+    with stage("model_build"):
+        build = _Build(spec, cat, weights, repair, prune)
+        build.build(mode, exclude)
+        if repair is not None:
+            build.add_baseline_hint()
+            if repair.free_window is not None:
+                build.fix_outside_window()
+    with stage("solve"):
+        return _solve(build, build.m, mode, time_limit, workers, started, presolve)
 
 
 def flight_signature(itn: Itinerary) -> tuple[str, ...]:
@@ -443,8 +540,9 @@ def flight_signature(itn: Itinerary) -> tuple[str, ...]:
 
 
 def plan_options(spec: TripSpec, cat: Catalog, *, time_limit: float = 0.7,
-                 weights: Weights = Weights(), workers: int = 4,
-                 first_limit: float | None = None, fast: bool = True) -> tuple[list[Outcome], list[Outcome]]:
+                 weights: Weights = Weights(), workers: int = max(2, CPUS // 2),
+                 first_limit: float | None = None, fast: bool = True,
+                 prune: bool = False) -> tuple[list[Outcome], list[Outcome]]:
     """Up to three distinct itineraries: cheapest, best experience, most flexible.
 
     The constraints are built once. The cheapest objective is solved first (all cores, the
@@ -452,14 +550,18 @@ def plan_options(spec: TripSpec, cat: Catalog, *, time_limit: float = 0.7,
     concurrently on clones of the model, warm-started from the anchor plan. Two objectives
     that land on the very same itinerary are returned once, so "up to three" is literal.
     `fast` skips CP-SAT presolve (interactive latency); evaluation runs pass fast=False.
+    `prune` uses the top-K candidate set (see PRUNED_*). The anchor solve uses every CPU; the two
+    alternatives run side by side with `workers` each (half the CPUs by default).
     Returns (outcomes that have an itinerary, every raw outcome).
     """
     started = _time.perf_counter()
-    build = _Build(spec, cat, weights, None)
-    build.build_constraints()
-    first_model = build.m.clone()
-    build.set_objective("cheapest", first_model)
-    first = _solve(build, first_model, "cheapest", first_limit or time_limit, 8, started, not fast)
+    with stage("model_build"):
+        build = _Build(spec, cat, weights, None, prune)
+        build.build_constraints()
+        first_model = build.m.clone()
+        build.set_objective("cheapest", first_model)
+    with stage("solve_cheapest"):
+        first = _solve(build, first_model, "cheapest", first_limit or time_limit, CPUS, started, not fast)
     raw = [first]
     if first.itinerary is None:
         return [], raw
@@ -472,7 +574,7 @@ def plan_options(spec: TripSpec, cat: Catalog, *, time_limit: float = 0.7,
         model.proto.solution_hint.values.extend(solution)
         return _solve(build, model, mode, time_limit, workers, started, not fast)
 
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with stage("solve_alternatives"), ThreadPoolExecutor(max_workers=2) as pool:
         raw += list(pool.map(run, ("utility", "flex")))
     got: list[Outcome] = []
     seen: set[str] = set()

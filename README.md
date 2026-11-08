@@ -35,9 +35,9 @@ Offline by default: `LLM_PROVIDER=mock` is a deterministic rule-based parser, so
 
 **Impact simulation** (`uv run --package sutra-eval python -m impact_sim.run`, report `eval/reports/impact_sim.md`): 499 synthetic trips, "Paris closed 15 to 17 June 2027". 59 trips were affected. SUTRA repair kept all 59 and 99.0% of their booked value, versus 88.1% of trips and 83.1% of value for an assumed manual rebook and 0% for cancel-and-refund. Penalties paid: 3,071,150 INR for SUTRA against 10,350,430 INR for cancel-and-refund. The manual-rebook model and its 45-minute handling time are assumptions (`docs/ASSUMPTIONS.md`).
 
-**Timings, measured on one Windows 11 laptop, and targets missed:** plan latency median 10.0 s, p95 19.1 s (target 2 s); repair proposal median 3.8 s (target 1 s). Solves are time-limited and not proven optimal, so "cheapest" prices vary a few percent between runs.
+**Timings** (`uv run --package sutra-eval python -m perf.run`, report `eval/reports/perf.md`, one Windows 11 laptop, one request at a time): plan latency median **1.79 s** (target 2 s, met at the median), mean 2.97 s, p95 9.3 s (not met: 7 of 50 hard requests still need an escalated solve); repair, time to proposal, median **0.78 s** (target 1 s, met at the median), p95 1.62 s, over 24 bookings hit by the Paris closure. Before the optimisations in D-024 the same script measured 2.08 s / 14.5 s (plan median / p95) and 3.63 s (repair median), with the same correctness (50 of 50 plan requests answered correctly, 0 invalid itineraries). Solves are time-limited and not proven optimal, so "cheapest" prices vary a few percent between runs. With the free-tier Gemini key, real-LLM intake did not complete within the gateway's 60 s timeout (3 of 3); the mock intake takes about 5 ms.
 
-**Tests:** Python 71, Go (6 packages), web 12 (including a test that ties every SUTRA figure on `/story` to `eval/reports`), plus six journey tests (`scripts\test-journeys.ps1`). The checker has unit, property (Hypothesis) and mutation tests.
+**Tests:** Python 79 (including tests that the latency optimisations keep plans and repairs correct), Go (6 packages), web 12 (including a test that ties every SUTRA figure on `/story` to `eval/reports`), plus six journey tests (`scripts\test-journeys.ps1`). The checker has unit, property (Hypothesis) and mutation tests.
 
 ## Architecture
 ```
@@ -53,11 +53,11 @@ The checker (`solver/sutra_checker`) imports only shared types, never solver cod
 
 ## Limitations (also in `docs/ASSUMPTIONS.md` and `docs/DECISIONS.md`)
 - Synthetic inventory covers June 2027 only; the impact simulation is one month of departures, not a quarter.
-- Latency targets for plan and repair are not met; solves are time-limited, not proven optimal.
+- Latency targets are met at the median (plan 1.79 s, repair 0.78 s) but not at p95 (plan 9.3 s, repair 1.62 s); solves are time-limited, not proven optimal. The breaking-test and impact-sim reports were produced before these changes (D-024) and have not been re-run.
 - No LLM baseline yet; the mock LLM is the demo default and is never used as a baseline.
 - `/story` is the team's approved redesign (D-023), ported from `handoff/sutra-story/` and checked against it by screenshots at 1440x900 and 390x844. Its copy is fixed text; a test fails if a SUTRA figure on it drifts from `eval/reports`. No Lighthouse run has been done.
 - The MCP server is verified with our own recorded client, not yet from Claude Desktop or Claude Code.
-- Literature figures (0.6%, 44.4%, 97 to 98%) are not yet verified against their sources.
+- Literature figures (0.6%, 44.4%, 97.9%, 93.9% / 97.0%) are verified against their sources with their conditions in `docs/CITATIONS.md`; they are TravelPlanner results, not comparable head-to-head with SUTRA's synthetic benchmark.
 - Windows only by decision (D-015).
 
 ## How TBO would plug in real inventory

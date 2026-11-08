@@ -9,19 +9,23 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 
 from sutra_models import ChangedItem, CityRule, Frozen, Itinerary, RepairProposal, TripSpec
 
 from sutra_solver.catalog import Catalog
-from sutra_solver.disruption import Disruption, affected_items, apply_disruption
-from sutra_solver.planner import RepairContext, plan
+from sutra_solver.disruption import Disruption, affected_items, apply_disruption, closed_days
+from sutra_solver.planner import CPUS, RepairContext, plan
 from sutra_solver.policies import item_policies
+from sutra_solver.profiling import stage
 from sutra_solver.recommend import recommend
 from sutra_solver.utility import Weights
 
 DEFAULT_SLACK = 0.20  # the repaired trip may cost up to 20% above the original budget
 SUBSTITUTES = 3  # extra optional cities offered when a destination is closed
+NAIVE_WORKERS = 2  # the comparison re-plan runs alongside the repair; it must not slow the repair down
+REPAIR_WORKERS = max(2, CPUS - NAIVE_WORKERS)
+WINDOW_MARGIN = timedelta(days=1)  # free days kept on each side of the affected dates (arrival/departure days)
 
 
 class PolicyOutcome(Frozen):
@@ -66,6 +70,34 @@ def repair_spec(spec: TripSpec, d: Disruption, cat2: Catalog, slack: float) -> T
     return spec.model_copy(update=update)
 
 
+def tied_items(itn: Itinerary, affected: set[str]) -> set[str]:
+    """Items that cannot be kept once an affected stay changes: the flight arriving on its check-in day, the
+    flight leaving on its check-out day (a closed city cannot be flown out of either) and its activities."""
+    tied: set[str] = set()
+    for s in itn.stays:
+        if s.hotel_id not in affected:
+            continue
+        tied |= {leg.flight_id for leg in itn.flights
+                 if (leg.dest == s.city and leg.arr_local.date() == s.check_in)
+                 or (leg.origin == s.city and leg.dep_local.date() == s.check_out)}
+        tied |= {a.activity_id for a in itn.activities if a.city == s.city and s.check_in <= a.day < s.check_out}
+    return tied
+
+
+def affected_window(itn: Itinerary, affected: set[str], d: Disruption) -> tuple[date, date] | None:
+    """The days the repair may change: the dates of every affected item (and of a closure), widened by a day on
+    each side so the trip can be re-routed in and out. None when nothing dated is affected."""
+    dates: list[date] = list(closed_days(d))
+    for s in itn.stays:
+        if s.hotel_id in affected:
+            dates += [s.check_in, s.check_out]
+    dates += [leg.dep_local.date() for leg in itn.flights if leg.flight_id in affected]
+    dates += [a.day for a in itn.activities if a.activity_id in affected]
+    if not dates:
+        return None
+    return min(dates) - WINDOW_MARGIN, max(dates) + WINDOW_MARGIN
+
+
 def build_proposal(old: Itinerary, new: Itinerary, pen: dict[str, int]) -> RepairProposal:
     before, after = _ids(old), _ids(new)
     kept = sorted(i for kind in before for i in before[kind] & after[kind])
@@ -92,19 +124,26 @@ def propose_repair(spec: TripSpec, itn: Itinerary, d: Disruption, cat: Catalog, 
     a city closure is force majeure and, conservatively, still incurs the item's normal penalty
     unless `waive_force_majeure` is set (we do not know that suppliers would waive it)."""
     now = d.at
-    cat2 = Catalog(apply_disruption(cat.inv, d))
-    affected = set(affected_items(itn, d, cat))
-    waive = d.kind != "city_closed" or waive_force_majeure
-    pen = _penalties(itn, cat, now, affected, waive)
+    with stage("disruption_index"):  # cached per disruption: every booking hit by the same event shares it
+        cat2 = cat.derived(d.model_dump_json(exclude={"at", "note"}), lambda inv: apply_disruption(inv, d))
+    with stage("penalties"):
+        affected = set(affected_items(itn, d, cat))
+        waive = d.kind != "city_closed" or waive_force_majeure
+        pen = _penalties(itn, cat, now, affected, waive)
     consumed_f = {leg.flight_id for leg in itn.flights if leg.dep_local.date() < now}
     consumed_h = {s.hotel_id for s in itn.stays if s.check_in < now}
     ids = _ids(itn)
     flights, hotels, acts = ids["flight"], ids["stay"], ids["activity"]
-    # Items we would pay to change and that the disruption does not touch: try hard to keep them.
-    costly = {i for i, p in pen.items() if p > 0 and i not in affected}
-    spec2 = repair_spec(spec, d, cat2, slack)
+    # Items we would pay to change and that the disruption does not touch: try hard to keep them. Items tied to
+    # an affected stay (the flights into and out of it, its activities) can never be kept, so they are not locked.
+    tied = tied_items(itn, affected)
+    costly = {i for i, p in pen.items() if p > 0 and i not in affected and i not in tied}
+    with stage("repair_spec"):
+        spec2 = repair_spec(spec, d, cat2, slack)
 
-    def context(lock_costly: bool) -> RepairContext:
+    window = affected_window(itn, affected, d)
+
+    def context(lock_costly: bool, local: bool) -> RepairContext:
         extra = costly if lock_costly else set()
         return RepairContext(
             baseline=itn, now=now, locked_flights=frozenset(consumed_f | (keep & flights) | (extra & flights)),
@@ -112,17 +151,29 @@ def propose_repair(spec: TripSpec, itn: Itinerary, d: Disruption, cat: Catalog, 
             locked_activities=frozenset(extra & acts),
             pen_flight={i: p for i, p in pen.items() if i in flights},
             pen_stay={i: p for i, p in pen.items() if i in hotels},
-            pen_activity={i: p for i, p in pen.items() if i in acts})
+            pen_activity={i: p for i, p in pen.items() if i in acts},
+            free_window=window if local else None)
 
-    # Lock-first cascade: the tightly constrained problem is fast and minimises change; only if it
-    # is infeasible do we let the solver also rework the items that would cost money to change.
-    def solve(lock: bool, limit: float):
-        return plan(spec2, cat2, "repair", time_limit=limit, weights=weights, repair=context(lock), workers=8, presolve=False)
+    def solve(lock: bool, limit: float, local: bool = False):
+        return plan(spec2, cat2, "repair", time_limit=limit, weights=weights, repair=context(lock, local),
+                    workers=REPAIR_WORKERS, presolve=False)
 
-    # The naive re-plan used for the comparison is independent of the repair: run it alongside.
+    # The naive re-plan used for the comparison is independent of the repair: run it alongside, on few cores.
     pool = ThreadPoolExecutor(max_workers=1)
-    naive_future = pool.submit(plan, spec2, cat2, "cheapest", time_limit=time_limit, workers=4, presolve=False)
-    out = solve(True, time_limit)
+    naive_future = pool.submit(plan, spec2, cat2, "cheapest", time_limit=time_limit, workers=NAIVE_WORKERS,
+                               presolve=False)
+    # Cascade, smallest problem first. Re-solve only the affected part of the trip (every day outside the
+    # window keeps its booking, as fixed variables): 1) with costly items locked, 2) if those locks provably
+    # cannot hold, without them. If neither answers: 3) the whole trip with costly items locked (lock-first:
+    # minimises change), with more time if it ran out; 4) only if the locks provably cannot all hold, let the
+    # solver rework the costly items too.
+    out = None
+    if window is not None:
+        out = solve(True, time_limit, local=True)
+        if out.itinerary is None and out.status == "INFEASIBLE" and costly:
+            out = solve(False, time_limit, local=True)
+    if out is None or out.itinerary is None:
+        out = solve(True, time_limit)
     if out.itinerary is None and out.status == "UNKNOWN":  # not solved yet is not infeasible: more time
         out = solve(True, time_limit * 3)
     if out.itinerary is None and out.status == "INFEASIBLE" and costly:  # proven: the locks cannot all hold
@@ -130,7 +181,8 @@ def propose_repair(spec: TripSpec, itn: Itinerary, d: Disruption, cat: Catalog, 
     if out.itinerary is None:
         return RepairOutcome("infeasible" if out.status == "INFEASIBLE" else "unknown", None, out.seconds, spec2, [])
     proposal = build_proposal(itn, out.itinerary, pen)
-    policies = compare_policies(itn, proposal, pen, naive_future.result().itinerary)
+    with stage("comparison_wait"):  # the naive re-plan runs alongside; this is only the extra wait for it
+        policies = compare_policies(itn, proposal, pen, naive_future.result().itinerary)
     pool.shutdown()
     return RepairOutcome("ok", proposal, out.seconds, spec2, policies)
 

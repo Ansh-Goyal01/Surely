@@ -1,0 +1,7841 @@
+[
+ {
+  "trip_id": "T001",
+  "spec": {
+   "adults": 3,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-09",
+   "return_latest": "2027-06-18",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 375000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "moderate",
+   "interests": [
+    "food",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-9773a10a98",
+   "label": "cheapest",
+   "travellers": 3,
+   "flights": [
+    {
+     "flight_id": "F-DELAMS-0609-1",
+     "origin": "DEL",
+     "dest": "AMS",
+     "dep_local": "2027-06-09T11:50:00",
+     "arr_local": "2027-06-09T16:48:00",
+     "price_per_pax": 27400
+    },
+    {
+     "flight_id": "F-AMSPRG-0610-2",
+     "origin": "AMS",
+     "dest": "PRG",
+     "dep_local": "2027-06-10T19:20:00",
+     "arr_local": "2027-06-10T21:06:00",
+     "price_per_pax": 5890
+    },
+    {
+     "flight_id": "F-PRGPAR-0615-1",
+     "origin": "PRG",
+     "dest": "PAR",
+     "dep_local": "2027-06-15T13:15:00",
+     "arr_local": "2027-06-15T15:08:00",
+     "price_per_pax": 5970
+    },
+    {
+     "flight_id": "F-PARROM-0616-1",
+     "origin": "PAR",
+     "dest": "ROM",
+     "dep_local": "2027-06-16T13:30:00",
+     "arr_local": "2027-06-16T15:43:00",
+     "price_per_pax": 6470
+    },
+    {
+     "flight_id": "F-ROMDEL-0618-0",
+     "origin": "ROM",
+     "dest": "DEL",
+     "dep_local": "2027-06-18T08:05:00",
+     "arr_local": "2027-06-18T19:31:00",
+     "price_per_pax": 29990
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-PAR-2",
+     "city": "PAR",
+     "check_in": "2027-06-15",
+     "check_out": "2027-06-16",
+     "rooms": 1,
+     "nightly_rates": [
+      11320
+     ],
+     "total": 11320
+    },
+    {
+     "hotel_id": "H-ROM-2",
+     "city": "ROM",
+     "check_in": "2027-06-16",
+     "check_out": "2027-06-18",
+     "rooms": 1,
+     "nightly_rates": [
+      9290,
+      8710
+     ],
+     "total": 18000
+    },
+    {
+     "hotel_id": "H-PRG-2",
+     "city": "PRG",
+     "check_in": "2027-06-10",
+     "check_out": "2027-06-15",
+     "rooms": 1,
+     "nightly_rates": [
+      6400,
+      7070,
+      6930,
+      6360,
+      5450
+     ],
+     "total": 32210
+    },
+    {
+     "hotel_id": "H-AMS-2",
+     "city": "AMS",
+     "check_in": "2027-06-09",
+     "check_out": "2027-06-10",
+     "rooms": 1,
+     "nightly_rates": [
+      11980
+     ],
+     "total": 11980
+    }
+   ],
+   "transfers": [
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-PRGPAR-0615-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARROM-0616-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "ROM",
+     "kind": "arrival",
+     "flight_id": "F-PARROM-0616-1",
+     "duration_min": 32,
+     "price": 3500
+    },
+    {
+     "city": "ROM",
+     "kind": "departure",
+     "flight_id": "F-ROMDEL-0618-0",
+     "duration_min": 32,
+     "price": 3500
+    },
+    {
+     "city": "PRG",
+     "kind": "arrival",
+     "flight_id": "F-AMSPRG-0610-2",
+     "duration_min": 51,
+     "price": 2500
+    },
+    {
+     "city": "PRG",
+     "kind": "departure",
+     "flight_id": "F-PRGPAR-0615-1",
+     "duration_min": 51,
+     "price": 2500
+    },
+    {
+     "city": "AMS",
+     "kind": "arrival",
+     "flight_id": "F-DELAMS-0609-1",
+     "duration_min": 61,
+     "price": 3200
+    },
+    {
+     "city": "AMS",
+     "kind": "departure",
+     "flight_id": "F-AMSPRG-0610-2",
+     "duration_min": 61,
+     "price": 3200
+    }
+   ],
+   "activities": [],
+   "total_cost": 325270,
+   "utility": 142,
+   "free_cancellation_items": 6,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "9 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 9
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "0 connection(s) meet MCT",
+      "values": {
+       "connections": []
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "PAR",
+         "ready": "2027-06-15T16:10:00",
+         "hotel_checkin": "2027-06-15T15:00:00"
+        },
+        {
+         "city": "ROM",
+         "ready": "2027-06-16T16:15:00",
+         "hotel_checkin": "2027-06-16T15:00:00"
+        },
+        {
+         "city": "PRG",
+         "ready": "2027-06-10T21:57:00",
+         "hotel_checkin": "2027-06-10T15:00:00"
+        },
+        {
+         "city": "AMS",
+         "ready": "2027-06-09T17:49:00",
+         "hotel_checkin": "2027-06-09T15:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 325270 vs budget 375000",
+      "values": {
+       "recomputed_total": 325270,
+       "budget": 375000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 3",
+      "values": {
+       "travellers": 3
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-09, home 2027-06-18, window 2027-06-09..2027-06-18",
+      "values": {
+       "departs": "2027-06-09",
+       "home": "2027-06-18"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "9 nights, every city within bounds",
+      "values": {
+       "total_nights": 9
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "AMS",
+        "PAR",
+        "PRG",
+        "ROM"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 325270",
+      "values": {
+       "total": 325270
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 3 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T002",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-11",
+   "return_latest": "2027-06-18",
+   "total_nights_min": 7,
+   "total_nights_max": 7,
+   "cities": [
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 238000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "packed",
+   "interests": [
+    "food",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-c5ab8dc3d8",
+   "label": "cheapest",
+   "travellers": 2,
+   "flights": [
+    {
+     "flight_id": "F-DELVIE-0611-1",
+     "origin": "DEL",
+     "dest": "VIE",
+     "dep_local": "2027-06-11T11:15:00",
+     "arr_local": "2027-06-11T15:18:00",
+     "price_per_pax": 28690
+    },
+    {
+     "flight_id": "F-VIEFLR-0613-2",
+     "origin": "VIE",
+     "dest": "FLR",
+     "dep_local": "2027-06-13T17:10:00",
+     "arr_local": "2027-06-13T18:42:00",
+     "price_per_pax": 5950
+    },
+    {
+     "flight_id": "F-FLRPAR-0616-2",
+     "origin": "FLR",
+     "dest": "PAR",
+     "dep_local": "2027-06-16T18:35:00",
+     "arr_local": "2027-06-16T20:25:00",
+     "price_per_pax": 6290
+    },
+    {
+     "flight_id": "F-PARDEL-0618-0",
+     "origin": "PAR",
+     "dest": "DEL",
+     "dep_local": "2027-06-18T07:45:00",
+     "arr_local": "2027-06-18T20:05:00",
+     "price_per_pax": 29780
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-VIE-0",
+     "city": "VIE",
+     "check_in": "2027-06-11",
+     "check_out": "2027-06-13",
+     "rooms": 1,
+     "nightly_rates": [
+      7130,
+      7090
+     ],
+     "total": 14220
+    },
+    {
+     "hotel_id": "H-PAR-0",
+     "city": "PAR",
+     "check_in": "2027-06-16",
+     "check_out": "2027-06-18",
+     "rooms": 1,
+     "nightly_rates": [
+      7830,
+      8230
+     ],
+     "total": 16060
+    },
+    {
+     "hotel_id": "H-FLR-0",
+     "city": "FLR",
+     "check_in": "2027-06-13",
+     "check_out": "2027-06-16",
+     "rooms": 1,
+     "nightly_rates": [
+      6070,
+      6100,
+      5920
+     ],
+     "total": 18090
+    }
+   ],
+   "transfers": [
+    {
+     "city": "VIE",
+     "kind": "arrival",
+     "flight_id": "F-DELVIE-0611-1",
+     "duration_min": 46,
+     "price": 2000
+    },
+    {
+     "city": "VIE",
+     "kind": "departure",
+     "flight_id": "F-VIEFLR-0613-2",
+     "duration_min": 46,
+     "price": 2000
+    },
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-FLRPAR-0616-2",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARDEL-0618-0",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "FLR",
+     "kind": "arrival",
+     "flight_id": "F-VIEFLR-0613-2",
+     "duration_min": 55,
+     "price": 3100
+    },
+    {
+     "city": "FLR",
+     "kind": "departure",
+     "flight_id": "F-FLRPAR-0616-2",
+     "duration_min": 55,
+     "price": 3100
+    }
+   ],
+   "activities": [],
+   "total_cost": 206190,
+   "utility": 94,
+   "free_cancellation_items": 2,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "7 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 7
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "0 connection(s) meet MCT",
+      "values": {
+       "connections": []
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "VIE",
+         "ready": "2027-06-11T16:04:00",
+         "hotel_checkin": "2027-06-11T14:00:00"
+        },
+        {
+         "city": "PAR",
+         "ready": "2027-06-16T21:27:00",
+         "hotel_checkin": "2027-06-16T14:00:00"
+        },
+        {
+         "city": "FLR",
+         "ready": "2027-06-13T19:37:00",
+         "hotel_checkin": "2027-06-13T14:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 206190 vs budget 238000",
+      "values": {
+       "recomputed_total": 206190,
+       "budget": 238000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 2",
+      "values": {
+       "travellers": 2
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-11, home 2027-06-18, window 2027-06-11..2027-06-18",
+      "values": {
+       "departs": "2027-06-11",
+       "home": "2027-06-18"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "7 nights, every city within bounds",
+      "values": {
+       "total_nights": 7
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "FLR",
+        "PAR",
+        "VIE"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 206190",
+      "values": {
+       "total": 206190
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 3 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T029",
+  "spec": {
+   "adults": 1,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-10",
+   "return_latest": "2027-06-18",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 155000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "packed",
+   "interests": [
+    "nightlife",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-9fcd6e4679",
+   "label": "cheapest",
+   "travellers": 1,
+   "flights": [
+    {
+     "flight_id": "F-DELIST-0610-0",
+     "origin": "DEL",
+     "dest": "IST",
+     "dep_local": "2027-06-10T07:10:00",
+     "arr_local": "2027-06-10T11:05:00",
+     "price_per_pax": 20810
+    },
+    {
+     "flight_id": "F-ISTPRG-0610-1",
+     "origin": "IST",
+     "dest": "PRG",
+     "dep_local": "2027-06-10T12:20:00",
+     "arr_local": "2027-06-10T13:55:00",
+     "price_per_pax": 9330
+    },
+    {
+     "flight_id": "F-PRGBCN-0615-1",
+     "origin": "PRG",
+     "dest": "BCN",
+     "dep_local": "2027-06-15T11:05:00",
+     "arr_local": "2027-06-15T13:34:00",
+     "price_per_pax": 8670
+    },
+    {
+     "flight_id": "F-BCNPAR-0617-1",
+     "origin": "BCN",
+     "dest": "PAR",
+     "dep_local": "2027-06-17T12:10:00",
+     "arr_local": "2027-06-17T13:54:00",
+     "price_per_pax": 6750
+    },
+    {
+     "flight_id": "F-PARDEL-0618-0",
+     "origin": "PAR",
+     "dest": "DEL",
+     "dep_local": "2027-06-18T07:45:00",
+     "arr_local": "2027-06-18T20:05:00",
+     "price_per_pax": 29780
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-PAR-0",
+     "city": "PAR",
+     "check_in": "2027-06-17",
+     "check_out": "2027-06-18",
+     "rooms": 1,
+     "nightly_rates": [
+      8230
+     ],
+     "total": 8230
+    },
+    {
+     "hotel_id": "H-BCN-0",
+     "city": "BCN",
+     "check_in": "2027-06-15",
+     "check_out": "2027-06-17",
+     "rooms": 1,
+     "nightly_rates": [
+      6230,
+      5990
+     ],
+     "total": 12220
+    },
+    {
+     "hotel_id": "H-PRG-0",
+     "city": "PRG",
+     "check_in": "2027-06-10",
+     "check_out": "2027-06-15",
+     "rooms": 1,
+     "nightly_rates": [
+      4630,
+      5070,
+      5260,
+      4140,
+      4230
+     ],
+     "total": 23330
+    }
+   ],
+   "transfers": [
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-BCNPAR-0617-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARDEL-0618-0",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "BCN",
+     "kind": "arrival",
+     "flight_id": "F-PRGBCN-0615-1",
+     "duration_min": 64,
+     "price": 2200
+    },
+    {
+     "city": "BCN",
+     "kind": "departure",
+     "flight_id": "F-BCNPAR-0617-1",
+     "duration_min": 64,
+     "price": 2200
+    },
+    {
+     "city": "PRG",
+     "kind": "arrival",
+     "flight_id": "F-ISTPRG-0610-1",
+     "duration_min": 51,
+     "price": 2500
+    },
+    {
+     "city": "PRG",
+     "kind": "departure",
+     "flight_id": "F-PRGBCN-0615-1",
+     "duration_min": 51,
+     "price": 2500
+    }
+   ],
+   "activities": [],
+   "total_cost": 134720,
+   "utility": 96,
+   "free_cancellation_items": 3,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "8 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 8
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "1 connection(s) meet MCT",
+      "values": {
+       "connections": [
+        {
+         "airport": "IST",
+         "gap_min": 75,
+         "mct_min": 75
+        }
+       ]
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "PAR",
+         "ready": "2027-06-17T14:56:00",
+         "hotel_checkin": "2027-06-17T14:00:00"
+        },
+        {
+         "city": "BCN",
+         "ready": "2027-06-15T14:38:00",
+         "hotel_checkin": "2027-06-15T14:00:00"
+        },
+        {
+         "city": "PRG",
+         "ready": "2027-06-10T14:46:00",
+         "hotel_checkin": "2027-06-10T14:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 134720 vs budget 155000",
+      "values": {
+       "recomputed_total": 134720,
+       "budget": 155000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 1",
+      "values": {
+       "travellers": 1
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-10, home 2027-06-18, window 2027-06-10..2027-06-18",
+      "values": {
+       "departs": "2027-06-10",
+       "home": "2027-06-18"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "8 nights, every city within bounds",
+      "values": {
+       "total_nights": 8
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "BCN",
+        "PAR",
+        "PRG"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 134720",
+      "values": {
+       "total": 134720
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 0 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T031",
+  "spec": {
+   "adults": 1,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-10",
+   "return_latest": "2027-06-19",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 167000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "architecture",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-f9d7a5e0dd",
+   "label": "cheapest",
+   "travellers": 1,
+   "flights": [
+    {
+     "flight_id": "F-DELIST-0610-0",
+     "origin": "DEL",
+     "dest": "IST",
+     "dep_local": "2027-06-10T07:10:00",
+     "arr_local": "2027-06-10T11:05:00",
+     "price_per_pax": 20810
+    },
+    {
+     "flight_id": "F-ISTPRG-0610-1",
+     "origin": "IST",
+     "dest": "PRG",
+     "dep_local": "2027-06-10T12:20:00",
+     "arr_local": "2027-06-10T13:55:00",
+     "price_per_pax": 9330
+    },
+    {
+     "flight_id": "F-PRGPAR-0615-1",
+     "origin": "PRG",
+     "dest": "PAR",
+     "dep_local": "2027-06-15T13:15:00",
+     "arr_local": "2027-06-15T15:08:00",
+     "price_per_pax": 5970
+    },
+    {
+     "flight_id": "F-PARBCN-0616-2",
+     "origin": "PAR",
+     "dest": "BCN",
+     "dep_local": "2027-06-16T18:05:00",
+     "arr_local": "2027-06-16T19:48:00",
+     "price_per_pax": 5470
+    },
+    {
+     "flight_id": "F-BCNIST-0617-2",
+     "origin": "BCN",
+     "dest": "IST",
+     "dep_local": "2027-06-17T18:55:00",
+     "arr_local": "2027-06-17T23:32:00",
+     "price_per_pax": 10820
+    },
+    {
+     "flight_id": "F-ISTDEL-0619-1",
+     "origin": "IST",
+     "dest": "DEL",
+     "dep_local": "2027-06-19T12:50:00",
+     "arr_local": "2027-06-19T21:37:00",
+     "price_per_pax": 22910
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-PAR-0",
+     "city": "PAR",
+     "check_in": "2027-06-15",
+     "check_out": "2027-06-16",
+     "rooms": 1,
+     "nightly_rates": [
+      8240
+     ],
+     "total": 8240
+    },
+    {
+     "hotel_id": "H-IST-0",
+     "city": "IST",
+     "check_in": "2027-06-17",
+     "check_out": "2027-06-19",
+     "rooms": 1,
+     "nightly_rates": [
+      4450,
+      6090
+     ],
+     "total": 10540
+    },
+    {
+     "hotel_id": "H-BCN-0",
+     "city": "BCN",
+     "check_in": "2027-06-16",
+     "check_out": "2027-06-17",
+     "rooms": 1,
+     "nightly_rates": [
+      5990
+     ],
+     "total": 5990
+    },
+    {
+     "hotel_id": "H-PRG-0",
+     "city": "PRG",
+     "check_in": "2027-06-10",
+     "check_out": "2027-06-15",
+     "rooms": 1,
+     "nightly_rates": [
+      4630,
+      5070,
+      5260,
+      4140,
+      4230
+     ],
+     "total": 23330
+    }
+   ],
+   "transfers": [
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-PRGPAR-0615-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARBCN-0616-2",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "IST",
+     "kind": "arrival",
+     "flight_id": "F-BCNIST-0617-2",
+     "duration_min": 64,
+     "price": 3000
+    },
+    {
+     "city": "IST",
+     "kind": "departure",
+     "flight_id": "F-ISTDEL-0619-1",
+     "duration_min": 64,
+     "price": 3000
+    },
+    {
+     "city": "BCN",
+     "kind": "arrival",
+     "flight_id": "F-PARBCN-0616-2",
+     "duration_min": 64,
+     "price": 2200
+    },
+    {
+     "city": "BCN",
+     "kind": "departure",
+     "flight_id": "F-BCNIST-0617-2",
+     "duration_min": 64,
+     "price": 2200
+    },
+    {
+     "city": "PRG",
+     "kind": "arrival",
+     "flight_id": "F-ISTPRG-0610-1",
+     "duration_min": 51,
+     "price": 2500
+    },
+    {
+     "city": "PRG",
+     "kind": "departure",
+     "flight_id": "F-PRGPAR-0615-1",
+     "duration_min": 51,
+     "price": 2500
+    }
+   ],
+   "activities": [],
+   "total_cost": 145010,
+   "utility": 126,
+   "free_cancellation_items": 4,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "9 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 9
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "1 connection(s) meet MCT",
+      "values": {
+       "connections": [
+        {
+         "airport": "IST",
+         "gap_min": 75,
+         "mct_min": 75
+        }
+       ]
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "PAR",
+         "ready": "2027-06-15T16:10:00",
+         "hotel_checkin": "2027-06-15T14:00:00"
+        },
+        {
+         "city": "IST",
+         "ready": "2027-06-18T00:36:00",
+         "hotel_checkin": "2027-06-17T14:00:00"
+        },
+        {
+         "city": "BCN",
+         "ready": "2027-06-16T20:52:00",
+         "hotel_checkin": "2027-06-16T14:00:00"
+        },
+        {
+         "city": "PRG",
+         "ready": "2027-06-10T14:46:00",
+         "hotel_checkin": "2027-06-10T14:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 145010 vs budget 167000",
+      "values": {
+       "recomputed_total": 145010,
+       "budget": 167000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 1",
+      "values": {
+       "travellers": 1
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-10, home 2027-06-19, window 2027-06-10..2027-06-19",
+      "values": {
+       "departs": "2027-06-10",
+       "home": "2027-06-19"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "9 nights, every city within bounds",
+      "values": {
+       "total_nights": 9
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "BCN",
+        "IST",
+        "PAR",
+        "PRG"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 145010",
+      "values": {
+       "total": 145010
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 3 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T033",
+  "spec": {
+   "adults": 4,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-08",
+   "return_latest": "2027-06-18",
+   "total_nights_min": 10,
+   "total_nights_max": 10,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 443000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "history",
+    "architecture"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-f09fd628f7",
+   "label": "cheapest",
+   "travellers": 4,
+   "flights": [
+    {
+     "flight_id": "F-DELVIE-0608-2",
+     "origin": "DEL",
+     "dest": "VIE",
+     "dep_local": "2027-06-08T18:25:00",
+     "arr_local": "2027-06-08T22:20:00",
+     "price_per_pax": 23500
+    },
+    {
+     "flight_id": "F-VIEROM-0609-2",
+     "origin": "VIE",
+     "dest": "ROM",
+     "dep_local": "2027-06-09T17:30:00",
+     "arr_local": "2027-06-09T19:15:00",
+     "price_per_pax": 5220
+    },
+    {
+     "flight_id": "F-ROMPAR-0614-1",
+     "origin": "ROM",
+     "dest": "PAR",
+     "dep_local": "2027-06-14T13:55:00",
+     "arr_local": "2027-06-14T16:01:00",
+     "price_per_pax": 7410
+    },
+    {
+     "flight_id": "F-PARDEL-0618-0",
+     "origin": "PAR",
+     "dest": "DEL",
+     "dep_local": "2027-06-18T07:45:00",
+     "arr_local": "2027-06-18T20:05:00",
+     "price_per_pax": 29780
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-PAR-2",
+     "city": "PAR",
+     "check_in": "2027-06-14",
+     "check_out": "2027-06-18",
+     "rooms": 1,
+     "nightly_rates": [
+      10090,
+      11320,
+      10030,
+      10530
+     ],
+     "total": 41970
+    },
+    {
+     "hotel_id": "H-ROM-2",
+     "city": "ROM",
+     "check_in": "2027-06-09",
+     "check_out": "2027-06-14",
+     "rooms": 1,
+     "nightly_rates": [
+      9170,
+      10150,
+      11840,
+      11890,
+      9600
+     ],
+     "total": 52650
+    },
+    {
+     "hotel_id": "H-VIE-2",
+     "city": "VIE",
+     "check_in": "2027-06-08",
+     "check_out": "2027-06-09",
+     "rooms": 1,
+     "nightly_rates": [
+      9180
+     ],
+     "total": 9180
+    }
+   ],
+   "transfers": [
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-ROMPAR-0614-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARDEL-0618-0",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "ROM",
+     "kind": "arrival",
+     "flight_id": "F-VIEROM-0609-2",
+     "duration_min": 32,
+     "price": 3500
+    },
+    {
+     "city": "ROM",
+     "kind": "departure",
+     "flight_id": "F-ROMPAR-0614-1",
+     "duration_min": 32,
+     "price": 3500
+    },
+    {
+     "city": "VIE",
+     "kind": "arrival",
+     "flight_id": "F-DELVIE-0608-2",
+     "duration_min": 46,
+     "price": 2000
+    },
+    {
+     "city": "VIE",
+     "kind": "departure",
+     "flight_id": "F-VIEROM-0609-2",
+     "duration_min": 46,
+     "price": 2000
+    }
+   ],
+   "activities": [],
+   "total_cost": 384640,
+   "utility": 106,
+   "free_cancellation_items": 4,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "10 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 10
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "0 connection(s) meet MCT",
+      "values": {
+       "connections": []
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "PAR",
+         "ready": "2027-06-14T17:03:00",
+         "hotel_checkin": "2027-06-14T15:00:00"
+        },
+        {
+         "city": "ROM",
+         "ready": "2027-06-09T19:47:00",
+         "hotel_checkin": "2027-06-09T15:00:00"
+        },
+        {
+         "city": "VIE",
+         "ready": "2027-06-08T23:06:00",
+         "hotel_checkin": "2027-06-08T15:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 384640 vs budget 443000",
+      "values": {
+       "recomputed_total": 384640,
+       "budget": 443000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 4",
+      "values": {
+       "travellers": 4
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-08, home 2027-06-18, window 2027-06-08..2027-06-18",
+      "values": {
+       "departs": "2027-06-08",
+       "home": "2027-06-18"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "10 nights, every city within bounds",
+      "values": {
+       "total_nights": 10
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "PAR",
+        "ROM",
+        "VIE"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 384640",
+      "values": {
+       "total": 384640
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 3 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T042",
+  "spec": {
+   "adults": 4,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-09",
+   "return_latest": "2027-06-21",
+   "total_nights_min": 10,
+   "total_nights_max": 10,
+   "cities": [
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 437000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "relaxed",
+   "interests": [
+    "history",
+    "food"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-fc8a8419db",
+   "label": "cheapest",
+   "travellers": 4,
+   "flights": [
+    {
+     "flight_id": "F-DELIST-0609-2",
+     "origin": "DEL",
+     "dest": "IST",
+     "dep_local": "2027-06-09T18:30:00",
+     "arr_local": "2027-06-09T22:21:00",
+     "price_per_pax": 18650
+    },
+    {
+     "flight_id": "F-ISTFLR-0610-2",
+     "origin": "IST",
+     "dest": "FLR",
+     "dep_local": "2027-06-10T19:35:00",
+     "arr_local": "2027-06-10T21:16:00",
+     "price_per_pax": 7900
+    },
+    {
+     "flight_id": "F-FLRPAR-0615-1",
+     "origin": "FLR",
+     "dest": "PAR",
+     "dep_local": "2027-06-15T13:15:00",
+     "arr_local": "2027-06-15T14:59:00",
+     "price_per_pax": 5560
+    },
+    {
+     "flight_id": "F-PARROM-0616-1",
+     "origin": "PAR",
+     "dest": "ROM",
+     "dep_local": "2027-06-16T13:30:00",
+     "arr_local": "2027-06-16T15:43:00",
+     "price_per_pax": 6470
+    },
+    {
+     "flight_id": "F-ROMDEL-0619-1",
+     "origin": "ROM",
+     "dest": "DEL",
+     "dep_local": "2027-06-19T12:15:00",
+     "arr_local": "2027-06-19T23:51:00",
+     "price_per_pax": 27050
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-FLR-2",
+     "city": "FLR",
+     "check_in": "2027-06-10",
+     "check_out": "2027-06-15",
+     "rooms": 1,
+     "nightly_rates": [
+      8440,
+      9760,
+      9190,
+      7850,
+      9170
+     ],
+     "total": 44410
+    },
+    {
+     "hotel_id": "H-PAR-2",
+     "city": "PAR",
+     "check_in": "2027-06-15",
+     "check_out": "2027-06-16",
+     "rooms": 1,
+     "nightly_rates": [
+      11320
+     ],
+     "total": 11320
+    },
+    {
+     "hotel_id": "H-IST-2",
+     "city": "IST",
+     "check_in": "2027-06-09",
+     "check_out": "2027-06-10",
+     "rooms": 1,
+     "nightly_rates": [
+      7080
+     ],
+     "total": 7080
+    },
+    {
+     "hotel_id": "H-ROM-2",
+     "city": "ROM",
+     "check_in": "2027-06-16",
+     "check_out": "2027-06-19",
+     "rooms": 1,
+     "nightly_rates": [
+      9290,
+      8710,
+      11050
+     ],
+     "total": 29050
+    }
+   ],
+   "transfers": [
+    {
+     "city": "FLR",
+     "kind": "arrival",
+     "flight_id": "F-ISTFLR-0610-2",
+     "duration_min": 55,
+     "price": 3100
+    },
+    {
+     "city": "FLR",
+     "kind": "departure",
+     "flight_id": "F-FLRPAR-0615-1",
+     "duration_min": 55,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-FLRPAR-0615-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARROM-0616-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "IST",
+     "kind": "arrival",
+     "flight_id": "F-DELIST-0609-2",
+     "duration_min": 64,
+     "price": 3000
+    },
+    {
+     "city": "IST",
+     "kind": "departure",
+     "flight_id": "F-ISTFLR-0610-2",
+     "duration_min": 64,
+     "price": 3000
+    },
+    {
+     "city": "ROM",
+     "kind": "arrival",
+     "flight_id": "F-PARROM-0616-1",
+     "duration_min": 32,
+     "price": 3500
+    },
+    {
+     "city": "ROM",
+     "kind": "departure",
+     "flight_id": "F-ROMDEL-0619-1",
+     "duration_min": 32,
+     "price": 3500
+    }
+   ],
+   "activities": [],
+   "total_cost": 379780,
+   "utility": 138,
+   "free_cancellation_items": 4,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "10 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 10
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "0 connection(s) meet MCT",
+      "values": {
+       "connections": []
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "FLR",
+         "ready": "2027-06-10T22:11:00",
+         "hotel_checkin": "2027-06-10T15:00:00"
+        },
+        {
+         "city": "PAR",
+         "ready": "2027-06-15T16:01:00",
+         "hotel_checkin": "2027-06-15T15:00:00"
+        },
+        {
+         "city": "IST",
+         "ready": "2027-06-09T23:25:00",
+         "hotel_checkin": "2027-06-09T15:00:00"
+        },
+        {
+         "city": "ROM",
+         "ready": "2027-06-16T16:15:00",
+         "hotel_checkin": "2027-06-16T15:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 379780 vs budget 437000",
+      "values": {
+       "recomputed_total": 379780,
+       "budget": 437000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 4",
+      "values": {
+       "travellers": 4
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-09, home 2027-06-19, window 2027-06-09..2027-06-21",
+      "values": {
+       "departs": "2027-06-09",
+       "home": "2027-06-19"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "10 nights, every city within bounds",
+      "values": {
+       "total_nights": 10
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "FLR",
+        "IST",
+        "PAR",
+        "ROM"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 379780",
+      "values": {
+       "total": 379780
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 0 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T067",
+  "spec": {
+   "adults": 4,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-14",
+   "return_latest": "2027-06-24",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 406000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "packed",
+   "interests": [
+    "nightlife",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-4d62d774e2",
+   "label": "cheapest",
+   "travellers": 4,
+   "flights": [
+    {
+     "flight_id": "F-DELVIE-0614-2",
+     "origin": "DEL",
+     "dest": "VIE",
+     "dep_local": "2027-06-14T17:50:00",
+     "arr_local": "2027-06-14T21:59:00",
+     "price_per_pax": 24810
+    },
+    {
+     "flight_id": "F-VIEPRG-0615-2",
+     "origin": "VIE",
+     "dest": "PRG",
+     "dep_local": "2027-06-15T18:20:00",
+     "arr_local": "2027-06-15T19:30:00",
+     "price_per_pax": 3310
+    },
+    {
+     "flight_id": "F-PRGPAR-0616-2",
+     "origin": "PRG",
+     "dest": "PAR",
+     "dep_local": "2027-06-16T17:00:00",
+     "arr_local": "2027-06-16T18:57:00",
+     "price_per_pax": 6490
+    },
+    {
+     "flight_id": "F-PARIST-0617-2",
+     "origin": "PAR",
+     "dest": "IST",
+     "dep_local": "2027-06-17T16:10:00",
+     "arr_local": "2027-06-17T20:49:00",
+     "price_per_pax": 12570
+    },
+    {
+     "flight_id": "F-ISTDEL-0622-0",
+     "origin": "IST",
+     "dest": "DEL",
+     "dep_local": "2027-06-22T07:30:00",
+     "arr_local": "2027-06-22T16:26:00",
+     "price_per_pax": 20880
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-VIE-2",
+     "city": "VIE",
+     "check_in": "2027-06-14",
+     "check_out": "2027-06-15",
+     "rooms": 1,
+     "nightly_rates": [
+      9220
+     ],
+     "total": 9220
+    },
+    {
+     "hotel_id": "H-PRG-2",
+     "city": "PRG",
+     "check_in": "2027-06-15",
+     "check_out": "2027-06-16",
+     "rooms": 1,
+     "nightly_rates": [
+      6270
+     ],
+     "total": 6270
+    },
+    {
+     "hotel_id": "H-IST-2",
+     "city": "IST",
+     "check_in": "2027-06-17",
+     "check_out": "2027-06-22",
+     "rooms": 1,
+     "nightly_rates": [
+      6250,
+      7600,
+      7200,
+      6650,
+      5850
+     ],
+     "total": 33550
+    },
+    {
+     "hotel_id": "H-PAR-2",
+     "city": "PAR",
+     "check_in": "2027-06-16",
+     "check_out": "2027-06-17",
+     "rooms": 1,
+     "nightly_rates": [
+      10030
+     ],
+     "total": 10030
+    }
+   ],
+   "transfers": [
+    {
+     "city": "VIE",
+     "kind": "arrival",
+     "flight_id": "F-DELVIE-0614-2",
+     "duration_min": 46,
+     "price": 2000
+    },
+    {
+     "city": "VIE",
+     "kind": "departure",
+     "flight_id": "F-VIEPRG-0615-2",
+     "duration_min": 46,
+     "price": 2000
+    },
+    {
+     "city": "PRG",
+     "kind": "arrival",
+     "flight_id": "F-VIEPRG-0615-2",
+     "duration_min": 51,
+     "price": 2500
+    },
+    {
+     "city": "PRG",
+     "kind": "departure",
+     "flight_id": "F-PRGPAR-0616-2",
+     "duration_min": 51,
+     "price": 2500
+    },
+    {
+     "city": "IST",
+     "kind": "arrival",
+     "flight_id": "F-PARIST-0617-2",
+     "duration_min": 64,
+     "price": 3000
+    },
+    {
+     "city": "IST",
+     "kind": "departure",
+     "flight_id": "F-ISTDEL-0622-0",
+     "duration_min": 64,
+     "price": 3000
+    },
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-PRGPAR-0616-2",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARIST-0617-2",
+     "duration_min": 62,
+     "price": 3100
+    }
+   ],
+   "activities": [],
+   "total_cost": 352510,
+   "utility": 142,
+   "free_cancellation_items": 5,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "8 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 8
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "0 connection(s) meet MCT",
+      "values": {
+       "connections": []
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "VIE",
+         "ready": "2027-06-14T22:45:00",
+         "hotel_checkin": "2027-06-14T15:00:00"
+        },
+        {
+         "city": "PRG",
+         "ready": "2027-06-15T20:21:00",
+         "hotel_checkin": "2027-06-15T15:00:00"
+        },
+        {
+         "city": "IST",
+         "ready": "2027-06-17T21:53:00",
+         "hotel_checkin": "2027-06-17T15:00:00"
+        },
+        {
+         "city": "PAR",
+         "ready": "2027-06-16T19:59:00",
+         "hotel_checkin": "2027-06-16T15:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 352510 vs budget 406000",
+      "values": {
+       "recomputed_total": 352510,
+       "budget": 406000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 4",
+      "values": {
+       "travellers": 4
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-14, home 2027-06-22, window 2027-06-14..2027-06-24",
+      "values": {
+       "departs": "2027-06-14",
+       "home": "2027-06-22"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "8 nights, every city within bounds",
+      "values": {
+       "total_nights": 8
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "IST",
+        "PAR",
+        "PRG",
+        "VIE"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 352510",
+      "values": {
+       "total": 352510
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 0 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T074",
+  "spec": {
+   "adults": 3,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-11",
+   "return_latest": "2027-06-21",
+   "total_nights_min": 10,
+   "total_nights_max": 10,
+   "cities": [
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 370000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "moderate",
+   "interests": [
+    "food",
+    "history"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-1342415f88",
+   "label": "cheapest",
+   "travellers": 3,
+   "flights": [
+    {
+     "flight_id": "F-DELDXB-0611-1",
+     "origin": "DEL",
+     "dest": "DXB",
+     "dep_local": "2027-06-11T13:55:00",
+     "arr_local": "2027-06-11T15:57:00",
+     "price_per_pax": 11770
+    },
+    {
+     "flight_id": "F-DXBFLR-0611-2",
+     "origin": "DXB",
+     "dest": "FLR",
+     "dep_local": "2027-06-11T18:05:00",
+     "arr_local": "2027-06-11T22:15:00",
+     "price_per_pax": 22010
+    },
+    {
+     "flight_id": "F-FLRPAR-0615-1",
+     "origin": "FLR",
+     "dest": "PAR",
+     "dep_local": "2027-06-15T13:15:00",
+     "arr_local": "2027-06-15T14:59:00",
+     "price_per_pax": 5560
+    },
+    {
+     "flight_id": "F-PARPRG-0616-1",
+     "origin": "PAR",
+     "dest": "PRG",
+     "dep_local": "2027-06-16T12:35:00",
+     "arr_local": "2027-06-16T14:21:00",
+     "price_per_pax": 5700
+    },
+    {
+     "flight_id": "F-PRGIST-0621-0",
+     "origin": "PRG",
+     "dest": "IST",
+     "dep_local": "2027-06-21T06:45:00",
+     "arr_local": "2027-06-21T10:19:00",
+     "price_per_pax": 9000
+    },
+    {
+     "flight_id": "F-ISTDEL-0621-1",
+     "origin": "IST",
+     "dest": "DEL",
+     "dep_local": "2027-06-21T12:10:00",
+     "arr_local": "2027-06-21T20:58:00",
+     "price_per_pax": 20450
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-FLR-2",
+     "city": "FLR",
+     "check_in": "2027-06-11",
+     "check_out": "2027-06-15",
+     "rooms": 1,
+     "nightly_rates": [
+      9760,
+      9190,
+      7850,
+      9170
+     ],
+     "total": 35970
+    },
+    {
+     "hotel_id": "H-PRG-2",
+     "city": "PRG",
+     "check_in": "2027-06-16",
+     "check_out": "2027-06-21",
+     "rooms": 1,
+     "nightly_rates": [
+      6360,
+      6340,
+      6990,
+      6960,
+      6420
+     ],
+     "total": 33070
+    },
+    {
+     "hotel_id": "H-PAR-2",
+     "city": "PAR",
+     "check_in": "2027-06-15",
+     "check_out": "2027-06-16",
+     "rooms": 1,
+     "nightly_rates": [
+      11320
+     ],
+     "total": 11320
+    }
+   ],
+   "transfers": [
+    {
+     "city": "FLR",
+     "kind": "arrival",
+     "flight_id": "F-DXBFLR-0611-2",
+     "duration_min": 55,
+     "price": 3100
+    },
+    {
+     "city": "FLR",
+     "kind": "departure",
+     "flight_id": "F-FLRPAR-0615-1",
+     "duration_min": 55,
+     "price": 3100
+    },
+    {
+     "city": "PRG",
+     "kind": "arrival",
+     "flight_id": "F-PARPRG-0616-1",
+     "duration_min": 51,
+     "price": 2500
+    },
+    {
+     "city": "PRG",
+     "kind": "departure",
+     "flight_id": "F-PRGIST-0621-0",
+     "duration_min": 51,
+     "price": 2500
+    },
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-FLRPAR-0615-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARPRG-0616-1",
+     "duration_min": 62,
+     "price": 3100
+    }
+   ],
+   "activities": [],
+   "total_cost": 321230,
+   "utility": 106,
+   "free_cancellation_items": 4,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "10 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 10
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "2 connection(s) meet MCT",
+      "values": {
+       "connections": [
+        {
+         "airport": "DXB",
+         "gap_min": 128,
+         "mct_min": 90
+        },
+        {
+         "airport": "IST",
+         "gap_min": 111,
+         "mct_min": 75
+        }
+       ]
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "FLR",
+         "ready": "2027-06-11T23:10:00",
+         "hotel_checkin": "2027-06-11T15:00:00"
+        },
+        {
+         "city": "PRG",
+         "ready": "2027-06-16T15:12:00",
+         "hotel_checkin": "2027-06-16T15:00:00"
+        },
+        {
+         "city": "PAR",
+         "ready": "2027-06-15T16:01:00",
+         "hotel_checkin": "2027-06-15T15:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 321230 vs budget 370000",
+      "values": {
+       "recomputed_total": 321230,
+       "budget": 370000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 3",
+      "values": {
+       "travellers": 3
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-11, home 2027-06-21, window 2027-06-11..2027-06-21",
+      "values": {
+       "departs": "2027-06-11",
+       "home": "2027-06-21"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "10 nights, every city within bounds",
+      "values": {
+       "total_nights": 10
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "FLR",
+        "PAR",
+        "PRG"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 321230",
+      "values": {
+       "total": 321230
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 3 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T085",
+  "spec": {
+   "adults": 3,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-05",
+   "return_latest": "2027-06-16",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 372000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "packed",
+   "interests": [
+    "museums",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-6fb0e9504e",
+   "label": "cheapest",
+   "travellers": 3,
+   "flights": [
+    {
+     "flight_id": "F-DELIST-0607-0",
+     "origin": "DEL",
+     "dest": "IST",
+     "dep_local": "2027-06-07T06:15:00",
+     "arr_local": "2027-06-07T09:55:00",
+     "price_per_pax": 22270
+    },
+    {
+     "flight_id": "F-ISTPRG-0607-1",
+     "origin": "IST",
+     "dest": "PRG",
+     "dep_local": "2027-06-07T13:10:00",
+     "arr_local": "2027-06-07T14:50:00",
+     "price_per_pax": 8900
+    },
+    {
+     "flight_id": "F-PRGBCN-0610-2",
+     "origin": "PRG",
+     "dest": "BCN",
+     "dep_local": "2027-06-10T18:40:00",
+     "arr_local": "2027-06-10T20:57:00",
+     "price_per_pax": 7260
+    },
+    {
+     "flight_id": "F-BCNPAR-0611-1",
+     "origin": "BCN",
+     "dest": "PAR",
+     "dep_local": "2027-06-11T12:30:00",
+     "arr_local": "2027-06-11T14:22:00",
+     "price_per_pax": 6300
+    },
+    {
+     "flight_id": "F-PARDEL-0616-0",
+     "origin": "PAR",
+     "dest": "DEL",
+     "dep_local": "2027-06-16T07:00:00",
+     "arr_local": "2027-06-16T19:17:00",
+     "price_per_pax": 29420
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-PAR-2",
+     "city": "PAR",
+     "check_in": "2027-06-11",
+     "check_out": "2027-06-16",
+     "rooms": 1,
+     "nightly_rates": [
+      13050,
+      12430,
+      11110,
+      10090,
+      11320
+     ],
+     "total": 58000
+    },
+    {
+     "hotel_id": "H-BCN-2",
+     "city": "BCN",
+     "check_in": "2027-06-10",
+     "check_out": "2027-06-11",
+     "rooms": 1,
+     "nightly_rates": [
+      8910
+     ],
+     "total": 8910
+    },
+    {
+     "hotel_id": "H-PRG-2",
+     "city": "PRG",
+     "check_in": "2027-06-07",
+     "check_out": "2027-06-10",
+     "rooms": 1,
+     "nightly_rates": [
+      6070,
+      5840,
+      6460
+     ],
+     "total": 18370
+    }
+   ],
+   "transfers": [
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-BCNPAR-0611-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARDEL-0616-0",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "BCN",
+     "kind": "arrival",
+     "flight_id": "F-PRGBCN-0610-2",
+     "duration_min": 64,
+     "price": 2200
+    },
+    {
+     "city": "BCN",
+     "kind": "departure",
+     "flight_id": "F-BCNPAR-0611-1",
+     "duration_min": 64,
+     "price": 2200
+    },
+    {
+     "city": "PRG",
+     "kind": "arrival",
+     "flight_id": "F-ISTPRG-0607-1",
+     "duration_min": 51,
+     "price": 2500
+    },
+    {
+     "city": "PRG",
+     "kind": "departure",
+     "flight_id": "F-PRGBCN-0610-2",
+     "duration_min": 51,
+     "price": 2500
+    }
+   ],
+   "activities": [],
+   "total_cost": 323330,
+   "utility": 108,
+   "free_cancellation_items": 4,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "9 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 9
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "1 connection(s) meet MCT",
+      "values": {
+       "connections": [
+        {
+         "airport": "IST",
+         "gap_min": 195,
+         "mct_min": 75
+        }
+       ]
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "PAR",
+         "ready": "2027-06-11T15:24:00",
+         "hotel_checkin": "2027-06-11T15:00:00"
+        },
+        {
+         "city": "BCN",
+         "ready": "2027-06-10T22:01:00",
+         "hotel_checkin": "2027-06-10T15:00:00"
+        },
+        {
+         "city": "PRG",
+         "ready": "2027-06-07T15:41:00",
+         "hotel_checkin": "2027-06-07T15:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 323330 vs budget 372000",
+      "values": {
+       "recomputed_total": 323330,
+       "budget": 372000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 3",
+      "values": {
+       "travellers": 3
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-07, home 2027-06-16, window 2027-06-05..2027-06-16",
+      "values": {
+       "departs": "2027-06-07",
+       "home": "2027-06-16"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "9 nights, every city within bounds",
+      "values": {
+       "total_nights": 9
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "BCN",
+        "PAR",
+        "PRG"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 323330",
+      "values": {
+       "total": 323330
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 3 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T088",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-15",
+   "return_latest": "2027-06-23",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 251000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "food",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-8ca89e082e",
+   "label": "cheapest",
+   "travellers": 2,
+   "flights": [
+    {
+     "flight_id": "F-DELROM-0615-0",
+     "origin": "DEL",
+     "dest": "ROM",
+     "dep_local": "2027-06-15T07:55:00",
+     "arr_local": "2027-06-15T12:19:00",
+     "price_per_pax": 24140
+    },
+    {
+     "flight_id": "F-ROMFLR-0616-1",
+     "origin": "ROM",
+     "dest": "FLR",
+     "dep_local": "2027-06-16T13:05:00",
+     "arr_local": "2027-06-16T14:06:00",
+     "price_per_pax": 3420
+    },
+    {
+     "flight_id": "F-FLRPAR-0617-2",
+     "origin": "FLR",
+     "dest": "PAR",
+     "dep_local": "2027-06-17T16:00:00",
+     "arr_local": "2027-06-17T17:40:00",
+     "price_per_pax": 8100
+    },
+    {
+     "flight_id": "F-PARIST-0618-1",
+     "origin": "PAR",
+     "dest": "IST",
+     "dep_local": "2027-06-18T13:45:00",
+     "arr_local": "2027-06-18T18:11:00",
+     "price_per_pax": 12050
+    },
+    {
+     "flight_id": "F-ISTDEL-0623-0",
+     "origin": "IST",
+     "dest": "DEL",
+     "dep_local": "2027-06-23T08:00:00",
+     "arr_local": "2027-06-23T16:46:00",
+     "price_per_pax": 23040
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-IST-0",
+     "city": "IST",
+     "check_in": "2027-06-18",
+     "check_out": "2027-06-23",
+     "rooms": 1,
+     "nightly_rates": [
+      6090,
+      6010,
+      4520,
+      5320,
+      4690
+     ],
+     "total": 26630
+    },
+    {
+     "hotel_id": "H-PAR-0",
+     "city": "PAR",
+     "check_in": "2027-06-17",
+     "check_out": "2027-06-18",
+     "rooms": 1,
+     "nightly_rates": [
+      8230
+     ],
+     "total": 8230
+    },
+    {
+     "hotel_id": "H-ROM-1",
+     "city": "ROM",
+     "check_in": "2027-06-15",
+     "check_out": "2027-06-16",
+     "rooms": 1,
+     "nightly_rates": [
+      9270
+     ],
+     "total": 9270
+    },
+    {
+     "hotel_id": "H-FLR-0",
+     "city": "FLR",
+     "check_in": "2027-06-16",
+     "check_out": "2027-06-17",
+     "rooms": 1,
+     "nightly_rates": [
+      6810
+     ],
+     "total": 6810
+    }
+   ],
+   "transfers": [
+    {
+     "city": "IST",
+     "kind": "arrival",
+     "flight_id": "F-PARIST-0618-1",
+     "duration_min": 64,
+     "price": 3000
+    },
+    {
+     "city": "IST",
+     "kind": "departure",
+     "flight_id": "F-ISTDEL-0623-0",
+     "duration_min": 64,
+     "price": 3000
+    },
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-FLRPAR-0617-2",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARIST-0618-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "ROM",
+     "kind": "arrival",
+     "flight_id": "F-DELROM-0615-0",
+     "duration_min": 32,
+     "price": 3500
+    },
+    {
+     "city": "ROM",
+     "kind": "departure",
+     "flight_id": "F-ROMFLR-0616-1",
+     "duration_min": 32,
+     "price": 3500
+    },
+    {
+     "city": "FLR",
+     "kind": "arrival",
+     "flight_id": "F-ROMFLR-0616-1",
+     "duration_min": 55,
+     "price": 3100
+    },
+    {
+     "city": "FLR",
+     "kind": "departure",
+     "flight_id": "F-FLRPAR-0617-2",
+     "duration_min": 55,
+     "price": 3100
+    }
+   ],
+   "activities": [],
+   "total_cost": 217840,
+   "utility": 126,
+   "free_cancellation_items": 4,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "8 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 8
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "0 connection(s) meet MCT",
+      "values": {
+       "connections": []
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "IST",
+         "ready": "2027-06-18T19:15:00",
+         "hotel_checkin": "2027-06-18T14:00:00"
+        },
+        {
+         "city": "PAR",
+         "ready": "2027-06-17T18:42:00",
+         "hotel_checkin": "2027-06-17T14:00:00"
+        },
+        {
+         "city": "ROM",
+         "ready": "2027-06-15T12:51:00",
+         "hotel_checkin": "2027-06-15T12:00:00"
+        },
+        {
+         "city": "FLR",
+         "ready": "2027-06-16T15:01:00",
+         "hotel_checkin": "2027-06-16T14:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 217840 vs budget 251000",
+      "values": {
+       "recomputed_total": 217840,
+       "budget": 251000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 2",
+      "values": {
+       "travellers": 2
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-15, home 2027-06-23, window 2027-06-15..2027-06-23",
+      "values": {
+       "departs": "2027-06-15",
+       "home": "2027-06-23"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "8 nights, every city within bounds",
+      "values": {
+       "total_nights": 8
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "FLR",
+        "IST",
+        "PAR",
+        "ROM"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 217840",
+      "values": {
+       "total": 217840
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 3 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T090",
+  "spec": {
+   "adults": 1,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-15",
+   "return_latest": "2027-06-21",
+   "total_nights_min": 6,
+   "total_nights_max": 6,
+   "cities": [
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 144000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "relaxed",
+   "interests": [
+    "history",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-6e36bd0e2d",
+   "label": "cheapest",
+   "travellers": 1,
+   "flights": [
+    {
+     "flight_id": "F-DELPAR-0615-1",
+     "origin": "DEL",
+     "dest": "PAR",
+     "dep_local": "2027-06-15T11:35:00",
+     "arr_local": "2027-06-15T16:48:00",
+     "price_per_pax": 31960
+    },
+    {
+     "flight_id": "F-PARPRG-0616-1",
+     "origin": "PAR",
+     "dest": "PRG",
+     "dep_local": "2027-06-16T12:35:00",
+     "arr_local": "2027-06-16T14:21:00",
+     "price_per_pax": 5700
+    },
+    {
+     "flight_id": "F-PRGROM-0620-1",
+     "origin": "PRG",
+     "dest": "ROM",
+     "dep_local": "2027-06-20T11:50:00",
+     "arr_local": "2027-06-20T13:52:00",
+     "price_per_pax": 7850
+    },
+    {
+     "flight_id": "F-ROMDEL-0621-0",
+     "origin": "ROM",
+     "dest": "DEL",
+     "dep_local": "2027-06-21T06:05:00",
+     "arr_local": "2027-06-21T17:36:00",
+     "price_per_pax": 27300
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-PRG-0",
+     "city": "PRG",
+     "check_in": "2027-06-16",
+     "check_out": "2027-06-20",
+     "rooms": 1,
+     "nightly_rates": [
+      4370,
+      4270,
+      4840,
+      4990
+     ],
+     "total": 18470
+    },
+    {
+     "hotel_id": "H-ROM-0",
+     "city": "ROM",
+     "check_in": "2027-06-20",
+     "check_out": "2027-06-21",
+     "rooms": 1,
+     "nightly_rates": [
+      7160
+     ],
+     "total": 7160
+    },
+    {
+     "hotel_id": "H-PAR-0",
+     "city": "PAR",
+     "check_in": "2027-06-15",
+     "check_out": "2027-06-16",
+     "rooms": 1,
+     "nightly_rates": [
+      8240
+     ],
+     "total": 8240
+    }
+   ],
+   "transfers": [
+    {
+     "city": "PRG",
+     "kind": "arrival",
+     "flight_id": "F-PARPRG-0616-1",
+     "duration_min": 51,
+     "price": 2500
+    },
+    {
+     "city": "PRG",
+     "kind": "departure",
+     "flight_id": "F-PRGROM-0620-1",
+     "duration_min": 51,
+     "price": 2500
+    },
+    {
+     "city": "ROM",
+     "kind": "arrival",
+     "flight_id": "F-PRGROM-0620-1",
+     "duration_min": 32,
+     "price": 3500
+    },
+    {
+     "city": "ROM",
+     "kind": "departure",
+     "flight_id": "F-ROMDEL-0621-0",
+     "duration_min": 32,
+     "price": 3500
+    },
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-DELPAR-0615-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARPRG-0616-1",
+     "duration_min": 62,
+     "price": 3100
+    }
+   ],
+   "activities": [],
+   "total_cost": 124880,
+   "utility": 94,
+   "free_cancellation_items": 3,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "6 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 6
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "0 connection(s) meet MCT",
+      "values": {
+       "connections": []
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "PRG",
+         "ready": "2027-06-16T15:12:00",
+         "hotel_checkin": "2027-06-16T14:00:00"
+        },
+        {
+         "city": "ROM",
+         "ready": "2027-06-20T14:24:00",
+         "hotel_checkin": "2027-06-20T14:00:00"
+        },
+        {
+         "city": "PAR",
+         "ready": "2027-06-15T17:50:00",
+         "hotel_checkin": "2027-06-15T14:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 124880 vs budget 144000",
+      "values": {
+       "recomputed_total": 124880,
+       "budget": 144000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 1",
+      "values": {
+       "travellers": 1
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-15, home 2027-06-21, window 2027-06-15..2027-06-21",
+      "values": {
+       "departs": "2027-06-15",
+       "home": "2027-06-21"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "6 nights, every city within bounds",
+      "values": {
+       "total_nights": 6
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "PAR",
+        "PRG",
+        "ROM"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 124880",
+      "values": {
+       "total": 124880
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 0 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T093",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-12",
+   "return_latest": "2027-06-22",
+   "total_nights_min": 10,
+   "total_nights_max": 10,
+   "cities": [
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 279000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "packed",
+   "interests": [
+    "architecture",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-b9f14d9e06",
+   "label": "cheapest",
+   "travellers": 2,
+   "flights": [
+    {
+     "flight_id": "F-DELPAR-0612-1",
+     "origin": "DEL",
+     "dest": "PAR",
+     "dep_local": "2027-06-12T13:10:00",
+     "arr_local": "2027-06-12T18:25:00",
+     "price_per_pax": 32130
+    },
+    {
+     "flight_id": "F-PARVIE-0617-1",
+     "origin": "PAR",
+     "dest": "VIE",
+     "dep_local": "2027-06-17T11:20:00",
+     "arr_local": "2027-06-17T13:28:00",
+     "price_per_pax": 6290
+    },
+    {
+     "flight_id": "F-VIEROM-0621-2",
+     "origin": "VIE",
+     "dest": "ROM",
+     "dep_local": "2027-06-21T18:20:00",
+     "arr_local": "2027-06-21T19:58:00",
+     "price_per_pax": 5380
+    },
+    {
+     "flight_id": "F-ROMDEL-0622-0",
+     "origin": "ROM",
+     "dest": "DEL",
+     "dep_local": "2027-06-22T07:30:00",
+     "arr_local": "2027-06-22T18:49:00",
+     "price_per_pax": 29390
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-VIE-0",
+     "city": "VIE",
+     "check_in": "2027-06-17",
+     "check_out": "2027-06-21",
+     "rooms": 1,
+     "nightly_rates": [
+      7300,
+      7360,
+      7850,
+      7200
+     ],
+     "total": 29710
+    },
+    {
+     "hotel_id": "H-PAR-0",
+     "city": "PAR",
+     "check_in": "2027-06-12",
+     "check_out": "2027-06-17",
+     "rooms": 1,
+     "nightly_rates": [
+      8700,
+      7690,
+      8970,
+      8240,
+      7830
+     ],
+     "total": 41430
+    },
+    {
+     "hotel_id": "H-ROM-0",
+     "city": "ROM",
+     "check_in": "2027-06-21",
+     "check_out": "2027-06-22",
+     "rooms": 1,
+     "nightly_rates": [
+      7760
+     ],
+     "total": 7760
+    }
+   ],
+   "transfers": [
+    {
+     "city": "VIE",
+     "kind": "arrival",
+     "flight_id": "F-PARVIE-0617-1",
+     "duration_min": 46,
+     "price": 2000
+    },
+    {
+     "city": "VIE",
+     "kind": "departure",
+     "flight_id": "F-VIEROM-0621-2",
+     "duration_min": 46,
+     "price": 2000
+    },
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-DELPAR-0612-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARVIE-0617-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "ROM",
+     "kind": "arrival",
+     "flight_id": "F-VIEROM-0621-2",
+     "duration_min": 32,
+     "price": 3500
+    },
+    {
+     "city": "ROM",
+     "kind": "departure",
+     "flight_id": "F-ROMDEL-0622-0",
+     "duration_min": 32,
+     "price": 3500
+    }
+   ],
+   "activities": [],
+   "total_cost": 242480,
+   "utility": 94,
+   "free_cancellation_items": 4,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "10 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 10
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "0 connection(s) meet MCT",
+      "values": {
+       "connections": []
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "VIE",
+         "ready": "2027-06-17T14:14:00",
+         "hotel_checkin": "2027-06-17T14:00:00"
+        },
+        {
+         "city": "PAR",
+         "ready": "2027-06-12T19:27:00",
+         "hotel_checkin": "2027-06-12T14:00:00"
+        },
+        {
+         "city": "ROM",
+         "ready": "2027-06-21T20:30:00",
+         "hotel_checkin": "2027-06-21T14:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 242480 vs budget 279000",
+      "values": {
+       "recomputed_total": 242480,
+       "budget": 279000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 2",
+      "values": {
+       "travellers": 2
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-12, home 2027-06-22, window 2027-06-12..2027-06-22",
+      "values": {
+       "departs": "2027-06-12",
+       "home": "2027-06-22"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "10 nights, every city within bounds",
+      "values": {
+       "total_nights": 10
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "PAR",
+        "ROM",
+        "VIE"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 242480",
+      "values": {
+       "total": 242480
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 3 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T103",
+  "spec": {
+   "adults": 4,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-13",
+   "return_latest": "2027-06-19",
+   "total_nights_min": 6,
+   "total_nights_max": 6,
+   "cities": [
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 456000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "packed",
+   "interests": [
+    "nightlife",
+    "architecture"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-7082545e4a",
+   "label": "cheapest",
+   "travellers": 4,
+   "flights": [
+    {
+     "flight_id": "F-DELIST-0613-0",
+     "origin": "DEL",
+     "dest": "IST",
+     "dep_local": "2027-06-13T08:50:00",
+     "arr_local": "2027-06-13T12:47:00",
+     "price_per_pax": 26850
+    },
+    {
+     "flight_id": "F-ISTFLR-0613-2",
+     "origin": "IST",
+     "dest": "FLR",
+     "dep_local": "2027-06-13T19:10:00",
+     "arr_local": "2027-06-13T20:37:00",
+     "price_per_pax": 9730
+    },
+    {
+     "flight_id": "F-FLRBCN-0615-1",
+     "origin": "FLR",
+     "dest": "BCN",
+     "dep_local": "2027-06-15T12:40:00",
+     "arr_local": "2027-06-15T14:18:00",
+     "price_per_pax": 5580
+    },
+    {
+     "flight_id": "F-BCNPAR-0616-2",
+     "origin": "BCN",
+     "dest": "PAR",
+     "dep_local": "2027-06-16T16:15:00",
+     "arr_local": "2027-06-16T17:55:00",
+     "price_per_pax": 5390
+    },
+    {
+     "flight_id": "F-PARDEL-0619-0",
+     "origin": "PAR",
+     "dest": "DEL",
+     "dep_local": "2027-06-19T06:40:00",
+     "arr_local": "2027-06-19T18:57:00",
+     "price_per_pax": 32590
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-FLR-2",
+     "city": "FLR",
+     "check_in": "2027-06-13",
+     "check_out": "2027-06-15",
+     "rooms": 1,
+     "nightly_rates": [
+      7850,
+      9170
+     ],
+     "total": 17020
+    },
+    {
+     "hotel_id": "H-PAR-2",
+     "city": "PAR",
+     "check_in": "2027-06-16",
+     "check_out": "2027-06-19",
+     "rooms": 1,
+     "nightly_rates": [
+      10030,
+      10530,
+      11710
+     ],
+     "total": 32270
+    },
+    {
+     "hotel_id": "H-BCN-2",
+     "city": "BCN",
+     "check_in": "2027-06-15",
+     "check_out": "2027-06-16",
+     "rooms": 1,
+     "nightly_rates": [
+      9040
+     ],
+     "total": 9040
+    }
+   ],
+   "transfers": [
+    {
+     "city": "FLR",
+     "kind": "arrival",
+     "flight_id": "F-ISTFLR-0613-2",
+     "duration_min": 55,
+     "price": 3100
+    },
+    {
+     "city": "FLR",
+     "kind": "departure",
+     "flight_id": "F-FLRBCN-0615-1",
+     "duration_min": 55,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-BCNPAR-0616-2",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARDEL-0619-0",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "BCN",
+     "kind": "arrival",
+     "flight_id": "F-FLRBCN-0615-1",
+     "duration_min": 64,
+     "price": 2200
+    },
+    {
+     "city": "BCN",
+     "kind": "departure",
+     "flight_id": "F-BCNPAR-0616-2",
+     "duration_min": 64,
+     "price": 2200
+    }
+   ],
+   "activities": [],
+   "total_cost": 395690,
+   "utility": 106,
+   "free_cancellation_items": 4,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "6 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 6
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "1 connection(s) meet MCT",
+      "values": {
+       "connections": [
+        {
+         "airport": "IST",
+         "gap_min": 383,
+         "mct_min": 75
+        }
+       ]
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "FLR",
+         "ready": "2027-06-13T21:32:00",
+         "hotel_checkin": "2027-06-13T15:00:00"
+        },
+        {
+         "city": "PAR",
+         "ready": "2027-06-16T18:57:00",
+         "hotel_checkin": "2027-06-16T15:00:00"
+        },
+        {
+         "city": "BCN",
+         "ready": "2027-06-15T15:22:00",
+         "hotel_checkin": "2027-06-15T15:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 395690 vs budget 456000",
+      "values": {
+       "recomputed_total": 395690,
+       "budget": 456000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 4",
+      "values": {
+       "travellers": 4
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-13, home 2027-06-19, window 2027-06-13..2027-06-19",
+      "values": {
+       "departs": "2027-06-13",
+       "home": "2027-06-19"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "6 nights, every city within bounds",
+      "values": {
+       "total_nights": 6
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "BCN",
+        "FLR",
+        "PAR"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 395690",
+      "values": {
+       "total": 395690
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 3 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T112",
+  "spec": {
+   "adults": 4,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-14",
+   "return_latest": "2027-06-21",
+   "total_nights_min": 7,
+   "total_nights_max": 7,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 401000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "moderate",
+   "interests": [
+    "history",
+    "food"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-f2a2ab7c31",
+   "label": "cheapest",
+   "travellers": 4,
+   "flights": [
+    {
+     "flight_id": "F-DELAMS-0614-0",
+     "origin": "DEL",
+     "dest": "AMS",
+     "dep_local": "2027-06-14T06:00:00",
+     "arr_local": "2027-06-14T10:49:00",
+     "price_per_pax": 26900
+    },
+    {
+     "flight_id": "F-AMSPAR-0614-1",
+     "origin": "AMS",
+     "dest": "PAR",
+     "dep_local": "2027-06-14T13:10:00",
+     "arr_local": "2027-06-14T14:19:00",
+     "price_per_pax": 4560
+    },
+    {
+     "flight_id": "F-PARVIE-0619-2",
+     "origin": "PAR",
+     "dest": "VIE",
+     "dep_local": "2027-06-19T18:10:00",
+     "arr_local": "2027-06-19T20:03:00",
+     "price_per_pax": 7680
+    },
+    {
+     "flight_id": "F-VIEDEL-0621-0",
+     "origin": "VIE",
+     "dest": "DEL",
+     "dep_local": "2027-06-21T06:15:00",
+     "arr_local": "2027-06-21T17:10:00",
+     "price_per_pax": 24530
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-PAR-2",
+     "city": "PAR",
+     "check_in": "2027-06-14",
+     "check_out": "2027-06-19",
+     "rooms": 1,
+     "nightly_rates": [
+      10090,
+      11320,
+      10030,
+      10530,
+      11710
+     ],
+     "total": 53680
+    },
+    {
+     "hotel_id": "H-VIE-0",
+     "city": "VIE",
+     "check_in": "2027-06-19",
+     "check_out": "2027-06-21",
+     "rooms": 2,
+     "nightly_rates": [
+      7850,
+      7200
+     ],
+     "total": 30100
+    }
+   ],
+   "transfers": [
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-AMSPAR-0614-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARVIE-0619-2",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "VIE",
+     "kind": "arrival",
+     "flight_id": "F-PARVIE-0619-2",
+     "duration_min": 46,
+     "price": 2000
+    },
+    {
+     "city": "VIE",
+     "kind": "departure",
+     "flight_id": "F-VIEDEL-0621-0",
+     "duration_min": 46,
+     "price": 2000
+    }
+   ],
+   "activities": [],
+   "total_cost": 348660,
+   "utility": 68,
+   "free_cancellation_items": 4,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "7 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 7
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "1 connection(s) meet MCT",
+      "values": {
+       "connections": [
+        {
+         "airport": "AMS",
+         "gap_min": 141,
+         "mct_min": 60
+        }
+       ]
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "PAR",
+         "ready": "2027-06-14T15:21:00",
+         "hotel_checkin": "2027-06-14T15:00:00"
+        },
+        {
+         "city": "VIE",
+         "ready": "2027-06-19T20:49:00",
+         "hotel_checkin": "2027-06-19T14:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 348660 vs budget 401000",
+      "values": {
+       "recomputed_total": 348660,
+       "budget": 401000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 4",
+      "values": {
+       "travellers": 4
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-14, home 2027-06-21, window 2027-06-14..2027-06-21",
+      "values": {
+       "departs": "2027-06-14",
+       "home": "2027-06-21"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "7 nights, every city within bounds",
+      "values": {
+       "total_nights": 7
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "PAR",
+        "VIE"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 348660",
+      "values": {
+       "total": 348660
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 0 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T122",
+  "spec": {
+   "adults": 4,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-10",
+   "return_latest": "2027-06-18",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 410000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "moderate",
+   "interests": [
+    "nightlife",
+    "food"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-6d9f3cb4de",
+   "label": "cheapest",
+   "travellers": 4,
+   "flights": [
+    {
+     "flight_id": "F-DELDXB-0610-0",
+     "origin": "DEL",
+     "dest": "DXB",
+     "dep_local": "2027-06-10T07:00:00",
+     "arr_local": "2027-06-10T08:56:00",
+     "price_per_pax": 12610
+    },
+    {
+     "flight_id": "F-DXBFLR-0610-2",
+     "origin": "DXB",
+     "dest": "FLR",
+     "dep_local": "2027-06-10T19:15:00",
+     "arr_local": "2027-06-10T23:30:00",
+     "price_per_pax": 18960
+    },
+    {
+     "flight_id": "F-FLRPAR-0615-1",
+     "origin": "FLR",
+     "dest": "PAR",
+     "dep_local": "2027-06-15T13:15:00",
+     "arr_local": "2027-06-15T14:59:00",
+     "price_per_pax": 5560
+    },
+    {
+     "flight_id": "F-PARDEL-0618-0",
+     "origin": "PAR",
+     "dest": "DEL",
+     "dep_local": "2027-06-18T07:45:00",
+     "arr_local": "2027-06-18T20:05:00",
+     "price_per_pax": 29780
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-PAR-2",
+     "city": "PAR",
+     "check_in": "2027-06-15",
+     "check_out": "2027-06-18",
+     "rooms": 1,
+     "nightly_rates": [
+      11320,
+      10030,
+      10530
+     ],
+     "total": 31880
+    },
+    {
+     "hotel_id": "H-FLR-2",
+     "city": "FLR",
+     "check_in": "2027-06-10",
+     "check_out": "2027-06-15",
+     "rooms": 1,
+     "nightly_rates": [
+      8440,
+      9760,
+      9190,
+      7850,
+      9170
+     ],
+     "total": 44410
+    }
+   ],
+   "transfers": [
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-FLRPAR-0615-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARDEL-0618-0",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "FLR",
+     "kind": "arrival",
+     "flight_id": "F-DXBFLR-0610-2",
+     "duration_min": 55,
+     "price": 3100
+    },
+    {
+     "city": "FLR",
+     "kind": "departure",
+     "flight_id": "F-FLRPAR-0615-1",
+     "duration_min": 55,
+     "price": 3100
+    }
+   ],
+   "activities": [],
+   "total_cost": 356330,
+   "utility": 70,
+   "free_cancellation_items": 2,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "8 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 8
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "1 connection(s) meet MCT",
+      "values": {
+       "connections": [
+        {
+         "airport": "DXB",
+         "gap_min": 619,
+         "mct_min": 90
+        }
+       ]
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "PAR",
+         "ready": "2027-06-15T16:01:00",
+         "hotel_checkin": "2027-06-15T15:00:00"
+        },
+        {
+         "city": "FLR",
+         "ready": "2027-06-11T00:25:00",
+         "hotel_checkin": "2027-06-10T15:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 356330 vs budget 410000",
+      "values": {
+       "recomputed_total": 356330,
+       "budget": 410000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 4",
+      "values": {
+       "travellers": 4
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-10, home 2027-06-18, window 2027-06-10..2027-06-18",
+      "values": {
+       "departs": "2027-06-10",
+       "home": "2027-06-18"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "8 nights, every city within bounds",
+      "values": {
+       "total_nights": 8
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "FLR",
+        "PAR"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 356330",
+      "values": {
+       "total": 356330
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 0 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T133",
+  "spec": {
+   "adults": 1,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-11",
+   "return_latest": "2027-06-21",
+   "total_nights_min": 10,
+   "total_nights_max": 10,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 190000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "food",
+    "architecture"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-54fc0c2f07",
+   "label": "cheapest",
+   "travellers": 1,
+   "flights": [
+    {
+     "flight_id": "F-DELDXB-0611-1",
+     "origin": "DEL",
+     "dest": "DXB",
+     "dep_local": "2027-06-11T13:55:00",
+     "arr_local": "2027-06-11T15:57:00",
+     "price_per_pax": 11770
+    },
+    {
+     "flight_id": "F-DXBPAR-0611-2",
+     "origin": "DXB",
+     "dest": "PAR",
+     "dep_local": "2027-06-11T18:40:00",
+     "arr_local": "2027-06-11T23:48:00",
+     "price_per_pax": 24510
+    },
+    {
+     "flight_id": "F-PARROM-0616-1",
+     "origin": "PAR",
+     "dest": "ROM",
+     "dep_local": "2027-06-16T13:30:00",
+     "arr_local": "2027-06-16T15:43:00",
+     "price_per_pax": 6470
+    },
+    {
+     "flight_id": "F-ROMDEL-0621-0",
+     "origin": "ROM",
+     "dest": "DEL",
+     "dep_local": "2027-06-21T06:05:00",
+     "arr_local": "2027-06-21T17:36:00",
+     "price_per_pax": 27300
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-PAR-0",
+     "city": "PAR",
+     "check_in": "2027-06-11",
+     "check_out": "2027-06-16",
+     "rooms": 1,
+     "nightly_rates": [
+      9070,
+      8700,
+      7690,
+      8970,
+      8240
+     ],
+     "total": 42670
+    },
+    {
+     "hotel_id": "H-ROM-0",
+     "city": "ROM",
+     "check_in": "2027-06-16",
+     "check_out": "2027-06-21",
+     "rooms": 1,
+     "nightly_rates": [
+      7810,
+      7260,
+      8750,
+      7540,
+      7160
+     ],
+     "total": 38520
+    }
+   ],
+   "transfers": [
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-DXBPAR-0611-2",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARROM-0616-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "ROM",
+     "kind": "arrival",
+     "flight_id": "F-PARROM-0616-1",
+     "duration_min": 32,
+     "price": 3500
+    },
+    {
+     "city": "ROM",
+     "kind": "departure",
+     "flight_id": "F-ROMDEL-0621-0",
+     "duration_min": 32,
+     "price": 3500
+    }
+   ],
+   "activities": [],
+   "total_cost": 164440,
+   "utility": 62,
+   "free_cancellation_items": 3,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "10 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 10
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "1 connection(s) meet MCT",
+      "values": {
+       "connections": [
+        {
+         "airport": "DXB",
+         "gap_min": 163,
+         "mct_min": 90
+        }
+       ]
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "PAR",
+         "ready": "2027-06-12T00:50:00",
+         "hotel_checkin": "2027-06-11T14:00:00"
+        },
+        {
+         "city": "ROM",
+         "ready": "2027-06-16T16:15:00",
+         "hotel_checkin": "2027-06-16T14:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 164440 vs budget 190000",
+      "values": {
+       "recomputed_total": 164440,
+       "budget": 190000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 1",
+      "values": {
+       "travellers": 1
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-11, home 2027-06-21, window 2027-06-11..2027-06-21",
+      "values": {
+       "departs": "2027-06-11",
+       "home": "2027-06-21"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "10 nights, every city within bounds",
+      "values": {
+       "total_nights": 10
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "PAR",
+        "ROM"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 164440",
+      "values": {
+       "total": 164440
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 3 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T165",
+  "spec": {
+   "adults": 4,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-10",
+   "return_latest": "2027-06-18",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "AMS",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 444000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "packed",
+   "interests": [
+    "nightlife",
+    "architecture"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-b0e9b7489e",
+   "label": "cheapest",
+   "travellers": 4,
+   "flights": [
+    {
+     "flight_id": "F-DELVIE-0610-1",
+     "origin": "DEL",
+     "dest": "VIE",
+     "dep_local": "2027-06-10T12:50:00",
+     "arr_local": "2027-06-10T16:44:00",
+     "price_per_pax": 23330
+    },
+    {
+     "flight_id": "F-VIEFLR-0613-2",
+     "origin": "VIE",
+     "dest": "FLR",
+     "dep_local": "2027-06-13T17:10:00",
+     "arr_local": "2027-06-13T18:42:00",
+     "price_per_pax": 5950
+    },
+    {
+     "flight_id": "F-FLRAMS-0615-1",
+     "origin": "FLR",
+     "dest": "AMS",
+     "dep_local": "2027-06-15T13:05:00",
+     "arr_local": "2027-06-15T15:04:00",
+     "price_per_pax": 6360
+    },
+    {
+     "flight_id": "F-AMSPAR-0616-2",
+     "origin": "AMS",
+     "dest": "PAR",
+     "dep_local": "2027-06-16T16:45:00",
+     "arr_local": "2027-06-16T18:10:00",
+     "price_per_pax": 5740
+    },
+    {
+     "flight_id": "F-PARDEL-0618-0",
+     "origin": "PAR",
+     "dest": "DEL",
+     "dep_local": "2027-06-18T07:45:00",
+     "arr_local": "2027-06-18T20:05:00",
+     "price_per_pax": 29780
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-PAR-2",
+     "city": "PAR",
+     "check_in": "2027-06-16",
+     "check_out": "2027-06-18",
+     "rooms": 1,
+     "nightly_rates": [
+      10030,
+      10530
+     ],
+     "total": 20560
+    },
+    {
+     "hotel_id": "H-VIE-2",
+     "city": "VIE",
+     "check_in": "2027-06-10",
+     "check_out": "2027-06-13",
+     "rooms": 1,
+     "nightly_rates": [
+      8450,
+      9870,
+      10100
+     ],
+     "total": 28420
+    },
+    {
+     "hotel_id": "H-FLR-2",
+     "city": "FLR",
+     "check_in": "2027-06-13",
+     "check_out": "2027-06-15",
+     "rooms": 1,
+     "nightly_rates": [
+      7850,
+      9170
+     ],
+     "total": 17020
+    },
+    {
+     "hotel_id": "H-AMS-2",
+     "city": "AMS",
+     "check_in": "2027-06-15",
+     "check_out": "2027-06-16",
+     "rooms": 1,
+     "nightly_rates": [
+      11900
+     ],
+     "total": 11900
+    }
+   ],
+   "transfers": [
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-AMSPAR-0616-2",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARDEL-0618-0",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "VIE",
+     "kind": "arrival",
+     "flight_id": "F-DELVIE-0610-1",
+     "duration_min": 46,
+     "price": 2000
+    },
+    {
+     "city": "VIE",
+     "kind": "departure",
+     "flight_id": "F-VIEFLR-0613-2",
+     "duration_min": 46,
+     "price": 2000
+    },
+    {
+     "city": "FLR",
+     "kind": "arrival",
+     "flight_id": "F-VIEFLR-0613-2",
+     "duration_min": 55,
+     "price": 3100
+    },
+    {
+     "city": "FLR",
+     "kind": "departure",
+     "flight_id": "F-FLRAMS-0615-1",
+     "duration_min": 55,
+     "price": 3100
+    },
+    {
+     "city": "AMS",
+     "kind": "arrival",
+     "flight_id": "F-FLRAMS-0615-1",
+     "duration_min": 61,
+     "price": 3200
+    },
+    {
+     "city": "AMS",
+     "kind": "departure",
+     "flight_id": "F-AMSPAR-0616-2",
+     "duration_min": 61,
+     "price": 3200
+    }
+   ],
+   "activities": [],
+   "total_cost": 385340,
+   "utility": 142,
+   "free_cancellation_items": 5,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "8 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 8
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "0 connection(s) meet MCT",
+      "values": {
+       "connections": []
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "PAR",
+         "ready": "2027-06-16T19:12:00",
+         "hotel_checkin": "2027-06-16T15:00:00"
+        },
+        {
+         "city": "VIE",
+         "ready": "2027-06-10T17:30:00",
+         "hotel_checkin": "2027-06-10T15:00:00"
+        },
+        {
+         "city": "FLR",
+         "ready": "2027-06-13T19:37:00",
+         "hotel_checkin": "2027-06-13T15:00:00"
+        },
+        {
+         "city": "AMS",
+         "ready": "2027-06-15T16:05:00",
+         "hotel_checkin": "2027-06-15T15:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 385340 vs budget 444000",
+      "values": {
+       "recomputed_total": 385340,
+       "budget": 444000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 4",
+      "values": {
+       "travellers": 4
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-10, home 2027-06-18, window 2027-06-10..2027-06-18",
+      "values": {
+       "departs": "2027-06-10",
+       "home": "2027-06-18"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "8 nights, every city within bounds",
+      "values": {
+       "total_nights": 8
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "AMS",
+        "FLR",
+        "PAR",
+        "VIE"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 385340",
+      "values": {
+       "total": 385340
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 0 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T167",
+  "spec": {
+   "adults": 4,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-06",
+   "return_latest": "2027-06-18",
+   "total_nights_min": 10,
+   "total_nights_max": 10,
+   "cities": [
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 475000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "packed",
+   "interests": [
+    "museums",
+    "architecture"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-45a9ef7f70",
+   "label": "cheapest",
+   "travellers": 4,
+   "flights": [
+    {
+     "flight_id": "F-DELIST-0608-0",
+     "origin": "DEL",
+     "dest": "IST",
+     "dep_local": "2027-06-08T08:10:00",
+     "arr_local": "2027-06-08T11:47:00",
+     "price_per_pax": 21560
+    },
+    {
+     "flight_id": "F-ISTBCN-0608-1",
+     "origin": "IST",
+     "dest": "BCN",
+     "dep_local": "2027-06-08T13:30:00",
+     "arr_local": "2027-06-08T15:49:00",
+     "price_per_pax": 12470
+    },
+    {
+     "flight_id": "F-BCNFLR-0610-2",
+     "origin": "BCN",
+     "dest": "FLR",
+     "dep_local": "2027-06-10T17:10:00",
+     "arr_local": "2027-06-10T18:43:00",
+     "price_per_pax": 6360
+    },
+    {
+     "flight_id": "F-FLRPAR-0615-1",
+     "origin": "FLR",
+     "dest": "PAR",
+     "dep_local": "2027-06-15T13:15:00",
+     "arr_local": "2027-06-15T14:59:00",
+     "price_per_pax": 5560
+    },
+    {
+     "flight_id": "F-PARDEL-0618-0",
+     "origin": "PAR",
+     "dest": "DEL",
+     "dep_local": "2027-06-18T07:45:00",
+     "arr_local": "2027-06-18T20:05:00",
+     "price_per_pax": 29780
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-BCN-2",
+     "city": "BCN",
+     "check_in": "2027-06-08",
+     "check_out": "2027-06-10",
+     "rooms": 1,
+     "nightly_rates": [
+      8690,
+      7820
+     ],
+     "total": 16510
+    },
+    {
+     "hotel_id": "H-FLR-2",
+     "city": "FLR",
+     "check_in": "2027-06-10",
+     "check_out": "2027-06-15",
+     "rooms": 1,
+     "nightly_rates": [
+      8440,
+      9760,
+      9190,
+      7850,
+      9170
+     ],
+     "total": 44410
+    },
+    {
+     "hotel_id": "H-PAR-2",
+     "city": "PAR",
+     "check_in": "2027-06-15",
+     "check_out": "2027-06-18",
+     "rooms": 1,
+     "nightly_rates": [
+      11320,
+      10030,
+      10530
+     ],
+     "total": 31880
+    }
+   ],
+   "transfers": [
+    {
+     "city": "BCN",
+     "kind": "arrival",
+     "flight_id": "F-ISTBCN-0608-1",
+     "duration_min": 64,
+     "price": 2200
+    },
+    {
+     "city": "BCN",
+     "kind": "departure",
+     "flight_id": "F-BCNFLR-0610-2",
+     "duration_min": 64,
+     "price": 2200
+    },
+    {
+     "city": "FLR",
+     "kind": "arrival",
+     "flight_id": "F-BCNFLR-0610-2",
+     "duration_min": 55,
+     "price": 3100
+    },
+    {
+     "city": "FLR",
+     "kind": "departure",
+     "flight_id": "F-FLRPAR-0615-1",
+     "duration_min": 55,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-FLRPAR-0615-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARDEL-0618-0",
+     "duration_min": 62,
+     "price": 3100
+    }
+   ],
+   "activities": [],
+   "total_cost": 412520,
+   "utility": 106,
+   "free_cancellation_items": 3,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "10 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 10
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "1 connection(s) meet MCT",
+      "values": {
+       "connections": [
+        {
+         "airport": "IST",
+         "gap_min": 103,
+         "mct_min": 75
+        }
+       ]
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "BCN",
+         "ready": "2027-06-08T16:53:00",
+         "hotel_checkin": "2027-06-08T15:00:00"
+        },
+        {
+         "city": "FLR",
+         "ready": "2027-06-10T19:38:00",
+         "hotel_checkin": "2027-06-10T15:00:00"
+        },
+        {
+         "city": "PAR",
+         "ready": "2027-06-15T16:01:00",
+         "hotel_checkin": "2027-06-15T15:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 412520 vs budget 475000",
+      "values": {
+       "recomputed_total": 412520,
+       "budget": 475000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 4",
+      "values": {
+       "travellers": 4
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-08, home 2027-06-18, window 2027-06-06..2027-06-18",
+      "values": {
+       "departs": "2027-06-08",
+       "home": "2027-06-18"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "10 nights, every city within bounds",
+      "values": {
+       "total_nights": 10
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "BCN",
+        "FLR",
+        "PAR"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 412520",
+      "values": {
+       "total": 412520
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 3 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T173",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-15",
+   "return_latest": "2027-06-26",
+   "total_nights_min": 9,
+   "total_nights_max": 9,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 261000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "nightlife",
+    "history"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-c8737e752b",
+   "label": "cheapest",
+   "travellers": 2,
+   "flights": [
+    {
+     "flight_id": "F-DELPAR-0617-1",
+     "origin": "DEL",
+     "dest": "PAR",
+     "dep_local": "2027-06-17T11:25:00",
+     "arr_local": "2027-06-17T16:50:00",
+     "price_per_pax": 27760
+    },
+    {
+     "flight_id": "F-PARFLR-0618-1",
+     "origin": "PAR",
+     "dest": "FLR",
+     "dep_local": "2027-06-18T11:55:00",
+     "arr_local": "2027-06-18T13:34:00",
+     "price_per_pax": 7130
+    },
+    {
+     "flight_id": "F-FLRPRG-0622-2",
+     "origin": "FLR",
+     "dest": "PRG",
+     "dep_local": "2027-06-22T19:20:00",
+     "arr_local": "2027-06-22T21:07:00",
+     "price_per_pax": 5300
+    },
+    {
+     "flight_id": "F-PRGIST-0626-0",
+     "origin": "PRG",
+     "dest": "IST",
+     "dep_local": "2027-06-26T07:20:00",
+     "arr_local": "2027-06-26T10:52:00",
+     "price_per_pax": 10660
+    },
+    {
+     "flight_id": "F-ISTDEL-0626-1",
+     "origin": "IST",
+     "dest": "DEL",
+     "dep_local": "2027-06-26T13:55:00",
+     "arr_local": "2027-06-26T22:43:00",
+     "price_per_pax": 26110
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-PAR-0",
+     "city": "PAR",
+     "check_in": "2027-06-17",
+     "check_out": "2027-06-18",
+     "rooms": 1,
+     "nightly_rates": [
+      8230
+     ],
+     "total": 8230
+    },
+    {
+     "hotel_id": "H-PRG-0",
+     "city": "PRG",
+     "check_in": "2027-06-22",
+     "check_out": "2027-06-26",
+     "rooms": 1,
+     "nightly_rates": [
+      4840,
+      4460,
+      4110,
+      5170
+     ],
+     "total": 18580
+    },
+    {
+     "hotel_id": "H-FLR-0",
+     "city": "FLR",
+     "check_in": "2027-06-18",
+     "check_out": "2027-06-22",
+     "rooms": 1,
+     "nightly_rates": [
+      7310,
+      7240,
+      6910,
+      6790
+     ],
+     "total": 28250
+    }
+   ],
+   "transfers": [
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-DELPAR-0617-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARFLR-0618-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PRG",
+     "kind": "arrival",
+     "flight_id": "F-FLRPRG-0622-2",
+     "duration_min": 51,
+     "price": 2500
+    },
+    {
+     "city": "PRG",
+     "kind": "departure",
+     "flight_id": "F-PRGIST-0626-0",
+     "duration_min": 51,
+     "price": 2500
+    },
+    {
+     "city": "FLR",
+     "kind": "arrival",
+     "flight_id": "F-PARFLR-0618-1",
+     "duration_min": 55,
+     "price": 3100
+    },
+    {
+     "city": "FLR",
+     "kind": "departure",
+     "flight_id": "F-FLRPRG-0622-2",
+     "duration_min": 55,
+     "price": 3100
+    }
+   ],
+   "activities": [],
+   "total_cost": 226380,
+   "utility": 94,
+   "free_cancellation_items": 1,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "9 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 9
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "1 connection(s) meet MCT",
+      "values": {
+       "connections": [
+        {
+         "airport": "IST",
+         "gap_min": 183,
+         "mct_min": 75
+        }
+       ]
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "PAR",
+         "ready": "2027-06-17T17:52:00",
+         "hotel_checkin": "2027-06-17T14:00:00"
+        },
+        {
+         "city": "PRG",
+         "ready": "2027-06-22T21:58:00",
+         "hotel_checkin": "2027-06-22T14:00:00"
+        },
+        {
+         "city": "FLR",
+         "ready": "2027-06-18T14:29:00",
+         "hotel_checkin": "2027-06-18T14:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 226380 vs budget 261000",
+      "values": {
+       "recomputed_total": 226380,
+       "budget": 261000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 2",
+      "values": {
+       "travellers": 2
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-17, home 2027-06-26, window 2027-06-15..2027-06-26",
+      "values": {
+       "departs": "2027-06-17",
+       "home": "2027-06-26"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "9 nights, every city within bounds",
+      "values": {
+       "total_nights": 9
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "FLR",
+        "PAR",
+        "PRG"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 226380",
+      "values": {
+       "total": 226380
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 3 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T187",
+  "spec": {
+   "adults": 3,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-10",
+   "return_latest": "2027-06-22",
+   "total_nights_min": 10,
+   "total_nights_max": 10,
+   "cities": [
+    {
+     "code": "FLR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PRG",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 379000,
+   "currency": "INR",
+   "min_stars": 0,
+   "pace": "packed",
+   "interests": [
+    "architecture",
+    "history"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-aa134d4571",
+   "label": "cheapest",
+   "travellers": 3,
+   "flights": [
+    {
+     "flight_id": "F-DELVIE-0611-1",
+     "origin": "DEL",
+     "dest": "VIE",
+     "dep_local": "2027-06-11T11:15:00",
+     "arr_local": "2027-06-11T15:18:00",
+     "price_per_pax": 28690
+    },
+    {
+     "flight_id": "F-VIEFLR-0613-2",
+     "origin": "VIE",
+     "dest": "FLR",
+     "dep_local": "2027-06-13T17:10:00",
+     "arr_local": "2027-06-13T18:42:00",
+     "price_per_pax": 5950
+    },
+    {
+     "flight_id": "F-FLRPAR-0615-1",
+     "origin": "FLR",
+     "dest": "PAR",
+     "dep_local": "2027-06-15T13:15:00",
+     "arr_local": "2027-06-15T14:59:00",
+     "price_per_pax": 5560
+    },
+    {
+     "flight_id": "F-PARPRG-0616-1",
+     "origin": "PAR",
+     "dest": "PRG",
+     "dep_local": "2027-06-16T12:35:00",
+     "arr_local": "2027-06-16T14:21:00",
+     "price_per_pax": 5700
+    },
+    {
+     "flight_id": "F-PRGIST-0621-0",
+     "origin": "PRG",
+     "dest": "IST",
+     "dep_local": "2027-06-21T06:45:00",
+     "arr_local": "2027-06-21T10:19:00",
+     "price_per_pax": 9000
+    },
+    {
+     "flight_id": "F-ISTDEL-0621-1",
+     "origin": "IST",
+     "dest": "DEL",
+     "dep_local": "2027-06-21T12:10:00",
+     "arr_local": "2027-06-21T20:58:00",
+     "price_per_pax": 20450
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-FLR-2",
+     "city": "FLR",
+     "check_in": "2027-06-13",
+     "check_out": "2027-06-15",
+     "rooms": 1,
+     "nightly_rates": [
+      7850,
+      9170
+     ],
+     "total": 17020
+    },
+    {
+     "hotel_id": "H-PAR-2",
+     "city": "PAR",
+     "check_in": "2027-06-15",
+     "check_out": "2027-06-16",
+     "rooms": 1,
+     "nightly_rates": [
+      11320
+     ],
+     "total": 11320
+    },
+    {
+     "hotel_id": "H-VIE-2",
+     "city": "VIE",
+     "check_in": "2027-06-11",
+     "check_out": "2027-06-13",
+     "rooms": 1,
+     "nightly_rates": [
+      9870,
+      10100
+     ],
+     "total": 19970
+    },
+    {
+     "hotel_id": "H-PRG-2",
+     "city": "PRG",
+     "check_in": "2027-06-16",
+     "check_out": "2027-06-21",
+     "rooms": 1,
+     "nightly_rates": [
+      6360,
+      6340,
+      6990,
+      6960,
+      6420
+     ],
+     "total": 33070
+    }
+   ],
+   "transfers": [
+    {
+     "city": "FLR",
+     "kind": "arrival",
+     "flight_id": "F-VIEFLR-0613-2",
+     "duration_min": 55,
+     "price": 3100
+    },
+    {
+     "city": "FLR",
+     "kind": "departure",
+     "flight_id": "F-FLRPAR-0615-1",
+     "duration_min": 55,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-FLRPAR-0615-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARPRG-0616-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "VIE",
+     "kind": "arrival",
+     "flight_id": "F-DELVIE-0611-1",
+     "duration_min": 46,
+     "price": 2000
+    },
+    {
+     "city": "VIE",
+     "kind": "departure",
+     "flight_id": "F-VIEFLR-0613-2",
+     "duration_min": 46,
+     "price": 2000
+    },
+    {
+     "city": "PRG",
+     "kind": "arrival",
+     "flight_id": "F-PARPRG-0616-1",
+     "duration_min": 51,
+     "price": 2500
+    },
+    {
+     "city": "PRG",
+     "kind": "departure",
+     "flight_id": "F-PRGIST-0621-0",
+     "duration_min": 51,
+     "price": 2500
+    }
+   ],
+   "activities": [],
+   "total_cost": 328830,
+   "utility": 142,
+   "free_cancellation_items": 5,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "10 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 10
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "1 connection(s) meet MCT",
+      "values": {
+       "connections": [
+        {
+         "airport": "IST",
+         "gap_min": 111,
+         "mct_min": 75
+        }
+       ]
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "FLR",
+         "ready": "2027-06-13T19:37:00",
+         "hotel_checkin": "2027-06-13T15:00:00"
+        },
+        {
+         "city": "PAR",
+         "ready": "2027-06-15T16:01:00",
+         "hotel_checkin": "2027-06-15T15:00:00"
+        },
+        {
+         "city": "VIE",
+         "ready": "2027-06-11T16:04:00",
+         "hotel_checkin": "2027-06-11T15:00:00"
+        },
+        {
+         "city": "PRG",
+         "ready": "2027-06-16T15:12:00",
+         "hotel_checkin": "2027-06-16T15:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 328830 vs budget 379000",
+      "values": {
+       "recomputed_total": 328830,
+       "budget": 379000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 3",
+      "values": {
+       "travellers": 3
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-11, home 2027-06-21, window 2027-06-10..2027-06-22",
+      "values": {
+       "departs": "2027-06-11",
+       "home": "2027-06-21"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "10 nights, every city within bounds",
+      "values": {
+       "total_nights": 10
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "FLR",
+        "PAR",
+        "PRG",
+        "VIE"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 328830",
+      "values": {
+       "total": 328830
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 0 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T192",
+  "spec": {
+   "adults": 1,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-15",
+   "return_latest": "2027-06-23",
+   "total_nights_min": 6,
+   "total_nights_max": 6,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 147000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "relaxed",
+   "interests": [
+    "food",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-d14ea37644",
+   "label": "cheapest",
+   "travellers": 1,
+   "flights": [
+    {
+     "flight_id": "F-DELPAR-0617-1",
+     "origin": "DEL",
+     "dest": "PAR",
+     "dep_local": "2027-06-17T11:25:00",
+     "arr_local": "2027-06-17T16:50:00",
+     "price_per_pax": 27760
+    },
+    {
+     "flight_id": "F-PARBCN-0618-2",
+     "origin": "PAR",
+     "dest": "BCN",
+     "dep_local": "2027-06-18T18:30:00",
+     "arr_local": "2027-06-18T20:18:00",
+     "price_per_pax": 6660
+    },
+    {
+     "flight_id": "F-BCNROM-0622-2",
+     "origin": "BCN",
+     "dest": "ROM",
+     "dep_local": "2027-06-22T18:55:00",
+     "arr_local": "2027-06-22T20:51:00",
+     "price_per_pax": 5990
+    },
+    {
+     "flight_id": "F-ROMDEL-0623-0",
+     "origin": "ROM",
+     "dest": "DEL",
+     "dep_local": "2027-06-23T07:30:00",
+     "arr_local": "2027-06-23T19:07:00",
+     "price_per_pax": 25960
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-PAR-0",
+     "city": "PAR",
+     "check_in": "2027-06-17",
+     "check_out": "2027-06-18",
+     "rooms": 1,
+     "nightly_rates": [
+      8230
+     ],
+     "total": 8230
+    },
+    {
+     "hotel_id": "H-BCN-0",
+     "city": "BCN",
+     "check_in": "2027-06-18",
+     "check_out": "2027-06-22",
+     "rooms": 1,
+     "nightly_rates": [
+      7110,
+      7890,
+      6650,
+      7010
+     ],
+     "total": 28660
+    },
+    {
+     "hotel_id": "H-ROM-0",
+     "city": "ROM",
+     "check_in": "2027-06-22",
+     "check_out": "2027-06-23",
+     "rooms": 1,
+     "nightly_rates": [
+      6430
+     ],
+     "total": 6430
+    }
+   ],
+   "transfers": [
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-DELPAR-0617-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARBCN-0618-2",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "BCN",
+     "kind": "arrival",
+     "flight_id": "F-PARBCN-0618-2",
+     "duration_min": 64,
+     "price": 2200
+    },
+    {
+     "city": "BCN",
+     "kind": "departure",
+     "flight_id": "F-BCNROM-0622-2",
+     "duration_min": 64,
+     "price": 2200
+    },
+    {
+     "city": "ROM",
+     "kind": "arrival",
+     "flight_id": "F-BCNROM-0622-2",
+     "duration_min": 32,
+     "price": 3500
+    },
+    {
+     "city": "ROM",
+     "kind": "departure",
+     "flight_id": "F-ROMDEL-0623-0",
+     "duration_min": 32,
+     "price": 3500
+    }
+   ],
+   "activities": [],
+   "total_cost": 127290,
+   "utility": 94,
+   "free_cancellation_items": 2,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "6 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 6
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "0 connection(s) meet MCT",
+      "values": {
+       "connections": []
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "PAR",
+         "ready": "2027-06-17T17:52:00",
+         "hotel_checkin": "2027-06-17T14:00:00"
+        },
+        {
+         "city": "BCN",
+         "ready": "2027-06-18T21:22:00",
+         "hotel_checkin": "2027-06-18T14:00:00"
+        },
+        {
+         "city": "ROM",
+         "ready": "2027-06-22T21:23:00",
+         "hotel_checkin": "2027-06-22T14:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 127290 vs budget 147000",
+      "values": {
+       "recomputed_total": 127290,
+       "budget": 147000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 1",
+      "values": {
+       "travellers": 1
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-17, home 2027-06-23, window 2027-06-15..2027-06-23",
+      "values": {
+       "departs": "2027-06-17",
+       "home": "2027-06-23"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "6 nights, every city within bounds",
+      "values": {
+       "total_nights": 6
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "BCN",
+        "PAR",
+        "ROM"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 127290",
+      "values": {
+       "total": 127290
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 3 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T193",
+  "spec": {
+   "adults": 3,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-13",
+   "return_latest": "2027-06-21",
+   "total_nights_min": 8,
+   "total_nights_max": 8,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "BCN",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 348000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "moderate",
+   "interests": [
+    "history",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-30939674f5",
+   "label": "cheapest",
+   "travellers": 3,
+   "flights": [
+    {
+     "flight_id": "F-DELPAR-0613-1",
+     "origin": "DEL",
+     "dest": "PAR",
+     "dep_local": "2027-06-13T13:40:00",
+     "arr_local": "2027-06-13T19:02:00",
+     "price_per_pax": 31450
+    },
+    {
+     "flight_id": "F-PARBCN-0616-2",
+     "origin": "PAR",
+     "dest": "BCN",
+     "dep_local": "2027-06-16T18:05:00",
+     "arr_local": "2027-06-16T19:48:00",
+     "price_per_pax": 5470
+    },
+    {
+     "flight_id": "F-BCNDXB-0621-0",
+     "origin": "BCN",
+     "dest": "DXB",
+     "dep_local": "2027-06-21T06:30:00",
+     "arr_local": "2027-06-21T15:27:00",
+     "price_per_pax": 23420
+    },
+    {
+     "flight_id": "F-DXBDEL-0621-2",
+     "origin": "DXB",
+     "dest": "DEL",
+     "dep_local": "2027-06-21T18:20:00",
+     "arr_local": "2027-06-21T23:11:00",
+     "price_per_pax": 10860
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-PAR-2",
+     "city": "PAR",
+     "check_in": "2027-06-13",
+     "check_out": "2027-06-16",
+     "rooms": 1,
+     "nightly_rates": [
+      11110,
+      10090,
+      11320
+     ],
+     "total": 32520
+    },
+    {
+     "hotel_id": "H-BCN-2",
+     "city": "BCN",
+     "check_in": "2027-06-16",
+     "check_out": "2027-06-21",
+     "rooms": 1,
+     "nightly_rates": [
+      8760,
+      9210,
+      8870,
+      10750,
+      8010
+     ],
+     "total": 45600
+    }
+   ],
+   "transfers": [
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-DELPAR-0613-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARBCN-0616-2",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "BCN",
+     "kind": "arrival",
+     "flight_id": "F-PARBCN-0616-2",
+     "duration_min": 64,
+     "price": 2200
+    },
+    {
+     "city": "BCN",
+     "kind": "departure",
+     "flight_id": "F-BCNDXB-0621-0",
+     "duration_min": 64,
+     "price": 2200
+    }
+   ],
+   "activities": [],
+   "total_cost": 302320,
+   "utility": 72,
+   "free_cancellation_items": 2,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "8 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 8
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "1 connection(s) meet MCT",
+      "values": {
+       "connections": [
+        {
+         "airport": "DXB",
+         "gap_min": 173,
+         "mct_min": 90
+        }
+       ]
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "PAR",
+         "ready": "2027-06-13T20:04:00",
+         "hotel_checkin": "2027-06-13T15:00:00"
+        },
+        {
+         "city": "BCN",
+         "ready": "2027-06-16T20:52:00",
+         "hotel_checkin": "2027-06-16T15:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 302320 vs budget 348000",
+      "values": {
+       "recomputed_total": 302320,
+       "budget": 348000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 3",
+      "values": {
+       "travellers": 3
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-13, home 2027-06-21, window 2027-06-13..2027-06-21",
+      "values": {
+       "departs": "2027-06-13",
+       "home": "2027-06-21"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "8 nights, every city within bounds",
+      "values": {
+       "total_nights": 8
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "BCN",
+        "PAR"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 302320",
+      "values": {
+       "total": 302320
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 3 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T196",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-14",
+   "return_latest": "2027-06-20",
+   "total_nights_min": 6,
+   "total_nights_max": 6,
+   "cities": [
+    {
+     "code": "ROM",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "IST",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 232000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "packed",
+   "interests": [
+    "museums",
+    "nightlife"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-af734182fe",
+   "label": "cheapest",
+   "travellers": 2,
+   "flights": [
+    {
+     "flight_id": "F-DELPAR-0614-0",
+     "origin": "DEL",
+     "dest": "PAR",
+     "dep_local": "2027-06-14T07:40:00",
+     "arr_local": "2027-06-14T13:03:00",
+     "price_per_pax": 29850
+    },
+    {
+     "flight_id": "F-PARROM-0616-1",
+     "origin": "PAR",
+     "dest": "ROM",
+     "dep_local": "2027-06-16T13:30:00",
+     "arr_local": "2027-06-16T15:43:00",
+     "price_per_pax": 6470
+    },
+    {
+     "flight_id": "F-ROMIST-0617-2",
+     "origin": "ROM",
+     "dest": "IST",
+     "dep_local": "2027-06-17T16:05:00",
+     "arr_local": "2027-06-17T19:21:00",
+     "price_per_pax": 8250
+    },
+    {
+     "flight_id": "F-ISTDEL-0620-1",
+     "origin": "IST",
+     "dest": "DEL",
+     "dep_local": "2027-06-20T12:30:00",
+     "arr_local": "2027-06-20T21:22:00",
+     "price_per_pax": 25650
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-ROM-0",
+     "city": "ROM",
+     "check_in": "2027-06-16",
+     "check_out": "2027-06-17",
+     "rooms": 1,
+     "nightly_rates": [
+      7810
+     ],
+     "total": 7810
+    },
+    {
+     "hotel_id": "H-IST-0",
+     "city": "IST",
+     "check_in": "2027-06-17",
+     "check_out": "2027-06-20",
+     "rooms": 1,
+     "nightly_rates": [
+      4450,
+      6090,
+      6010
+     ],
+     "total": 16550
+    },
+    {
+     "hotel_id": "H-PAR-0",
+     "city": "PAR",
+     "check_in": "2027-06-14",
+     "check_out": "2027-06-16",
+     "rooms": 1,
+     "nightly_rates": [
+      8970,
+      8240
+     ],
+     "total": 17210
+    }
+   ],
+   "transfers": [
+    {
+     "city": "ROM",
+     "kind": "arrival",
+     "flight_id": "F-PARROM-0616-1",
+     "duration_min": 32,
+     "price": 3500
+    },
+    {
+     "city": "ROM",
+     "kind": "departure",
+     "flight_id": "F-ROMIST-0617-2",
+     "duration_min": 32,
+     "price": 3500
+    },
+    {
+     "city": "IST",
+     "kind": "arrival",
+     "flight_id": "F-ROMIST-0617-2",
+     "duration_min": 64,
+     "price": 3000
+    },
+    {
+     "city": "IST",
+     "kind": "departure",
+     "flight_id": "F-ISTDEL-0620-1",
+     "duration_min": 64,
+     "price": 3000
+    },
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-DELPAR-0614-0",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARROM-0616-1",
+     "duration_min": 62,
+     "price": 3100
+    }
+   ],
+   "activities": [],
+   "total_cost": 201210,
+   "utility": 92,
+   "free_cancellation_items": 3,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "6 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 6
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "0 connection(s) meet MCT",
+      "values": {
+       "connections": []
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "ROM",
+         "ready": "2027-06-16T16:15:00",
+         "hotel_checkin": "2027-06-16T14:00:00"
+        },
+        {
+         "city": "IST",
+         "ready": "2027-06-17T20:25:00",
+         "hotel_checkin": "2027-06-17T14:00:00"
+        },
+        {
+         "city": "PAR",
+         "ready": "2027-06-14T14:05:00",
+         "hotel_checkin": "2027-06-14T14:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 201210 vs budget 232000",
+      "values": {
+       "recomputed_total": 201210,
+       "budget": 232000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 2",
+      "values": {
+       "travellers": 2
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-14, home 2027-06-20, window 2027-06-14..2027-06-20",
+      "values": {
+       "departs": "2027-06-14",
+       "home": "2027-06-20"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "6 nights, every city within bounds",
+      "values": {
+       "total_nights": 6
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "IST",
+        "PAR",
+        "ROM"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 201210",
+      "values": {
+       "total": 201210
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 3 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ },
+ {
+  "trip_id": "T198",
+  "spec": {
+   "adults": 2,
+   "children": 0,
+   "origin": "DEL",
+   "depart_earliest": "2027-06-06",
+   "return_latest": "2027-06-18",
+   "total_nights_min": 10,
+   "total_nights_max": 10,
+   "cities": [
+    {
+     "code": "PAR",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    },
+    {
+     "code": "VIE",
+     "must": true,
+     "min_nights": 1,
+     "max_nights": 5
+    }
+   ],
+   "budget": 240000,
+   "currency": "INR",
+   "min_stars": 3,
+   "pace": "moderate",
+   "interests": [
+    "nightlife",
+    "museums"
+   ],
+   "accessibility": [],
+   "required_activity_ids": [],
+   "required_activity_tags": [],
+   "tags": {}
+  },
+  "itinerary": {
+   "id": "itn-1b4e905091",
+   "label": "cheapest",
+   "travellers": 2,
+   "flights": [
+    {
+     "flight_id": "F-DELVIE-0608-2",
+     "origin": "DEL",
+     "dest": "VIE",
+     "dep_local": "2027-06-08T18:25:00",
+     "arr_local": "2027-06-08T22:20:00",
+     "price_per_pax": 23500
+    },
+    {
+     "flight_id": "F-VIEPAR-0613-1",
+     "origin": "VIE",
+     "dest": "PAR",
+     "dep_local": "2027-06-13T12:25:00",
+     "arr_local": "2027-06-13T14:31:00",
+     "price_per_pax": 7760
+    },
+    {
+     "flight_id": "F-PARDEL-0618-0",
+     "origin": "PAR",
+     "dest": "DEL",
+     "dep_local": "2027-06-18T07:45:00",
+     "arr_local": "2027-06-18T20:05:00",
+     "price_per_pax": 29780
+    }
+   ],
+   "stays": [
+    {
+     "hotel_id": "H-PAR-0",
+     "city": "PAR",
+     "check_in": "2027-06-13",
+     "check_out": "2027-06-18",
+     "rooms": 1,
+     "nightly_rates": [
+      7690,
+      8970,
+      8240,
+      7830,
+      8230
+     ],
+     "total": 40960
+    },
+    {
+     "hotel_id": "H-VIE-0",
+     "city": "VIE",
+     "check_in": "2027-06-08",
+     "check_out": "2027-06-13",
+     "rooms": 1,
+     "nightly_rates": [
+      7040,
+      7030,
+      6460,
+      7130,
+      7090
+     ],
+     "total": 34750
+    }
+   ],
+   "transfers": [
+    {
+     "city": "PAR",
+     "kind": "arrival",
+     "flight_id": "F-VIEPAR-0613-1",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "PAR",
+     "kind": "departure",
+     "flight_id": "F-PARDEL-0618-0",
+     "duration_min": 62,
+     "price": 3100
+    },
+    {
+     "city": "VIE",
+     "kind": "arrival",
+     "flight_id": "F-DELVIE-0608-2",
+     "duration_min": 46,
+     "price": 2000
+    },
+    {
+     "city": "VIE",
+     "kind": "departure",
+     "flight_id": "F-VIEPAR-0613-1",
+     "duration_min": 46,
+     "price": 2000
+    }
+   ],
+   "activities": [],
+   "total_cost": 207990,
+   "utility": 64,
+   "free_cancellation_items": 2,
+   "proof": {
+    "checks": [
+     {
+      "id": "H1",
+      "name": "Continuity: in the city of every night's hotel",
+      "passed": true,
+      "detail": "10 nights each in the city of a booked hotel",
+      "values": {
+       "nights": 10
+      }
+     },
+     {
+      "id": "H2",
+      "name": "Connections respect the airport MCT",
+      "passed": true,
+      "detail": "0 connection(s) meet MCT",
+      "values": {
+       "connections": []
+      }
+     },
+     {
+      "id": "H3",
+      "name": "Check-in after arrival + transfer and hotel check-in time",
+      "passed": true,
+      "detail": "every arrival clears transfer and check-in time",
+      "values": {
+       "stays": [
+        {
+         "city": "PAR",
+         "ready": "2027-06-13T15:33:00",
+         "hotel_checkin": "2027-06-13T14:00:00"
+        },
+        {
+         "city": "VIE",
+         "ready": "2027-06-08T23:06:00",
+         "hotel_checkin": "2027-06-08T14:00:00"
+        }
+       ]
+      }
+     },
+     {
+      "id": "H4",
+      "name": "Activities on open days/hours, inside the stay, no overlaps",
+      "passed": true,
+      "detail": "0 activities open, inside stays, no overlaps",
+      "values": {
+       "activities": 0
+      }
+     },
+     {
+      "id": "H5",
+      "name": "Total cost within budget",
+      "passed": true,
+      "detail": "recomputed total 207990 vs budget 240000",
+      "values": {
+       "recomputed_total": 207990,
+       "budget": 240000
+      }
+     },
+     {
+      "id": "H6",
+      "name": "Room occupancy fits the travellers",
+      "passed": true,
+      "detail": "rooms sleep at least 2",
+      "values": {
+       "travellers": 2
+      }
+     },
+     {
+      "id": "H7",
+      "name": "Seats and rooms available at quote time",
+      "passed": true,
+      "detail": "seats and rooms available",
+      "values": {}
+     },
+     {
+      "id": "H8",
+      "name": "Return to origin by the end of the window",
+      "passed": true,
+      "detail": "departs 2027-06-08, home 2027-06-18, window 2027-06-06..2027-06-18",
+      "values": {
+       "departs": "2027-06-08",
+       "home": "2027-06-18"
+      }
+     },
+     {
+      "id": "H9",
+      "name": "Nights per city within bounds",
+      "passed": true,
+      "detail": "10 nights, every city within bounds",
+      "values": {
+       "total_nights": 10
+      }
+     },
+     {
+      "id": "H10",
+      "name": "All must-visit cities included",
+      "passed": true,
+      "detail": "all must-visit cities present",
+      "values": {
+       "visited": [
+        "PAR",
+        "VIE"
+       ]
+      }
+     },
+     {
+      "id": "H11",
+      "name": "Date/time arithmetic across time zones",
+      "passed": true,
+      "detail": "all time arithmetic reproduces across time zones",
+      "values": {}
+     },
+     {
+      "id": "H12",
+      "name": "Prices equal inventory prices",
+      "passed": true,
+      "detail": "every price equals inventory; total 207990",
+      "values": {
+       "total": 207990
+      }
+     },
+     {
+      "id": "X1",
+      "name": "Hotel stars meet the minimum",
+      "passed": true,
+      "detail": "all hotels >= 3 stars",
+      "values": {}
+     },
+     {
+      "id": "X2",
+      "name": "Required activities are scheduled",
+      "passed": true,
+      "detail": "required activities scheduled",
+      "values": {}
+     }
+    ]
+   }
+  }
+ }
+]

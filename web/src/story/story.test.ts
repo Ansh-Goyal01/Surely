@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { IMG, LOG } from "./content";
+import citations from "../../../docs/CITATIONS.md?raw";
+import { CITE, IMG, LOG } from "./content";
 import page from "./StoryPage.tsx?raw";
 
 // /story's copy is fixed text (the approved design). These tests fail if a figure or an MCP log line on the page
@@ -39,8 +40,17 @@ describe("/story figures match eval/reports", () => {
     expect(page).toContain("Across 59 simulated trips");
   });
 
-  it("labels both literature figures as not ours", () => {
-    expect(page.match(/Published, not ours\./g)).toHaveLength(2);
+  it("labels every published figure as not ours and links it to a source verified in docs/CITATIONS.md", () => {
+    expect(page.match(/Published, not ours/g)).toHaveLength(3);
+    const cited: [figure: string, url: string][] = [
+      ["0.6%", CITE.travelPlanner], ["44.4%", CITE.atlas], ["97.9%", CITE.openSymbolic], ["97.0%", CITE.hao]];
+    for (const [figure, url] of cited) {
+      expect(page).toContain(figure);
+      expect(citations).toContain(url);
+      expect(citations).toContain(`**${figure}**`);
+    }
+    expect(page).not.toContain("Best multi-agent LLM system at ICLR 2026"); // not supported by the paper
+    expect(page).toContain("self-reported");
   });
 });
 

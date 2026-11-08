@@ -15,6 +15,14 @@ export const IMG = {
 } as const;
 export type ImgKey = keyof typeof IMG;
 
+/* sources of the published (not ours) figures, each checked against the source: docs/CITATIONS.md */
+export const CITE = {
+  travelPlanner: "https://arxiv.org/abs/2402.01622",
+  atlas: "https://proceedings.iclr.cc/paper_files/paper/2026/file/6c78ae0c1140902bf3a430b1725bcc4e-Paper-Conference.pdf",
+  openSymbolic: "https://www.opensymbolic.ai/blog/travelplanner-benchmark",
+  hao: "https://arxiv.org/abs/2404.11891",
+} as const;
+
 /* console script (taken from the recorded MCP session, eval/reports/mcp_session.json) */
 export const LOG: ReadonlyArray<readonly [cls: "p" | "ok" | "no", prefix: string, text: string]> = [
   ["p", "> ", "tools/list"],

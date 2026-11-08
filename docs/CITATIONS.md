@@ -1,12 +1,15 @@
 # Citations (published figures, NOT SUTRA measurements)
 
-These numbers come from the pitch logic in `SUTRA_PROMPT.md`. They are literature claims, not outputs of `eval/`. The UI and deck must label them "published" and show the source. Source links and exact wording are added and verified before Round 1 (20 Nov 2026).
+Literature claims, not outputs of `eval/`. Anywhere they appear (UI, deck, video) they are labelled "published, not ours" with the source. Each row was checked against the source itself on 8 Nov 2026; the wording below is what the source supports, including its conditions. None of these benchmarks is SUTRA's: TravelPlanner uses its own sandbox data, while SUTRA's figures come from our synthetic inventory, so they are context, never a head-to-head.
 
-| Claim | Value | Source | Verified |
-|---|---|---|---|
-| GPT-4 alone, TravelPlanner, fully valid plan | 0.6% | TravelPlanner benchmark (2024) | not yet |
-| Best multi-agent LLM system, TravelPlanner | 44.4% | ICLR 2026 | not yet |
-| LLM plus formal solver approaches | about 97-98% | to be located | not yet |
-| TBO founders on AI bots, headless tools, MCP connectors, disruptions | qualitative | TBO earnings call, 3 Nov 2026 | not yet |
+| Claim as we may state it | Value | Exact conditions in the source | Source | Verified |
+|---|---|---|---|---|
+| GPT-4 alone on TravelPlanner, plans meeting every constraint | **0.6%** | Abstract: "even GPT-4 only achieves a success rate of 0.6%". Table 3: GPT-4-Turbo, two-stage mode (ReAct tool use, then planning), final pass rate 0.6 on validation (180) and on test (1,000). Its best setting in the same table, sole-planning with all information given, is 4.4%. | Xie, Zhang, Chen et al., "TravelPlanner: A Benchmark for Real-World Planning with Language Agents", ICML 2024 (Spotlight). [arXiv:2402.01622](https://arxiv.org/abs/2402.01622) | 2026-11-08 |
+| ATLAS, a multi-agent LLM system, on TravelPlanner | **44.4%** | Abstract: "improving the final pass rate from 23.3% to 44.4% over its best alternative". Table 2: Gemini-2.5-Pro, **validation set (180)**, final pass 44.44 with tool-based search. On the test set (1,000) the same system scores **35.0%**. | Choi, Yoon, Chen, Jha, Pfister, "ATLAS: Constraints-Aware Multi-Agent Collaboration for Real-World Travel Planning", ICLR 2026. [Proceedings PDF](https://proceedings.iclr.cc/paper_files/paper/2026/file/6c78ae0c1140902bf3a430b1725bcc4e-Paper-Conference.pdf), [arXiv:2509.25586](https://arxiv.org/abs/2509.25586) | 2026-11-08 |
+| A neuro-symbolic planner on the full TravelPlanner test set | **97.9%** | Final pass rate on the 1,000-task test set with gpt-oss-120b (also 99.4% validation, 100% train). **Self-reported** in a company blog post; not on the official leaderboard and not independently reproduced; tasks that hit rate limits (HTTP 429) were excluded from the averages. | OpenSymbolicAI Team, "TravelPlanner Benchmark: 97.9% on 1,000 Tasks Where GPT-4 Gets 0.6%", 20 Feb 2026. [opensymbolic.ai](https://www.opensymbolic.ai/blog/travelplanner-benchmark) | 2026-11-08 |
+| LLM + SMT solver on TravelPlanner (supporting) | **93.9%** headline; **97.0%** variant | Abstract headline: "a success rate of 93.9%" (Claude-3, test set). The 97.0% is GPT-4 with an extra JSON-conversion step on the test set, reported separately from the paper's main comparison; GPT-4 without that step is about 90.2%. Cite 97% only with "GPT-4 with a JSON pre-step". | Hao, Chen, Zhang, Fan, "Large Language Models Can Solve Real-World Planning Rigorously with Formal Verification Tools". [arXiv:2404.11891](https://arxiv.org/abs/2404.11891) (v3) | 2026-11-08 |
+| TBO founders on AI bots, headless tools, MCP connectors, disruptions | qualitative | | TBO earnings call, 3 Nov 2026 | not yet |
+
+**Corrections made while verifying.** The `/story` label "Best multi-agent LLM system at ICLR 2026" was replaced: the paper claims state of the art on TravelPlanner, not "best at ICLR", and 44.4% is its validation-set figure (35.0% on test). The old "LLM plus formal solver, about 97-98%" row is replaced by the two sourced rows above.
 
 SUTRA's own measured results are never listed here. They live in `eval/reports/`.

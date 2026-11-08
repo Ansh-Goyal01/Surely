@@ -2,7 +2,10 @@
 Run: uv run --package sutra-solver uvicorn sutra_solver.app:app --host 127.0.0.1 --port 8001
 """
 
+import logging
 import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -20,15 +23,29 @@ from sutra_solver.planner import SLOTS
 from sutra_solver.policies import ItemPolicy, item_policies
 from sutra_solver.recommend import Recommendation, recommend
 from sutra_solver.relax import probe
+from sutra_solver.samples import make_spec
 from sutra_solver.smoke import run_smoke_solve
-
-app = FastAPI(title="SUTRA solver")
-
 
 @lru_cache(maxsize=1)
 def get_engine() -> Engine:
     path = os.environ.get("INVENTORY_FIXTURE")
     return Engine(load(Path(path)) if path else load_default())
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    """Keep the service warm: load and index the inventory and run one small solve before accepting requests,
+    so the first traveller does not pay for loading, indexing and the solver's first-use setup."""
+    if os.environ.get("SOLVER_WARMUP", "1") != "0":  # SOLVER_WARMUP=0: start cold (used to measure the difference)
+        engine = get_engine()
+        try:
+            engine.plan(make_spec(("ROM", "BCN"), nights=4, budget=2_000_000), relax=False)
+        except ValueError as exc:  # a custom inventory without these cities: start anyway, only colder
+            logging.getLogger("sutra.solver").warning("warm-up solve skipped: %s", exc)
+    yield
+
+
+app = FastAPI(title="SUTRA solver", lifespan=lifespan)
 
 
 class PlanRequest(BaseModel):
