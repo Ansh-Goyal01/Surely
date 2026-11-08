@@ -21,6 +21,7 @@ from sutra_solver.engine import Engine, PlanResponse, RepairResponse
 from sutra_solver.guard import Alert
 from sutra_solver.planner import SLOTS
 from sutra_solver.policies import ItemPolicy, item_policies
+from sutra_solver.product.routes import build_router
 from sutra_solver.recommend import Recommendation, recommend
 from sutra_solver.relax import probe
 from sutra_solver.samples import make_spec
@@ -46,6 +47,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="SUTRA solver", lifespan=lifespan)
+app.include_router(build_router(get_engine))  # Phase 7 product layer: /ws/* (plan, turn, edit, workspace, ...)
 
 
 class PlanRequest(BaseModel):

@@ -1,0 +1,237 @@
+{
+ "source_name": "Nager.Date public holiday API",
+ "source_url": "https://date.nager.at/",
+ "licence": "MIT (software); open data",
+ "last_checked": "2026-11-09",
+ "window": [
+  "2027-05-15",
+  "2027-07-15"
+ ],
+ "countries": {
+  "AT": [
+   {
+    "date": "2027-05-16",
+    "name": "Pentecost",
+    "local_name": "Pfingstsonntag",
+    "regional": false,
+    "regions": []
+   },
+   {
+    "date": "2027-05-17",
+    "name": "Whit Monday",
+    "local_name": "Pfingstmontag",
+    "regional": false,
+    "regions": []
+   },
+   {
+    "date": "2027-05-27",
+    "name": "Corpus Christi",
+    "local_name": "Fronleichnam",
+    "regional": false,
+    "regions": []
+   }
+  ],
+  "CZ": [
+   {
+    "date": "2027-07-05",
+    "name": "Saints Cyril and Methodius Day",
+    "local_name": "Den slovanských věrozvěstů Cyrila a Metoděje",
+    "regional": false,
+    "regions": []
+   },
+   {
+    "date": "2027-07-06",
+    "name": "Jan Hus Day",
+    "local_name": "Den upálení mistra Jana Husa",
+    "regional": false,
+    "regions": []
+   }
+  ],
+  "ES": [
+   {
+    "date": "2027-05-17",
+    "name": "Galician Literature Day",
+    "local_name": "Día das Letras Galegas",
+    "regional": true,
+    "regions": [
+     "ES-GA"
+    ]
+   },
+   {
+    "date": "2027-05-27",
+    "name": "Corpus Christi",
+    "local_name": "Corpus Christi",
+    "regional": true,
+    "regions": [
+     "ES-CM"
+    ]
+   },
+   {
+    "date": "2027-05-30",
+    "name": "Day of the Canary Islands",
+    "local_name": "Día de Canarias",
+    "regional": true,
+    "regions": [
+     "ES-CN"
+    ]
+   },
+   {
+    "date": "2027-05-31",
+    "name": "Day of Castilla-La Mancha",
+    "local_name": "Día de la Región Castilla-La Mancha",
+    "regional": true,
+    "regions": [
+     "ES-CM"
+    ]
+   },
+   {
+    "date": "2027-06-09",
+    "name": "Day of La Rioja",
+    "local_name": "Día de La Rioja",
+    "regional": true,
+    "regions": [
+     "ES-RI"
+    ]
+   },
+   {
+    "date": "2027-06-09",
+    "name": "Day of Murcia",
+    "local_name": "Día de la Región de Murcia",
+    "regional": true,
+    "regions": [
+     "ES-MC"
+    ]
+   },
+   {
+    "date": "2027-06-24",
+    "name": "St. John's Day",
+    "local_name": "Sant Joan",
+    "regional": true,
+    "regions": [
+     "ES-CT",
+     "ES-VC"
+    ]
+   }
+  ],
+  "FR": [
+   {
+    "date": "2027-05-17",
+    "name": "Whit Monday",
+    "local_name": "Lundi de Pentecôte",
+    "regional": false,
+    "regions": []
+   },
+   {
+    "date": "2027-07-14",
+    "name": "Bastille Day",
+    "local_name": "Fête nationale",
+    "regional": false,
+    "regions": []
+   }
+  ],
+  "ID": [
+   {
+    "date": "2027-06-01",
+    "name": "Pancasila Day",
+    "local_name": "Hari Lahir Pancasila",
+    "regional": false,
+    "regions": []
+   }
+  ],
+  "IT": [
+   {
+    "date": "2027-05-17",
+    "name": "Whit Monday",
+    "local_name": "Lunedì di Pentecoste",
+    "regional": true,
+    "regions": [
+     "IT-32"
+    ]
+   },
+   {
+    "date": "2027-06-02",
+    "name": "Republic Day",
+    "local_name": "Festa della Repubblica",
+    "regional": false,
+    "regions": []
+   }
+  ],
+  "JP": [],
+  "NL": [
+   {
+    "date": "2027-05-16",
+    "name": "Pentecost",
+    "local_name": "Eerste Pinksterdag",
+    "regional": false,
+    "regions": []
+   },
+   {
+    "date": "2027-05-17",
+    "name": "Whit Monday",
+    "local_name": "Tweede Pinksterdag",
+    "regional": false,
+    "regions": []
+   }
+  ],
+  "SG": [
+   {
+    "date": "2027-05-17",
+    "name": "Hari Raya Haji",
+    "local_name": "Hari Raya Haji",
+    "regional": false,
+    "regions": []
+   },
+   {
+    "date": "2027-05-20",
+    "name": "Vesak Day",
+    "local_name": "Vesak Day",
+    "regional": false,
+    "regions": []
+   }
+  ],
+  "TR": [
+   {
+    "date": "2027-05-16",
+    "name": "Eid al-Adha First Day (Tentative Date)",
+    "local_name": "Kurban Bayramı 1. Gün (Tentative Date)",
+    "regional": false,
+    "regions": []
+   },
+   {
+    "date": "2027-05-17",
+    "name": "Eid al-Adha Second Day (Tentative Date)",
+    "local_name": "Kurban Bayramı 2. Gün (Tentative Date)",
+    "regional": false,
+    "regions": []
+   },
+   {
+    "date": "2027-05-18",
+    "name": "Eid al-Adha Third Day (Tentative Date)",
+    "local_name": "Kurban Bayramı 3. Gün (Tentative Date)",
+    "regional": false,
+    "regions": []
+   },
+   {
+    "date": "2027-05-19",
+    "name": "Atatürk Commemoration & Youth Day",
+    "local_name": "Atatürk'ü Anma, Gençlik ve Spor Bayramı",
+    "regional": false,
+    "regions": []
+   },
+   {
+    "date": "2027-05-19",
+    "name": "Eid al-Adha Fourth Day (Tentative Date)",
+    "local_name": "Kurban Bayramı 4. Gün (Tentative Date)",
+    "regional": false,
+    "regions": []
+   },
+   {
+    "date": "2027-07-15",
+    "name": "Democracy and National Unity Day",
+    "local_name": "Demokrasi ve Millî Birlik Günü",
+    "regional": false,
+    "regions": []
+   }
+  ]
+ }
+}
