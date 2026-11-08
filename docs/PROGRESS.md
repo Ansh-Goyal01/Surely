@@ -1,4 +1,4 @@
-# PROGRESS (resume point for a new session)
+﻿# PROGRESS (resume point for a new session)
 
 Mission (2026-11-09, boss): build Phase 7 from `SUTRA_ONE_STOP_SPEC.md` in one run, in this order:
 P0 (F1-F9 first) -> P1 -> P2 -> hardening (J1-J10, Lighthouse, latency, fresh-clone script) -> citations -> LLM baseline resume (last, alone).
@@ -14,7 +14,7 @@ Rules for the run: never stop to ask; blockers go to `docs/BLOCKERS.md`, decisio
 | Item | State |
 |---|---|
 | Read all four spec files | done |
-| P0 | in progress |
+| P0 | backend + gateway + web workspace BUILT and demoed in a browser (discover, plan, day by day, map, costs, before-you-go); NOT yet verified: edit diff + visa answer in the UI, mobile layout, journeys J6-J10, Lighthouse |
 | P1 | not started |
 | P2 | not started |
 | Hardening | not started |
@@ -22,4 +22,6 @@ Rules for the run: never stop to ask; blockers go to `docs/BLOCKERS.md`, decisio
 | Baseline resume | not started (must be last) |
 
 ## Log (newest first)
+- 2026-11-09 ~03:30: USAGE LIMIT HIT. Committed: facts store, solver product layer (38 tests), Go agent + /api/ws proxy + register, web workspace (web/src/app/workspace). TODO next: (1) run web tests + vite build + go/py suites; (2) browser-check edit diff (J7), visa answer (J8), mobile 390px; (3) write journey tests J6-J10 in eval/tests; (4) demo.ps1 should use .env LLM (Gemini/Groq) unless -Offline; (5) P1: wallet/PDFs, share/.ics, agent mode quote, evidence page + try-to-break, discover polish; (6) P2; (7) Lighthouse, latency script, scripts/verify-fresh-clone; (8) citations check; (9) baseline resume LAST (alone). Known gaps: drag-reorder/swap in day plan not built; map is schematic (no Natural Earth outlines); commit 030cdc3 subject has a BOM (cosmetic).
 - 2026-11-09 01:40: servers stopped; design recorded; starting P0 backend.
+

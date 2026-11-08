@@ -31,6 +31,7 @@ FOLLOWUP_MIN_SHARE = 0.02
 class WorkspacePlan(BaseModel):
     status: str
     brief: Brief
+    spec: dict[str, Any] = {}  # the TripSpec the options were checked against (needed to register them as quotes)
     chips: list[dict[str, Any]]
     options: list[DiverseOption] = []
     comparison: Comparison | None = None
@@ -55,7 +56,7 @@ def plan_workspace(engine: Engine, lab: Labeler, brief: Brief, *, today: date, e
     day_caps = {d: 1 for d in brief.light_days} | {d: 0 for d in brief.rest_days}
     res = plan_diverse(engine, spec, cat=cat, day_caps=day_caps, emit=emit)
     names = {c.code: c.name for c in engine.cat.inv.cities}
-    out = WorkspacePlan(status=res.status, brief=brief, chips=chips(brief, names), options=res.options,
+    out = WorkspacePlan(status=res.status, brief=brief, spec=spec.model_dump(mode="json"), chips=chips(brief, names), options=res.options,
                         relaxations=[r for r in res.relaxations if not r.label.startswith(("skip", "drop"))],
                         invalid=res.invalid, seconds=res.seconds, counts=res.counts, note=res.note)
     if res.options:

@@ -40,6 +40,23 @@ func (e *StatusError) Error() string {
 	return fmt.Sprintf("solver returned %d: %s", e.Code, body)
 }
 
+// Open starts a request and returns the live response without reading it, so a caller can stream it (server-sent
+// events for plan progress). It has no overall timeout; the caller's context ends it.
+func (c *Client) Open(ctx context.Context, method, path string, body io.Reader, contentType string) (*http.Response, error) {
+	req, err := http.NewRequestWithContext(ctx, method, c.base+path, body)
+	if err != nil {
+		return nil, err
+	}
+	if contentType != "" {
+		req.Header.Set("Content-Type", contentType)
+	}
+	resp, err := (&http.Client{}).Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("solver unreachable: %w", err)
+	}
+	return resp, nil
+}
+
 // Call sends `in` (any JSON-marshalable value, nil for none) and returns the raw JSON answer.
 func (c *Client) Call(ctx context.Context, method, path string, in any) (json.RawMessage, error) {
 	var body io.Reader

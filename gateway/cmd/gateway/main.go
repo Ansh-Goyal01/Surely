@@ -18,6 +18,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
+	"sutra/gateway/internal/agent"
 	"sutra/gateway/internal/api"
 	"sutra/gateway/internal/approval"
 	"sutra/gateway/internal/audit"
@@ -63,6 +64,7 @@ func main() {
 		Solver: sol, Trips: trips.New(sup, log), Intake: &intake.Service{LLM: client, Solver: sol},
 		Approvals: approval.NewIssuer(secret, approvalTTL), Audit: log, Supplier: sup,
 		Today: envOr("SUTRA_TODAY", defaultToday), ReportsDir: envOr("REPORTS_DIR", defaultReports), LLMName: client.Name(),
+		Agent: agent.FromEnv(os.Getenv, sol),
 	})
 	mcpSrv := mcpserver.New(app)
 

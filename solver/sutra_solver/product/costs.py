@@ -134,8 +134,9 @@ def breakdown(itn: Itinerary, brief: Brief, cat: Catalog, labeler: Labeler) -> C
     by_day: dict[str, int] = {}
     for line in lines:
         by_group[line.group] = by_group.get(line.group, 0) + line.amount
-        if line.city and line.kind == "exact":
-            by_city[line.city] = by_city.get(line.city, 0) + line.amount
+        if line.kind == "exact" and (line.city or line.group == "flights"):
+            key = "flights" if line.group == "flights" else line.city  # a flight belongs to no single city
+            by_city[key] = by_city.get(key, 0) + line.amount
     for d, amount in _nightly_by_day(itn, trav).items():
         by_day[d.isoformat()] = amount
     rates = facts.fx().get("rates", {})

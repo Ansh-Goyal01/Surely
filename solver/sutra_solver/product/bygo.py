@@ -95,10 +95,13 @@ def before_you_go(itn: Itinerary, brief: Brief, cat: Catalog, lab: Labeler) -> B
     packs: list[CountryPack] = []
     for cc, cities in countries.items():
         covered = facts.has_guide(cc)
-        scopes = [cc, *dict.fromkeys(cities)] + (["SCHENGEN"] if cc in SCHENGEN and covered else [])
+        schengen_only = cc in SCHENGEN and not covered  # Schengen-wide rules still apply to every member country
+        scopes = [cc, *dict.fromkeys(cities)] + (["SCHENGEN"] if cc in SCHENGEN else [])
         sections: list[Section] = []
-        if covered:
+        if covered or schengen_only:
             for key, title in SECTION_TITLES.items():
+                if schengen_only and key not in ("entry_visa", "insurance"):
+                    continue
                 items = [_item(f) for f in facts.guide_facts(scopes, key)]
                 if key == "food":
                     for c in dict.fromkeys(cities):
@@ -110,7 +113,10 @@ def before_you_go(itn: Itinerary, brief: Brief, cat: Catalog, lab: Labeler) -> B
                     sections.append(Section(key=key, title=title, items=items))
         packs.append(CountryPack(
             code=cc, name=COUNTRY_NAMES.get(cc, cc), covered=covered, cities=[lab.city_name(c) for c in dict.fromkeys(cities)],
-            note=PASSPORT_NOTE if covered else facts.covered_note(cc), sections=sections))
+            note=PASSPORT_NOTE if covered else (
+                "Only the Schengen-wide visa and insurance rules are in SUTRA's facts store for this country; "
+                "its money, safety and transport notes are not covered yet. Check the official government pages."
+                if schengen_only else facts.covered_note(cc)), sections=sections))
 
     weather: list[WeatherRow] = []
     for s in stays:

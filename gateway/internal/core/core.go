@@ -14,6 +14,7 @@ import (
 	"strings"
 	"sync"
 
+	"sutra/gateway/internal/agent"
 	"sutra/gateway/internal/approval"
 	"sutra/gateway/internal/audit"
 	"sutra/gateway/internal/booking"
@@ -43,6 +44,7 @@ type App struct {
 	Today      string // the demo clock, YYYY-MM-DD: policies and penalties are evaluated against it
 	ReportsDir string
 	LLMName    string
+	Agent      *agent.Agent // turns messages into Intents with a real model, falling back to the solver's rules
 
 	mu        sync.Mutex
 	proposals map[string]*Proposal
@@ -376,8 +378,12 @@ func (a *App) Report(name string) ([]byte, string, error) {
 }
 
 func (a *App) Meta() map[string]any {
-	return map[string]any{"today": a.Today, "llm": a.LLMName, "synthetic": true,
+	meta := map[string]any{"today": a.Today, "llm": a.LLMName, "synthetic": true,
 		"note": "all inventory, prices and bookings are SIMULATED"}
+	if a.Agent != nil {
+		meta["agent"] = map[string]any{"live": a.Agent.Live(), "providers": a.Agent.Statuses()}
+	}
+	return meta
 }
 
 // Reset restores the seeded demo state (Shift+R in the UI).

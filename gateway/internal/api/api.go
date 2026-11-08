@@ -49,6 +49,7 @@ func Register(mux *http.ServeMux, app *core.App) {
 	mux.HandleFunc("GET /api/events", h.events)
 	mux.HandleFunc("GET /api/reports/{name}", h.report)
 	mux.HandleFunc("POST /api/demo/reset", func(w http.ResponseWriter, _ *http.Request) { app.Reset(); writeJSON(w, 200, map[string]string{"status": "reset"}) })
+	h.registerWorkspace(mux) // Phase 7: the one-stop trip workspace (agent turns, plan stream, register, /ws proxy)
 }
 
 // ---- plumbing --------------------------------------------------------------------------
@@ -69,6 +70,8 @@ func fail(w http.ResponseWriter, err error) {
 		writeJSON(w, http.StatusForbidden, map[string]any{"error": "approval_required", "detail": approvalErr.Err.Error()})
 	case errors.Is(err, trips.ErrNotFound), errors.Is(err, core.ErrNoProposal):
 		writeJSON(w, http.StatusNotFound, map[string]string{"error": "not_found", "detail": err.Error()})
+	case errors.Is(err, core.ErrNotValid):
+		writeJSON(w, http.StatusConflict, map[string]string{"error": "not_valid", "detail": err.Error()})
 	case errors.Is(err, trips.ErrState):
 		writeJSON(w, http.StatusConflict, map[string]string{"error": "wrong_state", "detail": err.Error()})
 	case errors.As(err, &statusErr) && statusErr.Code == http.StatusUnprocessableEntity:
