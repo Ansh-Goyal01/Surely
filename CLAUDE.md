@@ -29,6 +29,6 @@ Cream `#F8F4E7` background, burgundy `#722F37` ink, rose `#D7A7B1` accent (never
 
 ## Working conventions
 - Plan first, tests first (RED, GREEN, IMPROVE), conventional commits.
-- Windows is the primary dev OS: provide PowerShell and bash for every script.
+- Windows only (D-015): every script is PowerShell. No bash, WSL, Linux tooling or system-wide installs.
 - Python 3.12 via uv (`uv sync`, `uv run pytest`). Node 24, Go 1.27.
 - Ports: gateway 8080, solver 8001, web 5173.

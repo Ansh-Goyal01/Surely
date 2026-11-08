@@ -68,8 +68,35 @@ def _feedback(v: Verdict) -> str:
             "Fix every violation and reply with the full corrected JSON only (or the infeasible JSON).")
 
 
-def run_baseline(req: Request, inv: Inventory, checker: Checker, llm: LLM, run_dir: Path) -> BaselineResult:
+FINAL = ("valid", "correct_infeasible", "wrong_infeasible")
+
+
+def rescore_saved(req: Request, checker: Checker, path: Path, model: str) -> BaselineResult | None:
+    """Re-judge a transcript saved by an earlier run of the same model and prompt (used by --resume).
+
+    The replies are the model's own words from that run; the checker re-scores them deterministically, so a
+    resumed run gives exactly the verdicts the uninterrupted run would have given."""
+    if not path.exists():
+        return None
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    attempts = saved.get("attempts", [])
+    if (saved.get("system") != SYSTEM or saved.get("requested_model") != model or not attempts
+            or "input_tokens" not in attempts[0]):
+        return None
+    verdicts = [verdict_for_reply(a["reply"], req.spec, checker, req.expected) for a in attempts]
+    last = verdicts[-1]
+    if last.outcome not in FINAL and len(verdicts) < 1 + MAX_CORRECTIONS:
+        return None  # the earlier run stopped mid-correction; redo this request
+    return BaselineResult(verdicts[0], last, len(verdicts), sum(a["input_tokens"] for a in attempts),
+                          sum(a["output_tokens"] for a in attempts))
+
+
+def run_baseline(req: Request, inv: Inventory, checker: Checker, llm: LLM, run_dir: Path,
+                 resume: bool = False) -> BaselineResult:
     run_dir.mkdir(parents=True, exist_ok=True)
+    path = run_dir / f"{req.id}.json"
+    if resume and (cached := rescore_saved(req, checker, path, llm.cfg.model)) is not None:
+        return cached
     messages = [{"role": "user", "content": build_prompt(req, inv)}]
     log, verdicts, tokens_in, tokens_out = [], [], 0, 0
     for attempt in range(1 + MAX_CORRECTIONS):
@@ -79,11 +106,12 @@ def run_baseline(req: Request, inv: Inventory, checker: Checker, llm: LLM, run_d
         tokens_in += reply.input_tokens
         tokens_out += reply.output_tokens
         log.append({"attempt": attempt, "model": reply.model, "reply": reply.text,
+                    "input_tokens": reply.input_tokens, "output_tokens": reply.output_tokens,
                     "verdict": verdict.outcome, "failed_ids": verdict.failed_ids})
-        if verdict.outcome in ("valid", "correct_infeasible", "wrong_infeasible"):
+        if verdict.outcome in FINAL:
             break
         messages += [{"role": "assistant", "content": reply.text}, {"role": "user", "content": _feedback(verdict)}]
-    (run_dir / f"{req.id}.json").write_text(json.dumps({
-        "request_id": req.id, "system": SYSTEM, "first_prompt": messages[0]["content"], "attempts": log},
-        indent=1), encoding="utf-8")
+    path.write_text(json.dumps({
+        "request_id": req.id, "requested_model": llm.cfg.model, "system": SYSTEM,
+        "first_prompt": messages[0]["content"], "attempts": log}, indent=1), encoding="utf-8")
     return BaselineResult(verdicts[0], verdicts[-1], len(verdicts), tokens_in, tokens_out)

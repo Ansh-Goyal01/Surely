@@ -19,7 +19,7 @@ Offline by default: `LLM_PROVIDER=mock` is a deterministic rule-based parser, so
 |---|---|
 | understand preferences, budget, dates, constraints in natural conversation | Copilot chat: `POST /api/intake`, confirmation of what was understood and assumed |
 | ask relevant follow-up questions | `POST /api/intake/questions`: relaxations probed with the real solver, each with its measured effect (indicative) |
-| recommend destinations | `POST /api/recommend` (explainable ranking); the intake picks cities when only a count is given. The `/story` destination arc is browsable; a `/app` destination list is not built yet |
+| recommend destinations | `POST /api/recommend` (explainable ranking); the intake picks cities when only a count is given. `/story` has a destination strip; a `/app` destination list is not built yet |
 | build itineraries combining hotels, flights, transfers, sightseeing | CP-SAT planner: up to 3 diverse options, each checked H1 to H12 |
 | discover and compare options | three-option view, `POST /api/trips/{id}/explain`, MCP `explain_options` |
 | validate prices and availability | checker rules H7 (seats, rooms) and H12 (prices equal inventory) on every itinerary |
@@ -37,7 +37,7 @@ Offline by default: `LLM_PROVIDER=mock` is a deterministic rule-based parser, so
 
 **Timings, measured on one Windows 11 laptop, and targets missed:** plan latency median 10.0 s, p95 19.1 s (target 2 s); repair proposal median 3.8 s (target 1 s). Solves are time-limited and not proven optimal, so "cheapest" prices vary a few percent between runs.
 
-**Tests:** Python 68, Go (6 packages), web 4, plus six journey tests (`scripts\test-journeys.ps1`). The checker has unit, property (Hypothesis) and mutation tests.
+**Tests:** Python 71, Go (6 packages), web 12 (including a test that ties every SUTRA figure on `/story` to `eval/reports`), plus six journey tests (`scripts\test-journeys.ps1`). The checker has unit, property (Hypothesis) and mutation tests.
 
 ## Architecture
 ```
@@ -55,7 +55,7 @@ The checker (`solver/sutra_checker`) imports only shared types, never solver cod
 - Synthetic inventory covers June 2027 only; the impact simulation is one month of departures, not a quarter.
 - Latency targets for plan and repair are not met; solves are time-limited, not proven optimal.
 - No LLM baseline yet; the mock LLM is the demo default and is never used as a baseline.
-- The `/story` page is a simplified build of the UI addendum: images are labelled placeholders, W1 uses the SVG-filter form, W2 and the WebGL warps are not built, and no Lighthouse run or side-by-side fidelity recordings exist. See D-020.
+- `/story` is the team's approved redesign (D-023), ported from `handoff/sutra-story/` and checked against it by screenshots at 1440x900 and 390x844. Its copy is fixed text; a test fails if a SUTRA figure on it drifts from `eval/reports`. No Lighthouse run has been done.
 - The MCP server is verified with our own recorded client, not yet from Claude Desktop or Claude Code.
 - Literature figures (0.6%, 44.4%, 97 to 98%) are not yet verified against their sources.
 - Windows only by decision (D-015).

@@ -1,0 +1,28 @@
+// Static content of /story with no side effects, so the drift test (story.test.ts) can import it in Node.
+
+/* ---------- images: one map, swap paths here when real photos arrive ---------- */
+export const IMG = {
+  rome: "/images/sutra/rome.jpg",
+  florence: "/images/sutra/florence.jpg",
+  paris: "/images/sutra/paris.jpg",
+  barcelona: "/images/sutra/barcelona.jpg",
+  amsterdam: "/images/sutra/amsterdam.jpg",
+  kyoto: "/images/sutra/kyoto.jpg",
+  istanbul: "/images/sutra/istanbul.jpg",
+  dubai: "/images/sutra/dubai.jpg",
+  cloudsNight: "/images/sutra/clouds-night.jpg",
+  skyGolden: "/images/sutra/sky-golden.jpg",
+} as const;
+export type ImgKey = keyof typeof IMG;
+
+/* console script (taken from the recorded MCP session, eval/reports/mcp_session.json) */
+export const LOG: ReadonlyArray<readonly [cls: "p" | "ok" | "no", prefix: string, text: string]> = [
+  ["p", "> ", "tools/list"],
+  ["ok", "< ok       ", "apply_repair, book_trip, cancel_item, check_itinerary, explain_options, get_boo…"],
+  ["p", "> ", 'plan_trip  {"request":"Paris, Rome and Barcelona for 9 nights, 2 adults, budget 5 lakh r…'],
+  ["ok", "< ok       ", "cheapest: INR 261,360, 14/14 checks passed; best_experience: INR 298,140, 14/14…"],
+  ["p", "> ", 'propose_repair  {"booking_id":"BK-0001","disruption":{"kind":"city_closed","city":"PAR",…'],
+  ["ok", "< ok       ", "status ok, proposal RP-0001, 4 items kept, 8 changed, 14/14 checks passed"],
+  ["p", "> ", 'apply_repair  {"proposal_id":"RP-0001","approval_token":""}'],
+  ["no", "! refused  ", "approval_required: approval token required"],
+];

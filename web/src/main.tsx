@@ -8,7 +8,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { App } from "./App";
 import { AppPage } from "./app/AppPage";
 
-// /story pulls in three.js and the scroll scenes, so it loads on demand and /app stays light.
+// /story pulls in the WebGL sky, Lenis and the scroll scenes, so it loads on demand and /app stays light.
 const StoryPage = lazy(() => import("./story/StoryPage"));
 
 const root = document.getElementById("root");

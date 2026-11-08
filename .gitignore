@@ -42,3 +42,5 @@ web/dist/
 Thumbs.db
 *.log
 .run/
+handoff/
+sutra-story-handoff.zip

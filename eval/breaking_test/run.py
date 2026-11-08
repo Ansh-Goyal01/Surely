@@ -67,6 +67,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--regenerate", action="store_true")
     parser.add_argument("--sutra-only", action="store_true")
+    parser.add_argument("--resume", action="store_true",
+                        help="re-score baseline transcripts already saved for this model instead of calling it again")
     args = parser.parse_args()
     load_dotenv(ROOT / ".env")
 
@@ -110,7 +112,7 @@ def main() -> None:
     else:
         llm, singles, corrected, tin, tout = LLM(cfg), [], [], 0, 0
         for req, row in zip(reqs, rows):
-            res = run_baseline(req, engine_for(req).inv, Checker(engine_for(req).inv), llm, RUNS_DIR)
+            res = run_baseline(req, engine_for(req).inv, Checker(engine_for(req).inv), llm, RUNS_DIR, args.resume)
             singles.append(res.single)
             corrected.append(res.corrected)
             tin, tout = tin + res.input_tokens, tout + res.output_tokens

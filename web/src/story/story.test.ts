@@ -1,0 +1,80 @@
+import { describe, expect, it } from "vitest";
+
+import { IMG, LOG } from "./content";
+import page from "./StoryPage.tsx?raw";
+
+// /story's copy is fixed text (the approved design). These tests fail if a figure or an MCP log line on the page
+// drifts from the saved reports in eval/reports, so the "every number comes from eval/" rule stays enforced.
+type Json = Record<string, any>;
+const reports = import.meta.glob<Json>("../../../eval/reports/*.json", { eager: true, import: "default" });
+const report = (name: string): Json => {
+  const r = reports[`../../../eval/reports/${name}.json`];
+  if (!r) throw new Error(`eval/reports/${name}.json is missing`);
+  return r;
+};
+
+describe("/story figures match eval/reports", () => {
+  it("96% is SUTRA's valid plans plus correct 'no valid trip' answers on the breaking test", () => {
+    const c = report("breaking_test").systems.sutra.counts;
+    const total = c.valid + c.correct_infeasible + c.invalid + c.wrong_infeasible + c.no_answer;
+    expect(total).toBe(50);
+    expect(Math.round(((c.valid + c.correct_infeasible) / total) * 100)).toBe(96);
+    expect(page).toContain('data-count="96"');
+    expect(page).toContain("50 hard synthetic requests");
+  });
+
+  it("says the LLM baseline has not been run exactly while the report says so", () => {
+    const notRun = report("breaking_test").systems.llm_single?.status === "not_run";
+    expect(page.includes("The LLM-only baseline has not been run")).toBe(notRun);
+  });
+
+  it("100%, 99% and 59 trips come from the impact simulation", () => {
+    const sim = report("impact_sim");
+    expect(sim.trips_affected).toBe(59);
+    expect(Math.round(sim.policies.sutra_repair.pct_trips_retained)).toBe(100);
+    expect(Math.round(sim.policies.sutra_repair.pct_gtv_retained)).toBe(99);
+    expect(sim.scenario.description).toContain("Paris closed 15-17 Jun");
+    expect(page).toContain('data-count="100"');
+    expect(page).toContain('data-count="99"');
+    expect(page).toContain("Across 59 simulated trips");
+  });
+
+  it("labels both literature figures as not ours", () => {
+    expect(page.match(/Published, not ours\./g)).toHaveLength(2);
+  });
+});
+
+describe("/story MCP console replays the recorded session", () => {
+  const mcp = report("mcp_session");
+  const steps = mcp.steps as { tool: string; arguments: Json; is_error: boolean; reply: string }[];
+  const shows = (full: string, shown: string) => (shown.endsWith("…") ? full.startsWith(shown.slice(0, -1)) : full === shown);
+
+  it("was recorded, not written by hand, and refused apply_repair without a token", () => {
+    expect(mcp.recorded).toBe(true);
+    expect(mcp.apply_repair_refused_without_token).toBe(true);
+  });
+
+  it("shows each recorded call and reply in order (cut lines end with an ellipsis)", () => {
+    expect(LOG).toHaveLength(steps.length * 2);
+    steps.forEach((s, i) => {
+      const [, , call] = LOG[i * 2];
+      const [cls, , reply] = LOG[i * 2 + 1];
+      const args = Object.keys(s.arguments).length ? `  ${JSON.stringify(s.arguments)}` : "";
+      expect(shows(`${s.tool}${args}`, call)).toBe(true);
+      expect(cls).toBe(s.is_error ? "no" : "ok");
+      expect(shows(s.reply, reply)).toBe(true);
+    });
+  });
+});
+
+describe("/story links and assets", () => {
+  it("sends every Copilot button to /app", () => {
+    const copilot = page.match(/<Link [^>]*data-copilot[^>]*>/g) ?? [];
+    expect(copilot).toHaveLength(3);
+    copilot.forEach((tag) => expect(tag).toContain('to="/app"'));
+  });
+
+  it("serves every photo from /images/sutra, never inlined", () => {
+    Object.values(IMG).forEach((src) => expect(src).toMatch(/^\/images\/sutra\/[a-z-]+\.jpg$/));
+  });
+});

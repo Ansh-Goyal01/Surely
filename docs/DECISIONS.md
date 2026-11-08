@@ -48,7 +48,7 @@ Archivo's width axis (62-125) ships only in the `wdth` variant of `@fontsource-v
 Phase 2 needs a real model API key for the LLM-only baseline. That is a paid service, so boss chooses the provider and model before Phase 2 starts. The `mock` provider is for the demo only and is never used as the baseline.
 
 ## D-015 DEVIATION: Windows only
-Boss asked for a Windows-only build after a Linux install left his laptop unbootable. Every script is PowerShell (`scripts\*.ps1`); no bash scripts are added, no WSL, no Docker requirement. The spec's "Linux/macOS" done-criterion and "bash + PowerShell" rule are dropped. `scripts/dev.sh` from Phase 0 is left in place unused; remove it if you want the tree to match. Nothing is installed system-wide: dependencies live in `.venv`, `web/node_modules` and the Go module cache.
+Boss asked for a Windows-only build after a Linux install left his laptop unbootable. Every script is PowerShell (`scripts\*.ps1`); no bash scripts are added, no WSL, no Docker requirement. The spec's "Linux/macOS" done-criterion and "bash + PowerShell" rule are dropped. `scripts/dev.sh` from Phase 0 was removed on boss's instruction (2026-11-08), along with the `*.sh` line in `.gitattributes`. Nothing is installed system-wide: dependencies live in `.venv`, `web/node_modules` and the Go module cache.
 
 ## D-016 DEVIATION: repair assertion in the Phase 3 gate test
 `test_paris_closed_keeps_every_non_refundable_stay_elsewhere` asserted that SUTRA changes no more items than a naive re-plan. The repair objective trades changes against penalties, cost and utility, and the naive baseline is a time-limited solve whose change count varies between runs (observed 4 to 6), so the assertion compared against noise. It now asserts what the objective minimises: penalties paid no higher than the naive re-plan's. Change counts are reported, not asserted.
@@ -62,7 +62,7 @@ The synthetic inventory covers June 2027 only (flights 1 to 30 June). The impact
 ## D-019 DEVIATION: journey J2 uses Florence, not Amsterdam
 The spec's J2 ("swap Barcelona for Amsterdam and add a cooking class") has no valid trip in the synthetic inventory: cooking classes exist only in Barcelona, Bali, Florence and Kyoto. The solver proves this and returns ranked relaxations, which `eval/tests/test_journeys.py` asserts. The demo script uses "swap Barcelona for Florence". The inventory fixture was not edited: that would invalidate the seeded breaking-test report.
 
-## D-020 DEVIATION: story page simplifications
+## D-020 DEVIATION: story page simplifications (superseded by D-023)
 - **W1 liquid wordmark** uses the SVG-filter fallback (feTurbulence + feDisplacementMap driven by pointer speed), not the WebGL shader. W2 (list with bending image plane) is not built; `/app` has no destination list yet.
 - **BG contours** are a 2D-canvas noise render, not a fragment shader.
 - **H1 preloader** counts a number then resolves "SUTRA"; the tiny-image growth and the hand-off into H2 are replaced by a slide-up reveal.
@@ -77,3 +77,15 @@ The spec's J2 ("swap Barcelona for Amsterdam and add a cooking class") has no va
 
 ## D-022 MCP verification
 The MCP server is verified by `eval/mcp_session/record.py`, a minimal client over stdio that records a real session (plan, repair, and apply_repair refused without a token) into `eval/reports/mcp_session.json`, which `/story` replays. It has not been exercised from Claude Desktop or Claude Code themselves; `docs/MCP.md` has the configuration to try.
+
+## D-023 `/story` is the approved handoff design (replaces D-020)
+Boss approved a redesign, delivered as `handoff/sutra-story/` (`story.html`, `sky.js`, `HANDOFF.md`, photos; the folder is gitignored). `/story` is now a port of it; the old scenes (`hero.tsx`, `scenes*.tsx`, `media.tsx`) and the `three` and `simplex-noise` dependencies are gone.
+- **Design system.** `/story` uses the handoff's palette (night, wine, marigold, haze) and Archivo + Newsreader, not the cream/burgundy/rose + OCR-B of CLAUDE.md. `/app` keeps the original system unchanged. All story styles are scoped under `.story` (or classes set only while `/story` is mounted), with a small reset for `/app` classes that share a name (`.btn`, `.board`, `.flap`, `.proof`, `.stamp`, ...); `/app` was checked pixel-identical before and after visiting `/story`.
+- **Figures are fixed copy, guarded by a test.** The handoff requires the copy word for word, so 96%, 100%, 99% and 59 trips are text, not fetched. `web/src/story/story.test.ts` reads `eval/reports/*.json` and fails if any of them, the "baseline has not been run" sentence, or any line of the replayed MCP console drifts from the reports. This keeps rule 1 (and D-008) enforced without runtime fetching.
+- **Library versions.** The handoff pins `gsap@3.13.0` and `lenis@1.3.26`; the repo keeps 3.15.1 and 1.3.27 because `/app` already uses GSAP (Flip) and must not change. Every API the page uses exists in both.
+- **Fonts** come from `@fontsource-variable/archivo/wdth.css` (width 62-125) and `@fontsource-variable/newsreader` (opsz, italic), bundled locally so the demo works offline instead of loading Google Fonts.
+- **Kept from the reference on purpose:** the faint clipped-shadow box behind "Every trip," at the end of the hero, "Rome, 3 nights" / "Amsterdam, 2 nights" running into the date column of their tickets at 1440 px, and the board's Status column needing a sideways swipe at 390 px.
+- **Fixed relative to the reference:** on phones the reference widens the layout viewport to 442 px after its loader (GSAP's scaled "Refused" stamps overflow and `body{overflow-x:hidden}` alone does not stop it); the port clips with `overflow-x: clip` on `html` and `body`, so the page stays at device width (`scrollWidth === innerWidth`). `viewport-fit=cover` is set only while `/story` is mounted.
+- **Additions:** `?demo=safe` takes the reduced-motion path and uses the static sky images instead of WebGL. The sky's `destroy()` releases the GL context only once the canvas has left the page (React StrictMode remounts in development would otherwise kill the context).
+- **Links:** every `data-copilot` button is a router link to `/app`; the destination cards keep the reference's `#copilot` target, which scrolls to the finale.
+- **Verified** against screenshots of `story.html` at 1440x900 and 390x844 at matching scroll positions: identical section offsets and page height, and pixel differences only where the live sky, the drifting cloud shade, grain or the random ticket tilts animate.
