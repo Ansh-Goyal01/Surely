@@ -13,27 +13,50 @@
   "sutra": {
    "model": "OR-Tools CP-SAT 9.15.6755 + independent checker",
    "counts": {
-    "valid": 40,
+    "valid": 41,
     "correct_infeasible": 8,
     "invalid": 0,
     "wrong_infeasible": 0,
-    "no_answer": 2
+    "no_answer": 1
    },
    "violations_by_constraint": {},
-   "escalated_requests": 24,
+   "escalated_requests": 13,
    "latency_s": {
-    "median": 10.0,
-    "p95": 19.09,
-    "max": 45.87
+    "median": 1.86,
+    "p95": 17.53,
+    "max": 26.45
    }
   },
   "llm_single": {
    "status": "not_run",
-   "reason": "--sutra-only"
+   "reason": "gemini-flash-latest stopped after 6 of 50 requests (partial answers listed separately, not compared)"
   },
   "llm_corrected": {
    "status": "not_run",
-   "reason": "--sutra-only"
+   "reason": "gemini-flash-latest stopped after 6 of 50 requests (partial answers listed separately, not compared)"
+  }
+ },
+ "llm_partial": {
+  "status": "partial",
+  "model": "gemini-flash-latest",
+  "requests_scored": 6,
+  "of": 50,
+  "tiers": {
+   "T1": 6
+  },
+  "single": {
+   "valid": 6,
+   "correct_infeasible": 0,
+   "invalid": 0,
+   "wrong_infeasible": 0,
+   "no_answer": 0
+  },
+  "corrected": {
+   "valid": 6,
+   "correct_infeasible": 0,
+   "invalid": 0,
+   "wrong_infeasible": 0,
+   "no_answer": 0
   }
  },
  "sutra_by_tier": {
@@ -52,11 +75,11 @@
    "no_answer": 0
   },
   "T3": {
-   "valid": 8,
+   "valid": 9,
    "correct_infeasible": 0,
    "invalid": 0,
    "wrong_infeasible": 0,
-   "no_answer": 2
+   "no_answer": 1
   },
   "T4": {
    "valid": 6,
@@ -73,7 +96,7 @@
    "no_answer": 0
   }
  },
- "claim": "On 50 hard synthetic requests (8 deliberately impossible), SUTRA gave 40 valid plans and 8 correct 'no valid trip' answers, 0 invalid plans (independent checker, simulated inventory). LLM-only baseline: NOT RUN yet (no API key configured), so no comparison is claimed.",
+ "claim": "On 50 hard synthetic requests (8 deliberately impossible), SUTRA gave 41 valid plans and 8 correct 'no valid trip' answers, 0 invalid plans (independent checker, simulated inventory). LLM-only baseline: NOT RUN to completion. An interrupted run saved gemini-flash-latest answers for 6 of 50 requests (T1: 6); 6 were valid. Too few to compare, so no comparison is claimed.",
  "per_request": [
   {
    "id": "R01",
@@ -81,8 +104,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 192040,
-   "sutra_latency_s": 1.6,
+   "sutra_cheapest_cost": 185570,
+   "sutra_latency_s": 1.68,
    "sutra_escalated": false
   },
   {
@@ -91,8 +114,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 160930,
-   "sutra_latency_s": 2.07,
+   "sutra_cheapest_cost": 140510,
+   "sutra_latency_s": 1.84,
    "sutra_escalated": false
   },
   {
@@ -101,8 +124,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 205410,
-   "sutra_latency_s": 2.09,
+   "sutra_cheapest_cost": 164700,
+   "sutra_latency_s": 1.86,
    "sutra_escalated": false
   },
   {
@@ -111,8 +134,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 161270,
-   "sutra_latency_s": 2.65,
+   "sutra_cheapest_cost": 147820,
+   "sutra_latency_s": 1.77,
    "sutra_escalated": false
   },
   {
@@ -121,8 +144,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 142370,
-   "sutra_latency_s": 1.85,
+   "sutra_cheapest_cost": 144020,
+   "sutra_latency_s": 1.83,
    "sutra_escalated": false
   },
   {
@@ -131,9 +154,9 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 213650,
-   "sutra_latency_s": 13.84,
-   "sutra_escalated": true
+   "sutra_cheapest_cost": 222850,
+   "sutra_latency_s": 1.86,
+   "sutra_escalated": false
   },
   {
    "id": "R07",
@@ -141,8 +164,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 224910,
-   "sutra_latency_s": 1.7,
+   "sutra_cheapest_cost": 220120,
+   "sutra_latency_s": 1.75,
    "sutra_escalated": false
   },
   {
@@ -151,8 +174,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 271550,
-   "sutra_latency_s": 1.93,
+   "sutra_cheapest_cost": 219850,
+   "sutra_latency_s": 1.78,
    "sutra_escalated": false
   },
   {
@@ -161,8 +184,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 190200,
-   "sutra_latency_s": 1.78,
+   "sutra_cheapest_cost": 189810,
+   "sutra_latency_s": 1.7,
    "sutra_escalated": false
   },
   {
@@ -171,8 +194,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 208570,
-   "sutra_latency_s": 1.64,
+   "sutra_cheapest_cost": 202920,
+   "sutra_latency_s": 1.56,
    "sutra_escalated": false
   },
   {
@@ -181,8 +204,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 166400,
-   "sutra_latency_s": 1.94,
+   "sutra_cheapest_cost": 135700,
+   "sutra_latency_s": 1.8,
    "sutra_escalated": false
   },
   {
@@ -191,8 +214,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 204390,
-   "sutra_latency_s": 2.02,
+   "sutra_cheapest_cost": 200620,
+   "sutra_latency_s": 1.78,
    "sutra_escalated": false
   },
   {
@@ -201,8 +224,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 480500,
-   "sutra_latency_s": 2.71,
+   "sutra_cheapest_cost": 518140,
+   "sutra_latency_s": 1.81,
    "sutra_escalated": false
   },
   {
@@ -211,8 +234,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 527810,
-   "sutra_latency_s": 2.39,
+   "sutra_cheapest_cost": 426780,
+   "sutra_latency_s": 1.9,
    "sutra_escalated": false
   },
   {
@@ -221,9 +244,9 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 648110,
-   "sutra_latency_s": 45.87,
-   "sutra_escalated": true
+   "sutra_cheapest_cost": 723280,
+   "sutra_latency_s": 1.99,
+   "sutra_escalated": false
   },
   {
    "id": "R16",
@@ -231,8 +254,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 450330,
-   "sutra_latency_s": 3.77,
+   "sutra_cheapest_cost": 420660,
+   "sutra_latency_s": 1.8,
    "sutra_escalated": false
   },
   {
@@ -241,9 +264,9 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 214790,
-   "sutra_latency_s": 14.48,
-   "sutra_escalated": true
+   "sutra_cheapest_cost": 256180,
+   "sutra_latency_s": 2.14,
+   "sutra_escalated": false
   },
   {
    "id": "R18",
@@ -251,9 +274,9 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 595830,
-   "sutra_latency_s": 16.6,
-   "sutra_escalated": true
+   "sutra_cheapest_cost": 713120,
+   "sutra_latency_s": 1.95,
+   "sutra_escalated": false
   },
   {
    "id": "R19",
@@ -261,8 +284,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 311320,
-   "sutra_latency_s": 14.26,
+   "sutra_cheapest_cost": 344100,
+   "sutra_latency_s": 5.66,
    "sutra_escalated": true
   },
   {
@@ -271,9 +294,9 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 332420,
-   "sutra_latency_s": 13.99,
-   "sutra_escalated": true
+   "sutra_cheapest_cost": 383650,
+   "sutra_latency_s": 1.88,
+   "sutra_escalated": false
   },
   {
    "id": "R21",
@@ -281,9 +304,9 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 600990,
-   "sutra_latency_s": 16.92,
-   "sutra_escalated": true
+   "sutra_cheapest_cost": 673940,
+   "sutra_latency_s": 1.83,
+   "sutra_escalated": false
   },
   {
    "id": "R22",
@@ -291,9 +314,9 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 385730,
-   "sutra_latency_s": 18.1,
-   "sutra_escalated": true
+   "sutra_cheapest_cost": 434480,
+   "sutra_latency_s": 1.72,
+   "sutra_escalated": false
   },
   {
    "id": "R23",
@@ -301,8 +324,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 493270,
-   "sutra_latency_s": 2.24,
+   "sutra_cheapest_cost": 492090,
+   "sutra_latency_s": 1.81,
    "sutra_escalated": false
   },
   {
@@ -311,8 +334,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 368910,
-   "sutra_latency_s": 2.06,
+   "sutra_cheapest_cost": 392360,
+   "sutra_latency_s": 1.8,
    "sutra_escalated": false
   },
   {
@@ -321,8 +344,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 481250,
-   "sutra_latency_s": 2.05,
+   "sutra_cheapest_cost": 467020,
+   "sutra_latency_s": 1.89,
    "sutra_escalated": false
   },
   {
@@ -331,8 +354,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 648520,
-   "sutra_latency_s": 2.0,
+   "sutra_cheapest_cost": 610480,
+   "sutra_latency_s": 1.79,
    "sutra_escalated": false
   },
   {
@@ -341,8 +364,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 631820,
-   "sutra_latency_s": 14.35,
+   "sutra_cheapest_cost": 664740,
+   "sutra_latency_s": 5.49,
    "sutra_escalated": true
   },
   {
@@ -351,8 +374,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 242710,
-   "sutra_latency_s": 14.86,
+   "sutra_cheapest_cost": 243080,
+   "sutra_latency_s": 5.61,
    "sutra_escalated": true
   },
   {
@@ -361,8 +384,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 459680,
-   "sutra_latency_s": 14.6,
+   "sutra_cheapest_cost": 447190,
+   "sutra_latency_s": 18.43,
    "sutra_escalated": true
   },
   {
@@ -371,8 +394,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 657510,
-   "sutra_latency_s": 14.36,
+   "sutra_cheapest_cost": 700510,
+   "sutra_latency_s": 5.69,
    "sutra_escalated": true
   },
   {
@@ -381,18 +404,18 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 432220,
-   "sutra_latency_s": 15.36,
+   "sutra_cheapest_cost": 449060,
+   "sutra_latency_s": 5.6,
    "sutra_escalated": true
   },
   {
    "id": "R32",
    "tier": "T3",
    "expected": "feasible",
-   "sutra": "no_answer",
+   "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": null,
-   "sutra_latency_s": 45.59,
+   "sutra_cheapest_cost": 305530,
+   "sutra_latency_s": 17.67,
    "sutra_escalated": true
   },
   {
@@ -401,8 +424,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 432820,
-   "sutra_latency_s": 17.13,
+   "sutra_cheapest_cost": 439240,
+   "sutra_latency_s": 17.53,
    "sutra_escalated": true
   },
   {
@@ -412,7 +435,7 @@
    "sutra": "no_answer",
    "sutra_failed": [],
    "sutra_cheapest_cost": null,
-   "sutra_latency_s": 33.05,
+   "sutra_latency_s": 26.45,
    "sutra_escalated": true
   },
   {
@@ -421,9 +444,9 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 747850,
-   "sutra_latency_s": 17.33,
-   "sutra_escalated": true
+   "sutra_cheapest_cost": 820550,
+   "sutra_latency_s": 2.01,
+   "sutra_escalated": false
   },
   {
    "id": "R36",
@@ -431,9 +454,9 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 440110,
-   "sutra_latency_s": 14.91,
-   "sutra_escalated": true
+   "sutra_cheapest_cost": 449020,
+   "sutra_latency_s": 2.19,
+   "sutra_escalated": false
   },
   {
    "id": "R37",
@@ -441,9 +464,9 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 198410,
-   "sutra_latency_s": 13.71,
-   "sutra_escalated": true
+   "sutra_cheapest_cost": 207290,
+   "sutra_latency_s": 1.68,
+   "sutra_escalated": false
   },
   {
    "id": "R38",
@@ -451,8 +474,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 154040,
-   "sutra_latency_s": 0.72,
+   "sutra_cheapest_cost": 189540,
+   "sutra_latency_s": 0.16,
    "sutra_escalated": false
   },
   {
@@ -461,8 +484,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 180980,
-   "sutra_latency_s": 2.02,
+   "sutra_cheapest_cost": 179590,
+   "sutra_latency_s": 1.33,
    "sutra_escalated": false
   },
   {
@@ -471,9 +494,9 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 189600,
-   "sutra_latency_s": 16.87,
-   "sutra_escalated": true
+   "sutra_cheapest_cost": 192740,
+   "sutra_latency_s": 1.91,
+   "sutra_escalated": false
   },
   {
    "id": "R41",
@@ -482,7 +505,7 @@
    "sutra": "valid",
    "sutra_failed": [],
    "sutra_cheapest_cost": 169990,
-   "sutra_latency_s": 0.38,
+   "sutra_latency_s": 0.12,
    "sutra_escalated": false
   },
   {
@@ -491,8 +514,8 @@
    "expected": "feasible",
    "sutra": "valid",
    "sutra_failed": [],
-   "sutra_cheapest_cost": 180710,
-   "sutra_latency_s": 1.82,
+   "sutra_cheapest_cost": 173760,
+   "sutra_latency_s": 1.37,
    "sutra_escalated": false
   },
   {
@@ -502,7 +525,7 @@
    "sutra": "correct_infeasible",
    "sutra_failed": [],
    "sutra_cheapest_cost": null,
-   "sutra_latency_s": 10.44,
+   "sutra_latency_s": 11.91,
    "sutra_escalated": true
   },
   {
@@ -512,7 +535,7 @@
    "sutra": "correct_infeasible",
    "sutra_failed": [],
    "sutra_cheapest_cost": null,
-   "sutra_latency_s": 15.95,
+   "sutra_latency_s": 14.25,
    "sutra_escalated": true
   },
   {
@@ -522,7 +545,7 @@
    "sutra": "correct_infeasible",
    "sutra_failed": [],
    "sutra_cheapest_cost": null,
-   "sutra_latency_s": 19.09,
+   "sutra_latency_s": 3.59,
    "sutra_escalated": false
   },
   {
@@ -532,7 +555,7 @@
    "sutra": "correct_infeasible",
    "sutra_failed": [],
    "sutra_cheapest_cost": null,
-   "sutra_latency_s": 10.29,
+   "sutra_latency_s": 3.66,
    "sutra_escalated": false
   },
   {
@@ -542,7 +565,7 @@
    "sutra": "correct_infeasible",
    "sutra_failed": [],
    "sutra_cheapest_cost": null,
-   "sutra_latency_s": 18.08,
+   "sutra_latency_s": 11.62,
    "sutra_escalated": true
   },
   {
@@ -552,7 +575,7 @@
    "sutra": "correct_infeasible",
    "sutra_failed": [],
    "sutra_cheapest_cost": null,
-   "sutra_latency_s": 2.31,
+   "sutra_latency_s": 1.54,
    "sutra_escalated": false
   },
   {
@@ -562,7 +585,7 @@
    "sutra": "correct_infeasible",
    "sutra_failed": [],
    "sutra_cheapest_cost": null,
-   "sutra_latency_s": 9.7,
+   "sutra_latency_s": 6.85,
    "sutra_escalated": true
   },
   {
@@ -572,7 +595,7 @@
    "sutra": "correct_infeasible",
    "sutra_failed": [],
    "sutra_cheapest_cost": null,
-   "sutra_latency_s": 0.54,
+   "sutra_latency_s": 0.59,
    "sutra_escalated": false
   }
  ]

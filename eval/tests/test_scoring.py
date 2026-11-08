@@ -59,6 +59,19 @@ def test_extract_json_finds_the_object_inside_prose():
     assert extract_json("no braces") is None
 
 
+def test_a_partial_baseline_is_summarised_with_its_tiers_and_never_as_a_system():
+    from breaking_test.baseline import BaselineResult, partial_summary
+    from breaking_test.scoring import Verdict
+    scored = [("T1", BaselineResult(Verdict("valid"), Verdict("valid"), 1, 10, 20)),
+              ("T2", BaselineResult(Verdict("invalid", ["H3"]), Verdict("valid"), 2, 30, 40))]
+    s = partial_summary(scored, "m", total=50)
+    assert s["status"] == "partial" and s["model"] == "m"
+    assert (s["requests_scored"], s["of"], s["tiers"]) == (2, 50, {"T1": 1, "T2": 1})
+    assert s["single"]["valid"] == 1 and s["single"]["invalid"] == 1 and s["corrected"]["valid"] == 2
+    assert "counts" not in s  # the comparison table and chart read "counts"; a partial run must never feed them
+    assert partial_summary([], "m", total=50) is None
+
+
 def test_no_key_means_the_baseline_is_not_run():
     assert config_from_env({"LLM_PROVIDER": "mock"}) is None
     assert config_from_env({"LLM_PROVIDER": "anthropic", "LLM_MODEL": "m", "LLM_API_KEY": ""}) is None

@@ -22,7 +22,7 @@ from sutra_checker import Checker
 from sutra_inventory.tools import load_default
 from sutra_solver.engine import Engine
 
-from breaking_test.baseline import run_baseline
+from breaking_test.baseline import partial_summary, rescore_saved, run_baseline
 from breaking_test.llm import LLM, config_from_env
 from breaking_test.report import write_reports
 from breaking_test.requests import (REQUESTS_PATH, SEED, Request, apply_injections, generate, load_requests,
@@ -105,10 +105,19 @@ def main() -> None:
                       "p95": round(sorted_lat[int(0.95 * (len(sorted_lat) - 1))], 2), "max": round(max(latencies), 2)}})}
 
     cfg = None if args.sutra_only else config_from_env()
+    partial = None
     if cfg is None:
         reason = ("--sutra-only" if args.sutra_only else
                   "no LLM_PROVIDER/LLM_MODEL/LLM_API_KEY in .env; set them and rerun to fill the baseline")
         systems["llm_single"] = systems["llm_corrected"] = {"status": "not_run", "reason": reason}
+        if model := os.environ.get("LLM_MODEL"):  # re-score what an interrupted run saved; no API calls
+            scored = [(req.tier, res) for req in reqs if (res := rescore_saved(
+                req, Checker(engine_for(req).inv), RUNS_DIR / f"{req.id}.json", model)) is not None]
+            partial = partial_summary(scored, model, total=len(reqs))
+        if partial:
+            reason = (f"{partial['model']} stopped after {partial['requests_scored']} of {partial['of']} requests "
+                      "(partial answers listed separately, not compared)")
+            systems["llm_single"] = systems["llm_corrected"] = {"status": "not_run", "reason": reason}
     else:
         llm, singles, corrected, tin, tout = LLM(cfg), [], [], 0, 0
         for req, row in zip(reqs, rows):
@@ -128,7 +137,12 @@ def main() -> None:
     claim = (f"On {n} hard synthetic requests ({sum(r.expected == 'infeasible' for r in reqs)} deliberately impossible), "
              f"SUTRA gave {sc['valid']} valid plans and {sc['correct_infeasible']} correct 'no valid trip' answers, "
              f"{sc['invalid']} invalid plans (independent checker, simulated inventory).")
-    if systems["llm_single"].get("status") == "not_run":
+    if systems["llm_single"].get("status") == "not_run" and partial:
+        tiers = ", ".join(f"{t}: {k}" for t, k in sorted(partial["tiers"].items()))
+        claim += (f" LLM-only baseline: NOT RUN to completion. An interrupted run saved {partial['model']} answers for "
+                  f"{partial['requests_scored']} of {n} requests ({tiers}); {partial['single']['valid']} were valid. "
+                  "Too few to compare, so no comparison is claimed.")
+    elif systems["llm_single"].get("status") == "not_run":
         claim += " LLM-only baseline: NOT RUN yet (no API key configured), so no comparison is claimed."
     else:
         s, c = systems["llm_single"]["counts"], systems["llm_corrected"]["counts"]
@@ -136,7 +150,7 @@ def main() -> None:
                   f"(single attempt); {c['valid']} valid, {c['invalid']} invalid with up to 3 self-corrections.")
     data = {"seed": SEED, "requests": n, "inventory": {"synthetic": True, "seed": inv.seed},
             "expected": {k: sum(r.expected == k for r in reqs) for k in ("feasible", "infeasible")},
-            "systems": systems, "sutra_by_tier": {t: counts(v) for t, v in by_tier.items()}, "claim": claim,
+            "systems": systems, **({"llm_partial": partial} if partial else {}), "sutra_by_tier": {t: counts(v) for t, v in by_tier.items()}, "claim": claim,
             "per_request": rows}
     write_reports(REPORT_DIR, data)
     print("\n" + claim + f"\nreports written to {REPORT_DIR}")

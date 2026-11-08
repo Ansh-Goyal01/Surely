@@ -15,29 +15,37 @@ const report = (name: string): Json => {
 };
 
 describe("/story figures match eval/reports", () => {
-  it("96% is SUTRA's valid plans plus correct 'no valid trip' answers on the breaking test", () => {
+  it("98% is SUTRA's valid plans plus correct 'no valid trip' answers on the breaking test", () => {
     const c = report("breaking_test").systems.sutra.counts;
     const total = c.valid + c.correct_infeasible + c.invalid + c.wrong_infeasible + c.no_answer;
     expect(total).toBe(50);
-    expect(Math.round(((c.valid + c.correct_infeasible) / total) * 100)).toBe(96);
-    expect(page).toContain('data-count="96"');
+    expect(((c.valid + c.correct_infeasible) / total) * 100).toBe(98); // exact, not rounded
+    expect(page).toContain('<span className="u" data-count="98" data-dec="0">98%</span>');
     expect(page).toContain("50 hard synthetic requests");
   });
 
-  it("says the LLM baseline has not been run exactly while the report says so", () => {
-    const notRun = report("breaking_test").systems.llm_single?.status === "not_run";
+  it("says the LLM baseline has not been run exactly while the report says so, with the partial count", () => {
+    const bt = report("breaking_test");
+    const notRun = bt.systems.llm_single?.status === "not_run";
     expect(page.includes("The LLM-only baseline has not been run")).toBe(notRun);
+    const partial = bt.llm_partial;
+    expect(page.includes(`(${partial?.requests_scored} of ${partial?.of} requests before a free-tier limit)`)).toBe(
+      notRun && partial !== undefined,
+    );
   });
 
-  it("100%, 99% and 59 trips come from the impact simulation", () => {
+  it("100%, 98.5% and 58 trips come from the impact simulation", () => {
     const sim = report("impact_sim");
-    expect(sim.trips_affected).toBe(59);
-    expect(Math.round(sim.policies.sutra_repair.pct_trips_retained)).toBe(100);
-    expect(Math.round(sim.policies.sutra_repair.pct_gtv_retained)).toBe(99);
+    const s = sim.policies.sutra_repair;
+    expect(sim.trips_affected).toBe(58);
+    expect(s.trips_retained).toBe(sim.trips_affected); // "kept every trip" is exact, not rounded
+    expect(s.pct_gtv_retained).toBe(98.5);
+    expect(Math.round((s.gtv_retained / sim.gtv_at_risk) * 1000) / 10).toBe(98.5);
     expect(sim.scenario.description).toContain("Paris closed 15-17 Jun");
-    expect(page).toContain('data-count="100"');
-    expect(page).toContain('data-count="99"');
-    expect(page).toContain("Across 59 simulated trips");
+    expect(page).toContain('<b data-count="100" data-dec="0">100%</b><span>of trips kept');
+    expect(page).toContain('data-count="98.5" data-dec="1">98.5%');
+    expect(page).toContain("Across 58 simulated trips");
+    expect(page).toContain("kept every trip and 98.5% of booked value");
   });
 
   it("labels every published figure as not ours and links it to a source verified in docs/CITATIONS.md", () => {

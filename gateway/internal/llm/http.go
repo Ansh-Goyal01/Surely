@@ -89,15 +89,51 @@ func (o *OpenAI) Complete(ctx context.Context, system, user string) (string, err
 	return out.Choices[0].Message.Content, nil
 }
 
+// Providers answer 429 (rate limit) and 5xx (overload) for reasons that pass in seconds; free-tier Gemini
+// returns 503 often enough that one try made real-LLM intake fail 3 of 3 (D-024). A retry resends the same
+// request, so it cannot change what the model is asked. Other 4xx mean the request itself is wrong: no retry.
+const maxRetries = 2
+
+var retryBackoff = func(attempt int) time.Duration { return time.Duration(1<<attempt) * time.Second }
+
+func transient(code int) bool {
+	return code == http.StatusTooManyRequests || code >= 500
+}
+
 func do(req *http.Request, out any) error {
+	for attempt := 0; ; attempt++ {
+		code, data, err := send(req)
+		if err == nil && code/100 == 2 {
+			return json.Unmarshal(data, out)
+		}
+		if err == nil && (!transient(code) || attempt == maxRetries) {
+			return fmt.Errorf("llm returned %d", code) // body withheld: it may echo the prompt
+		}
+		if err != nil && (req.Context().Err() != nil || attempt == maxRetries) {
+			return fmt.Errorf("llm request failed: %w", err)
+		}
+		select {
+		case <-req.Context().Done():
+			return fmt.Errorf("llm request failed: %w", req.Context().Err())
+		case <-time.After(retryBackoff(attempt)):
+		}
+	}
+}
+
+// send makes one attempt, rewinding the body first so a retry carries the same payload.
+func send(req *http.Request) (int, []byte, error) {
+	if req.GetBody != nil {
+		body, err := req.GetBody()
+		if err != nil {
+			return 0, nil, err
+		}
+		req.Body = body
+	}
 	resp, err := httpClient.Do(req)
 	if err != nil {
-		return fmt.Errorf("llm request failed: %w", err)
+		return 0, nil, err
 	}
 	defer resp.Body.Close()
-	data, _ := io.ReadAll(io.LimitReader(resp.Body, 4<<20))
-	if resp.StatusCode/100 != 2 {
-		return fmt.Errorf("llm returned %d", resp.StatusCode) // body withheld: it may echo the prompt
-	}
-	return json.Unmarshal(data, out)
+	data, err := io.ReadAll(io.LimitReader(resp.Body, 4<<20))
+	return resp.StatusCode, data, err
 }

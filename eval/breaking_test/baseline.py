@@ -8,6 +8,7 @@ deliberately stronger baseline than a plain chatbot. Every prompt and reply is s
 from __future__ import annotations
 
 import json
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -17,7 +18,7 @@ from sutra_models import Inventory
 from breaking_test.digest import inventory_digest
 from breaking_test.llm import LLM
 from breaking_test.requests import Request
-from breaking_test.scoring import Verdict, verdict_for_reply
+from breaking_test.scoring import Verdict, counts, verdict_for_reply
 
 MAX_CORRECTIONS = 3
 
@@ -89,6 +90,16 @@ def rescore_saved(req: Request, checker: Checker, path: Path, model: str) -> Bas
         return None  # the earlier run stopped mid-correction; redo this request
     return BaselineResult(verdicts[0], last, len(verdicts), sum(a["input_tokens"] for a in attempts),
                           sum(a["output_tokens"] for a in attempts))
+
+
+def partial_summary(scored: list[tuple[str, BaselineResult]], model: str, total: int) -> dict | None:
+    """Summarise transcripts an interrupted run saved, as (tier, result) pairs. Kept apart from the systems table
+    on purpose: a few requests, often only the easiest tier, are not a like-for-like comparison."""
+    if not scored:
+        return None
+    return {"status": "partial", "model": model, "requests_scored": len(scored), "of": total,
+            "tiers": dict(Counter(tier for tier, _ in scored)),
+            "single": counts([r.single for _, r in scored]), "corrected": counts([r.corrected for _, r in scored])}
 
 
 def run_baseline(req: Request, inv: Inventory, checker: Checker, llm: LLM, run_dir: Path,

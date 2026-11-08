@@ -50,6 +50,11 @@ def _markdown(data: dict) -> str:
             lines.append(f"| {name} | NOT RUN: {s['reason']} |" + " |" * len(OUTCOMES))
         else:
             lines.append(f"| {name} | {s['model']} | " + " | ".join(str(s["counts"][o]) for o in OUTCOMES) + " |")
+    if p := data.get("llm_partial"):
+        tiers = ", ".join(f"{t}: {k}" for t, k in sorted(p["tiers"].items()))
+        lines += ["", f"**Partial baseline (not a comparison):** saved {p['model']} answers for {p['requests_scored']} of "
+                  f"{p['of']} requests ({tiers}). Single attempt: " + ", ".join(f"{LABELS[o]} {p['single'][o]}" for o in OUTCOMES)
+                  + ". After self-correction: " + ", ".join(f"{LABELS[o]} {p['corrected'][o]}" for o in OUTCOMES) + "."]
     lines += ["", "## SUTRA by tier", "", "| Tier | Requests | Valid | Correctly infeasible | Invalid | Other |", "|---|---|---|---|---|---|"]
     for tier, c in data["sutra_by_tier"].items():
         other = c["wrong_infeasible"] + c["no_answer"]

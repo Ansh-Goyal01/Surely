@@ -30,6 +30,12 @@ export function useReport<T>(name: string): Load<T> {
   return load;
 }
 
+/** Whether a latency target is met, read from the report so the sentence cannot go stale when the numbers change. */
+export function targetVerdict(lat: { median: number; p95: number }, targetS: number): string {
+  if (lat.median > targetS) return "not met";
+  return lat.p95 <= targetS ? "met" : "met at the median, not at p95";
+}
+
 const SYSTEM_LABEL: Record<string, string> = { sutra: "SUTRA", llm_single: "LLM only (1 attempt)", llm_corrected: "LLM only (3 self-corrections)" };
 const POLICY_LABEL = { cancel_refund: "Cancel and refund", manual_rebook: "Manual rebook (assumed)", sutra_repair: "SUTRA repair" } as const;
 
@@ -53,7 +59,7 @@ export function Metrics() {
             <tr key={k}><td>{SYSTEM_LABEL[k] ?? k}</td><td colSpan={4}>NOT RUN: {s.reason}</td></tr>))}</tbody>
         </table>
         {breaking.data.systems.sutra?.latency_s && (
-          <p className="code note">SUTRA plan latency on this machine: median {breaking.data.systems.sutra.latency_s.median}s, p95 {breaking.data.systems.sutra.latency_s.p95}s (target 2s: not met on the hardest requests).</p>)}
+          <p className="code note">SUTRA plan latency on this machine: median {breaking.data.systems.sutra.latency_s.median}s, p95 {breaking.data.systems.sutra.latency_s.p95}s (target 2s: {targetVerdict(breaking.data.systems.sutra.latency_s, 2)}).</p>)}
       </>}
 
       <h3>Impact simulation</h3>
@@ -69,7 +75,7 @@ export function Metrics() {
               <td>{inr(p.penalties_paid)}</td><td>{inr(p.penalties_avoided_vs_cancel)}</td></tr>;
           })}</tbody>
         </table>
-        <p className="code note">Repair proposal time (measured): median {impact.data.time_to_proposal_s.median}s, p95 {impact.data.time_to_proposal_s.p95}s (target 1s: not met).
+        <p className="code note">Repair proposal time (measured): median {impact.data.time_to_proposal_s.median}s, p95 {impact.data.time_to_proposal_s.p95}s (target 1s: {targetVerdict(impact.data.time_to_proposal_s, 1)}).
           Manual rebook time of {impact.data.manual_time_to_quote_min.assumed} min is an assumption, not a measurement.</p>
       </>}
     </section>

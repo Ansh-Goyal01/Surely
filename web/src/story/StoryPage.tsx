@@ -89,7 +89,7 @@ export default function StoryPage() {
             <div className="stats" id="stats">
               <div className="stat"><b data-count="0.6" data-dec="1">0.6%</b><p>GPT-4 alone, plans meeting every constraint, TravelPlanner benchmark.<span className="who">Published, not ours: <a href={CITE.travelPlanner} target="_blank" rel="noopener noreferrer">Xie et al., ICML 2024</a></span></p></div>
               <div className="stat"><b data-count="44.4" data-dec="1">44.4%</b><p>ATLAS, a multi-agent LLM system, on the TravelPlanner validation set (35.0% on its test set).<span className="who">Published, not ours: <a href={CITE.atlas} target="_blank" rel="noopener noreferrer">Choi et al., ICLR 2026</a></span></p></div>
-              <div className="stat ours"><b><span className="u" data-count="96" data-dec="0">96%</span></b><p>SUTRA on 50 hard synthetic requests: a valid plan or a proof that none exists. The LLM-only baseline has not been run, so no like-for-like claim is made.<span className="who">Measured by us on simulated inventory: eval/reports/breaking_test.json</span></p></div>
+              <div className="stat ours"><b><span className="u" data-count="98" data-dec="0">98%</span></b><p>SUTRA on 50 hard synthetic requests: a valid plan or a proof that none exists. The LLM-only baseline has not been run in full (6 of 50 requests before a free-tier limit), so no like-for-like claim is made.<span className="who">Measured by us on simulated inventory: eval/reports/breaking_test.json</span></p></div>
             </div>
             <p className="cite">Solver-backed planners report far higher TravelPlanner scores: 97.9% on its 1,000-task test set (<a href={CITE.openSymbolic} target="_blank" rel="noopener noreferrer">OpenSymbolicAI, self-reported</a>) and 97.0% for GPT-4 with an SMT solver plus a JSON pre-step, 93.9% headline (<a href={CITE.hao} target="_blank" rel="noopener noreferrer">Hao et al.</a>). Published, not ours; TravelPlanner is a different benchmark from our synthetic one.</p>
           </section>
@@ -218,8 +218,8 @@ export default function StoryPage() {
             </div>
             <div className="dstats">
               <div><b data-count="100" data-dec="0">100%</b><span>of trips kept</span></div>
-              <div><b data-count="99" data-dec="0">99%</b><span>of booked value kept</span></div>
-              <p>Illustrative board. Across 59 simulated trips hit by this event, SUTRA's repair kept every trip and 99% of booked value (eval/reports/impact_sim.json, synthetic).</p>
+              <div><b data-count="98.5" data-dec="1">98.5%</b><span>of booked value kept</span></div>
+              <p>Illustrative board. Across 58 simulated trips hit by this event, SUTRA's repair kept every trip and 98.5% of booked value (eval/reports/impact_sim.json, synthetic).</p>
             </div>
           </section>
 
