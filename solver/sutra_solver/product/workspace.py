@@ -14,7 +14,7 @@ from datetime import date
 from typing import Any
 
 from pydantic import BaseModel
-from sutra_models import Itinerary, Relaxation
+from sutra_models import Itinerary, Relaxation, TripSpec
 
 from sutra_solver.engine import Engine
 from sutra_solver.planner import CPUS
@@ -50,14 +50,66 @@ class Followup(BaseModel):
     chips: list[dict[str, Any]]  # {label, patch}; patch None means "keep it as it is"
 
 
+BUDGET_LADDER = (1.0, 1.5, 2.0, 3.0, 5.0, 8.0)
+
+
+def diagnose(engine: Engine, spec: TripSpec, cat) -> list[Relaxation]:
+    """When no single change makes a request possible, try combined ones (more nights, fewer cities, a bigger budget)
+    and report the first of each family that a real solve confirms. Every figure is the solver's, none is guessed."""
+    from concurrent.futures import ThreadPoolExecutor
+    from datetime import timedelta
+
+    n = len(spec.cities)
+    nights = spec.total_nights_max or (spec.return_latest - spec.depart_earliest).days
+    slack = (spec.return_latest - spec.depart_earliest).days - nights
+
+    def with_nights(s: TripSpec, k: int) -> TripSpec:
+        return s.model_copy(update={"total_nights_min": k, "total_nights_max": k,
+                                    "return_latest": s.depart_earliest + timedelta(days=k + slack)})
+
+    names = [cat.city[c.code].name for c in spec.cities]
+    families: list[tuple[str, TripSpec, str]] = []
+    if nights < 2 * n:
+        families.append(("nights", with_nights(spec, 2 * n), f"stay {2 * n} nights (two in each city)"))
+    families.append(("budget", spec, "keep the dates and cities"))
+    keep = spec.cities[: max(1, min(n, 3))]
+    if len(keep) < n:
+        fewer = with_nights(spec.model_copy(update={"cities": keep}), max(nights, 2 * len(keep)))
+        families.append(("cities", fewer, f"visit only {', '.join(names[: len(keep)])}"
+                         + (f" for {max(nights, 2 * len(keep))} nights" if max(nights, 2 * len(keep)) != nights else "")))
+    if spec.min_stars > 3:
+        families.append(("stars", spec.model_copy(update={"min_stars": 3}), "accept 3★ hotels"))
+    trials = [(fam, label, mult, base.model_copy(update={"budget": int(spec.budget * mult)}))
+              for fam, base, label in families for mult in BUDGET_LADDER if not (fam == "budget" and mult == 1.0)]
+
+    def solve(t):
+        return _variant(t[3], cat, Weights(), "cheapest", limit=0.5, workers=2, prune=True, floor=0).itinerary
+
+    with ThreadPoolExecutor(max_workers=min(4, CPUS)) as pool:
+        got = list(pool.map(solve, trials))
+    out: list[Relaxation] = []
+    seen: set[str] = set()
+    for (fam, label, mult, _spec), itn in zip(trials, got):
+        if itn is None or fam in seen:
+            continue
+        seen.add(fam)
+        budget = -(-itn.total_cost // 10_000) * 10_000
+        extra = f" and raise the budget to about ₹{budget:,}" if mult > 1.0 and budget > spec.budget else ""
+        out.append(Relaxation(label=f"{label}{extra}", feasible=True, min_cost=itn.total_cost, saving=None))
+    return sorted(out, key=lambda r: r.min_cost or 0)[:4]
+
+
 def plan_workspace(engine: Engine, lab: Labeler, brief: Brief, *, today: date, emit=None) -> WorkspacePlan:
     cat = restricted_catalog(engine.cat, brief.hotel_areas)
     spec = to_spec(brief, cat)
     day_caps = {d: 1 for d in brief.light_days} | {d: 0 for d in brief.rest_days}
     res = plan_diverse(engine, spec, cat=cat, day_caps=day_caps, emit=emit)
     names = {c.code: c.name for c in engine.cat.inv.cities}
+    relaxations = [r for r in res.relaxations if not r.label.startswith(("skip", "drop"))]
+    if res.status == "infeasible" and not any(r.feasible for r in relaxations):
+        relaxations = diagnose(engine, spec, cat)  # impossible even with any single change: look for combined ones
     out = WorkspacePlan(status=res.status, brief=brief, spec=spec.model_dump(mode="json"), chips=chips(brief, names), options=res.options,
-                        relaxations=[r for r in res.relaxations if not r.label.startswith(("skip", "drop"))],
+                        relaxations=relaxations,
                         invalid=res.invalid, seconds=res.seconds, counts=res.counts, note=res.note)
     if res.options:
         out = out.model_copy(update={"comparison": compare([(o.itinerary, o.differs) for o in res.options], brief, cat, lab, today=today)})

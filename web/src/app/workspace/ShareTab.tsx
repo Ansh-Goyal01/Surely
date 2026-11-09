@@ -9,7 +9,8 @@ const blankQuote: QuoteInput = { agency_name: "Your agency name", agent_name: ""
 const say = (e: unknown) => (e instanceof ApiError ? e.message : "Something went wrong. Please try again.");
 
 async function copy(text: string): Promise<boolean> {
-  try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
+  // writeText can wait forever in an unfocused tab: never let that hold the buttons disabled
+  try { return await Promise.race([navigator.clipboard.writeText(text).then(() => true), new Promise<boolean>((r) => setTimeout(() => r(false), 800))]); } catch { return false; }
 }
 
 export function ShareTab() {

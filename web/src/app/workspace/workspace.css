@@ -230,7 +230,7 @@ table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
 .share-grid .share-card { margin-top: 0; }
 .share-card p, .pay-card p { font-size: 0.88rem; }
 .share-card textarea, .notes-label textarea, .break-box { width: 100%; font: inherit; padding: 0.4rem 0.6rem; border: var(--line); background: var(--cream); color: var(--burgundy); margin: 0.4rem 0; }
-.share-link { overflow-wrap: anywhere; font-size: 0.78rem; }
+.ws-shell .share-link, .ws-shell .share-link a { overflow-wrap: anywhere; font-size: 0.78rem; letter-spacing: 0.01em; }
 .notes-label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.8rem; margin: 0.6rem 0; }
 .agent-tools { margin-top: 1.5rem; border-top: var(--line); }
 .quote-views { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: 1rem; }
