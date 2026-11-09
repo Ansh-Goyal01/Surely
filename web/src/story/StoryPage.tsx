@@ -84,7 +84,7 @@ export default function StoryPage() {
                   <div className="rule"><code>H4</code><span>An activity booked on a day the venue is closed</span><em className="stamp">Refused</em></div>
                 </div>
               </div>
-              <figure><img data-img="florence" data-par="" src={IMG.florence} alt="Florence at sunset from above: the cathedral dome, bell tower and Palazzo Vecchio over terracotta rooftops" /><figcaption>Florence, a stop on a 4-city request</figcaption></figure>
+              <figure><img loading="lazy" decoding="async" data-img="florence" data-par="" src={IMG.florence} alt="Florence at sunset from above: the cathedral dome, bell tower and Palazzo Vecchio over terracotta rooftops" /><figcaption>Florence, a stop on a 4-city request</figcaption></figure>
             </div>
             <div className="stats" id="stats">
               <div className="stat"><b data-count="0.6" data-dec="1">0.6%</b><p>GPT-4 alone, plans meeting every constraint, TravelPlanner benchmark.<span className="who">Published, not ours: <a href={CITE.travelPlanner} target="_blank" rel="noopener noreferrer">Xie et al., ICML 2024</a></span></p></div>
@@ -117,7 +117,7 @@ export default function StoryPage() {
 
               <article className="panel step">
                 <span className="station">01</span>
-                <figure><img data-img="rome" src={IMG.rome} alt="The Colosseum at dawn, seen from an empty road lined with umbrella pines" /><span className="tag">Rome, first city on the request</span></figure>
+                <figure><img loading="lazy" decoding="async" data-img="rome" src={IMG.rome} alt="The Colosseum at dawn, seen from an empty road lined with umbrella pines" /><span className="tag">Rome, first city on the request</span></figure>
                 <div className="step-copy">
                   <h3>Compile</h3>
                   <p>A request in plain words becomes a typed TripSpec you confirm.</p>
@@ -130,7 +130,7 @@ export default function StoryPage() {
 
               <article className="panel step">
                 <span className="station">02</span>
-                <figure><img data-img="florence" src={IMG.florence} alt="Florence at sunset with the cathedral dome over the rooftops" /><span className="tag">Florence</span></figure>
+                <figure><img loading="lazy" decoding="async" data-img="florence" src={IMG.florence} alt="Florence at sunset with the cathedral dome over the rooftops" /><span className="tag">Florence</span></figure>
                 <div className="step-copy">
                   <h3>Solve</h3>
                   <p>CP-SAT builds only itineraries that satisfy every hard constraint.</p>
@@ -143,7 +143,7 @@ export default function StoryPage() {
 
               <article className="panel step">
                 <span className="station">03</span>
-                <figure><img data-img="paris" src={IMG.paris} alt="The Eiffel Tower lit at blue hour above Paris rooftops" /><span className="tag">Paris</span></figure>
+                <figure><img loading="lazy" decoding="async" data-img="paris" src={IMG.paris} alt="The Eiffel Tower lit at blue hour above Paris rooftops" /><span className="tag">Paris</span></figure>
                 <div className="step-copy">
                   <h3>Guard</h3>
                   <p>Disruptions are matched to bookings by severity and money at risk.</p>
@@ -159,7 +159,7 @@ export default function StoryPage() {
 
               <article className="panel step">
                 <span className="station">04</span>
-                <figure><img data-img="barcelona" src={IMG.barcelona} alt="The Sagrada Família at golden hour above Barcelona, with the sea behind" /><span className="tag">Barcelona, the reroute</span></figure>
+                <figure><img loading="lazy" decoding="async" data-img="barcelona" src={IMG.barcelona} alt="The Sagrada Família at golden hour above Barcelona, with the sea behind" /><span className="tag">Barcelona, the reroute</span></figure>
                 <div className="step-copy">
                   <h3>Repair</h3>
                   <p>Booked items are locked and the cheapest valid fix is solved.</p>
@@ -173,7 +173,7 @@ export default function StoryPage() {
 
               <article className="panel step">
                 <span className="station">05</span>
-                <figure><img data-img="cloudsNight" src={IMG.cloudsNight} alt="A sea of clouds at dusk seen from above" /><span className="tag">Any assistant, anywhere</span></figure>
+                <figure><img loading="lazy" decoding="async" data-img="cloudsNight" src={IMG.cloudsNight} alt="A sea of clouds at dusk seen from above" /><span className="tag">Any assistant, anywhere</span></figure>
                 <div className="step-copy">
                   <h3>Headless</h3>
                   <p>Every step is an MCP tool; actions need an approval token.</p>
@@ -230,14 +230,14 @@ export default function StoryPage() {
               <p>The Copilot ranks destinations with an explainable recommender: interests, season and flight from DEL, scored against the budget.</p>
             </div>
             <div className="strip" role="region" tabIndex={0} aria-label="Destination cards, scroll sideways">
-              <a className="card" href="#copilot"><div className="ph"><img data-img="kyoto" src={IMG.kyoto} alt="A five-storey pagoda in morning mist, framed by red maple leaves" /><span className="num">Japan</span></div><h3>Kyoto</h3><span className="where">Temples and tea houses</span><p>Morning mist over the hills and maples turning red.</p></a>
-              <a className="card" href="#copilot"><div className="ph"><img data-img="istanbul" src={IMG.istanbul} alt="A mosque silhouetted at sunset across the water, with a ferry and gulls" /><span className="num">Türkiye</span></div><h3>Istanbul</h3><span className="where">Two continents</span><p>Domes and minarets across the water, a ferry ride apart.</p></a>
-              <a className="card" href="#copilot"><div className="ph"><img data-img="amsterdam" src={IMG.amsterdam} alt="Canal houses with lit windows reflected in a canal, bicycles on a bridge railing" /><span className="num">Netherlands</span></div><h3>Amsterdam</h3><span className="where">Canals and museums</span><p>Gabled houses, lit windows and a city that cycles.</p></a>
-              <a className="card" href="#copilot"><div className="ph"><img data-img="dubai" src={IMG.dubai} alt="The Dubai skyline and Burj Khalifa reflected in still water at dusk" /><span className="num">UAE</span></div><h3>Dubai</h3><span className="where">Desert light</span><p>A skyline that glows at dusk, an easy hop from DEL.</p></a>
-              <a className="card" href="#copilot"><div className="ph"><img data-img="paris" src={IMG.paris} alt="The Eiffel Tower lit at dusk over Paris rooftops" /><span className="num">France</span></div><h3>Paris</h3><span className="where">Museums and cafés</span><p>Long evenings, mansard roofs and a museum for every day.</p></a>
-              <a className="card" href="#copilot"><div className="ph"><img data-img="rome" src={IMG.rome} alt="The Colosseum at dawn" /><span className="num">Italy</span></div><h3>Rome</h3><span className="where">Ancient streets</span><p>Three thousand years of city, best on foot at dawn.</p></a>
-              <a className="card" href="#copilot"><div className="ph"><img data-img="barcelona" src={IMG.barcelona} alt="The Sagrada Família at golden hour" /><span className="num">Spain</span></div><h3>Barcelona</h3><span className="where">Gaudí and the sea</span><p>Spires, beaches and dinner that starts at ten.</p></a>
-              <a className="card" href="#copilot"><div className="ph"><img data-img="florence" src={IMG.florence} alt="Florence cathedral dome at sunset" /><span className="num">Italy</span></div><h3>Florence</h3><span className="where">Renaissance art</span><p>The Uffizi, the Duomo and hills of cypress.</p></a>
+              <a className="card" href="#copilot"><div className="ph"><img loading="lazy" decoding="async" data-img="kyoto" src={IMG.kyoto} alt="A five-storey pagoda in morning mist, framed by red maple leaves" /><span className="num">Japan</span></div><h3>Kyoto</h3><span className="where">Temples and tea houses</span><p>Morning mist over the hills and maples turning red.</p></a>
+              <a className="card" href="#copilot"><div className="ph"><img loading="lazy" decoding="async" data-img="istanbul" src={IMG.istanbul} alt="A mosque silhouetted at sunset across the water, with a ferry and gulls" /><span className="num">Türkiye</span></div><h3>Istanbul</h3><span className="where">Two continents</span><p>Domes and minarets across the water, a ferry ride apart.</p></a>
+              <a className="card" href="#copilot"><div className="ph"><img loading="lazy" decoding="async" data-img="amsterdam" src={IMG.amsterdam} alt="Canal houses with lit windows reflected in a canal, bicycles on a bridge railing" /><span className="num">Netherlands</span></div><h3>Amsterdam</h3><span className="where">Canals and museums</span><p>Gabled houses, lit windows and a city that cycles.</p></a>
+              <a className="card" href="#copilot"><div className="ph"><img loading="lazy" decoding="async" data-img="dubai" src={IMG.dubai} alt="The Dubai skyline and Burj Khalifa reflected in still water at dusk" /><span className="num">UAE</span></div><h3>Dubai</h3><span className="where">Desert light</span><p>A skyline that glows at dusk, an easy hop from DEL.</p></a>
+              <a className="card" href="#copilot"><div className="ph"><img loading="lazy" decoding="async" data-img="paris" src={IMG.paris} alt="The Eiffel Tower lit at dusk over Paris rooftops" /><span className="num">France</span></div><h3>Paris</h3><span className="where">Museums and cafés</span><p>Long evenings, mansard roofs and a museum for every day.</p></a>
+              <a className="card" href="#copilot"><div className="ph"><img loading="lazy" decoding="async" data-img="rome" src={IMG.rome} alt="The Colosseum at dawn" /><span className="num">Italy</span></div><h3>Rome</h3><span className="where">Ancient streets</span><p>Three thousand years of city, best on foot at dawn.</p></a>
+              <a className="card" href="#copilot"><div className="ph"><img loading="lazy" decoding="async" data-img="barcelona" src={IMG.barcelona} alt="The Sagrada Família at golden hour" /><span className="num">Spain</span></div><h3>Barcelona</h3><span className="where">Gaudí and the sea</span><p>Spires, beaches and dinner that starts at ten.</p></a>
+              <a className="card" href="#copilot"><div className="ph"><img loading="lazy" decoding="async" data-img="florence" src={IMG.florence} alt="Florence cathedral dome at sunset" /><span className="num">Italy</span></div><h3>Florence</h3><span className="where">Renaissance art</span><p>The Uffizi, the Duomo and hills of cypress.</p></a>
             </div>
             <p className="drag-hint">Drag or scroll sideways</p>
           </section>

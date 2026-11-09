@@ -179,7 +179,7 @@ export function initStory(root: HTMLElement): () => void {
     gsap.set(".hero-copy .ln>span, .hero-final .ln>span", { yPercent: 110 });
     gsap.set(".hc-fade", { autoAlpha: 0, y: 16 });
     gsap.set(".nav", { autoAlpha: 0, y: -20 });
-    const imgs = $$<HTMLImageElement>("img[data-img]").filter((i) => i.src);
+    const imgs = $$<HTMLImageElement>("img[data-img]:not([loading=lazy])").filter((i) => i.src);
     let loaded = 0; const total = imgs.length + 1;
     const prog = { v: 0 }; const countEl = $("#count");
     const showCount = () => { countEl.textContent = String(Math.round(prog.v)).padStart(2, "0"); };
