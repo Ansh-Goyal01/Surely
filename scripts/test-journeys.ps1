@@ -20,7 +20,7 @@ try {
         try { $healthy = (Invoke-RestMethod 'http://127.0.0.1:5173/api/hello' -TimeoutSec 3).solver.status -eq 'ok' } catch { Start-Sleep -Seconds 2 }
     }
     if (-not $healthy) { Write-Host 'The stack did not become healthy. See .run\journeys.*.log' -ForegroundColor Red; exit 1 }
-    & uv run --offline pytest eval/tests/test_journeys.py -v
+    & uv run --offline pytest eval/tests/test_journeys.py eval/tests/test_journeys_p7.py -v
     $code = $LASTEXITCODE
 } finally {
     & taskkill /PID $dev.Id /T /F 2>$null | Out-Null

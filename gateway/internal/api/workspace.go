@@ -2,9 +2,13 @@ package api
 
 import (
 	"bytes"
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
 	"io"
 	"net/http"
+	"sync"
+	"time"
 
 	"sutra/gateway/internal/agent"
 )
@@ -14,6 +18,9 @@ import (
 func (h *handler) registerWorkspace(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/ws/turn", h.wsTurn)
 	mux.HandleFunc("POST /api/ws/register", h.wsRegister)
+	mux.HandleFunc("POST /api/ws/share", h.wsShare)
+	mux.HandleFunc("GET /api/ws/shared/{token}", h.wsShared)
+	mux.HandleFunc("POST /api/ws/shared/{token}/approve", h.wsApprove)
 	mux.HandleFunc("POST /api/ws/{rest...}", h.wsProxy)
 	mux.HandleFunc("GET /api/ws/{rest...}", h.wsProxy)
 }
@@ -96,6 +103,69 @@ func (h *handler) wsRegister(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, 200, map[string]any{"options": opts})
+}
+
+// shared holds read-only snapshots (traveller pages) and client quotes by token. In memory and local: a link only works
+// on this machine while the gateway runs, which is all a simulated demo needs.
+type sharedItem struct {
+	Payload    json.RawMessage `json:"payload"`
+	Approved   bool            `json:"approved"`
+	ApprovedAt string          `json:"approved_at,omitempty"`
+}
+
+var shared = struct {
+	sync.Mutex
+	items map[string]*sharedItem
+}{items: map[string]*sharedItem{}}
+
+// wsShare stores a snapshot and returns its token. A caller may name the token (a quote uses its quote number).
+func (h *handler) wsShare(w http.ResponseWriter, r *http.Request) {
+	var in struct {
+		Token   string          `json:"token"`
+		Payload json.RawMessage `json:"payload"`
+	}
+	if !decode(w, r, &in) {
+		return
+	}
+	token := in.Token
+	if token == "" {
+		b := make([]byte, 8)
+		_, _ = rand.Read(b)
+		token = hex.EncodeToString(b)
+	}
+	shared.Lock()
+	shared.items[token] = &sharedItem{Payload: in.Payload}
+	shared.Unlock()
+	h.app.Audit.Record("gateway", "share", token, "snapshot stored")
+	writeJSON(w, 200, map[string]string{"token": token})
+}
+
+func (h *handler) wsShared(w http.ResponseWriter, r *http.Request) {
+	shared.Lock()
+	item, ok := shared.items[r.PathValue("token")]
+	shared.Unlock()
+	if !ok {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "not_found", "detail": "this link is not known to this gateway (links only work on this machine while it runs)"})
+		return
+	}
+	writeJSON(w, 200, item)
+}
+
+// wsApprove records the client's approval of a quote. SIMULATED: no money moves and nothing is booked.
+func (h *handler) wsApprove(w http.ResponseWriter, r *http.Request) {
+	token := r.PathValue("token")
+	shared.Lock()
+	item, ok := shared.items[token]
+	if ok {
+		item.Approved, item.ApprovedAt = true, time.Now().UTC().Format(time.RFC3339)
+	}
+	shared.Unlock()
+	if !ok {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "not_found", "detail": "unknown quote"})
+		return
+	}
+	h.app.Audit.Record("client", "quote_approved", token, "simulated approval")
+	writeJSON(w, 200, item)
 }
 
 // wsProxy forwards /api/ws/* to the solver's /ws/* and streams the answer, so server-sent plan progress reaches the

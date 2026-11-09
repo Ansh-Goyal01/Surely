@@ -35,3 +35,16 @@ Commercial-use-friendly licences only. Add a row whenever a dependency, font or 
 No third-party photographs are in the repository. The `/story` images in `web/public/images/sutra/` (Amsterdam, Barcelona, Dubai, Florence, Istanbul, Kyoto, Paris, Rome, clouds at night, golden sky) were generated with Google Gemini by the team and are owned by the team; they came with the approved handoff (D-023). They are illustrations, not photographs of real bookings. If third-party photos are ever added, record each source URL and author here first.
 
 No code was copied from animmasterlib.dev or any paid library; `/design-refs/` is gitignored and unused.
+
+## Phase 7 additions
+| Item | Licence | Use |
+|---|---|---|
+| ReportLab 5.1.0 | BSD-3-Clause | PDFs (itinerary, visa-support itinerary, wallet, quote) |
+| Pillow 13, charset-normalizer | HPND, MIT | ReportLab dependencies |
+| NASA POWER daily data | NASA data, public domain (cite NASA POWER) | climate in facts/climate.json |
+| Nager.Date API | MIT (software), open data | public holidays in facts/holidays.json |
+| ECB euro reference rates | reuse permitted with attribution | facts/fx.json (display only) |
+| Wikivoyage text (en.wikivoyage.org) | CC BY-SA 4.0 | practical advice reworded in facts/guides.json, each with a link; phrases and dishes checked against it |
+| EU Home Affairs pages | EU institutional content, reuse with attribution | Schengen visa rules |
+| Museum closing days | facts only, official pages checked 2026-11-09 | facts/attractions.json |
+Rebuild with `scripts\build-facts.ps1`. The Groq and Gemini free-tier keys are used under their own terms; one Groq account only.

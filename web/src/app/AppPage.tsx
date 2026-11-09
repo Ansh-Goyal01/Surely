@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import { api } from "../api";
 import { Metrics } from "./Metrics";
+import { Evidence } from "./workspace/Evidence";
 import { Workspace } from "./workspace/Workspace";
 import { reset } from "./workspace/useWorkspace";
 
@@ -35,7 +36,7 @@ export function AppPage() {
         </nav>
         <span className="code banner">SYNTHETIC INVENTORY · SIMULATED · TODAY <span className="today">{today}</span> · SHIFT+R RESETS</span>
       </header>
-      {tab === "evidence" ? <main className="stack"><Metrics /></main> : <main><Workspace /></main>}
+      {tab === "evidence" ? <main className="stack"><Evidence /><Metrics /></main> : <main><Workspace /></main>}
     </div>
   );
 }

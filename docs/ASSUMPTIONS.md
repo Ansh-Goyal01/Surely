@@ -24,3 +24,11 @@
 - **Repair window (D-024):** a repair first re-plans only the affected dates plus one day on each side and keeps every other day exactly as booked; only if no valid repair exists there does it re-plan the whole trip. The flights into and out of an affected stay, and its activities, are treated as unkeepable (a closed city cannot be flown out of).
 - **Pruned candidates (D-024):** planning first considers the 2 cheapest flights per route and day, 3 hotels and 4 activities per city (required ones always kept), and falls back to every candidate before ever answering "no valid trip".
 - **Illustrative content on `/story`:** the TripSpec card, the alert and repair cards in the five steps, the ticket stack and the disruption departure board are labelled examples ("Illustrative", "Example itinerary on synthetic inventory"); the MCP console replays a real recorded session; every SUTRA statistic matches `eval/reports` and is checked by `web/src/story/story.test.ts`. The destination images are Gemini-generated illustrations owned by the team.
+
+## Phase 7 assumptions
+- A-P7-1 Real attraction names label synthetic slots; prices, hours and availability stay synthetic.
+- A-P7-3 Positions inside a city are illustrative (hash of the id). Walking 4.5 km/h up to 2 km, otherwise transit at 15 km/h including waiting; distance is straight line x 1.3.
+- A-P7-4 Be at the airport 150 minutes before departure.
+- A-P7-5 Food (INR 1,800 / 3,200 / 6,000 per adult per day by hotel tier) and local transport (INR 600) are planning assumptions, children at 60%; insurance is not priced.
+- A-P7-6 A hold lasts 30 minutes (simulated, tracked in the browser); the payment step is a mock and takes no card.
+- A-P7-7 Calendar files use UTC times so every client shows the right moment.

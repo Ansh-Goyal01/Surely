@@ -42,8 +42,10 @@ function ItemRow({ item, onCancel }: { item: Item; onCancel?: () => void }) {
 }
 
 /** Booking view: items with policies and vouchers, human-approved hold/book/cancel, and grounded Q&A. */
-export function BookingPanel({ booking, names, onChange }: {
+export function BookingPanel({ booking, names, onChange, bookGate }: {
   booking: Booking; names: Record<string, string>; onChange: (b: Booking) => void;
+  /** Optional: blocks the final "book" step until a (simulated) payment step is done. */
+  bookGate?: { allowed: boolean; hint: string };
 }) {
   const key = useKeys();
   const [busy, setBusy] = useState(false);
@@ -96,10 +98,11 @@ export function BookingPanel({ booking, names, onChange }: {
         {booking.items.map((i) => <ItemRow key={i.id} item={i} onCancel={() => cancel(i)} />)}
       </ul>
       {next && (
-        <button type="button" className="btn" disabled={busy} onClick={advance}>
+        <button type="button" className="btn" disabled={busy || (next.kind === "book" && bookGate?.allowed === false)} onClick={advance}>
           {busy ? "Working…" : next.label}
         </button>
       )}
+      {next?.kind === "book" && bookGate?.allowed === false && <p className="code note">{bookGate.hint}</p>}
       {error && <p role="alert" className="error">{error}</p>}
       {vouchers.length > 0 && (
         <p className="code note">{vouchers.length} voucher{vouchers.length > 1 ? "s" : ""} issued. Codes are shown beside each confirmed item.</p>

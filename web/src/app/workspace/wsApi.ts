@@ -19,7 +19,48 @@ async function post<T>(path: string, body: unknown, signal?: AbortSignal): Promi
 export type TurnState = { brief: Brief | null; itinerary: Itinerary | null; options: Itinerary[]; today: string };
 export type PlanEvent = { stage: string; message?: string; counts?: Record<string, number>; result?: WorkspacePlan };
 
+/** Build a document on the server (PDF, calendar) and save it through the browser: nothing leaves this machine. */
+export async function saveFile(path: string, body: unknown, filename: string): Promise<void> {
+  let res: Response;
+  try {
+    res = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  } catch {
+    throw new ApiError(0, "offline", "The SUTRA gateway is not reachable. Start it with scripts\\demo.ps1.");
+  }
+  if (!res.ok) {
+    const text = await res.text();
+    let detail = "Could not build the document.";
+    try { detail = JSON.parse(text).detail ?? detail; } catch { /* not JSON */ }
+    throw new ApiError(res.status, "document", String(detail));
+  }
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+export type QuoteInput = { agency_name: string; agent_name: string; client_name: string; markup: { kind: "percent" | "fixed"; value: number }; service_fee: number; notes: string; valid_days: number };
+export type QuoteResult = {
+  agent_view: { net_cost: number; markup_amount: number; service_fee: number; commission: number; client_total: number; margin_pct: number };
+  client_view: { quote_no: string; valid_until: string; agency_name: string; client_name: string; lines: { group: string; label: string; amount: number }[]; total: number; per_person: number; notes: string; approval_link: string };
+};
+export type Shared = { payload: Record<string, unknown>; approved: boolean; approved_at?: string };
+
 export const ws = {
+  whatsapp: (brief: Brief, itinerary: Itinerary, today: string) => post<{ text: string }>("/api/ws/share/whatsapp", { brief, itinerary, today }),
+  quote: (brief: Brief, itinerary: Itinerary, today: string, quote: QuoteInput) => post<QuoteResult>("/api/ws/quote", { brief, itinerary, today, quote }),
+  share: (payload: unknown, token?: string) => post<{ token: string }>("/api/ws/share", { payload, token }),
+  shared: async (token: string): Promise<Shared> => {
+    const res = await fetch(`/api/ws/shared/${encodeURIComponent(token)}`);
+    const data = await res.json();
+    if (!res.ok) throw new ApiError(res.status, data.error ?? "not_found", data.detail ?? "Link not found.");
+    return data as Shared;
+  },
+  approve: (token: string) => post<Shared>(`/api/ws/shared/${encodeURIComponent(token)}/approve`, {}),
   turn: (message: string, state: TurnState) => post<TurnResult>("/api/ws/turn", { message, state }),
   workspace: (brief: Brief, itinerary: Itinerary, today: string, status: Record<string, string> = {}) =>
     post<Bundle>("/api/ws/workspace", { brief, itinerary, today, status }),

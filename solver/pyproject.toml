@@ -9,6 +9,7 @@ dependencies = [
     "ortools>=9.15,<9.16",
     "sutra-models",
     "sutra-inventory",
+    "reportlab>=5.1.0",
 ]
 
 [tool.uv.sources]

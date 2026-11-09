@@ -6,6 +6,7 @@ import { CostsTab } from "./CostsTab";
 import { DayTab } from "./DayTab";
 import { MapTab } from "./MapTab";
 import { Overview } from "./Overview";
+import { ShareTab } from "./ShareTab";
 import { BookingsTab, LiveTab } from "./TripActions";
 import type { TabId } from "./types";
 import { init, setMode, setTab, titleOf, useWorkspace } from "./useWorkspace";
@@ -13,7 +14,7 @@ import "./workspace.css";
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "overview", label: "Overview" }, { id: "day", label: "Day by day" }, { id: "map", label: "Map" }, { id: "costs", label: "Costs" },
-  { id: "go", label: "Before you go" }, { id: "bookings", label: "Bookings" }, { id: "live", label: "Live trip" },
+  { id: "go", label: "Before you go" }, { id: "bookings", label: "Bookings" }, { id: "live", label: "Live trip" }, { id: "share", label: "Share" },
 ];
 
 /** Left ~38%: the conversation. Right ~62%: the Trip Workspace. On a phone the two become tabs. */
@@ -61,6 +62,7 @@ export function Workspace() {
             {s.tab === "go" && <ByGoTab />}
             {s.tab === "bookings" && <BookingsTab />}
             {s.tab === "live" && <LiveTab />}
+            {s.tab === "share" && <ShareTab />}
           </div>
         </section>
       </div>

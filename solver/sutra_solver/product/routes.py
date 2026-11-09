@@ -8,16 +8,16 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable
-from datetime import date
+from datetime import date, datetime, timezone
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from sutra_models import Itinerary
 
 from sutra_solver.engine import Engine
-from sutra_solver.product import facts, intent as intent_mod
+from sutra_solver.product import documents, facts, intent as intent_mod, share
 from sutra_solver.product.brief import Brief, chips, to_spec
 from sutra_solver.product.bygo import before_you_go
 from sutra_solver.product.compare import compare
@@ -62,6 +62,14 @@ class ItnBody(BaseModel):
     itinerary: Itinerary
     today: date | None = None
     status: dict[str, str] = {}
+
+
+class DocBody(ItnBody):
+    booking: dict[str, Any] | None = None  # the gateway's booking (item statuses and references), for vouchers
+
+
+class QuoteBody(ItnBody):
+    quote: share.QuoteInput = share.QuoteInput()
 
 
 class FollowBody(BaseModel):
@@ -161,6 +169,53 @@ def build_router(get_engine: Callable[[], Engine]) -> APIRouter:
                 "bygo": before_you_go(body.itinerary, body.brief, cat, lab).model_dump(mode="json"),
                 "map": build_map(body.itinerary, cat, lab).model_dump(mode="json"),
                 "chips": chips(body.brief, {c.code: c.name for c in cat.inv.cities})}
+
+    def _bundle(body: ItnBody, engine: Engine):
+        lab, cat, _spec = prepared(body, engine)
+        today = body.today or date.today()
+        plan = build_day_plan(body.itinerary, body.brief, cat, lab, today=today, status=body.status)
+        return lab, cat, today, plan, breakdown(body.itinerary, body.brief, cat, lab)
+
+    def _pdf(data: bytes, name: str) -> Response:
+        return Response(content=data, media_type="application/pdf", headers={"Content-Disposition": f'inline; filename="{name}"'})
+
+    @router.post("/doc/itinerary")
+    def doc_itinerary(body: ItnBody, engine: Engine = Depends(get_engine)) -> Response:
+        lab, _cat, today, plan, costs = _bundle(body, engine)
+        return _pdf(documents.itinerary_pdf(body.itinerary, body.brief, plan, costs, lab, today), "sutra-itinerary.pdf")
+
+    @router.post("/doc/visa")
+    def doc_visa(body: DocBody, engine: Engine = Depends(get_engine)) -> Response:
+        lab, cat, today, plan, _costs = _bundle(body, engine)
+        return _pdf(documents.visa_support_pdf(body.itinerary, body.brief, plan, cat, lab, body.booking, today), "sutra-visa-support-itinerary.pdf")
+
+    @router.post("/doc/wallet")
+    def doc_wallet(body: DocBody, engine: Engine = Depends(get_engine)) -> Response:
+        lab, cat, _today, _plan, _costs = _bundle(body, engine)
+        return _pdf(documents.wallet_pdf(body.itinerary, body.brief, cat, lab, body.booking or {}), "sutra-wallet.pdf")
+
+    @router.post("/quote", response_model=share.QuoteResult)
+    def quote(body: QuoteBody, engine: Engine = Depends(get_engine)) -> share.QuoteResult:
+        prepared(body, engine)
+        return share.build_quote(body.itinerary, body.brief, body.quote, body.today or date.today())
+
+    @router.post("/doc/quote")
+    def doc_quote(body: QuoteBody, engine: Engine = Depends(get_engine)) -> Response:
+        lab, _cat, today, plan, _costs = _bundle(body, engine)
+        result = share.build_quote(body.itinerary, body.brief, body.quote, today)
+        return _pdf(documents.quote_pdf(result, body.itinerary, body.brief, plan, lab), f"{result.client_view.quote_no}.pdf")
+
+    @router.post("/share/ics")
+    def share_ics(body: ItnBody, engine: Engine = Depends(get_engine)) -> Response:
+        lab, cat, _today, plan, _costs = _bundle(body, engine)
+        text = share.to_ics(body.itinerary, plan, cat, name="SUTRA trip: " + " > ".join(lab.city_name(s.city) for s in sorted(body.itinerary.stays, key=lambda s: s.check_in)),
+                            now=datetime.now(timezone.utc))
+        return Response(content=text, media_type="text/calendar", headers={"Content-Disposition": 'attachment; filename="sutra-trip.ics"'})
+
+    @router.post("/share/whatsapp")
+    def share_whatsapp(body: ItnBody, engine: Engine = Depends(get_engine)) -> dict[str, str]:
+        lab, cat, _today, plan, costs = _bundle(body, engine)
+        return {"text": share.whatsapp_text(body.itinerary, body.brief, plan, cat, costs)}
 
     @router.post("/chips")
     def brief_chips(brief: Brief, engine: Engine = Depends(get_engine)) -> list[dict[str, Any]]:
