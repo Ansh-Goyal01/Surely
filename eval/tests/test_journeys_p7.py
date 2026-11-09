@@ -160,3 +160,46 @@ def test_j10_earliest_deadline_is_right_and_cancelling_before_it_costs_nothing(h
     assert earliest["policy"]["free_until"] == cal["earliest_deadline"]
     assert date.fromisoformat(TODAY) <= date.fromisoformat(earliest["policy"]["free_until"])
     assert earliest["policy"]["penalty_now"] == 0, "before the deadline the penalty is zero"
+
+
+# ---- J11 change one activity in the day plan --------------------------------------------------------------------------------------
+
+def test_j11_swap_and_move_an_activity_from_the_day_plan_stays_valid(http, trip):
+    brief, plan = trip
+    itn = _state(brief, plan)["itinerary"]
+    first = itn["activities"][0]
+    opts = _post(http, "/api/ws/alternatives", {"brief": brief, "itinerary": itn, "activity_id": first["activity_id"], "today": TODAY})
+    assert opts["alternatives"] and opts["days"]
+    taken = {a["activity_id"] for a in itn["activities"]}
+    assert all(a["activity_id"] not in taken for a in opts["alternatives"])
+
+    swapped = None
+    for alt in opts["alternatives"]:
+        r = _post(http, "/api/ws/day-edit", {"brief": brief, "itinerary": itn, "today": TODAY,
+                                              "edit": {"op": "swap", "activity_id": first["activity_id"], "to_activity_id": alt["activity_id"]}})
+        if r["status"] == "ok":
+            swapped = (alt, r)
+            break
+    assert swapped, "no alternative could be swapped in"
+    alt, r = swapped
+    ids = {a["activity_id"] for a in r["itinerary"]["activities"]}
+    assert first["activity_id"] not in ids and alt["activity_id"] in ids
+    assert r["checks_passed"] == r["checks_total"] == 12
+    assert {f["flight_id"] for f in r["itinerary"]["flights"]} == {f["flight_id"] for f in itn["flights"]}  # nothing else moved
+    assert first["activity_id"] in r["brief"]["avoid_activities"]
+    assert _bundle(http, r["brief"], r["itinerary"])["validated"]
+
+    moved = None
+    for d in opts["days"]:
+        m = _post(http, "/api/ws/day-edit", {"brief": brief, "itinerary": itn, "today": TODAY,
+                                              "edit": {"op": "move", "activity_id": first["activity_id"], "to_date": d}})
+        if m["status"] == "ok":
+            moved = (d, m)
+            break
+    assert moved, "no day accepted the move"
+    d, m = moved
+    assert next(a for a in m["itinerary"]["activities"] if a["activity_id"] == first["activity_id"])["day"] == d
+
+    refused = _post(http, "/api/ws/day-edit", {"brief": brief, "itinerary": itn, "today": TODAY,
+                                                "edit": {"op": "move", "activity_id": first["activity_id"], "to_date": "2027-06-30"}})
+    assert refused["status"] != "ok" and refused["note"]

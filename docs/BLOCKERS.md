@@ -7,11 +7,12 @@ Each entry: what, why, exact steps. Items are appended during the run; the final
 - Why: editing the Claude Desktop config is outside this project folder, which this run must not touch.
 - Steps: see `docs/MCP.md` (copy-paste `claude mcp add ...` and the `claude_desktop_config.json` block), then ask Claude to call `plan_trip`.
 
-## B-002: /story Lighthouse performance is below the 85 target
-- What: production build, desktop preset: performance 74 and 76 on two runs, 63 in ?demo=safe, and one cold first run reported no LCP at all (score 0). Accessibility 97 at first paint (100 once the lede words are lit by scrolling), best practices 100, SEO 100. Mobile was about 35 before this work and was not re-measured.
-- Done: below-the-fold photos are lazy and the preloader waits only for the eager ones (desktop 54-64 -> 74-76).
-- Why it remains: a single ~1.5 s main-thread task with almost no script in it, early in load (image decode, layout and paint of the large pinned scroll scenes), plus GSAP/ScrollTrigger setup. Not diagnosed to a single cause within this run.
-- Next steps for boss or a later session: record a Chrome trace of /story, find that task, then (a) initialise scroll scenes lazily per section with IntersectionObserver, (b) serve the photos as AVIF/WebP at 960 px, (c) show the static sky on phones. (c) changes the approved design, so it needs your decision. Command: `cd web; npx vite build; npx vite preview` then `npx lighthouse@12 http://127.0.0.1:4173/story --preset=desktop`.
+## B-002: /story Lighthouse performance is below the 85 target (diagnosed, not fixed: needs your design decision)
+- What: production build, desktop preset: performance 62 to 77 across runs (median about 70), mostly Total Blocking Time (700 to 1,000 ms); LCP 0.7 s, CLS 0.012. Accessibility, best practices and SEO are 100 (accessibility 97 at first paint).
+- Measured cause (2026-11-09, 3 to 4 Lighthouse runs per variant, software-rendered headless Chrome): the two page-wide decorative overlays, `.grain` (fixed, 200% x 200%, multiply) and `.cloudshade` (fixed, two blurred drifting ellipses, multiply). Hiding BOTH gives performance 94, 95, 94 (TBT 130 to 150 ms). Hiding either one alone does not help (about 64 to 77), and neither does removing the blend, the blur, the drift animation, or adding `contain: strict; will-change: opacity` to the overlays. So the cost is having two full-viewport translucent layers over the page, not one property of them. The grain is black noise, so its multiply is pixel-identical to a normal blend; that alone did not help.
+- Also measured: `initStory` itself runs about 375 ms (skies 130, flap board and Lenis 140, scroll scenes 110), one first-frame task of about 340 ms, and the loader's `ScrollTrigger.refresh()` about 140 ms. These were not changed.
+- Decision for boss (the overlays are part of the approved /story design, D-023, so nothing was changed): (a) keep the look and accept about 70; (b) drop `.cloudshade` and `.grain` on this page for about 94; (c) merge them into one cheaper layer and re-check the look. Real GPUs may well score higher than this software-rendered lab run.
+- Earlier work kept: below-the-fold photos are lazy (desktop 54-64 to 74-76 before this session's measurement). Command: `cd web; npx vite build; npx vite preview` then `npx lighthouse@12 http://127.0.0.1:4173/story --preset=desktop`.
 - /app scores 98 performance, 100 accessibility, 96 best practices, 100 SEO on desktop (one best-practices item not investigated).
 
 ## B-003: the LLM-only baseline is still 6 of 50 (free-tier quota)
@@ -22,10 +23,10 @@ Each entry: what, why, exact steps. Items are appended during the run; the final
 ## B-004: language-model keys in `.env`
 - Gemini (`LLM_API_KEY`, free tier) and Groq (`GROQ_API_KEY`, one account) are in `.env`, which is git-ignored and was never committed. `scripts\demo.ps1` uses them for live reading of requests with automatic offline fallback. The Gemini quota is shared with the baseline, so for rehearsals set `$env:AGENT_LLM_ORDER='groq'` before `scripts\demo.ps1` to spend only Groq.
 
-## B-005: not built in this run (stated, not hidden)
-- Day plan: drag-to-reorder, swapping an activity from a list of alternatives, and locking an item are not built (only "lighter day" and "rest day" buttons, chat edits and chip edits).
-- Map: schematic only (real city coordinates, illustrative pins, no country outlines or tiles); MapLibre with Natural Earth and OpenStreetMap extracts was P2 and was not started.
-- P2 facts: only France, Italy and Spain have full notes (plus Schengen-wide visa and insurance rules for other Schengen countries); other countries say "not covered yet".
+## B-005: what is still not built (stated, not hidden)
+- Day plan: lock, swap and move (to another day, by button or by dragging onto a day card) ARE built (D-031). Not built: reordering inside one day (the solver picks the slot) and free-text time edits.
+- Map: country outlines from Natural Earth are drawn (D-032); no tiles, no MapLibre, and positions inside a city are still illustrative.
+- P2 facts: only France, Italy and Spain have full notes (plus Schengen-wide visa and insurance rules for other Schengen countries); other countries say "not covered yet". Adding countries needs sourced facts per country, which was not invented.
 - Real-LLM rephrasing of replies is not used: all replies are templates from tool results, so the grounding guard (`product/grounding.py`) is tested but only needed if a rephrase step is added later.
 - MCP from Claude Desktop or Claude Code is still untried (B-001).
 - Commit `030cdc3` has an invisible byte-order mark at the start of its subject line (cosmetic; fixing it rewrites history, so it was left).

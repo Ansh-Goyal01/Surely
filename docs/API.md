@@ -57,6 +57,8 @@ Disruption kinds: `city_closed {city, start, end}`, `flight_cancelled {flight_id
 | `POST /turn` | one conversational turn: a real model (if configured and healthy) proposes an Intent, otherwise the rule parser does; the solver executes it; the reply carries `agent.source` (`llm` or `rules`) and why |
 | `POST /plan`, `POST /plan/stream` | three genuinely different options with a comparison; the stream (SSE) sends real progress counts, then the result |
 | `POST /edit` | minimal-change re-solve of a changed brief, with a diff; nothing applies until the client confirms |
+| `POST /day-edit` | lock, unlock, swap or move one activity (`{brief, itinerary, edit:{op, activity_id, to_activity_id?, to_date?}}`): same re-solve, checker proof and diff as `/edit`; a swap or move that breaks a rule is refused in plain words |
+| `POST /alternatives` | `{brief, itinerary, activity_id}` -> what the activity could be swapped for (same city, not in the trip, not swapped out) and the days it could move to |
 | `POST /followups` | at most two questions whose effect was measured by a solve |
 | `POST /workspace` | day by day, costs, money calendar, before-you-go pack and map for one proved trip (the trip is re-checked first: 409 if it no longer passes) |
 | `POST /register` | store proved trips as quoted bookings (each re-checked) so they can be held and booked |

@@ -125,3 +125,9 @@ The gateway agent asks a model for an Intent JSON, validates it against the same
 
 ## D-030: Quote privacy (2026-11-09)
 The agent's markup is spread across the client's lines, and the client view, the client PDF and the shared JSON are built from a model that has no commission fields. Tests assert the words commission, markup and the net cost never appear in the client's JSON or PDF bytes.
+
+## D-031: Day-plan edits are brief edits (2026-11-09)
+Lock, swap and move one activity are not new solver features: each changes the Brief (a locked or swapped-in activity becomes a must-do, a swapped-out one goes to `avoid_activities` and is removed from the catalog the plan is solved against, a moved one is pinned to its day in `pin_days`) and goes through the same minimal-change re-solve, checker proof, diff and confirmation as every other edit. Frozen schemas are untouched. Day edits search unpruned with a ₹60,000 change penalty: with pruning, the solver dropped the current hotel as "dominated", so a one-activity swap quietly swapped a hotel too (found in the browser, fixed, covered by `test_a_swap_leaves_flights_and_hotels_alone`). Moving within a day (reordering) is not offered: the solver chooses the time slot, so a "move" always means another day. Dragging an activity onto another day card is the same move; the server refuses days it cannot take, in plain words.
+
+## D-032: Map outlines from Natural Earth (2026-11-09)
+The trip map draws country outlines from an unmodified copy of `world-atlas` 50m (Natural Earth, public domain; packaging ISC) in `web/public/data/`, decoded by a small tested function and fetched lazily from the app's own files, so it works offline. If the file cannot load the map falls back to the graticule. Not done: tiles, labels for countries, MapLibre (P2 stretch).
