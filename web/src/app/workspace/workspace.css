@@ -186,6 +186,7 @@ table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
 /* map */
 .trip-map { width: 100%; height: auto; border: var(--line); background: color-mix(in srgb, var(--cream) 70%, white); color: var(--burgundy); margin-top: 0.8rem; }
 .trip-map .grid line { stroke: var(--soft); stroke-width: 1; stroke-dasharray: 3 5; }
+.trip-map .land { fill: color-mix(in srgb, var(--rose) 14%, var(--cream)); stroke: var(--soft); stroke-width: 0.8; stroke-linejoin: round; }
 .flight-arc { fill: none; stroke: var(--burgundy); stroke-width: 2; }
 .trip-map text { paint-order: stroke; stroke: var(--cream); stroke-width: 4px; stroke-linejoin: round; }
 .arc-label { font-size: 11px; fill: var(--burgundy); }

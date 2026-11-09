@@ -47,4 +47,5 @@ No code was copied from animmasterlib.dev or any paid library; `/design-refs/` i
 | Wikivoyage text (en.wikivoyage.org) | CC BY-SA 4.0 | practical advice reworded in facts/guides.json, each with a link; phrases and dishes checked against it |
 | EU Home Affairs pages | EU institutional content, reuse with attribution | Schengen visa rules |
 | Museum closing days | facts only, official pages checked 2026-11-09 | facts/attractions.json |
+| Natural Earth country outlines (public domain), packaged by world-atlas 2.0.2 (ISC) | public domain data, ISC packaging | web/public/data/countries-50m.topo.json, the map tab outlines; unmodified copy, licence beside it |
 Rebuild with `scripts\build-facts.ps1`. The Groq and Gemini free-tier keys are used under their own terms; one Groq account only.
