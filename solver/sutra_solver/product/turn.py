@@ -23,7 +23,7 @@ from sutra_solver.product.costs import breakdown, money_calendar
 from sutra_solver.product.dayplan import build_day_plan
 from sutra_solver.product.discover import Idea, discover
 from sutra_solver.product.edits import EditResult, apply_brief_change
-from sutra_solver.product.intent import Intent, attraction_index, parse
+from sutra_solver.product.intent import Intent, _ask_topics, attraction_index, parse
 from sutra_solver.product.labels import Labeler
 
 FACT_TOPICS = {"visa": ["entry_visa"], "insurance": ["insurance"], "money": ["money"], "connectivity": ["connectivity"],
@@ -366,7 +366,9 @@ def run_turn(engine: Engine, lab: Labeler, message: str, st: TurnState, *, inten
         return TurnResult(kind="book", source=src, actions=[{"type": "open_tab", "tab": "bookings"}],
                           reply="Opening Bookings. Nothing is booked without your approval: you approve the hold, then the booking, each with its own one-time token. Everything here is simulated.")
     if it.kind == "ask":
-        parts = [_fact_answer(it.model_copy(update={"topic": t}), st, engine, lab) for t in (it.topics or [it.topic])]
+        # a model may name one topic of a compound question: add the others the words clearly ask about
+        topics = list(dict.fromkeys([*(it.topics or [it.topic]), *_ask_topics(message.lower())]))
+        parts = [_fact_answer(it.model_copy(update={"topic": t}), st, engine, lab) for t in topics if t]
         r = parts[0].model_copy(update={"reply": " ".join(p.reply for p in parts), "cards": [c for p in parts for c in p.cards]})
         return r.model_copy(update={"source": src, "notes": r.notes + it.notes, "chips": r.chips or sug()})
     if it.kind == "edit":

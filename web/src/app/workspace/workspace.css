@@ -271,8 +271,14 @@ table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
   .messages { max-height: none; }
   .composer { position: sticky; bottom: 0; background: var(--cream); }
   .ws-panel { overflow: visible; }
-  .ws-tabs { overflow-x: auto; flex-wrap: nowrap; max-width: 100%; }
-  .ws-tabs button { white-space: nowrap; }
+  .ws-pane, .ws-bar, .ws-panel, .chat-pane { min-width: 0; max-width: 100%; }
+  .ws-bar { display: block; }
+  .ws-tabs { overflow-x: auto; flex-wrap: nowrap; max-width: 100%; scrollbar-width: none; gap: 0.1rem 1rem; }
+  .ws-tabs::-webkit-scrollbar { display: none; }
+  .ws-tabs button { white-space: nowrap; flex: 0 0 auto; }
+  .trip-line { overflow-wrap: anywhere; }
+  .ws-panel img, .ws-panel svg, .ws-panel table { max-width: 100%; }
+  .share-card, .quote-agent, .quote-client { min-width: 0; }
   .tl-row { grid-template-columns: 3rem minmax(0, 1fr); gap: 0.5rem; }
   .bar-row { grid-template-columns: 5rem minmax(0, 1fr) 5.5rem; }
 }

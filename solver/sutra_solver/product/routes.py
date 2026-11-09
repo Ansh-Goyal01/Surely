@@ -110,6 +110,8 @@ Schema:
  "city": "city code or null", "day": null, "option": "cheapest|best_experience|most_flexible|null", "region": "europe|asia|null"}
 Use "plan" when cities are named, "discover" when the traveller has no cities (only a region or preferences), "edit" for changes to
 an existing trip, "ask" for questions about visas, weather, packing, rules, money or the trip itself. Omit fields you do not know.
+"A family of four" means adults 2 and children 2. "Make day 4 lighter" is {"op": "light_day", "n": 4}. "A cooking class in Florence"
+is add_must_do with tag "cooking" and city "FLR". "We are vegetarian" is food_add ["vegetarian"]. Never invent city codes.
 City codes: """
 
 
