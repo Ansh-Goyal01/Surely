@@ -50,3 +50,17 @@ The LLM only maps words to fields. Its reply is schema-validated, retried once w
 Every action body is `{approval_token, idempotency_key}`. A token is valid for exactly one action on exactly one resource; a missing, expired or mismatched token is refused with `403 approval_required`. Actions run as sagas: any failing step compensates back to the last consistent state, and a repeated idempotency key never executes twice.
 
 Disruption kinds: `city_closed {city, start, end}`, `flight_cancelled {flight_ids}`, `hotel_overbooked {hotel_ids}`, `supplier_failure {flight_ids, hotel_ids}`.
+
+## Phase 7 workspace endpoints (all under `/api/ws/`, proxied to the solver service; money is integer INR, everything SIMULATED)
+| Endpoint | Purpose |
+|---|---|
+| `POST /turn` | one conversational turn: a real model (if configured and healthy) proposes an Intent, otherwise the rule parser does; the solver executes it; the reply carries `agent.source` (`llm` or `rules`) and why |
+| `POST /plan`, `POST /plan/stream` | three genuinely different options with a comparison; the stream (SSE) sends real progress counts, then the result |
+| `POST /edit` | minimal-change re-solve of a changed brief, with a diff; nothing applies until the client confirms |
+| `POST /followups` | at most two questions whose effect was measured by a solve |
+| `POST /workspace` | day by day, costs, money calendar, before-you-go pack and map for one proved trip (the trip is re-checked first: 409 if it no longer passes) |
+| `POST /register` | store proved trips as quoted bookings (each re-checked) so they can be held and booked |
+| `POST /doc/itinerary`, `/doc/visa`, `/doc/wallet`, `/doc/quote` | PDFs |
+| `POST /share/ics`, `/share/whatsapp`, `/quote` | calendar file, message text, agent quote (agent view and client view) |
+| `POST /share`, `GET /shared/{token}`, `POST /shared/{token}/approve` | local read-only links and the simulated client approval |
+| `GET /facts/sources` | every source with licence, date and how it was verified |

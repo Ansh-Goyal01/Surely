@@ -24,3 +24,16 @@ Everything runs offline on one Windows machine with the mock LLM and synthetic i
 - `scripts\test-journeys.ps1` should report 6 passed (J1 to J5, plus the infeasible J2 wording) and exit 0.
 - `eval/reports/mcp_session.json` is committed; re-run `scripts\record-mcp.ps1` (with the stack up) to refresh it.
 - `/story` loads its fonts and images locally, so it works offline. If the projector machine struggles with the WebGL sky, use `/story?demo=safe` (static sky images, no pinned scenes).
+
+## Phase 7 demo (3 minutes, `scripts\demo.ps1`, open http://127.0.0.1:5173/app)
+Seeded data, so the results repeat. With a key in `.env` the assistant uses a live model; `-Offline` uses the rule parser (same flow).
+
+| Time | Do this | What you see |
+|---|---|---|
+| 0:00 to 0:15 | Open `/story`: the hook "Chatbots guess trips. SUTRA proves them." | the approved story page |
+| 0:15 to 1:15 | In `/app` send `10 days in Europe in June, food and history, ₹4 lakh for two, vegetarian`; pick the idea with Florence; open Best experience | four priced ideas, the live progress ("Checking 1,262 flights…"), three different trips with why and what you give up, then day by day with vegetarian meal ideas, the Uffizi on an open day, weather with its source, the map and costs |
+| 1:15 to 1:45 | Send `make day 4 lighter and add a cooking class in Florence`; press Apply | a diff (kept, changed, added, removed, cost change), still 12/12 hard rules |
+| 1:45 to 2:05 | Send `do we need a visa, and what should we pack?`; then Bookings, Visa-support itinerary (PDF) | sourced visa facts and a packing list, each with a source chip; a PDF for the consulate |
+| 2:05 to 2:35 | Bookings: hold, simulated payment, book; Live trip: inject Paris closed 15 to 17 June, approve the repair | the guard alert, a repair that keeps the non-refundable nights, new vouchers |
+| 2:35 to 2:50 | Switch to Agent, Share: 8% markup, Build quote, download the branded quote, open the client link | agent sees net, markup and commission; the client page and PDF show only the total |
+| 2:50 to 3:00 | `scripts\record-mcp.ps1` output or Claude calling the MCP tools; the closing line | the headless engine |
