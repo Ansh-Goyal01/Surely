@@ -1,6 +1,6 @@
 // Client for the Phase 7 endpoints. The browser only talks to the gateway (`/api/ws/*`).
 import { ApiError, type Itinerary, type Option } from "../../api";
-import type { Brief, Bundle, Chip, Comparison, DiverseOption, EditResult, Followup, TurnResult, WorkspacePlan } from "./types";
+import type { ActivityOptions, Brief, Bundle, Chip, Comparison, DayEditOp, DiverseOption, EditResult, Followup, TurnResult, WorkspacePlan } from "./types";
 
 async function post<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
   let res: Response;
@@ -65,6 +65,10 @@ export const ws = {
   workspace: (brief: Brief, itinerary: Itinerary, today: string, status: Record<string, string> = {}) =>
     post<Bundle>("/api/ws/workspace", { brief, itinerary, today, status }),
   edit: (brief: Brief, itinerary: Itinerary | null, today: string) => post<EditResult>("/api/ws/edit", { brief, itinerary, today }),
+  dayEdit: (brief: Brief, itinerary: Itinerary, edit: DayEditOp, today: string) =>
+    post<EditResult>("/api/ws/day-edit", { brief, itinerary, edit, today }),
+  activityOptions: (brief: Brief, itinerary: Itinerary, activityId: string, today: string) =>
+    post<ActivityOptions>("/api/ws/alternatives", { brief, itinerary, activity_id: activityId, today }),
   followups: (brief: Brief, cheapest_total: number) => post<Followup[]>("/api/ws/followups", { brief, cheapest_total }),
   compare: (brief: Brief, options: DiverseOption[], today: string) => post<Comparison>("/api/ws/compare", { brief, options, today }),
   chips: (brief: Brief) => post<Chip[]>("/api/ws/chips", brief),

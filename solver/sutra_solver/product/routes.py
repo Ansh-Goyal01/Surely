@@ -22,6 +22,7 @@ from sutra_solver.product.brief import Brief, chips, to_spec
 from sutra_solver.product.bygo import before_you_go
 from sutra_solver.product.compare import compare
 from sutra_solver.product.costs import breakdown, money_calendar
+from sutra_solver.product.day_edits import DayEdit, alternatives, apply_day_edit, movable_days
 from sutra_solver.product.dayplan import build_day_plan
 from sutra_solver.product.diverse import restricted_catalog
 from sutra_solver.product.edits import EditResult, apply_brief_change
@@ -57,11 +58,22 @@ class EditBody(BaseModel):
     today: date | None = None
 
 
+class DayEditBody(BaseModel):
+    brief: Brief
+    itinerary: Itinerary
+    edit: DayEdit
+    today: date | None = None
+
+
 class ItnBody(BaseModel):
     brief: Brief
     itinerary: Itinerary
     today: date | None = None
     status: dict[str, str] = {}
+
+
+class AlternativesBody(ItnBody):
+    activity_id: str
 
 
 class DocBody(ItnBody):
@@ -147,6 +159,18 @@ def build_router(get_engine: Callable[[], Engine]) -> APIRouter:
     @router.post("/edit", response_model=EditResult)
     def edit(body: EditBody, engine: Engine = Depends(get_engine)) -> EditResult:
         return apply_brief_change(engine, body.brief, body.itinerary, today=body.today or date.today(), lab=labeler_for(engine))
+
+    @router.post("/day-edit", response_model=EditResult)
+    def day_edit(body: DayEditBody, engine: Engine = Depends(get_engine)) -> EditResult:
+        """Lock, unlock, swap or move one activity: a minimal-change re-solve the traveller confirms before it applies."""
+        return apply_day_edit(engine, body.brief, body.itinerary, body.edit, today=body.today or date.today(), lab=labeler_for(engine))
+
+    @router.post("/alternatives")
+    def activity_options(body: AlternativesBody, engine: Engine = Depends(get_engine)) -> dict[str, Any]:
+        """What an activity could be swapped for, and which days it could move to."""
+        lab = labeler_for(engine)
+        return {"alternatives": [a.model_dump(mode="json") for a in alternatives(engine.cat, lab, body.brief, body.itinerary, body.activity_id)],
+                "days": [d.isoformat() for d in movable_days(engine.cat, body.brief, body.itinerary, body.activity_id)]}
 
     @router.post("/followups", response_model=list[Followup])
     def follow(body: FollowBody, engine: Engine = Depends(get_engine)) -> list[Followup]:

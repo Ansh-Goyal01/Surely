@@ -20,7 +20,7 @@ from sutra_solver.engine import Engine
 from sutra_solver.planner import CPUS
 from sutra_solver.product.brief import Brief, chips, money, to_spec
 from sutra_solver.product.compare import Comparison, compare
-from sutra_solver.product.diverse import DiverseOption, _variant, activity_floor, plan_diverse, restricted_catalog
+from sutra_solver.product.diverse import DiverseOption, _variant, activity_floor, catalog_for, plan_diverse
 from sutra_solver.product.labels import Labeler
 from sutra_solver.utility import Weights
 
@@ -100,10 +100,10 @@ def diagnose(engine: Engine, spec: TripSpec, cat) -> list[Relaxation]:
 
 
 def plan_workspace(engine: Engine, lab: Labeler, brief: Brief, *, today: date, emit=None) -> WorkspacePlan:
-    cat = restricted_catalog(engine.cat, brief.hotel_areas)
+    cat = catalog_for(engine.cat, brief)
     spec = to_spec(brief, cat)
     day_caps = {d: 1 for d in brief.light_days} | {d: 0 for d in brief.rest_days}
-    res = plan_diverse(engine, spec, cat=cat, day_caps=day_caps, emit=emit)
+    res = plan_diverse(engine, spec, cat=cat, day_caps=day_caps, emit=emit, pins=brief.pin_days)
     names = {c.code: c.name for c in engine.cat.inv.cities}
     relaxations = [r for r in res.relaxations if not r.label.startswith(("skip", "drop"))]
     if res.status == "infeasible" and not any(r.feasible for r in relaxations):
@@ -137,7 +137,7 @@ def stream_plan(engine: Engine, lab: Labeler, brief: Brief, *, today: date) -> I
 def followups(engine: Engine, lab: Labeler, brief: Brief, cheapest_total: int) -> list[Followup]:
     from concurrent.futures import ThreadPoolExecutor
 
-    cat = restricted_catalog(engine.cat, brief.hotel_areas)
+    cat = catalog_for(engine.cat, brief)
     base_spec = to_spec(brief, cat)
     floor = activity_floor(base_spec)
     tries: list[tuple[str, Any, dict[str, Any], str, str]] = []

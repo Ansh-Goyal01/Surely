@@ -60,6 +60,8 @@ class Brief(BaseModel):
     must_do: list[MustDo] = []
     light_days: list[date] = []  # calendar dates with at most one activity ("make day 4 lighter" is resolved to a date)
     rest_days: list[date] = []  # calendar dates with no activities
+    avoid_activities: list[str] = []  # activities the traveller swapped out: never offered again
+    pin_days: dict[str, date] = {}  # activity id -> the day the traveller moved it to (kept only if the activity is in the trip)
     assumed: list[str] = []  # brief fields the system filled in (shown as editable "I assumed" chips)
 
     @property
@@ -164,6 +166,10 @@ def chips(brief: Brief, names: dict[str, str]) -> list[dict[str, object]]:
         bits = [f"{d:%a} {d.day} {d:%b} lighter" for d in brief.light_days] \
             + [f"{d:%a} {d.day} {d:%b} rest day" for d in brief.rest_days]
         out.append(chip("days", "Day changes", ", ".join(bits)))
+    if brief.avoid_activities or brief.pin_days:
+        bits = ([f"{len(brief.avoid_activities)} swapped out"] if brief.avoid_activities else []) \
+            + ([f"{len(brief.pin_days)} moved to another day"] if brief.pin_days else [])
+        out.append(chip("swaps", "Activity changes", ", ".join(bits)))
     return out
 
 

@@ -165,6 +165,21 @@ table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
 .badge-ahead { background: var(--tint); }
 .day-tips { list-style: none; margin: 0.6rem 0 0; padding: 0.5rem 0.7rem; background: color-mix(in srgb, var(--cream) 60%, white); border: 1px solid var(--soft); font-size: 0.84rem; display: grid; gap: 0.3rem; }
 .day-actions { margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+/* lock / swap / move on an activity, and the day card that accepts a dragged activity */
+.act-tools { margin-top: 0.45rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.ws-shell .act-tools .chip { font-size: 0.78rem; padding: 0.2rem 0.6rem; }
+.ws-shell .act-tools .chip[aria-pressed="true"] { background: var(--tint); }
+.act-panel { flex-basis: 100%; border: var(--line); background: color-mix(in srgb, var(--rose) 10%, var(--cream)); padding: 0.55rem 0.7rem; display: grid; gap: 0.4rem; }
+.alt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.alt-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.6rem; border-bottom: 1px dotted var(--soft); padding-bottom: 0.3rem; }
+.alt-pick { all: unset; box-sizing: border-box; display: grid; gap: 0.1rem; flex: 1 1 14rem; cursor: pointer; padding: 0.15rem 0; color: var(--burgundy); }
+.alt-pick:hover:not(:disabled) .tl-title, .alt-pick:focus-visible .tl-title { text-decoration: underline; }
+.alt-pick:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 2px; }
+.alt-pick:disabled { opacity: 0.5; cursor: not-allowed; }
+.move-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.move-pick select { font: inherit; color: var(--burgundy); background: var(--cream); border: var(--line); padding: 0.25rem 0.5rem; }
+.tl-row.movable { cursor: grab; }
+.day-card.drop-ok { outline: 2px dashed var(--burgundy); outline-offset: 3px; background: color-mix(in srgb, var(--rose) 12%, var(--cream)); }
 .assume-box { margin-top: 1rem; font-size: 0.85rem; }
 .assume-box summary { cursor: pointer; }
 

@@ -11,8 +11,17 @@ export type Brief = {
   adults: number; children: number; child_ages: number[]; origin: string; depart: string; flex_days: number; nights: number;
   cities: BriefCity[]; budget: number; budget_per_person: boolean; pace: Pace; min_stars: number;
   hotel_areas: Record<string, string>; interests: string[]; food: string[]; accessibility: string[]; must_do: MustDo[];
-  light_days: string[]; rest_days: string[]; assumed: string[];
+  light_days: string[]; rest_days: string[]; avoid_activities: string[]; pin_days: Record<string, string>; assumed: string[];
 };
+export type DayEditOp =
+  | { op: "lock" | "unlock"; activity_id: string }
+  | { op: "swap"; activity_id: string; to_activity_id: string }
+  | { op: "move"; activity_id: string; to_date: string };
+export type Alternative = {
+  activity_id: string; name: string; tag: string; price: number; duration_min: number; same_kind: boolean;
+  real_name: boolean; source: { name: string; url: string } | null;
+};
+export type ActivityOptions = { alternatives: Alternative[]; days: string[] };
 export type Chip = { key: string; label: string; value: string; assumed: boolean };
 
 export type DiverseOption = { itinerary: Itinerary; differs: string[] };

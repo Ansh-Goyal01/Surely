@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import copy
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
@@ -49,9 +49,9 @@ class _DBuild(_Build):
 
     def __init__(self, spec: TripSpec, cat: Catalog, w: Weights, prune: bool, *,
                  forbid: tuple[tuple[tuple[str, str], ...], ...] = (), day_caps: dict[date, int] | None = None,
-                 floor: int = 0, rp: RepairContext | None = None) -> None:
+                 floor: int = 0, rp: RepairContext | None = None, pins: dict[str, date] | None = None) -> None:
         super().__init__(spec, cat, w, rp, prune)
-        self.forbid, self.day_caps, self.floor = forbid, day_caps or {}, floor
+        self.forbid, self.day_caps, self.floor, self.pins = forbid, day_caps or {}, floor, pins or {}
 
     def build_constraints(self) -> None:
         super().build_constraints()
@@ -68,6 +68,9 @@ class _DBuild(_Build):
                                 if self.cat.flight[fid].origin == a and self.cat.flight[fid].dest == b]))
             if used:
                 self.m.add(_S(used) <= len(used) - 1)  # at least one leg of that route is not used
+        for (aid, d, _slot), v in self.act.items():
+            if aid in self.pins and self.days[d] != self.pins[aid]:
+                self.m.add(v == 0)  # the traveller moved this activity to one day: it may happen on no other
         by_day: dict[int, list] = {}
         for (_aid, d, _slot), v in self.act.items():
             if self.days[d] in self.day_caps:
@@ -84,10 +87,12 @@ def city_order(itn: Itinerary) -> list[str]:
     return [s.city for s in sorted(itn.stays, key=lambda s: s.check_in)]
 
 
-def restricted_catalog(base: Catalog, areas: dict[str, str]) -> Catalog:
-    """A catalog whose hotels in a city are limited to the wanted area (when the city has any hotel there)."""
+def restricted_catalog(base: Catalog, areas: dict[str, str], avoid: Iterable[str] = ()) -> Catalog:
+    """A catalog whose hotels in a city are limited to the wanted area (when the city has any hotel there), and
+    without the activities the traveller swapped out."""
     wanted = {c: a for c, a in areas.items() if a != "any"}
-    if not wanted:
+    gone = set(avoid) & base.activity.keys()
+    if not wanted and not gone:
         return base
     keep = []
     for h in base.inv.hotels:
@@ -95,7 +100,13 @@ def restricted_catalog(base: Catalog, areas: dict[str, str]) -> Catalog:
         if area and hotel_area(h) != area and any(hotel_area(x) == area for x in base.hotels_by_city[h.city]):
             continue
         keep.append(h)
-    return Catalog(base.inv.model_copy(update={"hotels": keep}), parent=base)
+    acts = [a for a in base.inv.activities if a.id not in gone]
+    return Catalog(base.inv.model_copy(update={"hotels": keep, "activities": acts}), parent=base)
+
+
+def catalog_for(base: Catalog, brief) -> Catalog:
+    """The catalog a brief plans against: its hotel areas and its swapped-out activities applied."""
+    return restricted_catalog(base, brief.hotel_areas, brief.avoid_activities)
 
 
 def count_candidates(spec: TripSpec, cat: Catalog) -> dict[str, int]:
@@ -121,9 +132,9 @@ def activity_floor(spec: TripSpec) -> int:
 
 def _variant(spec: TripSpec, cat: Catalog, weights: Weights, mode: Mode, *, forbid=(), day_caps=None, limit: float,
              workers: int, prune: bool, presolve: bool = False, floor: int = 0,
-             repair: RepairContext | None = None) -> Outcome:
+             repair: RepairContext | None = None, pins: dict[str, date] | None = None) -> Outcome:
     started = time.perf_counter()
-    build = _DBuild(spec, cat, weights, prune, forbid=forbid, day_caps=day_caps, floor=floor, rp=repair)
+    build = _DBuild(spec, cat, weights, prune, forbid=forbid, day_caps=day_caps, floor=floor, rp=repair, pins=pins)
     build.build_constraints()
     if repair is not None:  # minimal-change re-solve: start from the current trip and price every change
         build.add_baseline_hint()
@@ -132,7 +143,7 @@ def _variant(spec: TripSpec, cat: Catalog, weights: Weights, mode: Mode, *, forb
 
 
 def _anchor(spec: TripSpec, cat: Catalog, weights: Weights, day_caps, limit: float,
-            floor: int) -> tuple[Outcome | None, bool, bool]:
+            floor: int, pins: dict[str, date] | None = None) -> tuple[Outcome | None, bool, bool]:
     """Cheapest plan with the same cascade the engine uses. Returns (outcome, escalated, proven_infeasible)."""
     steps = [(True, False, limit), (True, True, 2.0), (False, False, limit), (False, True, ESCALATION_S)]
     escalated = False
@@ -141,7 +152,7 @@ def _anchor(spec: TripSpec, cat: Catalog, weights: Weights, day_caps, limit: flo
         if presolve and status != "UNKNOWN":
             continue  # presolve retries only after a time-out, never after a proof
         out = _variant(spec, cat, weights, "cheapest", day_caps=day_caps, limit=lim, workers=CPUS, prune=prune,
-                       presolve=presolve, floor=floor)
+                       presolve=presolve, floor=floor, pins=pins)
         status = out.status
         escalated = escalated or presolve
         if out.itinerary is not None:
@@ -171,7 +182,8 @@ def _difference(a: Itinerary, b: Itinerary, cat: Catalog) -> int:
 
 
 def plan_diverse(engine: Engine, spec: TripSpec, *, cat: Catalog | None = None, day_caps: dict[date, int] | None = None,
-                 time_limit: float = 0.8, emit: Emit | None = None, weights: Weights = Weights()) -> DiverseResult:
+                 time_limit: float = 0.8, emit: Emit | None = None, weights: Weights = Weights(),
+                 pins: dict[str, date] | None = None) -> DiverseResult:
     started = time.perf_counter()
     cat = cat or engine.cat
     tell = emit or (lambda _e: None)
@@ -183,10 +195,10 @@ def plan_diverse(engine: Engine, spec: TripSpec, *, cat: Catalog | None = None, 
     eng = copy.copy(engine)  # same checker and inventory; planning reads the (possibly area-restricted) catalog
     eng.cat = cat
     floor = activity_floor(spec)
-    first, escalated, proven = _anchor(spec, cat, weights, day_caps, time_limit, floor)
+    first, escalated, proven = _anchor(spec, cat, weights, day_caps, time_limit, floor, pins)
     if first is None and proven:  # the floor itself may be what is infeasible: a trip with fewer activities is still a trip
         floor = 0
-        first, escalated, proven = _anchor(spec, cat, weights, day_caps, time_limit, 0)
+        first, escalated, proven = _anchor(spec, cat, weights, day_caps, time_limit, 0, pins)
     if first is None or first.itinerary is None:
         relax = probe(spec, cat) if proven else []
         return DiverseResult(status="infeasible" if proven else "unknown", relaxations=relax, counts=counts,
@@ -207,7 +219,7 @@ def plan_diverse(engine: Engine, spec: TripSpec, *, cat: Catalog | None = None, 
         """Try the most different version first, then relax: same route allowed, then no activity floor."""
         for forbid, fl in ((forbid_a, floor), ((), floor), ((), 0)):
             out = _variant(vspec, cat, weights, mode, forbid=forbid, day_caps=day_caps, limit=time_limit,
-                           workers=half, prune=True, floor=fl)
+                           workers=half, prune=True, floor=fl, pins=pins)
             if out.itinerary is not None:
                 return out
         return out

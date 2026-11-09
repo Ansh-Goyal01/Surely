@@ -4,7 +4,7 @@
 import { useSyncExternalStore } from "react";
 
 import { api, ApiError, type Itinerary } from "../../api";
-import type { AgentMeta, Brief, Bundle, ChatMessage, EditResult, Followup, Idea, TabId, TurnResult, WorkspacePlan } from "./types";
+import type { AgentMeta, Brief, Bundle, ChatMessage, DayEditOp, EditResult, Followup, Idea, TabId, TurnResult, WorkspacePlan } from "./types";
 import { ws } from "./wsApi";
 
 export type PlannedOption = { label: string; itinerary: Itinerary; differs: string[]; bookingId: string | null };
@@ -166,6 +166,18 @@ export async function loadBundle() {
 }
 
 // ---- edits -----------------------------------------------------------------------------------------------------------------------
+// Shows a solved edit as a diff the traveller confirms, or says plainly why it cannot be made.
+function presentEdit(res: EditResult) {
+  set({ busy: "idle" });
+  if (res.status !== "ok") {
+    const alt = res.relaxations.filter((r) => r.feasible && r.min_cost).slice(0, 2).map((r) => r.label).join("; ");
+    say(`${res.note}${alt ? ` Closest changes that work: ${alt}.` : ""}`);
+    return;
+  }
+  set({ pendingEdit: res });
+  say("Here is the change. Apply it?", { edit: res, kind: "diff" });
+}
+
 export async function proposeEdit(patch: Partial<Brief>) {
   const s = state;
   if (!s.brief) return;
@@ -173,15 +185,20 @@ export async function proposeEdit(patch: Partial<Brief>) {
   if (!selectedOption(s)) { await runPlan(next); return; }
   set({ busy: "edit", error: null });
   try {
-    const res = await ws.edit(next, selectedOption(s)?.itinerary ?? null, s.today);
-    set({ busy: "idle" });
-    if (res.status !== "ok") {
-      const alt = res.relaxations.filter((r) => r.feasible && r.min_cost).slice(0, 2).map((r) => r.label).join("; ");
-      say(`${res.note}${alt ? ` Closest changes that work: ${alt}.` : ""}`);
-      return;
-    }
-    set({ pendingEdit: res });
-    say("Here is the change. Apply it?", { edit: res, kind: "diff" });
+    presentEdit(await ws.edit(next, selectedOption(s)?.itinerary ?? null, s.today));
+  } catch (e) {
+    fail(e);
+  }
+}
+
+// Lock, unlock, swap or move one activity (same confirm-before-apply path as every other edit).
+export async function dayEdit(edit: DayEditOp) {
+  const s = state;
+  const opt = selectedOption(s);
+  if (!s.brief || !opt || s.busy !== "idle") return;
+  set({ busy: "edit", error: null });
+  try {
+    presentEdit(await ws.dayEdit(s.brief, opt.itinerary, edit, s.today));
   } catch (e) {
     fail(e);
   }

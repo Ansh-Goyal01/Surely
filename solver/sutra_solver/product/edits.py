@@ -18,7 +18,7 @@ from sutra_solver.catalog import Catalog
 from sutra_solver.engine import Engine
 from sutra_solver.planner import CPUS, RepairContext
 from sutra_solver.product.brief import Brief, to_spec
-from sutra_solver.product.diverse import _variant, activity_floor, restricted_catalog
+from sutra_solver.product.diverse import _variant, activity_floor, catalog_for
 from sutra_solver.product.labels import Labeler
 from sutra_solver.relax import probe
 from sutra_solver.utility import Weights
@@ -118,19 +118,21 @@ EDIT_WEIGHTS = Weights(change_rupees=15_000)  # an edit should not swap a hotel 
 
 
 def apply_brief_change(engine: Engine, new_brief: Brief, current: Itinerary | None, *, today: date, lab: Labeler,
-                       time_limit: float = 1.2, weights: Weights = EDIT_WEIGHTS) -> EditResult:
+                       time_limit: float = 1.2, weights: Weights = EDIT_WEIGHTS, keep_current: bool = False) -> EditResult:
+    """`keep_current` searches without pruning, so every hotel and flight of the current trip stays a candidate to keep."""
     started = time.perf_counter()
-    cat = restricted_catalog(engine.cat, new_brief.hotel_areas)
+    cat = catalog_for(engine.cat, new_brief)
     spec = to_spec(new_brief, cat)
     day_caps = {d: 1 for d in new_brief.light_days} | {d: 0 for d in new_brief.rest_days}
     rp = RepairContext(baseline=current, now=today) if current is not None else None
     mode = "repair" if rp else "utility"
     floor = activity_floor(spec)
     out = None
-    for prune, limit in ((True, time_limit), (False, time_limit * 3)):
+    steps = ((False, time_limit * 3),) if keep_current and current is not None else ((True, time_limit), (False, time_limit * 3))
+    for prune, limit in steps:
         for fl in (floor, 0):
             out = _variant(spec, cat, weights, mode, day_caps=day_caps, limit=limit, workers=CPUS, prune=prune,
-                           floor=fl, repair=rp)
+                           floor=fl, repair=rp, pins=new_brief.pin_days)
             if out.itinerary is not None:
                 break
         if out is not None and out.itinerary is not None:
