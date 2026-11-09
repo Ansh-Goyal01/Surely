@@ -12,7 +12,23 @@ scripts\demo.ps1               # solver :8001, gateway :8080, web :5173; opens h
 scripts\test-journeys.ps1      # starts the stack, runs the five demo journeys, stops it (exit 0 = all pass)
 scripts\record-mcp.ps1         # records a real MCP session (stack must be running)
 ```
-Offline by default: `LLM_PROVIDER=mock` is a deterministic rule-based parser, so no key or network is needed. `Shift+R` in the Copilot resets the seeded state; add `?demo=safe` to a URL to disable WebGL/warp/scrub effects. Scripts for the demo: `docs/DEMO.md`.
+`scripts\demo.ps1` uses a real language model when `.env` holds a key (Gemini Flash, then Groq as a backup) and falls back to the offline rule parser by itself for any message the model cannot answer; `scripts\demo.ps1 -Offline` never touches the network. The model only translates words into a structured request: every price, time, rule and fact is computed by code or read from a sourced facts store. `Shift+R` in the Copilot resets the seeded state; add `?demo=safe` to a URL to disable WebGL/warp/scrub effects. Scripts for the demo: `docs/DEMO.md`. `scripts\verify-fresh-clone.ps1` clones the committed repo, installs, builds, runs every test suite and journeys J1 to J10, and reports.
+
+## The one-stop workspace (Phase 7): `/app`
+Chat on the left, the Trip Workspace on the right (tabs on a phone). Everything is simulated (synthetic inventory) and every real-world fact carries its source.
+| Tab or feature | What it does | See it |
+|---|---|---|
+| Discover | "10 days in Europe in June, food and history, ₹4 lakh for two, vegetarian" gives four priced trip ideas | type that request in `/app` |
+| Trip brief | Editable chips (travellers, dates, cities, budget, pace, hotels, interests, food, accessibility); "I assumed" chips marked; every change shows a diff before it applies | Overview tab |
+| Options | Three genuinely different trips (route, hotel tier, pace), each with "why this works for you", "what you give up" and a side-by-side table | Overview tab |
+| Day by day | Timeline per day with flights, transfers, check-in, activities, meal ideas for your food needs, usual weather, holidays, tips | Day by day tab |
+| Map, Costs | Schematic route map with pins; exact versus estimated costs, currency toggle, money calendar (free-cancellation deadlines and money at risk) | Map, Costs tabs |
+| Before you go | Visa, insurance, money, power, safety and transport notes, weather, a packing list, closures, phrases, each with source, licence and date | Before you go tab |
+| Bookings | Review, hold (a saga), simulated payment, confirm; hold expiry; wallet PDF; visa-support itinerary PDF; documents checklist | Bookings tab |
+| Live trip | Today view with next item, countdown, map link, booking reference, emergency numbers; disruption, guard and repair with approval | Live trip tab |
+| Share | Read-only traveller page, itinerary PDF, `.ics` calendar, WhatsApp text; agent mode adds markup, branded quote PDF and a client approval link (commission never reaches the client) | Share tab |
+| Evidence | This trip's proof with real values, price freshness, every source; "Try to break it" explains impossible requests and offers measured fixes | Evidence tab |
+Facts store: `facts/` (rebuild with `scripts\build-facts.ps1`; each curated fact is kept only if its evidence quote is found in the source page).
 
 ## What it does, against the problem statement
 | The agent should | Where in SUTRA |

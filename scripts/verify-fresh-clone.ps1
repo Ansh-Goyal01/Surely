@@ -23,7 +23,10 @@ function Step([string]$name, [scriptblock]$body) {
     $t = Get-Date
     Write-Host "`n== $name" -ForegroundColor Cyan
     $global:LASTEXITCODE = 0
-    try { & $body } catch { Write-Host $_ -ForegroundColor Red; $global:LASTEXITCODE = 1 }
+    # tools such as vite and uv print warnings on stderr; success is judged by exit code, not by stderr noise
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try { & $body } catch { Write-Host $_ -ForegroundColor Red; $global:LASTEXITCODE = 1 } finally { $ErrorActionPreference = $previous }
     $ok = ($global:LASTEXITCODE -eq 0)
     $results[$name] = @{ ok = $ok; seconds = [int]((Get-Date) - $t).TotalSeconds }
     Write-Host ("{0}: {1} ({2}s)" -f $name, $(if ($ok) { 'PASS' } else { 'FAIL' }), $results[$name].seconds) -ForegroundColor $(if ($ok) { 'Green' } else { 'Red' })
