@@ -2,7 +2,7 @@
 
 EXACT lines come from the inventory (flights, hotels, transfers, activities) and equal the itinerary total that the
 checker verified (H12). ESTIMATED lines (food, local transport, visa fee, SIM) are labelled "estimate" with their basis:
-the visa fee is the official EU figure converted at the ECB reference rate; food and local transport are SUTRA planning
+the visa fee is the official EU figure converted at the ECB reference rate; food and local transport are Surely planning
 assumptions (A-P7-5), not quotes. Anything without a sourced figure (insurance) is listed as not priced, never guessed.
 """
 
@@ -100,12 +100,12 @@ def breakdown(itn: Itinerary, brief: Brief, cat: Catalog, labeler: Labeler) -> C
     lines.append(CostLine(
         id="est-food", group="food", label=f"Food ({style} style), {nights} days", kind="estimate",
         amount=round(FOOD_PER_PERSON_DAY[style] * person_units * nights),
-        basis=(f"SUTRA planning assumption: ₹{FOOD_PER_PERSON_DAY[style]:,} per adult per day, children at "
+        basis=(f"Surely planning assumption: ₹{FOOD_PER_PERSON_DAY[style]:,} per adult per day, children at "
                f"{int(CHILD_FACTOR * 100)}%. Not a quote.")))
     lines.append(CostLine(
         id="est-local", group="local_transport", label=f"Local transport, {nights} days", kind="estimate",
         amount=round(LOCAL_TRANSPORT_PER_PERSON_DAY * person_units * nights),
-        basis=f"SUTRA planning assumption: ₹{LOCAL_TRANSPORT_PER_PERSON_DAY} per adult per day. Not a quote."))
+        basis=f"Surely planning assumption: ₹{LOCAL_TRANSPORT_PER_PERSON_DAY} per adult per day. Not a quote."))
 
     countries = {cat.city[s.city].country for s in itn.stays}
     fx_date = facts.fx().get("rate_date", "")
@@ -122,7 +122,7 @@ def breakdown(itn: Itinerary, brief: Brief, cat: Catalog, labeler: Labeler) -> C
                    f"charge and children under 6 are not included.")))
         lines.append(CostLine(
             id="est-insurance", group="insurance", label="Travel medical insurance (needed for the visa)", amount=0,
-            kind="not_priced", basis="No sourced price in SUTRA's facts store: get a quote. Minimum cover is €30,000."))
+            kind="not_priced", basis="No sourced price in Surely's facts store: get a quote. Minimum cover is €30,000."))
         lines.append(CostLine(
             id="est-sim", group="sim", label="Local SIM card", amount=_eur_to_inr(SIM_EUR * min(brief.adults, 2)),
             kind="estimate", basis="Prepaid SIM cards start at about €10 (Wikivoyage: Italy), one per adult up to two."))

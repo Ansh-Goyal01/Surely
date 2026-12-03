@@ -1,6 +1,6 @@
-# Citations (published figures, NOT SUTRA measurements)
+# Citations (published figures, NOT Surely measurements)
 
-Literature claims, not outputs of `eval/`. Anywhere they appear (UI, deck, video) they are labelled "published, not ours" with the source. Each row was checked against the source itself on 8 Nov 2026; the wording below is what the source supports, including its conditions. None of these benchmarks is SUTRA's: TravelPlanner uses its own sandbox data, while SUTRA's figures come from our synthetic inventory, so they are context, never a head-to-head.
+Literature claims, not outputs of `eval/`. Anywhere they appear (UI, deck, video) they are labelled "published, not ours" with the source. Each row was checked against the source itself on 8 Nov 2026; the wording below is what the source supports, including its conditions. None of these benchmarks is Surely's: TravelPlanner uses its own sandbox data, while Surely's figures come from our synthetic inventory, so they are context, never a head-to-head.
 
 | Claim as we may state it | Value | Exact conditions in the source | Source | Verified |
 |---|---|---|---|---|
@@ -12,4 +12,4 @@ Literature claims, not outputs of `eval/`. Anywhere they appear (UI, deck, video
 
 **Corrections made while verifying.** The `/story` label "Best multi-agent LLM system at ICLR 2026" was replaced: the paper claims state of the art on TravelPlanner, not "best at ICLR", and 44.4% is its validation-set figure (35.0% on test). The old "LLM plus formal solver, about 97-98%" row is replaced by the two sourced rows above.
 
-SUTRA's own measured results are never listed here. They live in `eval/reports/`.
+Surely's own measured results are never listed here. They live in `eval/reports/`.

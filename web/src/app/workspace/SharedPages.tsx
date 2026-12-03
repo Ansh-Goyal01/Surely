@@ -11,7 +11,7 @@ import "./workspace.css";
 function Shell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="ws-shell shared-page">
-      <header className="topbar"><Link to="/story" className="brand">SUTRA</Link><span className="code banner">{title} · SYNTHETIC INVENTORY · SIMULATED</span></header>
+      <header className="topbar"><Link to="/story" className="brand">SURELY</Link><span className="code banner">{title} · SYNTHETIC INVENTORY · SIMULATED</span></header>
       <main className="shared-body">{children}</main>
     </div>
   );

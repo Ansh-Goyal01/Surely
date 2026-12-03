@@ -8,7 +8,7 @@ async function post<T>(path: string, body: unknown, signal?: AbortSignal): Promi
     res = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal });
   } catch (e) {
     if ((e as Error).name === "AbortError") throw e;
-    throw new ApiError(0, "offline", "The SUTRA gateway is not reachable. Start it with scripts\\demo.ps1.");
+    throw new ApiError(0, "offline", "The Surely gateway is not reachable. Start it with scripts\\demo.ps1.");
   }
   const text = await res.text();
   const data = text ? JSON.parse(text) : {};
@@ -25,7 +25,7 @@ export async function saveFile(path: string, body: unknown, filename: string): P
   try {
     res = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   } catch {
-    throw new ApiError(0, "offline", "The SUTRA gateway is not reachable. Start it with scripts\\demo.ps1.");
+    throw new ApiError(0, "offline", "The Surely gateway is not reachable. Start it with scripts\\demo.ps1.");
   }
   if (!res.ok) {
     const text = await res.text();
@@ -82,7 +82,7 @@ export const ws = {
       res = await fetch("/api/ws/plan/stream", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ brief, today }), signal });
     } catch (e) {
       if ((e as Error).name === "AbortError") throw e;
-      throw new ApiError(0, "offline", "The SUTRA gateway is not reachable. Start it with scripts\\demo.ps1.");
+      throw new ApiError(0, "offline", "The Surely gateway is not reachable. Start it with scripts\\demo.ps1.");
     }
     if (!res.ok || !res.body) throw new ApiError(res.status, "error", `Planning failed (${res.status})`);
     const reader = res.body.getReader();

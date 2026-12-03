@@ -75,7 +75,7 @@ def main() -> int:
     client, steps = Client(), []
     try:
         client.request("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
-                                      "clientInfo": {"name": "sutra-recorder", "version": "0.1"}})
+                                      "clientInfo": {"name": "surely-recorder", "version": "0.1"}})
         client.notify("notifications/initialized")
         tools = [t["name"] for t in client.request("tools/list", {})["result"]["tools"]]
         steps.append({"tool": "tools/list", "arguments": {}, "is_error": False, "reply": ", ".join(tools)})

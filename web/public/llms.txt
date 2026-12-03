@@ -1,12 +1,12 @@
-# SUTRA
+# Surely
 
 > Neuro-symbolic trip engine (TBO VoyageHack 4.0 prototype). An LLM turns a travel request into a structured spec, an OR-Tools CP-SAT solver builds the itinerary, and an independent checker proves every hard rule before anything is held or booked. All inventory here is synthetic.
 
 ## Pages
-- [/story](/story): what SUTRA does and the evidence; every SUTRA figure comes from the saved evaluation reports
+- [/story](/story): what Surely does and the evidence; every Surely figure comes from the saved evaluation reports
 - [/app](/app): the advisor Copilot: describe a trip, compare proven options, book with approval, repair after a disruption
 
 ## For AI assistants
-- SUTRA is also an MCP server (stdio and streamable HTTP); setup is in docs/MCP.md in the repository.
+- Surely is also an MCP server (stdio and streamable HTTP); setup is in docs/MCP.md in the repository.
 - Read tools: plan_trip, get_trip, get_booking, get_vouchers, check_itinerary, explain_options, simulate_disruption, propose_repair.
 - Action tools: hold_trip, book_trip, apply_repair, cancel_item. Each needs a one-use approval token issued by a person; no tool issues one, and calls without a token are refused.

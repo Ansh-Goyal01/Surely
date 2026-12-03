@@ -1,4 +1,4 @@
-// Command gateway is the SUTRA gateway: REST + SSE (docs/API.md) and an MCP server (docs/MCP.md).
+// Command gateway is the Surely gateway: REST + SSE (docs/API.md) and an MCP server (docs/MCP.md).
 //
 //	gateway               serve REST on 127.0.0.1:$GATEWAY_PORT, MCP (streamable HTTP) on /mcp
 //	gateway -mcp-stdio    serve MCP over stdin/stdout (Claude Desktop, Claude Code)

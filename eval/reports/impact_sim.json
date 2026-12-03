@@ -63,7 +63,7 @@
   "assumed": 45,
   "assumption": "A-IMP-2"
  },
- "claim": "In a SIMULATED disruption (Paris closed 15-17 Jun 2027) over 499 synthetic trips, 58 were affected. SUTRA repair kept 100.0% of them and 98.5% of their booked value, versus 96.6% / 95.4% for a manual re-plan (assumed model) and 0.0% / 0.0% for cancel-and-refund. Penalties paid: 2,916,550 INR (SUTRA) vs 10,354,120 INR (cancel and refund).",
+ "claim": "In a SIMULATED disruption (Paris closed 15-17 Jun 2027) over 499 synthetic trips, 58 were affected. Surely repair kept 100.0% of them and 98.5% of their booked value, versus 96.6% / 95.4% for a manual re-plan (assumed model) and 0.0% / 0.0% for cancel-and-refund. Penalties paid: 2,916,550 INR (Surely) vs 10,354,120 INR (cancel and refund).",
  "per_trip": [
   {
    "trip_id": "T001",

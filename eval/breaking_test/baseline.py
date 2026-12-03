@@ -1,4 +1,4 @@
-"""The LLM-only baseline: same request, same inventory, same output schema as SUTRA.
+"""The LLM-only baseline: same request, same inventory, same output schema as Surely.
 
 Run 1 is the single temperature-0 attempt. The "corrected" baseline gets up to 3 further
 attempts, each told exactly which checker constraints its previous plan violated: a

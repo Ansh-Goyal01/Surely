@@ -28,7 +28,7 @@ export function AppPage() {
   return (
     <div className="shell">
       <header className="topbar">
-        <Link to="/story" className="brand">SUTRA</Link>
+        <Link to="/story" className="brand">SURELY</Link>
         <nav aria-label="Sections" className="code">
           <button type="button" aria-current={tab === "copilot"} onClick={() => setTab("copilot")}>COPILOT</button>
           <button type="button" aria-current={tab === "evidence"} onClick={() => setTab("evidence")}>EVIDENCE</button>

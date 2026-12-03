@@ -33,7 +33,7 @@ export function App() {
 
   return (
     <main className="page">
-      <p className="code eyebrow">SUTRA · PHASE 0 · SYNTHETIC DEV BUILD</p>
+      <p className="code eyebrow">Surely · PHASE 0 · SYNTHETIC DEV BUILD</p>
       <h1>Complex trips, compiled and kept alive.</h1>
 
       <section aria-live="polite" aria-label="Service chain">

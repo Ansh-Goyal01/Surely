@@ -43,7 +43,7 @@ function TripProof() {
   );
 }
 
-/** "Try to break it": type an impossible request; SUTRA says exactly why it cannot be done and the smallest changes that work. */
+/** "Try to break it": type an impossible request; Surely says exactly why it cannot be done and the smallest changes that work. */
 function BreakIt() {
   const s = useWorkspace();
   const [text, setText] = useState("Rome, Florence, Barcelona, Paris and Amsterdam in 5 nights for 2 adults, ₹50,000 total, 5-star hotels");
@@ -58,12 +58,12 @@ function BreakIt() {
       const plan = await ws.planStream(turn.brief, s.today, () => undefined);
       if (plan.status === "ok") {
         const cheapest = Math.min(...plan.options.map((o) => o.itinerary.total_cost));
-        setOut({ title: "SUTRA found valid trips", body: `This request is possible: ${plan.options.length} valid trip${plan.options.length === 1 ? "" : "s"}, the cheapest ${inr(cheapest)}, each checked against all 12 rules. Try asking for something harder.`, fixes: [] });
+        setOut({ title: "Surely found valid trips", body: `This request is possible: ${plan.options.length} valid trip${plan.options.length === 1 ? "" : "s"}, the cheapest ${inr(cheapest)}, each checked against all 12 rules. Try asking for something harder.`, fixes: [] });
       } else {
         setOut({ title: plan.status === "infeasible" ? "Proven impossible" : "No answer within the time limit",
           body: plan.status === "infeasible"
             ? "The solver proved that no trip satisfies every hard rule at once (dates, connections, budget, hotel rating, nights per city). It did not invent a plan that bends a rule."
-            : "The solver ran out of time without finding or ruling out a plan, so SUTRA says so instead of guessing.", fixes: plan.relaxations.filter((r) => r.feasible).slice(0, 4) });
+            : "The solver ran out of time without finding or ruling out a plan, so Surely says so instead of guessing.", fixes: plan.relaxations.filter((r) => r.feasible).slice(0, 4) });
       }
     } catch (e) {
       setOut({ title: "Could not run", body: e instanceof ApiError ? e.message : "Something went wrong.", fixes: [] });
@@ -90,8 +90,8 @@ export function Evidence() {
     <div className="ws-shell evidence-panel">
       <TripProof />
       <BreakIt />
-      <header className="pane-head"><h2>How SUTRA was tested</h2><span className="code">PLAIN LANGUAGE · FULL REPORTS BELOW · EVERY NUMBER IS FROM A SEEDED SCRIPT</span></header>
-      <p>The breaking test gives 50 hard requests to SUTRA and checks every answer with an independent checker. The impact simulation replays one disruption over hundreds of synthetic trips. Both are simulated, with exact model names and honest caveats in the reports below.</p>
+      <header className="pane-head"><h2>How Surely was tested</h2><span className="code">PLAIN LANGUAGE · FULL REPORTS BELOW · EVERY NUMBER IS FROM A SEEDED SCRIPT</span></header>
+      <p>The breaking test gives 50 hard requests to Surely and checks every answer with an independent checker. The impact simulation replays one disruption over hundreds of synthetic trips. Both are simulated, with exact model names and honest caveats in the reports below.</p>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 """Compact text rendering of the candidate inventory, given to the LLM-only baseline.
 
-The baseline sees exactly the inventory SUTRA searches (same window, same cities, same hubs),
+The baseline sees exactly the inventory Surely searches (same window, same cities, same hubs),
 so the comparison is about planning ability, not about information.
 """
 

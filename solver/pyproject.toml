@@ -1,7 +1,7 @@
 [project]
 name = "sutra-solver"
 version = "0.0.1"
-description = "SUTRA solver service: models, CP-SAT planner, repair, independent checker"
+description = "Surely solver service: models, CP-SAT planner, repair, independent checker"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.115",

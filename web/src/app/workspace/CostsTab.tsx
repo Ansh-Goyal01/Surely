@@ -92,7 +92,7 @@ export function CostsTab() {
         <ul className="bars days">{Object.entries(costs.by_day).map(([d, v]) => <Bar key={d} value={v} max={maxDay} label={dayMonth(d)} text={m(v)} />)}</ul></section>
       <section aria-label="Every cost line"><h3>Every line</h3><Lines costs={costs} cur={cur} /></section>
       <section aria-label="Money calendar" className="money-cal">
-        <header className="pane-head"><h2>Money calendar</h2><span className="code">WHEN YOU CAN STILL CANCEL FOR FREE · UNIQUE TO SUTRA</span></header>
+        <header className="pane-head"><h2>Money calendar</h2><span className="code">WHEN YOU CAN STILL CANCEL FOR FREE · UNIQUE TO Surely</span></header>
         <p>{calendar.summary}</p>
         <RiskChart cal={calendar} />
         <p className="code note">The line shows what cancelling everything on that date would cost you.</p>

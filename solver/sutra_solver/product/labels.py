@@ -2,7 +2,7 @@
 
 The inventory names its activities generically ("Rome museums experience 1"). To read like a trip, a slot may be
 shown under the name of a real attraction from `facts/attractions.json`, but only when the real attraction's closing
-days are a subset of the slot's synthetic closing days, so SUTRA never shows an attraction on a day it is really
+days are a subset of the slot's synthetic closing days, so Surely never shows an attraction on a day it is really
 closed. Prices, times and availability stay synthetic and are labelled so (D-027).
 
 Positions inside a city are illustrative (derived from a hash of the id), used for the schematic map and walking-time
@@ -64,7 +64,7 @@ class Labeler:
                 else:
                     city_name = cat.city[city].name
                     self.acts[a.id] = ActLabel(f"{TAG_NAMES.get(a.tag, a.tag.title())} in {city_name}", False,
-                                               "SUTRA synthetic inventory", "")
+                                               "Surely synthetic inventory", "")
 
     def activity(self, activity_id: str) -> ActLabel:
         return self.acts[activity_id]

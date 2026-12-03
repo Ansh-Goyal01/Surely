@@ -114,7 +114,7 @@ def before_you_go(itn: Itinerary, brief: Brief, cat: Catalog, lab: Labeler) -> B
         packs.append(CountryPack(
             code=cc, name=COUNTRY_NAMES.get(cc, cc), covered=covered, cities=[lab.city_name(c) for c in dict.fromkeys(cities)],
             note=PASSPORT_NOTE if covered else (
-                "Only the Schengen-wide visa and insurance rules are in SUTRA's facts store for this country; "
+                "Only the Schengen-wide visa and insurance rules are in Surely's facts store for this country; "
                 "its money, safety and transport notes are not covered yet. Check the official government pages."
                 if schengen_only else facts.covered_note(cc)), sections=sections))
 

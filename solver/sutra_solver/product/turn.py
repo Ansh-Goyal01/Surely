@@ -113,7 +113,7 @@ def new_brief(patch: dict[str, Any], cat, base: Brief | None = None) -> Brief:
 
 
 def _chips_for(brief: Brief | None, itn: Itinerary | None, cat, lab: Labeler, today: date, country_note: bool = True) -> list[dict[str, Any]]:
-    """Quick replies built from the CURRENT trip, so SUTRA never suggests a city or change the trip does not have (F1)."""
+    """Quick replies built from the CURRENT trip, so Surely never suggests a city or change the trip does not have (F1)."""
     if brief is None or itn is None:
         return [{"label": "10 days in Europe in June, food and history, ₹4 lakh for two", "send": "10 days in Europe in June, food and history, ₹4 lakh for two"},
                 {"label": "Rome, Florence and Barcelona, 10 nights, 2 adults, ₹4 lakh", "send": "Rome, Florence and Barcelona, 10 nights, 2 adults, ₹4 lakh, museums and food"}]
@@ -273,7 +273,7 @@ def _fact_answer(intent: Intent, st: TurnState, engine: Engine, lab: Labeler) ->
     if topic in ("packing", "holidays", "costs", "cancellation", "day", "explain", "phrases", "accessibility") and itn is None and topic not in ("phrases", "accessibility"):
         return TurnResult(kind="ask", reply="Plan a trip first and I will answer that for your exact dates and cities.", chips=_chips_for(None, None, cat, lab, st.today))
     if topic == "accessibility":
-        return TurnResult(kind="ask", reply=("I have noted this. SUTRA's synthetic hotels and activities carry no step-free or wheelchair information, "
+        return TurnResult(kind="ask", reply=("I have noted this. Surely's synthetic hotels and activities carry no step-free or wheelchair information, "
                                              "and my sourced notes do not cover accessibility, so I cannot confirm any place is accessible. Please ask each hotel and venue directly."))
     if topic == "packing":
         by = before_you_go(itn, brief or Brief(), cat, lab)

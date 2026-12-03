@@ -59,10 +59,10 @@ export function ShareTab() {
         <div className="share-card"><h3>Traveller page</h3><p>A read-only page with the day-by-day plan. It never shows agent details.</p>
           <button type="button" className="btn" disabled={busy} onClick={makeLink}>Create link</button>
           {link && <p className="code share-link"><a href={link} target="_blank" rel="noreferrer">{link}</a></p>}</div>
-        <div className="share-card"><h3>Itinerary PDF</h3><p>A clean day-by-day document in the SUTRA style.</p>
-          <button type="button" className="btn" disabled={busy} onClick={() => run(() => saveFile("/api/ws/doc/itinerary", base, "sutra-itinerary.pdf"))}>Download PDF</button></div>
+        <div className="share-card"><h3>Itinerary PDF</h3><p>A clean day-by-day document in the Surely style.</p>
+          <button type="button" className="btn" disabled={busy} onClick={() => run(() => saveFile("/api/ws/doc/itinerary", base, "surely-itinerary.pdf"))}>Download PDF</button></div>
         <div className="share-card"><h3>Calendar file</h3><p>Every flight, transfer, check-in and activity as an .ics file (times in UTC, so any calendar shows the right moment).</p>
-          <button type="button" className="btn" disabled={busy} onClick={() => run(() => saveFile("/api/ws/share/ics", base, "sutra-trip.ics"))}>Download .ics</button></div>
+          <button type="button" className="btn" disabled={busy} onClick={() => run(() => saveFile("/api/ws/share/ics", base, "surely-trip.ics"))}>Download .ics</button></div>
         <div className="share-card"><h3>WhatsApp message</h3><p>Plain text you can paste into a chat.</p>
           <button type="button" className="btn" disabled={busy} onClick={makeWa}>Prepare message</button>
           {wa && <><textarea readOnly rows={8} value={wa} aria-label="WhatsApp message" />

@@ -1,6 +1,6 @@
 """Run the breaking test.
 
-  uv run --package sutra-eval python -m breaking_test.run                 # SUTRA (+ baseline if configured)
+  uv run --package sutra-eval python -m breaking_test.run                 # Surely (+ baseline if configured)
   uv run --package sutra-eval python -m breaking_test.run --regenerate    # redraw the 50 requests
   uv run --package sutra-eval python -m breaking_test.run --sutra-only
   uv run --package sutra-eval python -m breaking_test.run --resume --baseline-only   # one more day of free quota
@@ -91,8 +91,8 @@ def run_sutra_all(reqs: list[Request], engine_for) -> tuple[list[dict], dict, di
 
 
 def load_saved_sutra(reqs: list[Request]) -> tuple[list[dict], dict, dict]:
-    """SUTRA's side of the last saved report (--baseline-only), so advancing the baseline over several days of free
-    quota does not re-run SUTRA each day and quietly replace its saved result with a new one."""
+    """Surely's side of the last saved report (--baseline-only), so advancing the baseline over several days of free
+    quota does not re-run Surely each day and quietly replace its saved result with a new one."""
     saved = json.loads((REPORT_DIR / "breaking_test.json").read_text(encoding="utf-8"))
     if [r["id"] for r in saved["per_request"]] != [r.id for r in reqs]:
         raise SystemExit("the saved report is for different requests; run once without --baseline-only")
@@ -112,7 +112,7 @@ def main() -> None:
     parser.add_argument("--regenerate", action="store_true")
     parser.add_argument("--sutra-only", action="store_true")
     parser.add_argument("--baseline-only", action="store_true",
-                        help="keep SUTRA's results from the saved report and only advance the LLM baseline")
+                        help="keep Surely's results from the saved report and only advance the LLM baseline")
     parser.add_argument("--resume", action="store_true",
                         help="re-score baseline transcripts already saved for this model instead of calling it again")
     args = parser.parse_args()
@@ -133,7 +133,7 @@ def main() -> None:
 
     if args.baseline_only:
         rows, systems, sutra_by_tier = load_saved_sutra(reqs)
-        print("SUTRA results reused from the saved report (--baseline-only)")
+        print("Surely results reused from the saved report (--baseline-only)")
     else:
         rows, systems, sutra_by_tier = run_sutra_all(reqs, engine_for)
 
@@ -175,7 +175,7 @@ def main() -> None:
     sc = systems["sutra"]["counts"]
     n = len(reqs)
     claim = (f"On {n} hard synthetic requests ({sum(r.expected == 'infeasible' for r in reqs)} deliberately impossible), "
-             f"SUTRA gave {sc['valid']} valid plans and {sc['correct_infeasible']} correct 'no valid trip' answers, "
+             f"Surely gave {sc['valid']} valid plans and {sc['correct_infeasible']} correct 'no valid trip' answers, "
              f"{sc['invalid']} invalid plans (independent checker, simulated inventory).")
     if systems["llm_single"].get("status") == "not_run" and partial:
         tiers = ", ".join(f"{t}: {k}" for t, k in sorted(partial["tiers"].items()))

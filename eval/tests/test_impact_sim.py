@@ -35,7 +35,7 @@ def test_policy_totals_use_original_value_as_the_denominator():
 def test_penalties_avoided_are_measured_against_cancel_and_refund():
     totals = policy_totals(ROWS, "sutra_repair")
 
-    # cancel and refund pays 130k; SUTRA pays 10k + 20k + the 30k a failed repair falls back to
+    # cancel and refund pays 130k; Surely pays 10k + 20k + the 30k a failed repair falls back to
     assert totals["penalties_paid"] == 60_000
     assert totals["penalties_avoided_vs_cancel"] == 70_000
 

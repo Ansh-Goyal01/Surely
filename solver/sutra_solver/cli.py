@@ -31,7 +31,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(resp.model_dump_json(indent=2))
         return 0 if resp.status == "ok" else 1
-    print(f"SUTRA plan [synthetic inventory]  status={resp.status}  time={resp.timings.total_s}s  "
+    print(f"Surely plan [synthetic inventory]  status={resp.status}  time={resp.timings.total_s}s  "
           f"solves={resp.timings.solve_s}")
     for itn in resp.itineraries:
         checks = itn.proof.checks if itn.proof else []

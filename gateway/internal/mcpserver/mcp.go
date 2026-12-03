@@ -1,4 +1,4 @@
-// Package mcpserver exposes SUTRA to any MCP client (Claude Desktop, Claude Code, ChatGPT).
+// Package mcpserver exposes Surely to any MCP client (Claude Desktop, Claude Code, ChatGPT).
 //
 // Read tools are free to call. Action tools (hold_trip, book_trip, apply_repair, cancel_item)
 // require an approval token that only a human can mint (POST /api/approvals); there is no MCP
@@ -58,7 +58,7 @@ func text(v any) (*mcp.CallToolResult, any, error) {
 
 // New builds the MCP server around the application service.
 func New(app *core.App) *mcp.Server {
-	s := mcp.NewServer(&mcp.Implementation{Name: "sutra", Title: "SUTRA trip engine", Version: "0.1.0"}, nil)
+	s := mcp.NewServer(&mcp.Implementation{Name: "surely", Title: "Surely trip engine", Version: "0.1.0"}, nil)
 
 	mcp.AddTool(s, &mcp.Tool{Name: "plan_trip", Description: "Plan a complex multi-city trip. Returns up to 3 options (cheapest, best experience, most flexible), each with an independent checker proof card (H1-H12), stored as quoted bookings. All inventory is SIMULATED."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, in planIn) (*mcp.CallToolResult, any, error) {

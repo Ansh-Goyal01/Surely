@@ -73,7 +73,7 @@ def _spawn_solver(warm: bool = True) -> subprocess.Popen:
 
 
 # One kept-alive client for every timed call. A fresh httpx client per call costs ~0.8 s on Windows (it loads the
-# TLS certificate bundle) and would be counted as SUTRA's time; the Go gateway reuses its connections the same way.
+# TLS certificate bundle) and would be counted as Surely's time; the Go gateway reuses its connections the same way.
 HTTP = httpx.Client(timeout=300)
 
 

@@ -215,7 +215,7 @@ def build_day_plan(itn: Itinerary, brief: Brief, cat: Catalog, lab: Labeler, *, 
             else:
                 title, detail = f"{name}: eat locally", "Ask your hotel for a nearby recommendation."
             if other_diet:
-                detail += f" SUTRA has no {', '.join(x.replace('_', ' ') for x in other_diet)} data for this city: tell the restaurant."
+                detail += f" Surely has no {', '.join(x.replace('_', ' ') for x in other_diet)} data for this city: tell the restaurant."
             add("meal", start, end, title, city=where, detail=detail.strip(), badge="suggestion", source=src)
             taken.append((start, end))
         # free time / rest day

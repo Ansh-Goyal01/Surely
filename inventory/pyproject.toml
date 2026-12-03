@@ -1,7 +1,7 @@
 [project]
 name = "sutra-inventory"
 version = "0.0.1"
-description = "SUTRA inventory providers: SyntheticProvider (default) and a TBOProvider stub"
+description = "Surely inventory providers: SyntheticProvider (default) and a TBOProvider stub"
 requires-python = ">=3.12,<3.13"
 dependencies = ["sutra-models"]
 

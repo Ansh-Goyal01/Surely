@@ -10,8 +10,8 @@ import { initStory } from "./story";
 
 // Markup ported word for word from handoff/sutra-story/story.html (the approved design).
 // The page script (story.ts) runs once after mount; React never re-renders this tree.
-const TITLE = "SUTRA: every trip, provably possible";
-const LEDE = "A chatbot can describe ten nights across four European cities in seconds. It can't tell you the connection is shorter than the airport allows, the museum is closed on the day it booked, or the total is over budget. SUTRA checks all of that before you see a single option.";
+const TITLE = "Surely: every trip, provably possible";
+const LEDE = "A chatbot can describe ten nights across four European cities in seconds. It can't tell you the connection is shorter than the airport allows, the museum is closed on the day it booked, or the total is over budget. Surely checks all of that before you see a single option.";
 
 const Lock = () => (
   <svg className="lock" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="5" width="9" height="6.5" rx="1.5" fill="currentColor" /><path d="M3.5 5V3.6a2.5 2.5 0 015 0V5" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
@@ -34,7 +34,7 @@ export default function StoryPage() {
       <div className="cloudshade" aria-hidden="true"><i></i><i></i></div>
 
       <nav className="nav" aria-label="Main">
-        <a className="brand" href="#top">SUTRA <small lang="hi">सूत्र</small><span className="sr-only">, back to top</span></a>
+        <a className="brand" href="#top">SURELY<span className="sr-only">, back to top</span></a>
         <ul>
           <li><a href="#story">Story</a></li>
           <li><a href="#steps">How it works</a></li>
@@ -53,7 +53,7 @@ export default function StoryPage() {
           <div className="counter" aria-hidden="true"><span id="count">00</span><small>Checking twelve rules before take-off</small></div>
           <div className="hero-copy">
             <h1 className="d"><span className="ln"><span>Complex trips,</span></span><span className="ln"><span>compiled and</span></span><span className="ln"><span>kept alive.</span></span></h1>
-            <p className="hc-fade">SUTRA plans multi-city trips that pass every booking rule before you see them, and repairs them when a city closes mid-journey.</p>
+            <p className="hc-fade">Surely plans multi-city trips that pass every booking rule before you see them, and repairs them when a city closes mid-journey.</p>
             <div className="hero-ctas hc-fade">
               <Link className="btn btn-solid" to="/app" data-copilot=""><span className="dot"></span>Open the Copilot</Link>
               <a className="btn btn-ghost" href="#steps">See how it works</a>
@@ -74,11 +74,11 @@ export default function StoryPage() {
             <p className="lede" data-words="">
               {LEDE.split(" ").map((w, i) => <Fragment key={i}>{i ? " " : ""}<span className="w">{w}</span></Fragment>)}
             </p>
-            <h2 className="d proof-h" data-stretch="">Chatbots guess trips.<br />SUTRA proves them.</h2>
+            <h2 className="d proof-h" data-stretch="">Chatbots guess trips.<br />Surely proves them.</h2>
             <div className="proof">
               <div>
                 <div className="rules">
-                  <p>SUTRA's checker enforces twelve rules an itinerary must satisfy (H1 to H12) and refuses any plan that breaks one, for example:</p>
+                  <p>Surely's checker enforces twelve rules an itinerary must satisfy (H1 to H12) and refuses any plan that breaks one, for example:</p>
                   <div className="rule"><code>H2</code><span>A connection shorter than the airport's minimum connection time</span><em className="stamp">Refused</em></div>
                   <div className="rule"><code>H5</code><span>A total price above the stated budget</span><em className="stamp">Refused</em></div>
                   <div className="rule"><code>H4</code><span>An activity booked on a day the venue is closed</span><em className="stamp">Refused</em></div>
@@ -89,7 +89,7 @@ export default function StoryPage() {
             <div className="stats" id="stats">
               <div className="stat"><b data-count="0.6" data-dec="1">0.6%</b><p>GPT-4 alone, plans meeting every constraint, TravelPlanner benchmark.<span className="who">Published, not ours: <a href={CITE.travelPlanner} target="_blank" rel="noopener noreferrer">Xie et al., ICML 2024</a></span></p></div>
               <div className="stat"><b data-count="44.4" data-dec="1">44.4%</b><p>ATLAS, a multi-agent LLM system, on the TravelPlanner validation set (35.0% on its test set).<span className="who">Published, not ours: <a href={CITE.atlas} target="_blank" rel="noopener noreferrer">Choi et al., ICLR 2026</a></span></p></div>
-              <div className="stat ours"><b><span className="u" data-count="98" data-dec="0">98%</span></b><p>SUTRA on 50 hard synthetic requests: a valid plan or a proof that none exists. The LLM-only baseline has not been run in full (6 of 50 requests before a free-tier limit), so no like-for-like claim is made.<span className="who">Measured by us on simulated inventory: eval/reports/breaking_test.json</span></p></div>
+              <div className="stat ours"><b><span className="u" data-count="98" data-dec="0">98%</span></b><p>Surely on 50 hard synthetic requests: a valid plan or a proof that none exists. The LLM-only baseline has not been run in full (6 of 50 requests before a free-tier limit), so no like-for-like claim is made.<span className="who">Measured by us on simulated inventory: eval/reports/breaking_test.json</span></p></div>
             </div>
             <p className="cite">Solver-backed planners report far higher TravelPlanner scores: 97.9% on its 1,000-task test set (<a href={CITE.openSymbolic} target="_blank" rel="noopener noreferrer">OpenSymbolicAI, self-reported</a>) and 97.0% for GPT-4 with an SMT solver plus a JSON pre-step, 93.9% headline (<a href={CITE.hao} target="_blank" rel="noopener noreferrer">Hao et al.</a>). Published, not ours; TravelPlanner is a different benchmark from our synthetic one.</p>
           </section>
@@ -107,7 +107,7 @@ export default function StoryPage() {
           </section>
 
           {/* ============ STEPS ============ */}
-          <section className="steps" id="steps" aria-label="How SUTRA works">
+          <section className="steps" id="steps" aria-label="How Surely works">
             <div className="steps-track">
               <svg className="thread" aria-hidden="true"><path className="base" /><path className="live" /><g className="plane"><path d="M14 0 L-8 -8 L-4 0 L-8 8 Z" /></g></svg>
               <div className="panel steps-intro">
@@ -208,7 +208,7 @@ export default function StoryPage() {
           {/* ============ DISRUPTION ============ */}
           <section className="disrupt" id="evidence" aria-label="Disruption repair">
             <h2 className="d">Paris closed 15–17 Jun.</h2>
-            <p className="sub">The trip is already booked. SUTRA locks what still works and solves for the cheapest valid fix.</p>
+            <p className="sub">The trip is already booked. Surely locks what still works and solves for the cheapest valid fix.</p>
             <div className="alert" role="status"><i></i>City closed: Paris, 15–17 Jun. Repair proposed.</div>
             <div className="fboard" role="table" aria-label="Itinerary board after repair">
               <div className="frow h" role="row"><span role="columnheader">Date</span><span role="columnheader">City</span><span role="columnheader">Nights</span><span role="columnheader">Status</span></div>
@@ -219,7 +219,7 @@ export default function StoryPage() {
             <div className="dstats">
               <div><b data-count="100" data-dec="0">100%</b><span>of trips kept</span></div>
               <div><b data-count="98.5" data-dec="1">98.5%</b><span>of booked value kept</span></div>
-              <p>Illustrative board. Across 58 simulated trips hit by this event, SUTRA's repair kept every trip and 98.5% of booked value (eval/reports/impact_sim.json, synthetic).</p>
+              <p>Illustrative board. Across 58 simulated trips hit by this event, Surely's repair kept every trip and 98.5% of booked value (eval/reports/impact_sim.json, synthetic).</p>
             </div>
           </section>
 
@@ -251,7 +251,7 @@ export default function StoryPage() {
                 <p className="src">Recorded over MCP over stdio against synthetic inventory. Client configuration: docs/MCP.md.</p>
               </div>
               <div className="console">
-                <div className="bar"><i></i><i></i><i></i><span>sutra mcp</span></div>
+                <div className="bar"><i></i><i></i><i></i><span>surely mcp</span></div>
                 <pre id="console" role="log" aria-label="MCP session log"></pre>
               </div>
             </div>
@@ -261,10 +261,10 @@ export default function StoryPage() {
           <section className="finale" id="copilot" aria-label="Open the Copilot">
             <canvas className="sky" id="sky-final" aria-hidden="true"></canvas>
             <img className="sky-img" data-img="cloudsNight" src={IMG.cloudsNight} alt="" />
-            <h2 className="mark"><span className="sr">SUTRA</span><span aria-hidden="true">SUTRA</span><svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C120 40 220 190 340 110 S560 30 660 120 S860 170 1000 70" /></svg></h2>
+            <h2 className="mark"><span className="sr">Surely</span><span aria-hidden="true">SURELY</span><svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C120 40 220 190 340 110 S560 30 660 120 S860 170 1000 70" /></svg></h2>
             <p className="tag">Every trip, provably possible.</p>
             <Link className="btn btn-solid" to="/app" data-copilot=""><span className="dot"></span>Open the Copilot</Link>
-            <div className="foot"><span>SUTRA by Team Low Cortisol, VoyageHack 4.0</span><span>Inventory on this page is synthetic. Figures are read from eval/reports.</span></div>
+            <div className="foot"><span>Surely by Team Low Cortisol, VoyageHack 4.0</span><span>Inventory on this page is synthetic. Figures are read from eval/reports.</span></div>
           </section>
         </div>
       </main>

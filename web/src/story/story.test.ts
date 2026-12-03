@@ -15,7 +15,7 @@ const report = (name: string): Json => {
 };
 
 describe("/story figures match eval/reports", () => {
-  it("98% is SUTRA's valid plans plus correct 'no valid trip' answers on the breaking test", () => {
+  it("98% is Surely's valid plans plus correct 'no valid trip' answers on the breaking test", () => {
     const c = report("breaking_test").systems.sutra.counts;
     const total = c.valid + c.correct_infeasible + c.invalid + c.wrong_infeasible + c.no_answer;
     expect(total).toBe(50);

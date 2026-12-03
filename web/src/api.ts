@@ -67,7 +67,7 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     res = await fetch(path, { ...init, headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) } });
   } catch {
-    throw new ApiError(0, "offline", "The SUTRA gateway is not reachable. Start it with scripts\\dev.ps1.");
+    throw new ApiError(0, "offline", "The Surely gateway is not reachable. Start it with scripts\\dev.ps1.");
   }
   const text = await res.text();
   const body = text ? JSON.parse(text) : {};

@@ -100,5 +100,5 @@ def fx() -> dict[str, Any]:
 
 def covered_note(country: str) -> str:
     return "" if has_guide(country) else (
-        "SUTRA's facts store does not cover this country yet, so no visa, money or safety guidance is shown for it. "
+        "Surely's facts store does not cover this country yet, so no visa, money or safety guidance is shown for it. "
         "Check the official government pages.")

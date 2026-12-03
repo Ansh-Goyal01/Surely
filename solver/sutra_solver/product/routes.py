@@ -208,17 +208,17 @@ def build_router(get_engine: Callable[[], Engine]) -> APIRouter:
     @router.post("/doc/itinerary")
     def doc_itinerary(body: ItnBody, engine: Engine = Depends(get_engine)) -> Response:
         lab, _cat, today, plan, costs = _bundle(body, engine)
-        return _pdf(documents.itinerary_pdf(body.itinerary, body.brief, plan, costs, lab, today), "sutra-itinerary.pdf")
+        return _pdf(documents.itinerary_pdf(body.itinerary, body.brief, plan, costs, lab, today), "surely-itinerary.pdf")
 
     @router.post("/doc/visa")
     def doc_visa(body: DocBody, engine: Engine = Depends(get_engine)) -> Response:
         lab, cat, today, plan, _costs = _bundle(body, engine)
-        return _pdf(documents.visa_support_pdf(body.itinerary, body.brief, plan, cat, lab, body.booking, today), "sutra-visa-support-itinerary.pdf")
+        return _pdf(documents.visa_support_pdf(body.itinerary, body.brief, plan, cat, lab, body.booking, today), "surely-visa-support-itinerary.pdf")
 
     @router.post("/doc/wallet")
     def doc_wallet(body: DocBody, engine: Engine = Depends(get_engine)) -> Response:
         lab, cat, _today, _plan, _costs = _bundle(body, engine)
-        return _pdf(documents.wallet_pdf(body.itinerary, body.brief, cat, lab, body.booking or {}), "sutra-wallet.pdf")
+        return _pdf(documents.wallet_pdf(body.itinerary, body.brief, cat, lab, body.booking or {}), "surely-wallet.pdf")
 
     @router.post("/quote", response_model=share.QuoteResult)
     def quote(body: QuoteBody, engine: Engine = Depends(get_engine)) -> share.QuoteResult:
@@ -234,9 +234,9 @@ def build_router(get_engine: Callable[[], Engine]) -> APIRouter:
     @router.post("/share/ics")
     def share_ics(body: ItnBody, engine: Engine = Depends(get_engine)) -> Response:
         lab, cat, _today, plan, _costs = _bundle(body, engine)
-        text = share.to_ics(body.itinerary, plan, cat, name="SUTRA trip: " + " > ".join(lab.city_name(s.city) for s in sorted(body.itinerary.stays, key=lambda s: s.check_in)),
+        text = share.to_ics(body.itinerary, plan, cat, name="Surely trip: " + " > ".join(lab.city_name(s.city) for s in sorted(body.itinerary.stays, key=lambda s: s.check_in)),
                             now=datetime.now(timezone.utc))
-        return Response(content=text, media_type="text/calendar", headers={"Content-Disposition": 'attachment; filename="sutra-trip.ics"'})
+        return Response(content=text, media_type="text/calendar", headers={"Content-Disposition": 'attachment; filename="surely-trip.ics"'})
 
     @router.post("/share/whatsapp")
     def share_whatsapp(body: ItnBody, engine: Engine = Depends(get_engine)) -> dict[str, str]:

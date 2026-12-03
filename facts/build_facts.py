@@ -28,7 +28,7 @@ import httpx
 ROOT = Path(__file__).resolve().parent
 TODAY = dt.date.today().isoformat()
 # Wikimedia's policy asks API clients to name the tool and give a project link.
-_AGENT = "SUTRA-facts-builder/1.0 (https://github.com/Ansh-Goyal01; hackathon prototype, one-off cache build) python-httpx/0.28"
+_AGENT = "Surely-facts-builder/1.0 (https://github.com/Ansh-Goyal01; hackathon prototype, one-off cache build) python-httpx/0.28"
 UA = {"User-Agent": _AGENT, "Api-User-Agent": _AGENT}
 WV = "https://en.wikivoyage.org"
 LICENCE_WV = "CC BY-SA 4.0"
@@ -122,7 +122,7 @@ PHRASES = {
            ("Where is the station?", "¿Dónde está la estación?", "dónde está"),
            ("I am vegetarian", "Soy vegetariano/a", "vegetariano"), ("Help!", "¡Socorro!", "socorro")]),
 }
-# Real-world opening facts for the attractions SUTRA uses as labels (closing weekday: 0 = Monday).
+# Real-world opening facts for the attractions Surely uses as labels (closing weekday: 0 = Monday).
 # Museum closing days checked against official pages / ticketing sites by web search on the build date.
 ATTRACTIONS = {
     "ROM": [
@@ -249,7 +249,7 @@ def build_phrases() -> dict:
 def build_attractions() -> dict:
     return {"note": ("Display names for activity slots. The inventory behind them is SYNTHETIC: prices, times and "
                      "availability are not real. `closed` is the real weekly closing day (0 = Monday); a name is used "
-                     "only on a slot whose synthetic closing days include it, so SUTRA never shows an attraction on a "
+                     "only on a slot whose synthetic closing days include it, so Surely never shows an attraction on a "
                      f"day it is really closed. Museum closing days were checked against official pages on {TODAY}; "
                      "hours change, confirm before you go."),
             "last_checked": TODAY, "cities": ATTRACTIONS}

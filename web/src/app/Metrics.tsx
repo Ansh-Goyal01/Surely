@@ -48,8 +48,8 @@ function distinctRows(systems: BreakingReport["systems"]) {
   });
 }
 
-const SYSTEM_LABEL: Record<string, string> = { sutra: "SUTRA", llm_single: "LLM only (1 attempt)", llm_corrected: "LLM only (3 self-corrections)" };
-const POLICY_LABEL = { cancel_refund: "Cancel and refund", manual_rebook: "Manual rebook (assumed)", sutra_repair: "SUTRA repair" } as const;
+const SYSTEM_LABEL: Record<string, string> = { sutra: "Surely", llm_single: "LLM only (1 attempt)", llm_corrected: "LLM only (3 self-corrections)" };
+const POLICY_LABEL = { cancel_refund: "Cancel and refund", manual_rebook: "Manual rebook (assumed)", sutra_repair: "Surely repair" } as const;
 
 export function Metrics() {
   const breaking = useReport<BreakingReport>("breaking_test.json");
@@ -71,7 +71,7 @@ export function Metrics() {
             <tr key={k}><td>{k.startsWith("llm") ? "LLM only" : SYSTEM_LABEL[k] ?? k}</td><td colSpan={4}>NOT RUN: {s.reason}</td></tr>))}</tbody>
         </table>
         {breaking.data.systems.sutra?.latency_s && (
-          <p className="code note">SUTRA plan latency on this machine: median {breaking.data.systems.sutra.latency_s.median}s, p95 {breaking.data.systems.sutra.latency_s.p95}s (target 2s: {targetVerdict(breaking.data.systems.sutra.latency_s, 2)}).</p>)}
+          <p className="code note">Surely plan latency on this machine: median {breaking.data.systems.sutra.latency_s.median}s, p95 {breaking.data.systems.sutra.latency_s.p95}s (target 2s: {targetVerdict(breaking.data.systems.sutra.latency_s, 2)}).</p>)}
       </>}
 
       <h3>Impact simulation</h3>

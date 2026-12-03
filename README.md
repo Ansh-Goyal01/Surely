@@ -1,12 +1,12 @@
 <div align="center">
 
-# SUTRA <sub>सूत्र</sub>
+# Surely
 
 ### Complex trips, compiled and kept alive.
 
 A neuro-symbolic trip engine for travel advisors and AI assistants.<br/>
 An LLM understands the request, a constraint solver **proves** the itinerary against live inventory,<br/>
-and when a city closes mid-journey, SUTRA **repairs** the trip instead of cancelling it.
+and when a city closes mid-journey, Surely **repairs** the trip instead of cancelling it.
 
 [![OR-Tools CP-SAT](https://img.shields.io/badge/solver-OR--Tools_CP--SAT-722F37?style=flat-square)](https://developers.google.com/optimization/cp/cp_solver)
 [![MCP](https://img.shields.io/badge/MCP-headless_tools-722F37?style=flat-square)](docs/MCP.md)
@@ -18,12 +18,12 @@ and when a city closes mid-journey, SUTRA **repairs** the trip instead of cancel
 
 <br/>
 
-<img src="docs/media/hero.jpg" alt="SUTRA landing page: Complex trips, compiled and kept alive." width="100%"/>
+<img src="docs/media/hero.jpg" alt="Surely landing page: Complex trips, compiled and kept alive." width="100%"/>
 
 </div>
 
 > [!IMPORTANT]
-> **Everything in this repository is simulated.** Inventory, prices, bookings and vouchers are synthetic and seeded. No real supplier API is called. Every SUTRA number on this page comes from a seeded script in [`eval/`](eval) with a saved report in [`eval/reports/`](eval/reports). Figures from published papers are marked *published, not ours* and sourced in [`docs/CITATIONS.md`](docs/CITATIONS.md).
+> **Everything in this repository is simulated.** Inventory, prices, bookings and vouchers are synthetic and seeded. No real supplier API is called. Every Surely number on this page comes from a seeded script in [`eval/`](eval) with a saved report in [`eval/reports/`](eval/reports). Figures from published papers are marked *published, not ours* and sourced in [`docs/CITATIONS.md`](docs/CITATIONS.md).
 
 ---
 
@@ -33,11 +33,11 @@ AI chatbots can describe ten nights across four European cities in seconds. They
 
 Point-to-point bookings are moving to bots. **Complex, multi-city trips stay with human advisors.** Those trips are the ones that break when a city closes, a flight is cancelled or a hotel overbooks. Today the default answer is to cancel and refund, which loses the booking and charges the penalties.
 
-**SUTRA is the engine for those trips.** It plans them so that every booking rule is checked before anyone sees an option. When something goes wrong, it repairs the trip while keeping what is already booked.
+**Surely is the engine for those trips.** It plans them so that every booking rule is checked before anyone sees an option. When something goes wrong, it repairs the trip while keeping what is already booked.
 
 ## What makes it different
 
-| | Chatbot travel planner | **SUTRA** |
+| | Chatbot travel planner | **Surely** |
 |---|---|---|
 | Who builds the itinerary | The LLM writes it | A **CP-SAT solver** builds it from inventory; the LLM only translates words into a typed spec |
 | Is it valid? | Hope so | **Proved.** An independent checker verifies 12 hard rules (H1 to H12) and attaches a proof card to every option |
@@ -60,10 +60,10 @@ flowchart LR
 ```
 
 1. **Compile.** The language model maps a conversation to a typed `TripSpec`: travellers, dates, cities, nights, budget, hotel stars, pace, interests, accessibility. Every constraint is tagged hard or soft. Its output is schema-validated and retried once. It never produces a price, a time or a feasibility judgement. Offline, a deterministic rule parser takes its place, so the whole demo runs with no API key.
-2. **Solve.** A CP-SAT model picks flights, hotels, transfers and activities from inventory and returns up to three genuinely different trips: cheapest, best experience and most flexible cancellation. Before asking a follow-up question, SUTRA probes the solver with candidate relaxations and asks only about the one that changes the trip most.
+2. **Solve.** A CP-SAT model picks flights, hotels, transfers and activities from inventory and returns up to three genuinely different trips: cheapest, best experience and most flexible cancellation. Before asking a follow-up question, Surely probes the solver with candidate relaxations and asks only about the one that changes the trip most.
 3. **Prove.** A separate checker (`solver/sutra_checker`) re-verifies every itinerary against the rule table. It imports only shared data types and none of the solver's code, so "0 invalid plans" means something.
 4. **Guard.** Disruption events (city closed, flight cancelled, hotel overbooked, supplier failure) are matched to affected bookings, with severity based on time to departure and money at risk.
-5. **Repair.** SUTRA re-solves with consumed and non-refundable items locked. It minimises cancellation penalties (judged against each item's last cancellation date), price change and number of changes, and compares the result with "cancel and refund" and a naive re-plan. Nothing changes until an advisor approves.
+5. **Repair.** Surely re-solves with consumed and non-refundable items locked. It minimises cancellation penalties (judged against each item's last cancellation date), price change and number of changes, and compares the result with "cancel and refund" and a naive re-plan. Nothing changes until an advisor approves.
 
 <details>
 <summary><b>The 12 hard rules every itinerary must pass (H1 to H12)</b></summary>
@@ -104,14 +104,14 @@ All results are **simulated**: synthetic inventory with 13 cities, 8,098 flights
 | What we measured | Result | Report |
 |---|---|---|
 | **Breaking test**: 50 hard requests, 8 of them deliberately impossible | **41 valid plans + 8 correct "no valid trip" answers, 0 invalid plans** (49 of 50; one request timed out with no answer) | [`breaking_test.md`](eval/reports/breaking_test.md) |
-| **Disruption impact**: "Paris closed 15 to 17 Jun", 499 booked trips, 58 affected | SUTRA repair kept **all 58 trips and 98.5% of booked value** | [`impact_sim.md`](eval/reports/impact_sim.md) |
-| **Penalties paid** on those 58 trips | **₹29.2 lakh** with SUTRA, vs ₹87.2 lakh for a manual rebook and ₹1.04 crore for cancel-and-refund | [`impact_sim.md`](eval/reports/impact_sim.md) |
+| **Disruption impact**: "Paris closed 15 to 17 Jun", 499 booked trips, 58 affected | Surely repair kept **all 58 trips and 98.5% of booked value** | [`impact_sim.md`](eval/reports/impact_sim.md) |
+| **Penalties paid** on those 58 trips | **₹29.2 lakh** with Surely, vs ₹87.2 lakh for a manual rebook and ₹1.04 crore for cancel-and-refund | [`impact_sim.md`](eval/reports/impact_sim.md) |
 | **Plan latency** on the 50 requests | median **1.79 s** (target 2 s); p95 9.31 s | [`perf.md`](eval/reports/perf.md) |
 | **Repair latency**, time to proposal | median **0.78 s** (target 1 s); p95 1.62 s | [`perf.md`](eval/reports/perf.md) |
 
 <p align="center"><img src="eval/reports/impact_sim_gtv.svg" alt="Booked value retained under each policy, simulated" width="640"/></p>
 
-**Context, not a head-to-head.** On TravelPlanner, a different benchmark with its own data, GPT-4 alone scores 0.6% and ATLAS, a multi-agent LLM system, scores 44.4% on the validation set (35.0% on test). Solver-backed planners report far higher. *(Published, not ours; conditions and sources in [`docs/CITATIONS.md`](docs/CITATIONS.md).)* An LLM-only baseline on our own 50 requests has been run for 6 of 50 so far, limited by a free-tier API quota. Until it reaches 50 of 50, **no SUTRA-versus-LLM comparison is claimed.**
+**Context, not a head-to-head.** On TravelPlanner, a different benchmark with its own data, GPT-4 alone scores 0.6% and ATLAS, a multi-agent LLM system, scores 44.4% on the validation set (35.0% on test). Solver-backed planners report far higher. *(Published, not ours; conditions and sources in [`docs/CITATIONS.md`](docs/CITATIONS.md).)* An LLM-only baseline on our own 50 requests has been run for 6 of 50 so far, limited by a free-tier API quota. Until it reaches 50 of 50, **no Surely-versus-LLM comparison is claimed.**
 
 <details>
 <summary><b>Reproduce every number</b></summary>
@@ -156,8 +156,8 @@ No MCP tool can issue a token. An advisor presses **Approve** in the Copilot (`P
 **Prerequisites:** [uv](https://docs.astral.sh/uv/getting-started/installation/) (it installs Python 3.12 for you), [Node.js](https://nodejs.org/) 24, [Go](https://go.dev/dl/) 1.27.3 or newer, and Git. No API key and no network are needed: the default is the offline rule parser on synthetic inventory.
 
 ```bash
-git clone https://github.com/Ansh-Goyal01/surely.git sutra
-cd sutra
+git clone https://github.com/Ansh-Goyal01/surely.git
+cd surely
 ```
 
 ### Windows (PowerShell): one command
@@ -191,7 +191,7 @@ Then open **http://127.0.0.1:5173/story** for the landing page or **http://127.0
 <details>
 <summary><b>Use a real language model (optional)</b></summary>
 
-Copy `.env.example` to `.env` and set `LLM_PROVIDER` (`openai`-compatible, `anthropic` or `local`), `LLM_MODEL`, `LLM_API_KEY` and `LLM_BASE_URL`. Gemini works through its OpenAI-compatible endpoint, and Groq is supported as a backup. The model only fills the typed request. If it fails or times out, SUTRA falls back to the rule parser for that message. `.env` is git-ignored.
+Copy `.env.example` to `.env` and set `LLM_PROVIDER` (`openai`-compatible, `anthropic` or `local`), `LLM_MODEL`, `LLM_API_KEY` and `LLM_BASE_URL`. Gemini works through its OpenAI-compatible endpoint, and Groq is supported as a backup. The model only fills the typed request. If it fails or times out, Surely falls back to the rule parser for that message. `.env` is git-ignored.
 </details>
 
 <details>
@@ -207,7 +207,7 @@ On a fresh Linux clone: 135 Python tests pass (6 skipped), and 26 web tests pass
 
 ## Capabilities
 
-| A virtual travel agent should | Where SUTRA does it |
+| A virtual travel agent should | Where Surely does it |
 |---|---|
 | Understand preferences, budget, dates and constraints in natural conversation | Copilot chat → typed `TripSpec`, with a "what I understood / what I assumed" confirmation |
 | Ask relevant follow-up questions | Relaxations probed with the real solver; at most two questions, each with its measured effect |
@@ -258,7 +258,7 @@ The solver reads all inventory through one interface, [`InventoryProvider`](inve
 
 - **Simulated data only.** Synthetic inventory covers June 2027. The impact simulation is one month of departures.
 - **Latency targets are met at the median, not the tail.** Plan p95 is 9.31 s and repair p95 is 1.62 s. Solves are time-limited, not proven optimal, and one breaking-test request returned no answer within its limit.
-- **The LLM-only baseline is partial** (6 of 50, free-tier quota). `scripts/baseline.ps1` resumes it without touching SUTRA's saved results.
+- **The LLM-only baseline is partial** (6 of 50, free-tier quota). `scripts/baseline.ps1` resumes it without touching Surely's saved results.
 - **MCP** is verified with our own recorded client. Configurations for Claude Desktop and Claude Code are documented in [`docs/MCP.md`](docs/MCP.md).
 - **Travel facts** are complete for France, Italy and Spain (plus Schengen-wide visa and insurance rules). Other countries say "not covered yet" rather than guess.
 

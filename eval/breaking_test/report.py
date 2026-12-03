@@ -55,12 +55,12 @@ def _markdown(data: dict) -> str:
         lines += ["", f"**Partial baseline (not a comparison):** saved {p['model']} answers for {p['requests_scored']} of "
                   f"{p['of']} requests ({tiers}). Single attempt: " + ", ".join(f"{LABELS[o]} {p['single'][o]}" for o in OUTCOMES)
                   + ". After self-correction: " + ", ".join(f"{LABELS[o]} {p['corrected'][o]}" for o in OUTCOMES) + "."]
-    lines += ["", "## SUTRA by tier", "", "| Tier | Requests | Valid | Correctly infeasible | Invalid | Other |", "|---|---|---|---|---|---|"]
+    lines += ["", "## Surely by tier", "", "| Tier | Requests | Valid | Correctly infeasible | Invalid | Other |", "|---|---|---|---|---|---|"]
     for tier, c in data["sutra_by_tier"].items():
         other = c["wrong_infeasible"] + c["no_answer"]
         lines.append(f"| {tier} | {sum(c.values())} | {c['valid']} | {c['correct_infeasible']} | {c['invalid']} | {other} |")
     lat = data["systems"]["sutra"]["latency_s"]
-    lines += ["", f"SUTRA latency (all requests, this machine): median {lat['median']} s, p95 {lat['p95']} s, max {lat['max']} s.",
+    lines += ["", f"Surely latency (all requests, this machine): median {lat['median']} s, p95 {lat['p95']} s, max {lat['max']} s.",
               "", "Ground truth: 'feasible' = CP-SAT found a plan with a long limit; 'infeasible' = proven by CP-SAT. "
               "See docs/ASSUMPTIONS.md for limitations.", "", "![violations](breaking_test_violations.svg)"]
     return "\n".join(lines) + "\n"

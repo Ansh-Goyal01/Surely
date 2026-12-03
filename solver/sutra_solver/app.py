@@ -46,7 +46,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     yield
 
 
-app = FastAPI(title="SUTRA solver", lifespan=lifespan)
+app = FastAPI(title="Surely solver", lifespan=lifespan)
 app.include_router(build_router(get_engine))  # Phase 7 product layer: /ws/* (plan, turn, edit, workspace, ...)
 
 

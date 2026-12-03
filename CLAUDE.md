@@ -1,4 +1,4 @@
-# SUTRA: rules for Claude Code sessions
+# Surely: rules for Claude Code sessions
 
 Neuro-symbolic trip engine for TBO VoyageHack 4.0. The user is Ansh; address him as "boss".
 Full specs: `SUTRA_PROMPT.md` (master) and `SUTRA_UI_ADDENDUM.md` (authoritative for Phase 5 UI and `/story`).

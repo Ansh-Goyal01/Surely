@@ -84,10 +84,10 @@ def _claim(data: dict) -> str:
     p = data["policies"]
     s, m, c = p["sutra_repair"], p["manual_rebook"], p["cancel_refund"]
     return (f"In a SIMULATED disruption (Paris closed 15-17 Jun 2027) over {data['trips_total']} synthetic trips, "
-            f"{data['trips_affected']} were affected. SUTRA repair kept {s['pct_trips_retained']}% of them and "
+            f"{data['trips_affected']} were affected. Surely repair kept {s['pct_trips_retained']}% of them and "
             f"{s['pct_gtv_retained']}% of their booked value, versus {m['pct_trips_retained']}% / {m['pct_gtv_retained']}% for a "
             f"manual re-plan (assumed model) and {c['pct_trips_retained']}% / {c['pct_gtv_retained']}% for cancel-and-refund. "
-            f"Penalties paid: {s['penalties_paid']:,} INR (SUTRA) vs {c['penalties_paid']:,} INR (cancel and refund).")
+            f"Penalties paid: {s['penalties_paid']:,} INR (Surely) vs {c['penalties_paid']:,} INR (cancel and refund).")
 
 
 def main() -> None:

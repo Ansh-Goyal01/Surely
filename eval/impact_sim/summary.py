@@ -12,7 +12,7 @@ import statistics
 from pathlib import Path
 
 POLICIES = ("cancel_refund", "manual_rebook", "sutra_repair")
-LABELS = {"cancel_refund": "Cancel and refund", "manual_rebook": "Manual rebook (assumed)", "sutra_repair": "SUTRA repair"}
+LABELS = {"cancel_refund": "Cancel and refund", "manual_rebook": "Manual rebook (assumed)", "sutra_repair": "Surely repair"}
 BURGUNDY, ROSE, CREAM = "#722F37", "#D7A7B1", "#F8F4E7"
 COLOURS = {"cancel_refund": "#B07B85", "manual_rebook": ROSE, "sutra_repair": BURGUNDY}
 

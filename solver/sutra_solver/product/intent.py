@@ -63,7 +63,7 @@ class Intent(BaseModel):
     day: int | None = None
     option: str | None = None
     region: str | None = None
-    notes: list[str] = []  # things the traveller asked for that SUTRA cannot do (said honestly in the reply)
+    notes: list[str] = []  # things the traveller asked for that Surely cannot do (said honestly in the reply)
     source: Literal["rules", "llm"] = "rules"
     text: str = ""
 
@@ -154,12 +154,12 @@ def _depart(t: str, notes: list[str]) -> date | None:
         if m:
             day = int(m.group(1) or m.group(2))
             if num != 6:
-                notes.append("SUTRA's synthetic inventory covers June 2027 only, so I planned in June.")
+                notes.append("Surely's synthetic inventory covers June 2027 only, so I planned in June.")
                 return None
             return date(2027, 6, min(max(day, 1), 28))
         if re.search(rf"\b{name}\b", t):
             if num != 6:
-                notes.append("SUTRA's synthetic inventory covers June 2027 only, so I planned in June.")
+                notes.append("Surely's synthetic inventory covers June 2027 only, so I planned in June.")
                 return None
             day = 18 if re.search(r"mid|middle", t) else 5 if re.search(r"early|start|beginning|first", t) else 20 if re.search(r"late|end", t) else 10
             return date(2027, 6, day)
@@ -281,7 +281,7 @@ def parse(text: str, cat, *, has_trip: bool = False, trip_cities: list[str] | No
             ops.append({"op": "add_must_do", "tag": None if named else tag, "city": city,
                         "name": named[0] if named else None})
             if re.search(r"\b(at night|in the evening|evening|after dark|sunset)\b", t):
-                notes.append("SUTRA schedules activities in morning and afternoon slots (before 7 pm), so I can add it "
+                notes.append("Surely schedules activities in morning and afternoon slots (before 7 pm), so I can add it "
                              "in the afternoon; its night-time hours are not in the facts store.")
         for area, pat in AREAS:
             if re.search(pat, t) and re.search(r"hotel|stay|accommodation|room|place|sleep", t):

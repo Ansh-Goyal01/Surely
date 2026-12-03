@@ -5,7 +5,7 @@
 
   The free tier allows about 20 requests per model per day. Each run re-scores the answers already saved
   (no API calls), asks the model about the next requests until the quota runs out, then writes
-  eval\reports\breaking_test.* with SUTRA's saved results unchanged. Run it once a day until all 50 are done.
+  eval\reports\breaking_test.* with Surely's saved results unchanged. Run it once a day until all 50 are done.
   The key is read from .env (LLM_API_KEY); nothing is printed or written with it.
 #>
 param([string]$Model = 'gemini-flash-latest')

@@ -109,9 +109,9 @@ export function ChatPane() {
   const lastId = s.messages[s.messages.length - 1]?.id;
 
   return (
-    <section className="chat-pane" aria-label="Conversation with SUTRA">
+    <section className="chat-pane" aria-label="Conversation with Surely">
       <header className="pane-head">
-        <h2>Plan with SUTRA</h2>
+        <h2>Plan with Surely</h2>
         <span className="code ai-pill" title={s.agent?.providers.map((p) => `${p.name} ${p.model}: ${p.state}${p.reason ? ` (${p.reason})` : ""}`).join("\n") ?? ""}>
           {s.agent?.live ? `AI · ${s.agent.providers.find((p) => p.state === "ready")?.name ?? "paused"}` : "OFFLINE PARSER"}
         </span>
@@ -127,7 +127,7 @@ export function ChatPane() {
       </ol>
       {s.error && <p role="alert" className="error">{s.error}</p>}
       <form className="composer" onSubmit={(e) => { e.preventDefault(); submit(); }}>
-        <label htmlFor="msg" className="sr-only">Message to SUTRA</label>
+        <label htmlFor="msg" className="sr-only">Message to Surely</label>
         <textarea id="msg" rows={2} value={text} onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } }}
           placeholder={s.brief ? "Change something or ask a question: “make day 4 lighter”" : "Describe your trip, e.g. 10 days in Europe in June, ₹4 lakh for two"} />

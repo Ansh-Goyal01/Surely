@@ -1,6 +1,6 @@
 """Documents (spec 3.9 and 3.11): itinerary, visa-support itinerary, wallet (tickets and vouchers) and the agent quote.
 
-PDFs use only built-in fonts (no font files to license or lose) in the SUTRA palette: cream page, burgundy ink, thin
+PDFs use only built-in fonts (no font files to license or lose) in the Surely palette: cream page, burgundy ink, thin
 rules. Amounts are written "INR 4,00,000" because the built-in fonts have no rupee sign. Everything is labelled
 SIMULATED. The QR areas are placeholders and say so: no real QR or ticket is produced. Page compression is off so the
 text stays readable to tools that check what a document does and does not say.
@@ -42,7 +42,7 @@ def inr(n: int) -> str:
 
 
 class Doc:
-    def __init__(self, title: str, footer: str = SIM, brand: str = "SUTRA") -> None:
+    def __init__(self, title: str, footer: str = SIM, brand: str = "Surely") -> None:
         self.buf = io.BytesIO()
         self.c = canvas.Canvas(self.buf, pagesize=A4, pageCompression=0, title=t(title), author=t(brand))
         self.title, self.footer, self.brand, self.n = title, footer, brand, 0

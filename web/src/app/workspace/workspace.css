@@ -1,4 +1,4 @@
-/* The Trip Workspace (Phase 7). SUTRA design system: cream #F8F4E7, burgundy #722F37 ink, rose #D7A7B1 for fills and
+/* The Trip Workspace (Phase 7). Surely design system: cream #F8F4E7, burgundy #722F37 ink, rose #D7A7B1 for fills and
    borders only (never small text). Archivo for words, OCR-B (.code) for labels and numbers. Thin rules, light, airy. */
 .ws-shell { --line: 1px solid var(--burgundy); --soft: color-mix(in srgb, var(--burgundy) 22%, transparent); --tint: color-mix(in srgb, var(--rose) 28%, var(--cream)); }
 .ws-shell h2, .ws-shell h3, .ws-shell h4 { font-stretch: 112%; }
@@ -37,7 +37,7 @@ a.src-chip:hover { background: var(--tint); }
 .msg p { margin: 0 0 0.5rem; }
 .msg-user { align-self: flex-end; max-width: 88%; border: var(--line); padding: 0.5rem 0.8rem; background: var(--cream); }
 .msg-sutra { align-self: flex-start; max-width: 96%; border-top: 1px solid var(--burgundy); padding-top: 0.4rem; }
-.msg-sutra::before { content: "SUTRA"; display: block; font-family: "OCR-B", monospace; font-size: 0.62rem; letter-spacing: 0.12em; margin-bottom: 0.15rem; }
+.msg-sutra::before { content: "SURELY"; display: block; font-family: "OCR-B", monospace; font-size: 0.62rem; letter-spacing: 0.12em; margin-bottom: 0.15rem; }
 .msg-title { font-weight: 700; }
 .progress { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; }
 .agent-line { font-size: 0.66rem; opacity: 0.8; margin: 0.3rem 0 0; }

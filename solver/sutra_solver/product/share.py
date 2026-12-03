@@ -50,7 +50,7 @@ def _utc(local: datetime, tz: str) -> str:
 
 
 def to_ics(itn: Itinerary, plan: DayPlan, cat: Catalog, *, name: str, now: datetime) -> str:
-    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SUTRA//Trip Workspace//EN", "CALSCALE:GREGORIAN",
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Surely//Trip Workspace//EN", "CALSCALE:GREGORIAN",
              f"X-WR-CALNAME:{_esc(name)}"]
     stamp = now.strftime("%Y%m%dT%H%M%SZ")
     for day in plan.days:
@@ -63,7 +63,7 @@ def to_ics(itn: Itinerary, plan: DayPlan, cat: Catalog, *, name: str, now: datet
             if b.kind == "flight" and b.ref in cat.flight:
                 f = cat.flight[b.ref]
                 start_tz, end_tz = cat.city[f.origin].tz, cat.city[f.dest].tz
-            uid = hashlib.sha1(f"{itn.id}|{b.id}|{b.title}".encode()).hexdigest()[:20] + "@sutra.local"
+            uid = hashlib.sha1(f"{itn.id}|{b.id}|{b.title}".encode()).hexdigest()[:20] + "@surely.local"
             desc = (b.detail + " " if b.detail else "") + "Simulated: synthetic inventory, nothing is really booked."
             lines += ["BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{stamp}", f"DTSTART:{_utc(b.start, start_tz)}",
                       f"DTEND:{_utc(b.end, end_tz)}", f"SUMMARY:{_esc(b.title)}", f"DESCRIPTION:{_esc(desc)}"]

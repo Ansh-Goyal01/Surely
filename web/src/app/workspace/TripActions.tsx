@@ -98,8 +98,8 @@ export function BookingsTab() {
       <section aria-label="Wallet"><h3>Wallet</h3>
         <p>E-tickets and vouchers as one PDF, one page per item, with the booking reference and a QR placeholder. Items not yet confirmed are watermarked PROVISIONAL.</p>
         <div className="actions">
-          <button type="button" className="btn" onClick={() => doc("/api/ws/doc/wallet", "sutra-wallet.pdf")}>Download wallet (PDF)</button>
-          <button type="button" className="btn btn-ghost" onClick={() => doc("/api/ws/doc/visa", "sutra-visa-support-itinerary.pdf")}>Visa-support itinerary (PDF)</button>
+          <button type="button" className="btn" onClick={() => doc("/api/ws/doc/wallet", "surely-wallet.pdf")}>Download wallet (PDF)</button>
+          <button type="button" className="btn btn-ghost" onClick={() => doc("/api/ws/doc/visa", "surely-visa-support-itinerary.pdf")}>Visa-support itinerary (PDF)</button>
         </div>
         <p className="code note">The visa-support itinerary is a supporting document. Check your consulate&apos;s checklist.</p>
         {err && <p role="alert" className="error">{err}</p>}

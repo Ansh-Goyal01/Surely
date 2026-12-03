@@ -189,7 +189,7 @@ def propose_repair(spec: TripSpec, itn: Itinerary, d: Disruption, cat: Catalog, 
 
 def compare_policies(itn: Itinerary, proposal: RepairProposal, pen: dict[str, int],
                      naive: Itinerary | None) -> list[PolicyOutcome]:
-    """SUTRA repair vs "cancel and refund" vs a naive re-plan from scratch (all on the same disruption)."""
+    """Surely repair vs "cancel and refund" vs a naive re-plan from scratch (all on the same disruption)."""
     old = _ids(itn)
     items = [i for kind in old for i in old[kind]]
     cancel_pen = sum(pen.get(i, 0) for i in items)

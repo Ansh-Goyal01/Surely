@@ -1,6 +1,6 @@
 # MCP server
 
-SUTRA is also a headless trip engine: any MCP client can call it. The server is built on the official Go SDK (`github.com/modelcontextprotocol/go-sdk` v1.8.0) and speaks two transports from the same gateway process. Everything it returns is **simulated** (synthetic inventory).
+Surely is also a headless trip engine: any MCP client can call it. The server is built on the official Go SDK (`github.com/modelcontextprotocol/go-sdk` v1.8.0) and speaks two transports from the same gateway process. Everything it returns is **simulated** (synthetic inventory).
 
 | Transport | How |
 |---|---|

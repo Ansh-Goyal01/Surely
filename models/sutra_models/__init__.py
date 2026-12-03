@@ -1,4 +1,4 @@
-"""Shared data types for SUTRA. Types only: no constraint logic, and no imports of
+"""Shared data types for Surely. Types only: no constraint logic, and no imports of
 sutra_solver or sutra_checker (decision D-005)."""
 
 from sutra_models.domain import (

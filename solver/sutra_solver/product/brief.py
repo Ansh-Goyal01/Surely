@@ -134,7 +134,7 @@ def money(n: int) -> str:
 
 
 def chips(brief: Brief, names: dict[str, str]) -> list[dict[str, object]]:
-    """The brief as plain-language chips, in display order. `assumed` marks chips SUTRA filled in."""
+    """The brief as plain-language chips, in display order. `assumed` marks chips Surely filled in."""
     def chip(key: str, label: str, value: str) -> dict[str, object]:
         return {"key": key, "label": label, "value": value, "assumed": key in brief.assumed}
 

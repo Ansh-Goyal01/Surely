@@ -1,7 +1,7 @@
 [project]
 name = "sutra-models"
 version = "0.1.0"
-description = "SUTRA shared data types: inventory entities, TripSpec, Itinerary, ProofCard, RepairProposal"
+description = "Surely shared data types: inventory entities, TripSpec, Itinerary, ProofCard, RepairProposal"
 requires-python = ">=3.12,<3.13"
 dependencies = ["pydantic>=2.7", "tzdata"]
 

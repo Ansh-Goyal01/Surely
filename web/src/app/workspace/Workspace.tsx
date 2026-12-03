@@ -48,7 +48,7 @@ export function Workspace() {
                 <button key={t.id} id={`tab-${t.id}`} type="button" role="tab" aria-selected={s.tab === t.id} aria-controls={`panel-${t.id}`}
                   tabIndex={s.tab === t.id ? 0 : -1} onClick={() => setTab(t.id)} onKeyDown={(e) => onTabKey(e, i)}>{t.label}</button>))}
             </div>
-            <div className="mode-toggle" role="group" aria-label="Who is using SUTRA">
+            <div className="mode-toggle" role="group" aria-label="Who is using Surely">
               <button type="button" aria-pressed={s.mode === "traveller"} onClick={() => setMode("traveller")}>Traveller</button>
               <button type="button" aria-pressed={s.mode === "agent"} onClick={() => setMode("agent")}>Agent</button>
             </div>

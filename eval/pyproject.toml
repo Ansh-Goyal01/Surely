@@ -1,7 +1,7 @@
 [project]
 name = "sutra-eval"
 version = "0.1.0"
-description = "SUTRA evaluation: breaking test (SUTRA vs LLM-only) and impact simulation"
+description = "Surely evaluation: breaking test (Surely vs LLM-only) and impact simulation"
 requires-python = ">=3.12,<3.13"
 dependencies = ["sutra-models", "sutra-inventory", "sutra-solver", "httpx>=0.27"]
 
