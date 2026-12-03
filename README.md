@@ -81,3 +81,5 @@ The checker (`solver/sutra_checker`) imports only shared types, never solver cod
 
 ## Layout
 `gateway/` Go REST, SSE, MCP, sagas, LLM client | `solver/` planner, repair, guard, checker | `models/` shared types | `inventory/` synthetic generator, fixtures, TBO stub | `web/` React app (`/story`, `/app`) | `eval/` breaking test, impact sim, MCP recorder, journey tests, reports | `docs/` | `scripts/` PowerShell runners.
+#   S u r e l y  
+ 
