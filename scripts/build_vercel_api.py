@@ -30,7 +30,8 @@ COPIES = {
     "facts": "facts",
     "eval/reports": "reports",
 }
-SKIP_DIRS = {"__pycache__", "tests", ".pytest_cache"}
+# breaking_test_runs is git-ignored local output (eval/reports keeps only the aggregate), so it never ships
+SKIP_DIRS = {"__pycache__", "tests", ".pytest_cache", "breaking_test_runs"}
 SKIP_SUFFIXES = {".pyc", ".pyo"}
 
 
@@ -61,7 +62,7 @@ def bundled() -> dict[str, str]:
     return {
         p.relative_to(OUT).as_posix(): _digest(p)
         for p in sorted(OUT.rglob("*"))
-        if p.is_file() and "__pycache__" not in p.parts and p.suffix not in SKIP_SUFFIXES
+        if p.is_file() and not (SKIP_DIRS & set(p.relative_to(OUT).parts)) and p.suffix not in SKIP_SUFFIXES
     }
 
 
