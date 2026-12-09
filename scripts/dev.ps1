@@ -9,8 +9,9 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
-# Freshly installed tools (Go, uv) may not be on this session's PATH yet.
-$env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+# Freshly installed tools (Go, uv) may not be on this session's PATH yet. Keep this process's PATH first: CI puts
+# uv, Go and Node 24 there (setup-uv, setup-go, setup-node), and replacing it would pick older copies or none.
+$env:Path = $env:Path + ';' + [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
 
 if (-not (Test-Path .env)) {
     Copy-Item .env.example .env

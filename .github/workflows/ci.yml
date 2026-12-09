@@ -46,3 +46,11 @@ jobs:
       - name: Demo journeys J1 to J5 (offline, mock LLM)
         shell: pwsh
         run: scripts\test-journeys.ps1
+
+      - name: Keep the stack logs when the journeys fail
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: journey-logs
+          path: .run/*.log
+          if-no-files-found: ignore

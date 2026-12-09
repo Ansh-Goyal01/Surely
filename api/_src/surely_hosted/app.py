@@ -102,7 +102,8 @@ def _ar(_: Request, exc: ApprovalRequired) -> JSONResponse:
 # ---- meta -----------------------------------------------------------------------------------------------------------
 @app.get("/api/hello")
 def hello() -> dict:
-    return {"ok": True, "service": "surely-hosted"}
+    """Same shape as the gateway's /api/hello: the gateway's own status, then the solver's /health relayed."""
+    return {"status": "ok", "service": "surely-hosted", "solver": _solver.get("/health").json()}
 
 
 @app.get("/api/meta")

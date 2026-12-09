@@ -23,6 +23,8 @@ def approval(action: str, resource: str) -> str:
 
 
 def test_meta_cities_reports():
+    hello = c.get("/api/hello").json()  # same shape as the gateway's, which the web app's status chain reads
+    assert hello["status"] == "ok" and hello["solver"]["status"] == "ok" and hello["solver"]["cpsat_smoke"]["status"]
     m = c.get("/api/meta").json()
     assert m["synthetic"] is True and m["agent"]["live"] is False and m["today"]
     assert any(x["code"] == "ROM" for x in c.get("/api/cities").json())
