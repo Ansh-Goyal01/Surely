@@ -66,6 +66,7 @@ export function TravellerPage() {
   const [ideas, setIdeas] = useState<Suggestion[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [missing, setMissing] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [answers, setAnswers] = useState<{ q: string; a: string; source: string }[]>([]);
@@ -79,7 +80,24 @@ export function TravellerPage() {
     if (v.trip_status === "active") setIdeas((await watchApi.suggestions(id)).suggestions);
   }, [id]);
 
-  useEffect(() => { load().catch((e: Error) => setError(e.message)); }, [load]);
+  useEffect(() => {
+    setMissing(false);
+    load().catch((e: Error & { status?: number }) => (e.status === 404 ? setMissing(true) : setError(e.message)));
+  }, [load]);
+
+  const bookDemo = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      await watchApi.demo();
+      setMissing(false);
+      await load();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const run = async (fn: () => Promise<unknown>, after?: string) => {
     setBusy(true);
@@ -120,6 +138,19 @@ export function TravellerPage() {
       }
     });
 
+  if (missing && !view) {
+    return (
+      <div className="shell tv"><main className="stack tv-empty">
+        <h1>No trip {id} yet</h1>
+        <p>The traveller app shows a trip once it is booked. Book the Mehra family's demo trip to see it, or open Live trips to pick another trip.</p>
+        {error && <p className="error" role="alert">{error}</p>}
+        <div className="tv-empty-actions">
+          <button type="button" className="btn primary" disabled={busy} onClick={bookDemo}>{busy ? "Booking the demo trip…" : "Book the demo trip"}</button>
+          <Link to="/watch">Open Live trips</Link>
+        </div>
+      </main></div>
+    );
+  }
   if (error && !view) {
     return <div className="shell tv"><main className="stack"><p className="error" role="alert">{error}</p><Link to="/watch">Back to the control tower</Link></main></div>;
   }

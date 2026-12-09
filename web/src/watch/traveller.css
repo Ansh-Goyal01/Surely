@@ -72,3 +72,8 @@
     box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(198, 161, 90, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.04); scrollbar-width: none; }
   .shell-view > .tv::-webkit-scrollbar { display: none; }
 }
+
+.tv-empty.stack { max-width: 34rem; margin: 0 auto; padding: 18% 0 0; gap: 1.1rem; justify-content: flex-start; align-content: start; grid-auto-rows: max-content; height: auto; min-height: 0; }
+.tv-empty p { margin: 0; }
+.tv-empty h1 { font-family: var(--serif, inherit); font-size: 2rem; margin: 0; }
+.tv-empty-actions { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }

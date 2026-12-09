@@ -91,7 +91,7 @@ async function call<T>(method: string, path: string, body?: unknown, timeoutMs =
   if (!res.ok) {
     let detail = text;
     try { detail = (JSON.parse(text) as { detail?: string }).detail ?? text; } catch { /* plain text */ }
-    throw new Error(detail || `${res.status}`);
+    throw Object.assign(new Error(detail || `${res.status}`), { status: res.status });
   }
   return JSON.parse(text) as T;
 }
