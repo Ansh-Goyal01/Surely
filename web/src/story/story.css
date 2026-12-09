@@ -302,3 +302,17 @@ body.story-body{margin:0;background:var(--haze);color:var(--night);font-family:v
 .story.no-anim .counter{display:none}
 .story.no-anim .shade{display:none}
 @media (min-width:900px){.story.no-anim .verdict{transform:translate(-50%,-50%) rotate(-5deg)}}
+
+/* after the booking (Trip Watch) */
+.story .after{position:relative;background:var(--paper);color:var(--night);padding:clamp(100px,15vh,170px) var(--gut)}
+.story .after .kick{font:700 13px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--wine);margin:0 0 18px}
+.story .after h2{font-size:clamp(46px,7vw,124px);color:var(--wine)}
+.story .after .sub{max-width:34em;margin:26px 0 clamp(40px,7vh,70px);font-size:clamp(18px,1.4vw,23px)}
+.story .astats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,50px);border-top:2px solid var(--wine);padding-top:28px}
+.story .astats b{display:block;font:800 clamp(38px,4.3vw,74px)/.9 var(--display);font-stretch:125%;color:var(--wine);font-variant-numeric:tabular-nums}
+.story .astats span{display:block;margin-top:12px;font:600 15px/1.35 var(--display)}
+.story .after-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(40px,7vh,70px)}
+.story .after .src{margin-top:22px;font-size:14px;opacity:.75;max-width:52em}
+@media (max-width:760px){.story .astats{grid-template-columns:1fr 1fr}}
+.story .finale .after-link{color:var(--paper);margin-top:12px}
+.story .finale .after-link:hover{background:var(--paper);color:var(--wine);border-color:var(--paper)}

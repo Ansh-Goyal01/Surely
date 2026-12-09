@@ -95,4 +95,21 @@ describe("/story links and assets", () => {
   it("serves every photo from /images/sutra, never inlined", () => {
     Object.values(IMG).forEach((src) => expect(src).toMatch(/^\/images\/sutra\/[a-z-]+\.jpg$/));
   });
+
+  it("after-the-booking figures come from the post-booking simulation", () => {
+    const w = report("watch_sim");
+    const e = w.events;
+    expect(e.detected_before_service_date).toBe(113);
+    expect(e.supplier_events).toBe(113);
+    expect(page).toContain('data-suf="/113">113/113</b>');
+    const avoided = (w.fixes.cancel_refund_penalties_avoided - w.fixes.penalties_paid) / 1e5;
+    expect(avoided.toFixed(1)).toBe("38.8");
+    expect(page).toContain("₹38.8L</b>");
+    expect((w.money_found.savings_captured / 1e5).toFixed(1)).toBe("3.1");
+    expect(page).toContain("₹3.1L</b>");
+    expect(Math.round(w.api_calls.saved_pct)).toBe(76);
+    expect(page).toContain('<b data-count="76" data-dec="0">76%</b>');
+    expect(w.trips_booked).toBe(60);
+  });
 });
+

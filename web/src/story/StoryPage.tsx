@@ -39,6 +39,7 @@ export default function StoryPage() {
           <li><a href="#story">Story</a></li>
           <li><a href="#steps">How it works</a></li>
           <li><a href="#evidence">Evidence</a></li>
+          <li><a href="#after">After the booking</a></li>
         </ul>
         <Link className="btn btn-solid" to="/app" data-copilot="">Open the Copilot</Link>
       </nav>
@@ -56,6 +57,7 @@ export default function StoryPage() {
             <p className="hc-fade">Surely plans multi-city trips that pass every booking rule before you see them, and repairs them when a city closes mid-journey.</p>
             <div className="hero-ctas hc-fade">
               <Link className="btn btn-solid" to="/app" data-copilot=""><span className="dot"></span>Open the Copilot</Link>
+            <Link className="btn btn-ghost after-link" to="/watch">Open the control tower</Link>
               <a className="btn btn-ghost" href="#steps">See how it works</a>
             </div>
           </div>
@@ -223,6 +225,23 @@ export default function StoryPage() {
             </div>
           </section>
 
+          {/* ============ AFTER THE BOOKING ============ */}
+          <section className="after" id="after" aria-label="After the booking">
+            <p className="kick">After the booking</p>
+            <h2 className="d">Booked in December.<br />Kept alive until June.</h2>
+            <p className="sub">Complex trips are booked months ahead, and most of the work comes after: airlines retime flights, hotels fail to reconfirm, prices drop, travellers change their minds. Surely watches every booking through TBO's APIs and turns each change into a priced, proved fix, inside rules TBO sets.</p>
+            <div className="astats">
+              <div><b data-count="113" data-dec="0" data-suf="/113">113/113</b><span>supplier changes caught before the flight or check-in date</span></div>
+              <div><b data-pre="₹" data-count="38.8" data-dec="1" data-suf="L">₹38.8L</b><span>in penalties avoided against cancel-and-refund</span></div>
+              <div><b data-pre="₹" data-count="3.1" data-dec="1" data-suf="L">₹3.1L</b><span>found in hotel price drops, shared by traveller, agent and platform</span></div>
+              <div><b data-count="76" data-dec="0">76%</b><span>fewer paid API calls than checking every booking daily</span></div>
+            </div>
+            <div className="after-cta">
+              <Link className="btn btn-solid" to="/watch"><span className="dot"></span>Open the control tower</Link>
+            </div>
+            <p className="src">60 synthetic trips booked 4 to 7 months ahead on a mock TBO platform with seeded supplier events (eval/reports/watch_sim.json). The control tower also opens the traveller app for each trip.</p>
+          </section>
+
           {/* ============ PLACES ============ */}
           <section className="places" aria-label="Destinations">
             <div className="places-head">
@@ -264,6 +283,7 @@ export default function StoryPage() {
             <h2 className="mark"><span className="sr">Surely</span><span aria-hidden="true">SURELY</span><svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C120 40 220 190 340 110 S560 30 660 120 S860 170 1000 70" /></svg></h2>
             <p className="tag">Every trip, provably possible.</p>
             <Link className="btn btn-solid" to="/app" data-copilot=""><span className="dot"></span>Open the Copilot</Link>
+            <Link className="btn btn-ghost after-link" to="/watch">Open the control tower</Link>
             <div className="foot"><span>Surely by Team Low Cortisol, VoyageHack 4.0</span><span>Inventory on this page is synthetic. Figures are read from eval/reports.</span></div>
           </section>
         </div>

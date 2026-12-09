@@ -37,3 +37,17 @@ Seeded data, so the results repeat. With a key in `.env` the assistant uses a li
 | 2:05 to 2:35 | Bookings: hold, simulated payment, book; Live trip: inject Paris closed 15 to 17 June, approve the repair | the guard alert, a repair that keeps the non-refundable nights, new vouchers |
 | 2:35 to 2:50 | Switch to Agent, Share: 8% markup, Build quote, download the branded quote, open the client link | agent sees net, markup and commission; the client page and PDF show only the total |
 | 2:50 to 3:00 | `scripts\record-mcp.ps1` output or Claude calling the MCP tools; the closing line | the headless engine |
+
+## Trip Watch: after the booking (about 4 minutes)
+
+Open `http://127.0.0.1:5173/watch` (the control tower).
+
+1. **Book the demo trip.** Say: "Booked on 15 December, six months before travel. Eight bookings made through TBO-shaped APIs: PNRs and hotel confirmations on the right."
+2. **Add the agency's book.** Eighteen more trips, each with its own unscripted supplier events. Point at the KPI strip and the book sorted by risk. Say: "This is TBO's view: what is at risk across every booking, right now."
+3. **Fast-forward to next decision.** Price drops are rebooked automatically under the platform rule (same room, still free to cancel), and safe retimes are accepted. Point at **Handled with no one** and **Found in price drops**. Say: "Nobody had to click." Keep fast-forwarding, handling what the agents' inbox shows, until 2 April.
+4. On 2 April, click the Mehra trip (T-0001) in the book. **Connection broken:** "The airline moved the Delhi–Dubai leg 63 minutes. TBO doesn't push this; Surely polls connection legs more often. One change, zero penalty, proved 14 of 14, against ₹92,990 to cancel and refund." **Apply fix.**
+5. Under *Waiting on the traveller*: **Upgrade on offer**, a 5★ Paris hotel pushing unsold rooms since March. Say: "The same search that re-priced their room found it, so it cost no extra call. TBO sells premium supply, the agent earns a markup, and the family gets a better hotel, if they want it."
+6. **Open the traveller app** (a phone-sized page). **For you to decide** → **Upgrade**. Then **Day by day** (the new flight time is flagged), **Things to do in your free time** → **Book** one, and **Ask about your booking**: "Can I still cancel?" Say: "Answered from the booking record, never invented. A restaurant question goes to the agent."
+7. **Traveller asks for a change:** one more night in PAR → **Price it**. Say: "Before anyone says yes, the real cost, proved." Dismiss.
+8. **Fast-forward** to June: the hotel that fails to reconfirm a week before arrival (**Apply fix**). Free-cancellation deadlines are kept automatically when nothing on the trip is at risk (a platform rule); otherwise they come to the agent.
+9. Scroll to the foot: **Platform rules** (set by TBO, not by each agent), **What watching costs** and **At scale** (60 trips, from `eval/reports/watch_sim.json`).

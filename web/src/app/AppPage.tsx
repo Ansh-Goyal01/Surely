@@ -32,6 +32,7 @@ export function AppPage() {
         <nav aria-label="Sections" className="code">
           <button type="button" aria-current={tab === "copilot"} onClick={() => setTab("copilot")}>COPILOT</button>
           <button type="button" aria-current={tab === "evidence"} onClick={() => setTab("evidence")}>EVIDENCE</button>
+          <Link to="/watch">TRIP WATCH</Link>
           <Link to="/story">STORY</Link>
         </nav>
         <span className="code banner">SYNTHETIC INVENTORY · SIMULATED · TODAY <span className="today">{today}</span> · SHIFT+R RESETS</span>

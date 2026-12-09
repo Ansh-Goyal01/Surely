@@ -66,3 +66,28 @@ Disruption kinds: `city_closed {city, start, end}`, `flight_cancelled {flight_id
 | `POST /share/ics`, `/share/whatsapp`, `/quote` | calendar file, message text, agent quote (agent view and client view) |
 | `POST /share`, `GET /shared/{token}`, `POST /shared/{token}/approve` | local read-only links and the simulated client approval |
 | `GET /facts/sources` | every source with licence, date and how it was verified |
+
+## Trip Watch (`/api/ws/watch/*`, served by the solver, forwarded by the gateway)
+
+| Method | Path | What it does |
+|---|---|---|
+| GET | `/api/ws/watch/state` | Summary, platform rules, API-call meter, trips, all issues |
+| POST | `/api/ws/watch/demo` | Reset, book the scripted demo trip through the mock TBO APIs |
+| POST | `/api/ws/watch/book` | `{spec, itinerary, name, agent}`: book a proved itinerary through the TBO APIs and start watching it |
+| POST | `/api/ws/watch/advance` | `{days, stop_on_action}`: move the simulated clock, running every check that falls due |
+| GET | `/api/ws/watch/trips/{id}` | The trip: items with TBO references, ledger, timeline, traveller messages, issues |
+| POST | `/api/ws/watch/issues/{id}/approve` | `{by: agent \| traveller}`: carry out the fix through the TBO APIs (book new first, then cancel) |
+| POST | `/api/ws/watch/issues/{id}/dismiss` | Dismiss an issue |
+| POST | `/api/ws/watch/trips/{id}/change` | `{kind: extend_city \| shorten_city \| shift_dates, city, days}`: a priced, proved change request |
+| GET/PUT | `/api/ws/watch/rules` | Platform rules |
+| POST | `/api/ws/watch/agency` | `{trips}`: plan and book an agency's book of trips (with unscripted supplier events) at the simulated date |
+| GET | `/api/ws/watch/traveller/{id}` | Traveller app view: live day-by-day plan, next up, the traveller's decisions, credits, messages |
+| GET | `/api/ws/watch/trips/{id}/suggestions` | Activities that fit the traveller's free time, each checked against the whole plan |
+| POST | `/api/ws/watch/trips/{id}/activities` | `{activity_id, day, start}`: book a suggestion through the Sightseeing API |
+| POST | `/api/ws/watch/trips/{id}/ask` | `{question}`: answered from the booking record, otherwise passed to the agent |
+
+Issue kinds: `price_drop`, `upgrade_offer`, `schedule_change`, `connection_broken`, `flight_cancelled`,
+`supplier_cancelled`, `reconfirmation_failed`, `deadline`, `change_request`. Each issue says who decides it
+(`needs`: `agent` or `traveller`).
+
+Errors: 404 for an unknown trip or issue, 409 when an action cannot be carried out (issue already decided, the lower price is gone, the supplier refused).

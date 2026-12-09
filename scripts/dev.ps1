@@ -1,5 +1,5 @@
 <#
-  Starts solver (8001), gateway (8080) and web (5173).
+  Starts the mock TBO platform (8010), solver (8001), gateway (8080) and web (5173).
     scripts\dev.ps1          start everything; Ctrl+C stops it
     scripts\dev.ps1 -Smoke   start, probe web -> gateway -> solver, print the result, stop (exit 0/1)
 #>
@@ -36,7 +36,10 @@ Push-Location gateway
 Pop-Location
 
 New-Item -ItemType Directory -Force .run | Out-Null
+$env:TBOSIM_DB = if ($env:TBOSIM_DB) { $env:TBOSIM_DB } else { "$root\.run\tbosim.db" }
+$env:WATCH_DB = if ($env:WATCH_DB) { $env:WATCH_DB } else { "$root\.run\watch.db" }
 $services = @(
+    @{ Name = 'tbosim';  File = 'uv';              Args = 'run --package surely-tbosim uvicorn surely_tbosim.app:app --host 127.0.0.1 --port 8010'; Dir = $root },
     @{ Name = 'solver';  File = 'uv';              Args = "run --package sutra-solver uvicorn sutra_solver.app:app --host 127.0.0.1 --port $solverPort"; Dir = $root },
     @{ Name = 'gateway'; File = "$root\gateway\bin\gateway.exe"; Args = '';              Dir = "$root\gateway" },
     @{ Name = 'web';     File = 'npm.cmd';         Args = 'run dev';                      Dir = "$root\web" }
@@ -75,7 +78,7 @@ try {
         exit 1
     }
 
-    Write-Host "web http://127.0.0.1:$webPort   gateway http://127.0.0.1:$gatewayPort   solver http://127.0.0.1:$solverPort"
+    Write-Host "web http://127.0.0.1:$webPort   gateway http://127.0.0.1:$gatewayPort   solver http://127.0.0.1:$solverPort   mock TBO http://127.0.0.1:8010   Trip Watch http://127.0.0.1:$webPort/watch"
     Write-Host 'Ctrl+C to stop.'
     Wait-Process -Id ($started | ForEach-Object { $_.Id })
 } finally {

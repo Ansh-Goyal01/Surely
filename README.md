@@ -14,7 +14,7 @@ and when a city closes mid-journey, Surely **repairs** the trip instead of cance
 [![Python](https://img.shields.io/badge/solver-Python_3.12-3776AB?style=flat-square&logo=python&logoColor=white)](solver)
 [![React](https://img.shields.io/badge/web-React_%2B_TypeScript-61DAFB?style=flat-square&logo=react&logoColor=black)](web)
 
-**[How it works](#how-it-works)** · **[Results](#results)** · **[Run it](#run-it-in-5-minutes)** · **[MCP](#headless-any-ai-assistant-can-call-it)** · **[Demo script](docs/DEMO.md)** · **[Docs](#documentation)**
+**[How it works](#how-it-works)** · **[After the booking](#after-the-booking-trip-watch)** · **[Results](#results)** · **[Run it](#run-it-in-5-minutes)** · **[MCP](#headless-any-ai-assistant-can-call-it)** · **[Demo script](docs/DEMO.md)** · **[Docs](#documentation)**
 
 <br/>
 
@@ -35,6 +35,8 @@ Point-to-point bookings are moving to bots. **Complex, multi-city trips stay wit
 
 **Surely is the engine for those trips.** It plans them so that every booking rule is checked before anyone sees an option. When something goes wrong, it repairs the trip while keeping what is already booked.
 
+Those trips are booked months ahead, so **most of the work comes after the booking**: airlines retime flights, hotels fail to reconfirm, prices drop, customers change their minds. TBO's own investor presentation and earnings call say the same: simple bookings are moving to bots, and the complex trips TBO is steering agents toward need support when a component changes or fails. **[Trip Watch](#after-the-booking-trip-watch)** books through TBO-shaped APIs and keeps every trip alive until the traveller is home.
+
 ## What makes it different
 
 | | Chatbot travel planner | **Surely** |
@@ -45,6 +47,9 @@ Point-to-point bookings are moving to bots. **Complex, multi-city trips stay wit
 | City closes mid-trip | Cancel and refund | **Penalty-aware repair**: non-refundable items stay locked, the cheapest valid fix is proposed with a diff |
 | Booking or cancelling | One tool call away | **Needs a human.** One-use approval tokens; idempotent sagas that roll back on failure; full audit log |
 | Other AI assistants | Not reachable | **Headless MCP server.** Claude, ChatGPT or any MCP client can plan and propose, but never approve |
+| After the booking | Nobody looks until the traveller is stuck at the airport | **Trip Watch** polls the TBO APIs on a risk-based cadence and turns every retime, failed reconfirmation, price drop and change request into a priced, proved fix, within rules TBO sets |
+| Premium supply | Unsold premium rooms stay unsold | **Upgrade radar** offers them to travellers already booked in that city, proved against their whole plan, at no extra API cost |
+| The traveller | Calls the agent at 2 a.m. | **Traveller app:** live plan, their own decisions, money back, things to do, answers from the booking record |
 
 ## How it works
 
@@ -108,6 +113,9 @@ All results are **simulated**: synthetic inventory with 13 cities, 8,098 flights
 | **Penalties paid** on those 58 trips | **₹29.2 lakh** with Surely, vs ₹87.2 lakh for a manual rebook and ₹1.04 crore for cancel-and-refund | [`impact_sim.md`](eval/reports/impact_sim.md) |
 | **Plan latency** on the 50 requests | median **1.79 s** (target 2 s); p95 9.31 s | [`perf.md`](eval/reports/perf.md) |
 | **Repair latency**, time to proposal | median **0.78 s** (target 1 s); p95 1.62 s | [`perf.md`](eval/reports/perf.md) |
+| **After the booking**: 60 trips booked 4 to 7 months ahead through the mock TBO APIs | **113 of 113** supplier changes caught before the flight or check-in date (median 1.5 days); **31 of 31** fixes proved; ₹86,810 in penalties against ₹39,66,260 for cancel-and-refund | [`watch_sim.md`](eval/reports/watch_sim.md) |
+| **Money found after booking** on those trips | **75 price drops rebooked (₹3,14,250)**, split by platform rule; **25 premium upgrades sold** from 69 offers | [`watch_sim.md`](eval/reports/watch_sim.md) |
+| **Cost of watching** | **76.1% fewer API calls** than checking every booking daily; 253 of 366 issues handled with no one | [`watch_sim.md`](eval/reports/watch_sim.md) |
 
 <p align="center"><img src="eval/reports/impact_sim_gtv.svg" alt="Booked value retained under each policy, simulated" width="640"/></p>
 
@@ -141,6 +149,35 @@ Seeds are fixed. Solves are time-limited rather than proven optimal, so "cheapes
 | **Share** | Traveller page, itinerary PDF, `.ics` calendar, WhatsApp text. Agent mode adds markup and a branded quote; the client never sees the commission |
 | **Evidence** | This trip's proof card with real values, price freshness and every source. "Try to break it" explains impossible requests and offers measured fixes |
 
+## After the booking: Trip Watch
+
+<table><tr>
+<td width="72%"><img src="docs/media/trip-watch.jpg" alt="The control tower: KPIs across the agency's book and every trip ranked by risk, with the reasons" width="100%"/></td>
+<td width="28%"><img src="docs/media/traveller-app.jpg" alt="The traveller app: next flight, and a 5-star upgrade on offer for ₹11,426 more, proved against the whole plan" width="100%"/></td>
+</tr></table>
+
+Complex trips are booked months ahead, and most of the work comes after. Trip Watch books through TBO-shaped APIs and keeps every trip alive until the traveller is home. It has three surfaces on one engine:
+
+| Surface | For | What it does |
+|---|---|---|
+| **Control tower** `/watch` | TBO operations and agents | Every watched trip ranked by risk, one inbox across the book, platform rules, the cost of watching, and a time machine that fast-forwards six months |
+| **Traveller app** `/trip/<id>` | The traveller, directly | Live day-by-day plan, the decisions that are theirs (upgrades, small changes), money credited back, things to do in their free time, and answers about their booking |
+| **Copilot** `/app` | Agents, while planning | After confirmation, **Hand over to Trip Watch** books the itinerary through the TBO APIs and starts watching it |
+
+The scripted demo books the Mehra family's Florence, Barcelona and Paris trip on 15 December 2026. **Add the agency's book** adds 18 more trips, each with its own unscripted supplier events:
+
+| When (simulated) | What happens at the supplier | What Surely does |
+|---|---|---|
+| Dec–Jan | Hotels push unsold rooms at lower rates | Re-prices the same room while it is still free to cancel and rebooks it automatically (platform rule). The saving is split traveller / agent / platform |
+| Feb | Airline moves the flight home 55 minutes later | Every connection still works, so it is accepted automatically and the traveller is told |
+| Mar | A 5★ Paris hotel pushes unsold rooms | **Upgrade radar:** the same search that re-priced the family's room finds it, so it costs no extra call. The upgraded plan is proved, then offered in the traveller app. TBO sells premium supply, and the agent earns a markup |
+| Apr | Airline moves the first leg 63 minutes later, breaking the Dubai connection | Detected within days. A one-change, penalty-free fix, proved 14/14, against ₹92,990 for cancel-and-refund |
+| Any time | Traveller asks for one more night in Paris | Re-solved around what is booked, with every penalty priced and the result proved before anyone says yes. Small changes the traveller confirms in their app |
+| On the trip | "What do we do on Saturday afternoon?" | Activities that fit the free time actually available, ranked by interests, checked against flights, hotels and opening hours, bookable in one tap |
+| Jun, T−6 | The Florence hotel fails to reconfirm | A proved replacement before the family lands to a surprise |
+
+How it stays cheap: TBO's APIs don't push changes, so every check is a paid call. Surely checks rarely when departure is far away and often when it matters (close to departure, around cancellation deadlines, on legs that are part of a connection). The **platform rules** decide what is automatic, what needs an agent, what a traveller may approve and how money found after booking is shared. They belong to TBO, not to each agent. Philosophy, pain points and business case: [`docs/TRIP_WATCH.md`](docs/TRIP_WATCH.md). What the mock copies from TBO's documentation, and what it simulates: [`docs/TBO_MOCK.md`](docs/TBO_MOCK.md).
+
 ## Headless: any AI assistant can call it
 
 Travel is moving into AI assistants, and complex trips need an engine those assistants can call. The Go gateway serves an MCP server ([official Go SDK](https://github.com/modelcontextprotocol/go-sdk)) over stdio and streamable HTTP.
@@ -168,9 +205,12 @@ scripts\demo.ps1 -Offline     # guaranteed no network calls
 scripts\test-journeys.ps1     # starts the stack, runs the demo journeys end to end, stops it
 ```
 
-### macOS and Linux: three terminals
+### macOS and Linux: four terminals
 
 ```bash
+# 0 · mock TBO platform (Trip Watch books and polls through it)
+uv run --package surely-tbosim uvicorn surely_tbosim.app:app --host 127.0.0.1 --port 8010
+
 # 1 · solver
 uv sync --all-packages
 uv run --package sutra-solver uvicorn sutra_solver.app:app --host 127.0.0.1 --port 8001
@@ -183,7 +223,7 @@ SOLVER_URL=http://127.0.0.1:8001 LLM_PROVIDER=mock go run ./cmd/gateway
 cd web && npm ci && npm run dev
 ```
 
-Then open **http://127.0.0.1:5173/story** for the landing page or **http://127.0.0.1:5173/app** for the Copilot. Press `Shift+R` in the Copilot to reset the seeded demo state, or add `?demo=safe` to any URL to switch off the WebGL and scroll effects on slow machines.
+Then open **http://127.0.0.1:5173/story** for the landing page, **http://127.0.0.1:5173/app** for the Copilot, or **http://127.0.0.1:5173/watch** for the control tower (Trip Watch), which links to each trip's traveller app. Press `Shift+R` in the Copilot to reset the seeded demo state, or add `?demo=safe` to any URL to switch off the WebGL and scroll effects on slow machines.
 
 > [!NOTE]
 > The scripted runners and CI target Windows. On Linux, the Python suite and the web build and tests have been run from a fresh clone. The gateway commands above follow `scripts/dev.ps1` exactly.
@@ -202,7 +242,7 @@ uv run pytest -q --ignore=eval/tests/test_journeys.py   # solver, checker, inven
 cd gateway && go vet ./... && go test ./...              # gateway, sagas, approvals, MCP, LLM client
 cd web && npx tsc --noEmit && npx vitest run              # web: types, unit tests, figures-match-reports test
 ```
-On a fresh Linux clone: 135 Python tests pass (6 skipped), and 26 web tests pass with a clean type check and a production build.
+On a fresh Linux clone: 153 Python tests pass (6 skipped), including the mock TBO platform and Trip Watch, and 31 web tests pass with a clean type check and a production build.
 </details>
 
 ## Capabilities
@@ -233,6 +273,8 @@ flowchart TB
     SV --> INV{{"InventoryProvider"}}
     INV --> SYN["SyntheticProvider<br/>seeded fixtures"]
     INV --> TBO["Real supplier provider<br/>stub until API access"]
+    SV --> TW["Trip Watch<br/>cadence · detect · proved fixes · platform rules"]
+    TW -->|TBO-shaped Air / Hotel / Sightseeing APIs| SIM["Mock TBO platform<br/>simulated clock · moving prices · supplier events"]
 ```
 
 **Why two services?** OR-Tools' Go wrapper needs native C++ libraries that are fragile on Windows, so the solver is a small Python service. Go handles what Go is good at: the gateway, concurrency, the MCP server, sagas and the approval layer. Every architectural choice and deviation is recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md).
@@ -241,10 +283,12 @@ flowchart TB
 gateway/     Go: REST, SSE, MCP server, approvals, sagas, audit, LLM client
 solver/      Python: CP-SAT planner, guard, repair, product layer, FastAPI app
   sutra_checker/   independent H1 to H12 checker (no solver imports)
+  sutra_solver/watch/  Trip Watch: TBO client, cadence, platform rules, post-booking engine
+tbosim/      mock TBO platform: TBO-shaped Air, Hotel and Sightseeing APIs on synthetic inventory
 models/      shared data types (TripSpec, Itinerary, ProofCard, RepairProposal)
 inventory/   seeded synthetic generator, fixtures, real-supplier provider stub
 facts/       sourced travel facts (visa, weather, holidays, phrases), each with source and date
-web/         React app: /story (landing) and /app (Copilot workspace)
+web/         React app: /story (landing), /app (Copilot), /watch (control tower), /trip/<id> (traveller app)
 eval/        breaking test, impact simulation, latency, MCP recorder, journey tests, reports/
 docs/        architecture, decisions, API, MCP, demo script, assumptions, citations, licences
 scripts/     one-command runners
@@ -252,7 +296,7 @@ scripts/     one-command runners
 
 ## Plugging in real inventory
 
-The solver reads all inventory through one interface, [`InventoryProvider`](inventory/sutra_inventory/provider.py). [`TBOProvider`](inventory/sutra_inventory/tbo.py) is a deliberate stub for a real supplier: **no supplier endpoint, field or behaviour has been invented.** Going live means implementing that interface (cities, flights with minimum connection times, hotels with last cancellation dates, transfers, activities) against a supplier's documented APIs. Holds, confirmations and cancellations go through the `Supplier` interface in [`gateway/internal/booking`](gateway/internal/booking), which is currently a mock. A real supplier implements the same interface, and the saga, idempotency and approval layers stay unchanged.
+The solver reads all inventory through one interface, [`InventoryProvider`](inventory/sutra_inventory/provider.py). [`TBOProvider`](inventory/sutra_inventory/tbo.py) is a deliberate stub for a real supplier: **no supplier endpoint, field or behaviour has been invented.** Going live means implementing that interface (cities, flights with minimum connection times, hotels with last cancellation dates, transfers, activities) against a supplier's documented APIs. Holds, confirmations and cancellations go through the `Supplier` interface in [`gateway/internal/booking`](gateway/internal/booking), which is currently a mock. A real supplier implements the same interface, and the saga, idempotency and approval layers stay unchanged. After the booking, every supplier call goes through one class, [`TBOClient`](solver/sutra_solver/watch/client.py), which already uses TBO's method names and call order against the mock platform. Pointing it at the real APIs is an adapter change.
 
 ## Honest limitations
 
@@ -260,6 +304,7 @@ The solver reads all inventory through one interface, [`InventoryProvider`](inve
 - **Latency targets are met at the median, not the tail.** Plan p95 is 9.31 s and repair p95 is 1.62 s. Solves are time-limited, not proven optimal, and one breaking-test request returned no answer within its limit.
 - **The LLM-only baseline is partial** (6 of 50, free-tier quota). `scripts/baseline.ps1` resumes it without touching Surely's saved results.
 - **MCP** is verified with our own recorded client. Configurations for Claude Desktop and Claude Code are documented in [`docs/MCP.md`](docs/MCP.md).
+- **Trip Watch** runs on a mock TBO platform whose supplier event rates and upgrade take rate are assumptions, not measured rates ([`docs/TBO_MOCK.md`](docs/TBO_MOCK.md)). It does not yet cover in-trip delays (needs live flight status), monitoring of booked activities, transfers or post-trip refunds. Activity names in the synthetic inventory are generic ("Florence food experience 6").
 - **Travel facts** are complete for France, Italy and Spain (plus Schengen-wide visa and insurance rules). Other countries say "not covered yet" rather than guess.
 
 ## Documentation
@@ -271,6 +316,8 @@ The solver reads all inventory through one interface, [`InventoryProvider`](inve
 | [API](docs/API.md) | REST and SSE endpoints, error shapes, approval rules |
 | [MCP](docs/MCP.md) | Tools, transports, Claude Desktop and Claude Code setup |
 | [DEMO](docs/DEMO.md) | Timed demo scripts with exact clicks and inputs |
+| [TRIP_WATCH](docs/TRIP_WATCH.md) | After the booking: philosophy, pain points, cadence, platform rules, business case, results |
+| [TBO_MOCK](docs/TBO_MOCK.md) | The mock TBO platform: which TBO methods it copies and what it simulates |
 | [ASSUMPTIONS](docs/ASSUMPTIONS.md) | Every modelling assumption behind the simulations |
 | [CITATIONS](docs/CITATIONS.md) | Published figures, their exact conditions and sources |
 | [LICENSES](docs/LICENSES.md) | Licences for every dependency, font, image and data source |

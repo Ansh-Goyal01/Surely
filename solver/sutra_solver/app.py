@@ -26,6 +26,7 @@ from sutra_solver.recommend import Recommendation, recommend
 from sutra_solver.relax import probe
 from sutra_solver.samples import make_spec
 from sutra_solver.smoke import run_smoke_solve
+from sutra_solver.watch.routes import build_watch_router
 
 @lru_cache(maxsize=1)
 def get_engine() -> Engine:
@@ -48,6 +49,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="Surely solver", lifespan=lifespan)
 app.include_router(build_router(get_engine))  # Phase 7 product layer: /ws/* (plan, turn, edit, workspace, ...)
+app.include_router(build_watch_router(get_engine))  # Trip Watch: post-booking engine over the TBO APIs, /ws/watch/*
 
 
 class PlanRequest(BaseModel):

@@ -46,7 +46,7 @@ _LINKS = (
 
 _DEP_WINDOWS = [(6, 9), (11, 14), (16, 20)]
 _STAR_FACTOR = {3: 0.75, 4: 1.0, 5: 1.9}
-_HOTEL_ADJ = ["Aurora", "Meridian", "Grand", "Sutra"]
+_HOTEL_ADJ = ["Aurora", "Meridian", "Grand", "Regent"]
 _HOTEL_OCC = [2, 2, 4, 4]
 _CHECKIN_H = [14, 12, 15, 14]
 _POLICIES = [(True, 0, "full"), (False, 3, "first_night"), (False, 7, "first_night"), (False, 14, "full")]

@@ -131,9 +131,10 @@ export function initStory(root: HTMLElement): () => void {
   /* numbers */
   function countUp(el: HTMLElement, dur = 1.6) {
     const to = parseFloat(el.dataset.count!), dec = +(el.dataset.dec ?? 0) || 0;
-    if (reduce) { el.textContent = to.toFixed(dec) + "%"; return; }
+    const pre = el.dataset.pre ?? "", suf = el.dataset.suf ?? "%";
+    if (reduce) { el.textContent = pre + to.toFixed(dec) + suf; return; }
     const o = { v: 0 };
-    gsap.to(o, { v: to, duration: dur, ease: "power3.out", onUpdate: () => { el.textContent = o.v.toFixed(dec) + "%"; } });
+    gsap.to(o, { v: to, duration: dur, ease: "power3.out", onUpdate: () => { el.textContent = pre + o.v.toFixed(dec) + suf; } });
   }
 
   function cleanup() {
@@ -255,6 +256,10 @@ export function initStory(root: HTMLElement): () => void {
     ScrollTrigger.create({ trigger: ".fboard", start: "top 70%", once: true, onEnter: () => void runBoard() });
     ScrollTrigger.create({ trigger: ".dstats", start: "top 85%", once: true, onEnter: () => $$(".dstats [data-count]").forEach((el, i) => later(() => countUp(el, 1.8), i * 200)) });
     gsap.from(".disrupt h2", { "--w": 62, autoAlpha: 0, y: 40, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".disrupt", start: "top 70%" } });
+
+    /* ---- after the booking ---- */
+    ScrollTrigger.create({ trigger: ".astats", start: "top 85%", once: true, onEnter: () => $$(".astats [data-count]").forEach((el, i) => later(() => countUp(el, 1.8), i * 200)) });
+    gsap.from(".after h2", { autoAlpha: 0, y: 40, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".after", start: "top 70%" } });
 
     /* ---- places: cards rise in sequence ---- */
     gsap.from(".card", { y: 90, autoAlpha: 0, duration: 1.1, stagger: .08, ease: "power3.out", scrollTrigger: { trigger: ".strip", start: "top 85%" } });

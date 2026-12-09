@@ -1,0 +1,91 @@
+{
+  "simulated": true,
+  "seed": 20261204,
+  "trips_requested": 60,
+  "trips_booked": 60,
+  "bookings_failed": 0,
+  "seconds": 220.5,
+  "window": {
+    "first_booking": "2026-11-20",
+    "last_booking": "2027-02-28",
+    "end": "2027-07-01"
+  },
+  "booked_value": 14311340,
+  "events": {
+    "supplier_events": 113,
+    "detected": 113,
+    "missed": 0,
+    "moot_already_rebooked": 0,
+    "detected_before_service_date": 113,
+    "lag_days_median": 1.5,
+    "lag_days_p90": 6.5,
+    "lag_days_max": 11.4
+  },
+  "issues": {
+    "total": 366,
+    "by_kind": {
+      "connection_broken": 3,
+      "deadline": 109,
+      "flight_cancelled": 6,
+      "price_drop": 75,
+      "reconfirmation_failed": 13,
+      "schedule_change": 80,
+      "supplier_cancelled": 11,
+      "upgrade_offer": 69
+    },
+    "by_status": {
+      "auto_applied": 253,
+      "dismissed": 40,
+      "failed": 4,
+      "approved": 67,
+      "expired": 2
+    },
+    "handled_automatically": 253,
+    "needed_a_person": 111,
+    "needed_an_agent": 42,
+    "traveller_choices": 69,
+    "trips_with_an_issue": 60
+  },
+  "fixes": {
+    "proposed": 31,
+    "proved": 31,
+    "applied": 31,
+    "failed": 4,
+    "penalties_paid": 86810,
+    "cancel_refund_penalties_avoided": 3966260
+  },
+  "money_found": {
+    "price_drop_rebooks": 75,
+    "savings_captured": 314250,
+    "upgrade_offers": 69,
+    "upgrades_sold": 25,
+    "upsell_value": 38940,
+    "agent_markup": 3479,
+    "split": {
+      "traveller": 188550,
+      "agent": 78562,
+      "platform": 47138
+    }
+  },
+  "api_calls": {
+    "surely": {
+      "status_calls": 20607,
+      "search_calls": 2789,
+      "calls": 23396,
+      "cost_inr": 7940.75
+    },
+    "check_daily": {
+      "status_calls": 79641,
+      "search_calls": 18407,
+      "calls": 98048,
+      "cost_inr": 38317.25
+    },
+    "saved_pct": 76.1,
+    "unit_cost_inr": {
+      "status": 0.25,
+      "search": 1.0
+    },
+    "note": "Illustrative per-call costs; real TBO API pricing is contractual and not public."
+  },
+  "trips_completed": 60
+}

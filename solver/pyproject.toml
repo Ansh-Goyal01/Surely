@@ -10,11 +10,13 @@ dependencies = [
     "sutra-models",
     "sutra-inventory",
     "reportlab>=5.1.0",
+    "httpx>=0.27",
 ]
 
 [tool.uv.sources]
 sutra-models = { workspace = true }
 sutra-inventory = { workspace = true }
+surely-tbosim = { workspace = true }
 
 [project.scripts]
 sutra = "sutra_solver.cli:main"
@@ -24,6 +26,7 @@ dev = [
     "pytest>=8",
     "hypothesis>=6",
     "httpx>=0.27",
+    "surely-tbosim",
 ]
 
 [build-system]

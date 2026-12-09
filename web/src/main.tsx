@@ -12,6 +12,10 @@ import { AppPage } from "./app/AppPage";
 const StoryPage = lazy(() => import("./story/StoryPage"));
 // the read-only traveller page and the client's quote page (links created in the Share tab)
 const TripPage = lazy(() => import("./app/workspace/SharedPages").then((m) => ({ default: m.TripPage })));
+// Trip Watch: the post-booking control tower (time machine over the mock TBO platform)
+const WatchPage = lazy(() => import("./watch/WatchPage"));
+// Traveller app: the direct-to-traveller view of a watched trip
+const TravellerPage = lazy(() => import("./watch/TravellerPage"));
 const QuotePage = lazy(() => import("./app/workspace/SharedPages").then((m) => ({ default: m.QuotePage })));
 
 const root = document.getElementById("root");
@@ -25,6 +29,8 @@ createRoot(root).render(
           <Route path="/" element={<Navigate to="/story" replace />} />
           <Route path="/story" element={<StoryPage />} />
           <Route path="/app" element={<AppPage />} />
+          <Route path="/watch" element={<WatchPage />} />
+          <Route path="/trip/:id" element={<TravellerPage />} />
           <Route path="/trip/:token" element={<TripPage />} />
           <Route path="/quote/:token" element={<QuotePage />} />
           <Route path="/status" element={<App />} />

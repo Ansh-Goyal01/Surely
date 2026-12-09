@@ -1,0 +1,43 @@
+/* Traveller app: phone-first, same brand. */
+.tv { max-width: 34rem; margin: 0 auto; padding: 0 1rem 3rem; }
+.tv-top { display: flex; justify-content: space-between; align-items: baseline; padding: 1rem 0 0.4rem; border-bottom: 2px solid var(--burgundy); }
+.tv-top .brand { font-weight: 900; font-stretch: 125%; letter-spacing: 0.08em; }
+.tv-top .code { font-size: 0.66rem; }
+.tv-banner { font-size: 0.6rem; margin: 0.4rem 0 0; opacity: 0.85; }
+.tv-main { display: grid; gap: 1.4rem; margin-top: 1rem; }
+.tv-hero h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); margin: 0.2rem 0; line-height: 1.05; }
+.tv-hero .code { font-size: 0.68rem; }
+.tv-status { font-size: 1.4rem; font-weight: 800; font-stretch: 115%; margin: 0.3rem 0; }
+.tv-next { background: var(--burgundy); color: var(--cream); padding: 1rem 1.1rem; }
+.tv-next .code { font-size: 0.66rem; }
+.tv-next h2 { color: var(--cream); margin: 0.3rem 0; font-size: 1.3rem; }
+.tv-next p { margin: 0; }
+.tv-h { font-size: 1.15rem; margin: 0 0 0.5rem; }
+.tv-card { border: 2px solid var(--burgundy); padding: 0.9rem 1rem; background: var(--cream); }
+.tv-card h3 { margin: 0.3rem 0; font-size: 1.05rem; }
+.tv-card .code { font-size: 0.64rem; }
+.tv-card p { font-size: 0.9rem; }
+.tv-offer { box-shadow: 6px 6px 0 var(--rose); margin-bottom: 1rem; }
+.tv-price { font-size: 1.25rem !important; font-weight: 800; font-stretch: 115%; margin: 0.4rem 0; }
+.tv-changes { font-size: 0.85rem; padding-left: 1.1rem; margin: 0.3rem 0; }
+.tv-note { background: var(--rose); padding: 0.6rem 0.8rem; margin: 0; font-size: 0.9rem; }
+.tv-wallet { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--burgundy); border-bottom: var(--rule); }
+.tv-wallet div { padding: 0.7rem 0.6rem 0.8rem 0; display: grid; gap: 0.2rem; }
+.tv-wallet div + div { border-left: var(--rule); padding-left: 0.8rem; }
+.tv-wallet b { font-size: 1.6rem; font-weight: 800; font-stretch: 125%; }
+.tv-wallet span { font-size: 0.78rem; }
+.tv-days { list-style: none; margin: 0; padding: 0; }
+.tv-days > li { border-top: var(--rule); padding: 0.6rem 0; }
+.tv-days > li.tv-past { opacity: 0.55; }
+.tv-day { font-size: 0.68rem; margin: 0 0 0.3rem; }
+.tv-days ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.tv-ev { display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.5rem; font-size: 0.9rem; }
+.tv-ev > .code { font-size: 0.8rem; padding-top: 0.1rem; }
+.tv-ev small { font-size: 0.78rem; }
+.tv-flight b::before { content: "✈ "; }
+.tv-flag { background: var(--burgundy); color: var(--cream); font-size: 0.58rem; padding: 0.05rem 0.35rem; margin-left: 0.4rem; }
+.tv-free { font-size: 0.85rem; opacity: 0.8; margin: 0; }
+.tv-ideas { display: grid; gap: 0.8rem; }
+.tv-qa { border-top: var(--rule); margin-top: 0.7rem; padding-top: 0.5rem; }
+.tv-qa p { margin: 0.2rem 0; }
+.tv .cr-row input { flex: 1 1 12rem; }

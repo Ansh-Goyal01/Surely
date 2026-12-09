@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 
 import { api, ApiError, type Booking, type SimOut } from "../../api";
 import { BookingPanel, DisruptionConsole, RepairDiff } from "../Console";
@@ -104,8 +105,44 @@ export function BookingsTab() {
         <p className="code note">The visa-support itinerary is a supporting document. Check your consulate&apos;s checklist.</p>
         {err && <p role="alert" className="error">{err}</p>}
       </section>
+      {booking.status === "confirmed" && <WatchHandover booking={booking} itinerary={opt.itinerary} />}
       <Documents booking={booking} bundle={s.bundle} />
     </div>
+  );
+}
+
+/** After confirmation: book the same itinerary through the (mock) TBO APIs and hand it to Trip Watch. */
+function WatchHandover({ booking, itinerary }: { booking: Booking; itinerary: unknown }) {
+  const [state, setState] = useState<"idle" | "busy" | "done">("idle");
+  const [msg, setMsg] = useState<string | null>(null);
+  const start = async () => {
+    setState("busy");
+    setMsg(null);
+    try {
+      const res = await fetch("/api/ws/watch/book", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ spec: booking.spec, itinerary, name: "Copilot traveller", agent: "Copilot" }),
+      });
+      const body = await res.json();
+      if (!res.ok) throw new Error(body.detail ?? "Trip Watch could not book this trip");
+      setState("done");
+      setMsg(`Watching as ${body.id}: ${body.items.length} bookings made through the TBO APIs.`);
+    } catch (e) {
+      setState("idle");
+      setMsg((e as Error).message);
+    }
+  };
+  return (
+    <section aria-label="Trip Watch"><h3>After the booking</h3>
+      <p>Trip Watch books this itinerary through the TBO APIs and keeps it alive until the traveller is home: airline
+        retimes, hotels that fail to reconfirm, price drops while still free to cancel, and change requests.</p>
+      <div className="actions">
+        {state !== "done" && <button type="button" className="btn" disabled={state === "busy"} onClick={start}>
+          {state === "busy" ? "Booking through the TBO APIs…" : "Hand over to Trip Watch"}</button>}
+        {state === "done" && <Link className="btn" to="/watch">Open Trip Watch</Link>}
+      </div>
+      {msg && <p role="status" className="code note">{msg}</p>}
+    </section>
   );
 }
 
