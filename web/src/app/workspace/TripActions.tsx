@@ -121,7 +121,7 @@ function WatchHandover({ booking, itinerary }: { booking: Booking; itinerary: un
     try {
       const res = await fetch("/api/ws/watch/book", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ spec: booking.spec, itinerary, name: "Copilot traveller", agent: "Copilot" }),
+        body: JSON.stringify({ spec: booking.spec, itinerary, name: "Planner traveller", agent: "Planner" }),
       });
       const body = await res.json();
       if (!res.ok) throw new Error(body.detail ?? "Trip Watch could not book this trip");

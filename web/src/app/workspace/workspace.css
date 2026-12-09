@@ -419,3 +419,41 @@ table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 .ws-shell .opt-card.opt-solid, .ws-shell .opt-card.opt-outline { background: var(--doc) var(--grain); color: var(--ink); }
 .topbar .banner { white-space: nowrap; line-height: 1.4; }
 @media (max-width: 1100px) { .topbar .banner { display: none; } }
+
+/* ---------------- livelier planner (shell edition) ---------------- */
+.planner-view { padding-top: var(--nav-h); }
+.view-toggle { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface); }
+.view-toggle button { all: unset; cursor: pointer; font-size: 0.84rem; padding: 0.3rem 0.9rem; border-radius: 999px; color: var(--muted); transition: background 0.2s, color 0.2s; }
+.view-toggle button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 2px 6px -2px rgba(18, 36, 30, 0.3); }
+.view-toggle button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.opt-electric { border-radius: var(--r-lg); }
+.opt-electric .opt-card { box-shadow: var(--shadow-lift); }
+.opt-deck { position: relative; height: 520px; max-width: 440px; margin: 4.5rem auto 0; }
+.deck-card { width: 100%; height: 100%; display: flex; flex-direction: column; background: #fffdf8 var(--grain); color: var(--ink); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; user-select: none; }
+.deck-card .opt-photos { height: 44%; display: grid; grid-auto-flow: column; gap: 2px; }
+.deck-card .opt-photos .city-photo, .stack-card-content .deck-card img { height: 100%; aspect-ratio: auto; pointer-events: none; }
+.deck-body { padding: 1rem 1.2rem 1.2rem; display: grid; gap: 0.3rem; align-content: start; flex: 1; }
+.deck-top { display: flex; justify-content: space-between; align-items: center; }
+.deck-top h3 { margin: 0; font-size: 1.5rem; }
+.deck-body .btn { justify-self: start; margin-top: 0.4rem; }
+.deck-best_experience { background: var(--lacquer) var(--grain-light); color: #efe9da; border-color: var(--lacquer); }
+.deck-best_experience .code, .deck-best_experience .opt-tag { color: rgba(239, 233, 218, 0.72); }
+.ws-shell .deck-best_experience .btn { background: var(--brass-hi); border-color: var(--brass-hi); color: var(--ink); }
+.deck-hint { text-align: center; margin-top: 0.8rem !important; }
+/* a seal presses on when a proved plan arrives */
+.opt-card .seal, .deck-card .seal, .proof-head .seal { animation: seal-press 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both 0.35s; }
+@keyframes seal-press { from { transform: rotate(-30deg) scale(1.9); opacity: 0; } 60% { opacity: 1; } to { transform: rotate(-9deg) scale(1); opacity: 1; } }
+/* planning progress lines arrive one by one */
+.progress li { animation: line-in 0.45s ease-out both; }
+@keyframes line-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+/* tabs and chips answer the pointer */
+.ws-tabs button { position: relative; }
+.ws-tabs button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px; background: var(--brass); transform: scaleX(0); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.ws-tabs button[aria-selected="true"]::after { transform: scaleX(1); }
+.ws-tabs button[aria-selected="true"] { border-bottom-color: transparent; }
+.ws-panel > div { animation: panel-in 0.4s ease-out both; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .opt-card .seal, .deck-card .seal, .proof-head .seal, .progress li, .ws-panel > div { animation: none; }
+}
+@media (max-width: 900px) { .planner-view { padding-top: var(--nav-h); } }

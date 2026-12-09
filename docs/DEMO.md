@@ -1,11 +1,22 @@
 # Demo script
 
-Everything runs offline on one Windows machine with the mock LLM and synthetic inventory. Start it with `scripts\demo.ps1` (opens `http://127.0.0.1:5173/story`); stop with Ctrl+C. Press **Shift+R** in the Copilot before each run to reset the seeded state. Add `?demo=safe` to any URL to switch off every WebGL/warp/scrub effect if a projector or laptop struggles.
+Everything runs offline on one Windows machine with the mock LLM and synthetic inventory. Start it with `scripts\demo.ps1` (opens `http://127.0.0.1:5173/`); stop with Ctrl+C. Press **Shift+R** in the planner before each run to reset the seeded state. Add `?demo=safe` to any URL to switch off every WebGL/warp/scrub effect if a projector or laptop struggles.
 
 **Say what is on screen.** The planner is time-limited, so a price can differ by a few percent between runs; read figures off the screen rather than from this script. Say "simulated" and "synthetic inventory" whenever you show a number.
 
-## 2 to 3 minute script (the Copilot, journeys J1, J3, J5)
-1. Open `http://127.0.0.1:5173/app`. Point at the banner: *synthetic inventory, simulated*.
+
+## The platform in one pass (tabs, 4 minutes)
+
+The app is one platform with six tabs under a fixed nav; each tab is its own view and switching draws a curtain transition.
+1. **Story** (`/`): scroll the film, then press *Open the planner* at the finale.
+2. **Planner**: pick a request card (or type one), open *Best experience*, then *Day by day*. Try *As a deck* on the options.
+3. **How it works**: step through the six stages (Read, Search, Solve, Check, Book, Watch), deal the option deck, read the fourteen checks, flip the repair cards, and try *Test it yourself* with an impossible request.
+4. **Explore**: hover a city (the photo dissolves into brass pixels), then choose one or a ready-made trip: the Planner opens already planning it.
+5. **Live trips**: *Book the demo trip*, *Add the agency's book*, then *Fast-forward to next decision*.
+6. **Traveller**: the Mehra family's app in a phone; accept the Paris upgrade.
+
+## 2 to 3 minute script (the planner, journeys J1, J3, J5)
+1. Open `http://127.0.0.1:5173/planner`. Point at the banner: *synthetic inventory, simulated*.
 2. **J1 Plan.** Click the first example chip ("4 cities in Europe, 10 nights…"), click **Compile**. Read the three boxes: *what I understood*, *I assumed*, and (a few seconds later) a follow-up question with its measured saving. Click **Plan this trip**.
 3. The options unfold (up to three: cheapest, best experience, most flexible). Read one column: total, route, free-cancellation items, "14/14 ✓". Click the **Cheapest** column: the proof card lists every check with its value.
 4. In the booking panel click **Approve and hold**, then **Approve and book**. Vouchers appear beside each item. Say: the buttons are the human approval step; an assistant can never press them.
@@ -14,24 +25,24 @@ Everything runs offline on one Windows machine with the mock LLM and synthetic i
 7. **J5 Service.** In *Ask about this booking* type "what's my hotel's cancellation deadline in Paris?" The answer cites the booking. Then ask "what is the wifi password at the hotel?" and show it answers *not in the booking record*.
 
 ## 5 minute finale script
-1. **Story (90 s).** Open `/story`. The loader counts 00 to 100 ("Checking twelve rules before take-off") while the photos and fonts load, then the window shade lifts onto the live sky. Scroll: the window opens until you fly through it, "Chatbots guess trips. Surely proves them.", the three Refused rules and the evidence strip. Say clearly that 0.6% and 44.4% are *published, not ours* (TravelPlanner, sources in `docs/CITATIONS.md`; 44.4% is ATLAS's validation-set figure), and that 98% is Surely's own result on simulated inventory with no LLM head-to-head claimed (the Gemini baseline stopped at 6 of 50 on a free-tier quota). Then the five steps, the tickets falling into place, and the disruption board flipping Paris to Barcelona (100% of trips and 98.5% of value kept across 58 simulated trips).
-2. **Copilot (2 min).** Run steps 2 to 6 above. Mention the audit trail: `GET /api/audit`.
+1. **Story (90 s).** Open the Story tab (`/`). The loader counts 00 to 100 ("Checking twelve rules before take-off") while the photos and fonts load, then the window shade lifts onto the live sky. Scroll: the window opens until you fly through it, "Chatbots guess trips. Surely proves them.", the three Refused rules and the evidence strip. Say clearly that 0.6% and 44.4% are *published, not ours* (TravelPlanner, sources in `docs/CITATIONS.md`; 44.4% is ATLAS's validation-set figure), and that 98% is Surely's own result on simulated inventory with no LLM head-to-head claimed (the Gemini baseline stopped at 6 of 50 on a free-tier quota). Then the five steps, the tickets falling into place, and the disruption board flipping Paris to Barcelona (100% of trips and 98.5% of value kept across 58 simulated trips).
+2. **Planner (2 min).** Run steps 2 to 6 above. Mention the audit trail: `GET /api/audit`.
 3. **Refinement, J2.** Plan "Paris, Rome and Barcelona for 9 nights, 2 adults, budget ₹5 lakh", then type "swap Barcelona for Florence and add a cooking class" in *Change something*. Optional: use the Amsterdam wording and show Surely saying there is *no valid trip* and why, with measured fixes (cooking classes exist only in Barcelona, Bali, Florence and Kyoto in this inventory).
 4. **Evidence (60 s).** Click **Evidence**. Impact simulation: of the affected trips Surely repair kept all of them and 98.5% of their value, against the assumed manual rebook (96.6% / 95.4%, close behind) and cancel-and-refund; Surely's clearer win is penalties (2.9 M INR against 8.7 M and 10.4 M). Say the 45-minute manual time is an assumption. Say the latency honestly (`eval/reports/perf.md`): plan median 1.79 s and repair median 0.78 s meet the 2 s and 1 s targets, but the slowest requests do not (plan p95 9.3 s, repair p95 1.62 s).
-5. **Headless, J4 (60 s).** Back on `/story`, scroll to *Any AI assistant can call it. None can approve it.* This is a real recorded MCP session: `plan_trip`, `propose_repair`, then `apply_repair` refused without a token. To show it live: `scripts\record-mcp.ps1`, or add the server to Claude Desktop or Claude Code with `docs/MCP.md`.
+5. **Headless, J4 (60 s).** Back on the Story tab (`/`), scroll to *Any AI assistant can call it. None can approve it.* This is a real recorded MCP session: `plan_trip`, `propose_repair`, then `apply_repair` refused without a token. To show it live: `scripts\record-mcp.ps1`, or add the server to Claude Desktop or Claude Code with `docs/MCP.md`.
 
 ## Before presenting
 - `scripts\test-journeys.ps1` should report 6 passed (J1 to J5, plus the infeasible J2 wording) and exit 0.
 - `eval/reports/mcp_session.json` is committed; re-run `scripts\record-mcp.ps1` (with the stack up) to refresh it.
-- `/story` loads its fonts and images locally, so it works offline. If the projector machine struggles with the WebGL sky, use `/story?demo=safe` (static sky images, no pinned scenes).
+- the Story tab (`/`) loads its fonts and images locally, so it works offline. If the projector machine struggles with the WebGL sky, use `/?demo=safe` (static sky images, no pinned scenes).
 
-## Phase 7 demo (3 minutes, `scripts\demo.ps1`, open http://127.0.0.1:5173/app)
+## Phase 7 demo (3 minutes, `scripts\demo.ps1`, open http://127.0.0.1:5173/planner)
 Seeded data, so the results repeat. With a key in `.env` the assistant uses a live model; `-Offline` uses the rule parser (same flow).
 
 | Time | Do this | What you see |
 |---|---|---|
-| 0:00 to 0:15 | Open `/story`: the hook "Chatbots guess trips. Surely proves them." | the approved story page |
-| 0:15 to 1:15 | In `/app` send `10 days in Europe in June, food and history, ₹4 lakh for two, vegetarian`; pick the idea with Florence; open Best experience | four priced ideas, the live progress ("Checking 1,262 flights…"), three different trips with why and what you give up, then day by day with vegetarian meal ideas, the Uffizi on an open day, weather with its source, the map and costs |
+| 0:00 to 0:15 | Open the Story tab (`/`): the hook "Chatbots guess trips. Surely proves them." | the approved story page |
+| 0:15 to 1:15 | In the Planner tab (`/planner`) send `10 days in Europe in June, food and history, ₹4 lakh for two, vegetarian`; pick the idea with Florence; open Best experience | four priced ideas, the live progress ("Checking 1,262 flights…"), three different trips with why and what you give up, then day by day with vegetarian meal ideas, the Uffizi on an open day, weather with its source, the map and costs |
 | 1:15 to 1:45 | Send `make day 4 lighter and add a cooking class in Florence`; press Apply | a diff (kept, changed, added, removed, cost change), still 12/12 hard rules |
 | 1:45 to 2:05 | Send `do we need a visa, and what should we pack?`; then Bookings, Visa-support itinerary (PDF) | sourced visa facts and a packing list, each with a source chip; a PDF for the consulate |
 | 2:05 to 2:35 | Bookings: hold, simulated payment, book; Live trip: inject Paris closed 15 to 17 June, approve the repair | the guard alert, a repair that keeps the non-refundable nights, new vouchers |

@@ -1,0 +1,1867 @@
+{
+ "simulated": true,
+ "scenario": {
+  "description": "Paris closed 15-17 Jun 2027",
+  "detected_on": "2027-06-10",
+  "seed": 20261107,
+  "inventory_seed": 20261107,
+  "synthetic": true
+ },
+ "trips_total": 499,
+ "trips_unaffected": 441,
+ "trips_affected": 58,
+ "gtv_at_risk": 15510590,
+ "repair_statuses": {
+  "ok": 58
+ },
+ "policies": {
+  "cancel_refund": {
+   "trips_retained": 0,
+   "pct_trips_retained": 0.0,
+   "gtv_retained": 0,
+   "pct_gtv_retained": 0.0,
+   "penalties_paid": 10354120,
+   "penalties_avoided_vs_cancel": 0,
+   "extra_cost_to_customers": 10354120,
+   "mean_changed_items": 7.55
+  },
+  "manual_rebook": {
+   "trips_retained": 56,
+   "pct_trips_retained": 96.6,
+   "gtv_retained": 14796310,
+   "pct_gtv_retained": 95.4,
+   "penalties_paid": 8718420,
+   "penalties_avoided_vs_cancel": 1635700,
+   "extra_cost_to_customers": 10835950,
+   "mean_changed_items": 7.34
+  },
+  "sutra_repair": {
+   "trips_retained": 58,
+   "pct_trips_retained": 100.0,
+   "gtv_retained": 15272500,
+   "pct_gtv_retained": 98.5,
+   "penalties_paid": 2916550,
+   "penalties_avoided_vs_cancel": 7437570,
+   "extra_cost_to_customers": 4291830,
+   "mean_changed_items": 6.29
+  }
+ },
+ "time_to_proposal_s": {
+  "measured": true,
+  "median": 1.075,
+  "p95": 1.803,
+  "max": 1.948
+ },
+ "time_to_valid_quote_s": {
+  "measured": true,
+  "median": 1.834,
+  "p95": 2.118,
+  "note": "includes the independent checker and the two comparison policies, which production would skip"
+ },
+ "manual_time_to_quote_min": {
+  "measured": false,
+  "assumed": 45,
+  "assumption": "A-IMP-2"
+ },
+ "claim": "In a SIMULATED disruption (Paris closed 15-17 Jun 2027) over 499 synthetic trips, 58 were affected. Surely repair kept 100.0% of them and 98.5% of their booked value, versus 96.6% / 95.4% for a manual re-plan (assumed model) and 0.0% / 0.0% for cancel-and-refund. Penalties paid: 2,916,550 INR (Surely) vs 10,354,120 INR (cancel and refund).",
+ "per_trip": [
+  {
+   "trip_id": "T001",
+   "original_cost": 325270,
+   "cancel_penalty": 147190,
+   "status": "ok",
+   "seconds": 2.133,
+   "proposal_seconds": 1.075,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 147190,
+     "extra_cost": 147190,
+     "changed": 9
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 325270,
+     "penalties": 140790,
+     "extra_cost": 165850,
+     "changed": 8
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 319590,
+     "penalties": 37320,
+     "extra_cost": 31640,
+     "changed": 5
+    }
+   }
+  },
+  {
+   "trip_id": "T002",
+   "original_cost": 206190,
+   "cancel_penalty": 181560,
+   "status": "ok",
+   "seconds": 1.633,
+   "proposal_seconds": 0.852,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 181560,
+     "extra_cost": 181560,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 206190,
+     "penalties": 163470,
+     "extra_cost": 181620,
+     "changed": 7
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 206190,
+     "penalties": 79970,
+     "extra_cost": 116860,
+     "changed": 6
+    }
+   }
+  },
+  {
+   "trip_id": "T029",
+   "original_cost": 134720,
+   "cancel_penalty": 90080,
+   "status": "ok",
+   "seconds": 1.685,
+   "proposal_seconds": 0.698,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 90080,
+     "extra_cost": 90080,
+     "changed": 8
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 134720,
+     "penalties": 54530,
+     "extra_cost": 105580,
+     "changed": 9
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 134720,
+     "penalties": 36530,
+     "extra_cost": 45670,
+     "changed": 5
+    }
+   }
+  },
+  {
+   "trip_id": "T031",
+   "original_cost": 145010,
+   "cancel_penalty": 91780,
+   "status": "ok",
+   "seconds": 1.759,
+   "proposal_seconds": 0.884,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 91780,
+     "extra_cost": 91780,
+     "changed": 10
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 145010,
+     "penalties": 43680,
+     "extra_cost": 64710,
+     "changed": 7
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 145010,
+     "penalties": 19680,
+     "extra_cost": 25130,
+     "changed": 5
+    }
+   }
+  },
+  {
+   "trip_id": "T033",
+   "original_cost": 384640,
+   "cancel_penalty": 325470,
+   "status": "ok",
+   "seconds": 1.861,
+   "proposal_seconds": 1.117,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 325470,
+     "extra_cost": 325470,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 384640,
+     "penalties": 263640,
+     "extra_cost": 330330,
+     "changed": 8
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 384640,
+     "penalties": 119120,
+     "extra_cost": 204870,
+     "changed": 8
+    }
+   }
+  },
+  {
+   "trip_id": "T074",
+   "original_cost": 321230,
+   "cancel_penalty": 171880,
+   "status": "ok",
+   "seconds": 1.886,
+   "proposal_seconds": 1.337,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 171880,
+     "extra_cost": 171880,
+     "changed": 9
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 321230,
+     "penalties": 171880,
+     "extra_cost": 252760,
+     "changed": 10
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 321230,
+     "penalties": 33780,
+     "extra_cost": 62650,
+     "changed": 7
+    }
+   }
+  },
+  {
+   "trip_id": "T088",
+   "original_cost": 217840,
+   "cancel_penalty": 89850,
+   "status": "ok",
+   "seconds": 1.866,
+   "proposal_seconds": 0.863,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 89850,
+     "extra_cost": 89850,
+     "changed": 9
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 217840,
+     "penalties": 83040,
+     "extra_cost": 124300,
+     "changed": 9
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 206530,
+     "penalties": 40300,
+     "extra_cost": 28990,
+     "changed": 4
+    }
+   }
+  },
+  {
+   "trip_id": "T090",
+   "original_cost": 124880,
+   "cancel_penalty": 47420,
+   "status": "ok",
+   "seconds": 1.534,
+   "proposal_seconds": 0.532,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 47420,
+     "extra_cost": 47420,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 117760,
+     "penalties": 40260,
+     "extra_cost": 33140,
+     "changed": 6
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 120240,
+     "penalties": 13940,
+     "extra_cost": 9300,
+     "changed": 5
+    }
+   }
+  },
+  {
+   "trip_id": "T093",
+   "original_cost": 242480,
+   "cancel_penalty": 69510,
+   "status": "ok",
+   "seconds": 1.817,
+   "proposal_seconds": 1.803,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 69510,
+     "extra_cost": 69510,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 242480,
+     "penalties": 39800,
+     "extra_cost": 84910,
+     "changed": 6
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 242480,
+     "penalties": 21280,
+     "extra_cost": 100360,
+     "changed": 13
+    }
+   }
+  },
+  {
+   "trip_id": "T103",
+   "original_cost": 395690,
+   "cancel_penalty": 315130,
+   "status": "ok",
+   "seconds": 1.537,
+   "proposal_seconds": 0.947,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 315130,
+     "extra_cost": 315130,
+     "changed": 8
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 395690,
+     "penalties": 315130,
+     "extra_cost": 354910,
+     "changed": 8
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 395690,
+     "penalties": 21560,
+     "extra_cost": 104740,
+     "changed": 7
+    }
+   }
+  },
+  {
+   "trip_id": "T112",
+   "original_cost": 348660,
+   "cancel_penalty": 155940,
+   "status": "ok",
+   "seconds": 1.432,
+   "proposal_seconds": 0.869,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 155940,
+     "extra_cost": 155940,
+     "changed": 6
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 281220,
+     "penalties": 125840,
+     "extra_cost": 58400,
+     "changed": 4
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 348660,
+     "penalties": 0,
+     "extra_cost": 57290,
+     "changed": 7
+    }
+   }
+  },
+  {
+   "trip_id": "T122",
+   "original_cost": 356330,
+   "cancel_penalty": 276080,
+   "status": "ok",
+   "seconds": 1.549,
+   "proposal_seconds": 0.626,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 276080,
+     "extra_cost": 276080,
+     "changed": 6
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 356330,
+     "penalties": 149800,
+     "extra_cost": 205510,
+     "changed": 6
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 351680,
+     "penalties": 141360,
+     "extra_cost": 136710,
+     "changed": 4
+    }
+   }
+  },
+  {
+   "trip_id": "T133",
+   "original_cost": 164440,
+   "cancel_penalty": 65830,
+   "status": "ok",
+   "seconds": 1.763,
+   "proposal_seconds": 1.747,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 65830,
+     "extra_cost": 65830,
+     "changed": 6
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 164440,
+     "penalties": 15540,
+     "extra_cost": 31600,
+     "changed": 6
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 164440,
+     "penalties": 6470,
+     "extra_cost": 41680,
+     "changed": 11
+    }
+   }
+  },
+  {
+   "trip_id": "T143",
+   "original_cost": 156610,
+   "cancel_penalty": 103350,
+   "status": "ok",
+   "seconds": 2.061,
+   "proposal_seconds": 1.079,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 103350,
+     "extra_cost": 103350,
+     "changed": 10
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 156610,
+     "penalties": 45040,
+     "extra_cost": 72580,
+     "changed": 6
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 156610,
+     "penalties": 20680,
+     "extra_cost": 25180,
+     "changed": 7
+    }
+   }
+  },
+  {
+   "trip_id": "T165",
+   "original_cost": 385340,
+   "cancel_penalty": 227590,
+   "status": "ok",
+   "seconds": 1.731,
+   "proposal_seconds": 1.0,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 227590,
+     "extra_cost": 227590,
+     "changed": 9
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 385340,
+     "penalties": 191320,
+     "extra_cost": 267410,
+     "changed": 9
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 385340,
+     "penalties": 142080,
+     "extra_cost": 181650,
+     "changed": 7
+    }
+   }
+  },
+  {
+   "trip_id": "T167",
+   "original_cost": 412520,
+   "cancel_penalty": 327870,
+   "status": "ok",
+   "seconds": 1.962,
+   "proposal_seconds": 1.055,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 327870,
+     "extra_cost": 327870,
+     "changed": 8
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 412520,
+     "penalties": 319430,
+     "extra_cost": 352650,
+     "changed": 8
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 412520,
+     "penalties": 141360,
+     "extra_cost": 184640,
+     "changed": 9
+    }
+   }
+  },
+  {
+   "trip_id": "T173",
+   "original_cost": 226380,
+   "cancel_penalty": 200750,
+   "status": "ok",
+   "seconds": 1.862,
+   "proposal_seconds": 0.778,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 200750,
+     "extra_cost": 200750,
+     "changed": 8
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 219000,
+     "penalties": 69780,
+     "extra_cost": 62400,
+     "changed": 3
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 216470,
+     "penalties": 69780,
+     "extra_cost": 59870,
+     "changed": 3
+    }
+   }
+  },
+  {
+   "trip_id": "T187",
+   "original_cost": 328830,
+   "cancel_penalty": 192520,
+   "status": "ok",
+   "seconds": 2.151,
+   "proposal_seconds": 1.283,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 192520,
+     "extra_cost": 192520,
+     "changed": 10
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 328830,
+     "penalties": 154700,
+     "extra_cost": 204450,
+     "changed": 8
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 328830,
+     "penalties": 33780,
+     "extra_cost": 64380,
+     "changed": 9
+    }
+   }
+  },
+  {
+   "trip_id": "T192",
+   "original_cost": 127290,
+   "cancel_penalty": 101460,
+   "status": "ok",
+   "seconds": 1.795,
+   "proposal_seconds": 0.916,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 101460,
+     "extra_cost": 101460,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 127290,
+     "penalties": 66370,
+     "extra_cost": 75830,
+     "changed": 5
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 127290,
+     "penalties": 34420,
+     "extra_cost": 34500,
+     "changed": 4
+    }
+   }
+  },
+  {
+   "trip_id": "T193",
+   "original_cost": 302320,
+   "cancel_penalty": 259200,
+   "status": "ok",
+   "seconds": 1.581,
+   "proposal_seconds": 0.944,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 259200,
+     "extra_cost": 259200,
+     "changed": 6
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 302320,
+     "penalties": 213600,
+     "extra_cost": 232570,
+     "changed": 6
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 302320,
+     "penalties": 16410,
+     "extra_cost": 61000,
+     "changed": 5
+    }
+   }
+  },
+  {
+   "trip_id": "T196",
+   "original_cost": 201210,
+   "cancel_penalty": 97570,
+   "status": "ok",
+   "seconds": 1.506,
+   "proposal_seconds": 0.91,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 97570,
+     "extra_cost": 97570,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 177590,
+     "penalties": 73210,
+     "extra_cost": 49590,
+     "changed": 5
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 196770,
+     "penalties": 21910,
+     "extra_cost": 17470,
+     "changed": 5
+    }
+   }
+  },
+  {
+   "trip_id": "T198",
+   "original_cost": 207990,
+   "cancel_penalty": 164520,
+   "status": "ok",
+   "seconds": 1.947,
+   "proposal_seconds": 1.684,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 164520,
+     "extra_cost": 164520,
+     "changed": 5
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 207990,
+     "penalties": 164520,
+     "extra_cost": 207790,
+     "changed": 10
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 207990,
+     "penalties": 59560,
+     "extra_cost": 131970,
+     "changed": 10
+    }
+   }
+  },
+  {
+   "trip_id": "T215",
+   "original_cost": 383040,
+   "cancel_penalty": 158720,
+   "status": "ok",
+   "seconds": 2.092,
+   "proposal_seconds": 1.925,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 158720,
+     "extra_cost": 158720,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 383040,
+     "penalties": 150760,
+     "extra_cost": 211180,
+     "changed": 6
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 383040,
+     "penalties": 42000,
+     "extra_cost": 77480,
+     "changed": 5
+    }
+   }
+  },
+  {
+   "trip_id": "T216",
+   "original_cost": 303950,
+   "cancel_penalty": 239960,
+   "status": "ok",
+   "seconds": 1.983,
+   "proposal_seconds": 1.146,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 239960,
+     "extra_cost": 239960,
+     "changed": 10
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 303950,
+     "penalties": 231660,
+     "extra_cost": 315140,
+     "changed": 9
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 303950,
+     "penalties": 37440,
+     "extra_cost": 44430,
+     "changed": 4
+    }
+   }
+  },
+  {
+   "trip_id": "T218",
+   "original_cost": 396000,
+   "cancel_penalty": 90040,
+   "status": "ok",
+   "seconds": 1.834,
+   "proposal_seconds": 0.624,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 90040,
+     "extra_cost": 90040,
+     "changed": 8
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 396000,
+     "penalties": 44440,
+     "extra_cost": 156810,
+     "changed": 11
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 373260,
+     "penalties": 21880,
+     "extra_cost": -860,
+     "changed": 3
+    }
+   }
+  },
+  {
+   "trip_id": "T226",
+   "original_cost": 150350,
+   "cancel_penalty": 55860,
+   "status": "ok",
+   "seconds": 1.612,
+   "proposal_seconds": 1.584,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 55860,
+     "extra_cost": 55860,
+     "changed": 5
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 150350,
+     "penalties": 55860,
+     "extra_cost": 69110,
+     "changed": 7
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 150350,
+     "penalties": 5660,
+     "extra_cost": 50150,
+     "changed": 11
+    }
+   }
+  },
+  {
+   "trip_id": "T240",
+   "original_cost": 387780,
+   "cancel_penalty": 338190,
+   "status": "ok",
+   "seconds": 2.063,
+   "proposal_seconds": 0.974,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 338190,
+     "extra_cost": 338190,
+     "changed": 9
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 387780,
+     "penalties": 301710,
+     "extra_cost": 403250,
+     "changed": 10
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 378280,
+     "penalties": 51520,
+     "extra_cost": 42020,
+     "changed": 3
+    }
+   }
+  },
+  {
+   "trip_id": "T255",
+   "original_cost": 332120,
+   "cancel_penalty": 184640,
+   "status": "ok",
+   "seconds": 1.779,
+   "proposal_seconds": 1.185,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 184640,
+     "extra_cost": 184640,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 332120,
+     "penalties": 184640,
+     "extra_cost": 235120,
+     "changed": 8
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 332120,
+     "penalties": 22800,
+     "extra_cost": 102790,
+     "changed": 7
+    }
+   }
+  },
+  {
+   "trip_id": "T269",
+   "original_cost": 327310,
+   "cancel_penalty": 268920,
+   "status": "ok",
+   "seconds": 1.801,
+   "proposal_seconds": 1.09,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 268920,
+     "extra_cost": 268920,
+     "changed": 8
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 327310,
+     "penalties": 268920,
+     "extra_cost": 325850,
+     "changed": 7
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 327310,
+     "penalties": 16410,
+     "extra_cost": 61000,
+     "changed": 5
+    }
+   }
+  },
+  {
+   "trip_id": "T281",
+   "original_cost": 386160,
+   "cancel_penalty": 264530,
+   "status": "ok",
+   "seconds": 1.859,
+   "proposal_seconds": 0.859,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 264530,
+     "extra_cost": 264530,
+     "changed": 9
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 386160,
+     "penalties": 264530,
+     "extra_cost": 353850,
+     "changed": 8
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 362150,
+     "penalties": 28960,
+     "extra_cost": 4950,
+     "changed": 3
+    }
+   }
+  },
+  {
+   "trip_id": "T284",
+   "original_cost": 199630,
+   "cancel_penalty": 171220,
+   "status": "ok",
+   "seconds": 1.696,
+   "proposal_seconds": 1.195,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 171220,
+     "extra_cost": 171220,
+     "changed": 6
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 189330,
+     "penalties": 171220,
+     "extra_cost": 160920,
+     "changed": 7
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 199630,
+     "penalties": 11400,
+     "extra_cost": 50280,
+     "changed": 7
+    }
+   }
+  },
+  {
+   "trip_id": "T289",
+   "original_cost": 218610,
+   "cancel_penalty": 175930,
+   "status": "ok",
+   "seconds": 1.566,
+   "proposal_seconds": 1.22,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 175930,
+     "extra_cost": 175930,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 216050,
+     "penalties": 103620,
+     "extra_cost": 101060,
+     "changed": 5
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 218610,
+     "penalties": 10780,
+     "extra_cost": 58950,
+     "changed": 6
+    }
+   }
+  },
+  {
+   "trip_id": "T292",
+   "original_cost": 348790,
+   "cancel_penalty": 268890,
+   "status": "ok",
+   "seconds": 1.836,
+   "proposal_seconds": 0.799,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 268890,
+     "extra_cost": 268890,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 348790,
+     "penalties": 261820,
+     "extra_cost": 304770,
+     "changed": 7
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 307210,
+     "penalties": 141560,
+     "extra_cost": 99980,
+     "changed": 3
+    }
+   }
+  },
+  {
+   "trip_id": "T305",
+   "original_cost": 346970,
+   "cancel_penalty": 262910,
+   "status": "ok",
+   "seconds": 1.739,
+   "proposal_seconds": 0.814,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 262910,
+     "extra_cost": 262910,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 346970,
+     "penalties": 247200,
+     "extra_cost": 323250,
+     "changed": 6
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 346970,
+     "penalties": 144000,
+     "extra_cost": 149980,
+     "changed": 4
+    }
+   }
+  },
+  {
+   "trip_id": "T306",
+   "original_cost": 323660,
+   "cancel_penalty": 232410,
+   "status": "ok",
+   "seconds": 2.012,
+   "proposal_seconds": 1.145,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 232410,
+     "extra_cost": 232410,
+     "changed": 9
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 323660,
+     "penalties": 214060,
+     "extra_cost": 302070,
+     "changed": 8
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 323660,
+     "penalties": 106020,
+     "extra_cost": 162610,
+     "changed": 9
+    }
+   }
+  },
+  {
+   "trip_id": "T307",
+   "original_cost": 236800,
+   "cancel_penalty": 170540,
+   "status": "ok",
+   "seconds": 1.95,
+   "proposal_seconds": 0.864,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 170540,
+     "extra_cost": 170540,
+     "changed": 10
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 236800,
+     "penalties": 115950,
+     "extra_cost": 165230,
+     "changed": 11
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 236800,
+     "penalties": 32360,
+     "extra_cost": 43100,
+     "changed": 4
+    }
+   }
+  },
+  {
+   "trip_id": "T308",
+   "original_cost": 165660,
+   "cancel_penalty": 122430,
+   "status": "ok",
+   "seconds": 1.909,
+   "proposal_seconds": 1.025,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 122430,
+     "extra_cost": 122430,
+     "changed": 8
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 165660,
+     "penalties": 80240,
+     "extra_cost": 111480,
+     "changed": 10
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 165660,
+     "penalties": 42950,
+     "extra_cost": 59840,
+     "changed": 9
+    }
+   }
+  },
+  {
+   "trip_id": "T316",
+   "original_cost": 120720,
+   "cancel_penalty": 56650,
+   "status": "ok",
+   "seconds": 1.693,
+   "proposal_seconds": 0.662,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 56650,
+     "extra_cost": 56650,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 120720,
+     "penalties": 28720,
+     "extra_cost": 45130,
+     "changed": 5
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 116580,
+     "penalties": 28720,
+     "extra_cost": 24580,
+     "changed": 5
+    }
+   }
+  },
+  {
+   "trip_id": "T325",
+   "original_cost": 211280,
+   "cancel_penalty": 165840,
+   "status": "ok",
+   "seconds": 2.119,
+   "proposal_seconds": 1.514,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 165840,
+     "extra_cost": 165840,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 211280,
+     "penalties": 165840,
+     "extra_cost": 188910,
+     "changed": 7
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 211280,
+     "penalties": 79740,
+     "extra_cost": 108150,
+     "changed": 8
+    }
+   }
+  },
+  {
+   "trip_id": "T351",
+   "original_cost": 334750,
+   "cancel_penalty": 251620,
+   "status": "ok",
+   "seconds": 1.679,
+   "proposal_seconds": 1.54,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 251620,
+     "extra_cost": 251620,
+     "changed": 6
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 298700,
+     "penalties": 242430,
+     "extra_cost": 206380,
+     "changed": 6
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 334750,
+     "penalties": 18870,
+     "extra_cost": 69040,
+     "changed": 7
+    }
+   }
+  },
+  {
+   "trip_id": "T359",
+   "original_cost": 151880,
+   "cancel_penalty": 66640,
+   "status": "ok",
+   "seconds": 1.757,
+   "proposal_seconds": 0.683,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 66640,
+     "extra_cost": 66640,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 151880,
+     "penalties": 42670,
+     "extra_cost": 90100,
+     "changed": 10
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 151880,
+     "penalties": 14720,
+     "extra_cost": 20130,
+     "changed": 7
+    }
+   }
+  },
+  {
+   "trip_id": "T364",
+   "original_cost": 341110,
+   "cancel_penalty": 159570,
+   "status": "ok",
+   "seconds": 1.796,
+   "proposal_seconds": 1.719,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 159570,
+     "extra_cost": 159570,
+     "changed": 8
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 341110,
+     "penalties": 148640,
+     "extra_cost": 197580,
+     "changed": 6
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 341110,
+     "penalties": 22800,
+     "extra_cost": 99770,
+     "changed": 7
+    }
+   }
+  },
+  {
+   "trip_id": "T366",
+   "original_cost": 154900,
+   "cancel_penalty": 120690,
+   "status": "ok",
+   "seconds": 1.968,
+   "proposal_seconds": 1.174,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 120690,
+     "extra_cost": 120690,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 154900,
+     "penalties": 112420,
+     "extra_cost": 144670,
+     "changed": 9
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 154900,
+     "penalties": 29420,
+     "extra_cost": 45770,
+     "changed": 6
+    }
+   }
+  },
+  {
+   "trip_id": "T369",
+   "original_cost": 167290,
+   "cancel_penalty": 126430,
+   "status": "ok",
+   "seconds": 1.974,
+   "proposal_seconds": 1.948,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 126430,
+     "extra_cost": 126430,
+     "changed": 6
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 167290,
+     "penalties": 126430,
+     "extra_cost": 141220,
+     "changed": 7
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 167290,
+     "penalties": 8320,
+     "extra_cost": 55200,
+     "changed": 11
+    }
+   }
+  },
+  {
+   "trip_id": "T378",
+   "original_cost": 210780,
+   "cancel_penalty": 185950,
+   "status": "ok",
+   "seconds": 2.093,
+   "proposal_seconds": 1.239,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 185950,
+     "extra_cost": 185950,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 185950,
+     "extra_cost": 185950,
+     "changed": 7
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 210780,
+     "penalties": 78170,
+     "extra_cost": 97320,
+     "changed": 6
+    }
+   }
+  },
+  {
+   "trip_id": "T381",
+   "original_cost": 224260,
+   "cancel_penalty": 178820,
+   "status": "ok",
+   "seconds": 1.886,
+   "proposal_seconds": 1.245,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 178820,
+     "extra_cost": 178820,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 224260,
+     "penalties": 154770,
+     "extra_cost": 225330,
+     "changed": 8
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 224260,
+     "penalties": 79740,
+     "extra_cost": 119900,
+     "changed": 8
+    }
+   }
+  },
+  {
+   "trip_id": "T384",
+   "original_cost": 158370,
+   "cancel_penalty": 112590,
+   "status": "ok",
+   "seconds": 1.737,
+   "proposal_seconds": 1.687,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 112590,
+     "extra_cost": 112590,
+     "changed": 6
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 157390,
+     "penalties": 79110,
+     "extra_cost": 78130,
+     "changed": 6
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 158370,
+     "penalties": 5920,
+     "extra_cost": 40940,
+     "changed": 9
+    }
+   }
+  },
+  {
+   "trip_id": "T389",
+   "original_cost": 372980,
+   "cancel_penalty": 326980,
+   "status": "ok",
+   "seconds": 2.026,
+   "proposal_seconds": 1.076,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 326980,
+     "extra_cost": 326980,
+     "changed": 9
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 372980,
+     "penalties": 282730,
+     "extra_cost": 351990,
+     "changed": 7
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 364690,
+     "penalties": 151520,
+     "extra_cost": 143230,
+     "changed": 4
+    }
+   }
+  },
+  {
+   "trip_id": "T402",
+   "original_cost": 370070,
+   "cancel_penalty": 291780,
+   "status": "ok",
+   "seconds": 1.655,
+   "proposal_seconds": 0.547,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 291780,
+     "extra_cost": 291780,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 370070,
+     "penalties": 165500,
+     "extra_cost": 190660,
+     "changed": 6
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 328490,
+     "penalties": 141560,
+     "extra_cost": 99980,
+     "changed": 3
+    }
+   }
+  },
+  {
+   "trip_id": "T411",
+   "original_cost": 208470,
+   "cancel_penalty": 125440,
+   "status": "ok",
+   "seconds": 2.118,
+   "proposal_seconds": 0.978,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 125440,
+     "extra_cost": 125440,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 208470,
+     "penalties": 55520,
+     "extra_cost": 84900,
+     "changed": 5
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 186240,
+     "penalties": 55520,
+     "extra_cost": 33290,
+     "changed": 5
+    }
+   }
+  },
+  {
+   "trip_id": "T420",
+   "original_cost": 322490,
+   "cancel_penalty": 277850,
+   "status": "ok",
+   "seconds": 2.081,
+   "proposal_seconds": 1.122,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 277850,
+     "extra_cost": 277850,
+     "changed": 9
+    },
+    "manual_rebook": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 277850,
+     "extra_cost": 277850,
+     "changed": 9
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 322490,
+     "penalties": 18660,
+     "extra_cost": 53790,
+     "changed": 4
+    }
+   }
+  },
+  {
+   "trip_id": "T424",
+   "original_cost": 338700,
+   "cancel_penalty": 275020,
+   "status": "ok",
+   "seconds": 1.74,
+   "proposal_seconds": 1.682,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 275020,
+     "extra_cost": 275020,
+     "changed": 6
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 338700,
+     "penalties": 210340,
+     "extra_cost": 278060,
+     "changed": 8
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 338700,
+     "penalties": 89340,
+     "extra_cost": 168190,
+     "changed": 9
+    }
+   }
+  },
+  {
+   "trip_id": "T431",
+   "original_cost": 106390,
+   "cancel_penalty": 95190,
+   "status": "ok",
+   "seconds": 1.533,
+   "proposal_seconds": 0.429,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 95190,
+     "extra_cost": 95190,
+     "changed": 6
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 93190,
+     "penalties": 76490,
+     "extra_cost": 63290,
+     "changed": 5
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 97040,
+     "penalties": 43630,
+     "extra_cost": 34280,
+     "changed": 4
+    }
+   }
+  },
+  {
+   "trip_id": "T434",
+   "original_cost": 309550,
+   "cancel_penalty": 35040,
+   "status": "ok",
+   "seconds": 1.865,
+   "proposal_seconds": 1.401,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 35040,
+     "extra_cost": 35040,
+     "changed": 8
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 309550,
+     "penalties": 35040,
+     "extra_cost": 56930,
+     "changed": 7
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 309550,
+     "penalties": 17100,
+     "extra_cost": 19570,
+     "changed": 7
+    }
+   }
+  },
+  {
+   "trip_id": "T443",
+   "original_cost": 336790,
+   "cancel_penalty": 252140,
+   "status": "ok",
+   "seconds": 1.998,
+   "proposal_seconds": 1.205,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 252140,
+     "extra_cost": 252140,
+     "changed": 8
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 336790,
+     "penalties": 252140,
+     "extra_cost": 354470,
+     "changed": 11
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 336790,
+     "penalties": 106020,
+     "extra_cost": 143610,
+     "changed": 8
+    }
+   }
+  },
+  {
+   "trip_id": "T463",
+   "original_cost": 173670,
+   "cancel_penalty": 122770,
+   "status": "ok",
+   "seconds": 1.953,
+   "proposal_seconds": 0.791,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 122770,
+     "extra_cost": 122770,
+     "changed": 9
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 173670,
+     "penalties": 54460,
+     "extra_cost": 72840,
+     "changed": 7
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 173630,
+     "penalties": 19640,
+     "extra_cost": 19600,
+     "changed": 5
+    }
+   }
+  },
+  {
+   "trip_id": "T468",
+   "original_cost": 262280,
+   "cancel_penalty": 205250,
+   "status": "ok",
+   "seconds": 1.731,
+   "proposal_seconds": 0.809,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 205250,
+     "extra_cost": 205250,
+     "changed": 7
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 249920,
+     "penalties": 205250,
+     "extra_cost": 192890,
+     "changed": 6
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 248280,
+     "penalties": 57870,
+     "extra_cost": 43870,
+     "changed": 4
+    }
+   }
+  },
+  {
+   "trip_id": "T476",
+   "original_cost": 411160,
+   "cancel_penalty": 214120,
+   "status": "ok",
+   "seconds": 1.97,
+   "proposal_seconds": 1.937,
+   "policies": {
+    "cancel_refund": {
+     "retained": 0,
+     "gtv_retained": 0,
+     "penalties": 214120,
+     "extra_cost": 214120,
+     "changed": 8
+    },
+    "manual_rebook": {
+     "retained": 1,
+     "gtv_retained": 411160,
+     "penalties": 214120,
+     "extra_cost": 350690,
+     "changed": 10
+    },
+    "sutra_repair": {
+     "retained": 1,
+     "gtv_retained": 411160,
+     "penalties": 22240,
+     "extra_cost": 118370,
+     "changed": 9
+    }
+   }
+  }
+ ]
+}

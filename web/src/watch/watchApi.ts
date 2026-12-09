@@ -68,11 +68,25 @@ export type Suggestion = {
 };
 export type Advance = { now: string; steps: { day: string; issues: string[] }[]; new_issues: Issue[] };
 
-async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
-  const res = await fetch(`/api/ws/watch${path}`, {
-    method, headers: body === undefined ? undefined : { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
+export type Health = { watch: string; tbo: string; trips: number; tbo_clock?: string };
+export type BreakResult = { kind: string; item: string; issues: Issue[]; seconds: number };
+
+/** Every call has a time limit, so a stopped service shows an error instead of an endless wait. */
+async function call<T>(method: string, path: string, body?: unknown, timeoutMs = 30_000): Promise<T> {
+  const ctl = new AbortController();
+  const timer = window.setTimeout(() => ctl.abort(), timeoutMs);
+  let res: Response;
+  try {
+    res = await fetch(`/api/ws/watch${path}`, {
+      method, headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body), signal: ctl.signal,
+    });
+  } catch (e) {
+    if ((e as Error).name === "AbortError") throw new Error(`no answer from Trip Watch after ${Math.round(timeoutMs / 1000)} s`);
+    throw new Error("the server is not reachable");
+  } finally {
+    window.clearTimeout(timer);
+  }
   const text = await res.text();
   if (!res.ok) {
     let detail = text;
@@ -84,16 +98,18 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
 
 export const watchApi = {
   state: () => call<State>("GET", "/state"),
-  demo: () => call<{ trip: Trip }>("POST", "/demo"),
+  health: () => call<Health>("GET", "/health", undefined, 15_000),
+  demo: () => call<{ trip: Trip }>("POST", "/demo", undefined, 120_000),
   reset: () => call<{ ok: boolean }>("POST", "/reset"),
-  advance: (days: number, stopOnAction: boolean) => call<Advance>("POST", "/advance", { days, stop_on_action: stopOnAction }),
+  advance: (days: number, stopOnAction: boolean) => call<Advance>("POST", "/advance", { days, stop_on_action: stopOnAction }, 240_000),
+  breakTrip: (tripId: string, kind: string) => call<BreakResult>("POST", `/trips/${tripId}/break`, { kind }, 60_000),
   trip: (id: string) => call<Trip>("GET", `/trips/${id}`),
-  approve: (id: string, by: "agent" | "traveller" = "agent") => call<Issue>("POST", `/issues/${id}/approve`, { by }),
+  approve: (id: string, by: "agent" | "traveller" = "agent") => call<Issue>("POST", `/issues/${id}/approve`, { by }, 90_000),
   dismiss: (id: string) => call<Issue>("POST", `/issues/${id}/dismiss`),
   change: (tripId: string, kind: string, city?: string, days = 1) =>
-    call<Issue>("POST", `/trips/${tripId}/change`, { kind, city, days }),
+    call<Issue>("POST", `/trips/${tripId}/change`, { kind, city, days }, 90_000),
   setRules: (rules: Rules) => call<Rules>("PUT", "/rules", rules),
-  agency: (trips = 18) => call<{ booked: string[]; skipped: number }>("POST", "/agency", { trips }),
+  agency: (trips = 18) => call<{ booked: string[]; skipped: number }>("POST", "/agency", { trips }, 240_000),
   traveller: (id: string) => call<TravellerView>("GET", `/traveller/${id}`),
   suggestions: (id: string) => call<{ suggestions: Suggestion[] }>("GET", `/trips/${id}/suggestions`),
   addActivity: (id: string, s: Suggestion) =>

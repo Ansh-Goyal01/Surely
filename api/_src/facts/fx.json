@@ -1,0 +1,15 @@
+{
+ "source_name": "European Central Bank euro foreign exchange reference rates",
+ "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+ "licence": "ECB data, reuse permitted with attribution",
+ "last_checked": "2026-11-09",
+ "rate_date": "2026-11-06",
+ "base": "EUR",
+ "rates": {
+  "EUR": 1.0,
+  "INR": 104.8645,
+  "USD": 1.1165,
+  "GBP": 0.83415
+ },
+ "note": "Reference rates for display only. The inventory is priced in INR; converted amounts are indicative."
+}

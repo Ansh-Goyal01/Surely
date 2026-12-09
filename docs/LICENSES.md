@@ -27,7 +27,9 @@ Commercial-use-friendly licences only. Add a row whenever a dependency, font or 
 | EB Garamond (`@fontsource-variable/eb-garamond` 5.3.1, Georg Duffner and Octavio Pardo) | OFL-1.1 | display type: names, dates and money (travel-desk design) |
 | Jost (`@fontsource-variable/jost` 5.3.1, indestructible type*) | OFL-1.1 | UI and reading type (travel-desk design) |
 | Courier Prime (`@fontsource/courier-prime` 5.3.1, Quote-Unquote Apps) | OFL-1.1 | the recorded MCP session on the landing page |
-| React Bits `GradientWaves` (DavidHDev/react-bits, copied into `web/src/vendor/reactbits/`) | MIT with Commons Clause (licence text in `web/src/vendor/reactbits/LICENSE.md`): free to use in a product, not to resell the component itself | the landing page hero background |
+| React Bits components (DavidHDev/react-bits, copied into `web/src/vendor/reactbits/`): GooeyNav, SplitText, BlurText, ShinyText, CountUp, Grainient, Aurora, GradientWaves, Stack, AnimatedList, ElectricBorder, PixelCard, FlowingMenu, CardSwap | MIT with Commons Clause (licence text in `web/src/vendor/reactbits/LICENSE.md`): free to use in a product, not to resell the components themselves. Their sample images and the Hugeicons icon dependency were removed | the shell nav, view headers (Live trips uses GradientWaves), How it works, Explore and the planner's option deck |
+| `motion` 12.43.0 (formerly Framer Motion) | MIT | tab transitions, the How it works pipeline, React Bits components |
+| `@gsap/react` 2.1.2 | MIT (GSAP and its SplitText plugin: GSAP's free standard licence) | React Bits SplitText |
 
 `three` and `simplex-noise` were removed with the old story scenes (D-023). The `/story` sky is our own WebGL1 shader (`web/src/story/sky.ts`, from the team's handoff), not a library.
 | `httpx` | BSD-3-Clause | eval journeys and impact sim |

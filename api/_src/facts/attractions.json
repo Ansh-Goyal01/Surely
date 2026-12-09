@@ -1,0 +1,248 @@
+{
+ "note": "Display names for activity slots. The inventory behind them is SYNTHETIC: prices, times and availability are not real. `closed` is the real weekly closing day (0 = Monday); a name is used only on a slot whose synthetic closing days include it, so SUTRA never shows an attraction on a day it is really closed. Museum closing days were checked against official pages on 2026-11-09; hours change, confirm before you go.",
+ "last_checked": "2026-11-09",
+ "cities": {
+  "ROM": [
+   {
+    "name": "Galleria Borghese",
+    "tag": "museums",
+    "closed": [
+     0
+    ],
+    "url": "https://galleriaborghese.beniculturali.it/en/visita/",
+    "src": "Galleria Borghese (official)"
+   },
+   {
+    "name": "Capitoline Museums",
+    "tag": "museums",
+    "closed": [],
+    "url": "https://www.museicapitolini.org/en",
+    "src": "Musei Capitolini (official)"
+   },
+   {
+    "name": "Colosseum and Roman Forum visit",
+    "tag": "history",
+    "closed": [],
+    "url": "https://colosseo.it/en/",
+    "src": "Parco archeologico del Colosseo (official)"
+   },
+   {
+    "name": "Palatine Hill walk",
+    "tag": "history",
+    "closed": [],
+    "url": "https://colosseo.it/en/",
+    "src": "Parco archeologico del Colosseo (official)"
+   },
+   {
+    "name": "Trastevere food walk",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Rome",
+    "src": "Wikivoyage: Rome"
+   },
+   {
+    "name": "Testaccio market tasting",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Rome",
+    "src": "Wikivoyage: Rome"
+   },
+   {
+    "name": "Pantheon and Piazza Navona walk",
+    "tag": "architecture",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Rome",
+    "src": "Wikivoyage: Rome"
+   },
+   {
+    "name": "St Peter's Basilica visit",
+    "tag": "architecture",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Rome",
+    "src": "Wikivoyage: Rome"
+   }
+  ],
+  "FLR": [
+   {
+    "name": "Uffizi Gallery",
+    "tag": "museums",
+    "closed": [
+     0
+    ],
+    "url": "https://uffizi.it/en/the-uffizi",
+    "src": "Gallerie degli Uffizi (official)"
+   },
+   {
+    "name": "Galleria dell'Accademia",
+    "tag": "museums",
+    "closed": [
+     0
+    ],
+    "url": "https://www.accademia.org/",
+    "src": "Galleria dell'Accademia (official)"
+   },
+   {
+    "name": "Central Market food tour",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Florence",
+    "src": "Wikivoyage: Florence"
+   },
+   {
+    "name": "Oltrarno artisan lunch",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Florence",
+    "src": "Wikivoyage: Florence"
+   },
+   {
+    "name": "Duomo and Brunelleschi's Dome",
+    "tag": "architecture",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Florence",
+    "src": "Wikivoyage: Florence"
+   },
+   {
+    "name": "Ponte Vecchio and Oltrarno walk",
+    "tag": "architecture",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Florence",
+    "src": "Wikivoyage: Florence"
+   },
+   {
+    "name": "Tuscan cooking class",
+    "tag": "cooking",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Florence",
+    "src": "Wikivoyage: Florence"
+   },
+   {
+    "name": "Handmade pasta class",
+    "tag": "cooking",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Florence",
+    "src": "Wikivoyage: Florence"
+   }
+  ],
+  "PAR": [
+   {
+    "name": "Musée d'Orsay",
+    "tag": "museums",
+    "closed": [
+     0
+    ],
+    "url": "https://www.musee-orsay.fr/en",
+    "src": "Musée d'Orsay (official)"
+   },
+   {
+    "name": "Musée Rodin",
+    "tag": "museums",
+    "closed": [
+     0
+    ],
+    "url": "https://www.musee-rodin.fr/en",
+    "src": "Musée Rodin (official)"
+   },
+   {
+    "name": "Le Marais food walk",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Paris",
+    "src": "Wikivoyage: Paris"
+   },
+   {
+    "name": "Saint-Germain pastry tasting",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Paris",
+    "src": "Wikivoyage: Paris"
+   },
+   {
+    "name": "Notre-Dame and Île de la Cité walk",
+    "tag": "architecture",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Paris",
+    "src": "Wikivoyage: Paris"
+   },
+   {
+    "name": "Eiffel Tower visit",
+    "tag": "architecture",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Paris",
+    "src": "Wikivoyage: Paris"
+   },
+   {
+    "name": "Galeries Lafayette Haussmann visit",
+    "tag": "shopping",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Paris",
+    "src": "Wikivoyage: Paris"
+   },
+   {
+    "name": "Rue Montorgueil shopping stroll",
+    "tag": "shopping",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Paris",
+    "src": "Wikivoyage: Paris"
+   }
+  ],
+  "BCN": [
+   {
+    "name": "Sagrada Família visit",
+    "tag": "architecture",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Barcelona",
+    "src": "Wikivoyage: Barcelona"
+   },
+   {
+    "name": "Casa Batlló visit",
+    "tag": "architecture",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Barcelona",
+    "src": "Wikivoyage: Barcelona"
+   },
+   {
+    "name": "La Boqueria market tapas tour",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Barcelona",
+    "src": "Wikivoyage: Barcelona"
+   },
+   {
+    "name": "El Born tapas walk",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Barcelona",
+    "src": "Wikivoyage: Barcelona"
+   },
+   {
+    "name": "Barceloneta beach afternoon",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Barcelona",
+    "src": "Wikivoyage: Barcelona"
+   },
+   {
+    "name": "Bogatell beach afternoon",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Barcelona",
+    "src": "Wikivoyage: Barcelona"
+   },
+   {
+    "name": "Flamenco show",
+    "tag": "nightlife",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Barcelona",
+    "src": "Wikivoyage: Barcelona"
+   },
+   {
+    "name": "Paella cooking class",
+    "tag": "cooking",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Barcelona",
+    "src": "Wikivoyage: Barcelona"
+   }
+  ]
+ }
+}

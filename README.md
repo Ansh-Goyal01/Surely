@@ -134,7 +134,7 @@ Seeds are fixed. Solves are time-limited rather than proven optimal, so "cheapes
 
 ## The product: one workspace for the whole trip
 
-`/` is the landing page, `/app` is the planner (the conversation on the left, the trip workspace on the right; tabs on a phone), and `/story-film` keeps the earlier scroll film.
+The web app is one platform with six tabs under a fixed nav: **Story** (`/`, the scroll film), **Planner** (`/planner`; the conversation on the left, the trip workspace on the right, tabs on a phone), **How it works** (`/how-it-works`), **Explore** (`/explore`), **Live trips** (`/watch`, the control tower) and **Traveller** (`/traveller/<id>`). Switching tabs swaps the view with a curtain transition; nothing scrolls to an anchor. Old addresses (`/app`, `/story`) redirect.
 
 | Tab | What it does |
 |---|---|
@@ -162,7 +162,7 @@ Complex trips are booked months ahead, and most of the work comes after. Trip Wa
 |---|---|---|
 | **Control tower** `/watch` | TBO operations and agents | Every watched trip ranked by risk, one inbox across the book, platform rules, the cost of watching, and a time machine that fast-forwards six months |
 | **Traveller app** `/traveller/<id>` | The traveller, directly | Live day-by-day plan, the decisions that are theirs (upgrades, small changes), money credited back, things to do in their free time, and answers about their booking |
-| **Copilot** `/app` | Agents, while planning | After confirmation, **Hand over to Trip Watch** books the itinerary through the TBO APIs and starts watching it |
+| **Planner** `/planner` | Agents, while planning | After confirmation, **Hand over to Trip Watch** books the itinerary through the TBO APIs and starts watching it |
 
 The scripted demo books the Mehra family's Florence, Barcelona and Paris trip on 15 December 2026. **Add the agency's book** adds 18 more trips, each with its own unscripted supplier events:
 
@@ -186,7 +186,13 @@ Travel is moving into AI assistants, and complex trips need an engine those assi
 |---|---|
 | `plan_trip`, `get_trip`, `get_booking`, `get_vouchers`, `check_itinerary`, `explain_options`, `simulate_disruption`, `propose_repair` | `hold_trip`, `book_trip`, `apply_repair`, `cancel_item` |
 
-No MCP tool can issue a token. An advisor presses **Approve** in the Copilot (`POST /api/approvals`), which mints a one-use token bound to exactly one action on one resource. An assistant can propose but never authorise. A recorded session ([`eval/reports/mcp_session.json`](eval/reports/mcp_session.json)) shows `plan_trip` returning options that passed 14 of 14 checks, `propose_repair` returning a repair, and `apply_repair` without a token refused with `approval_required`. Setup for Claude Desktop and Claude Code is in [`docs/MCP.md`](docs/MCP.md).
+No MCP tool can issue a token. An advisor presses **Approve** in the planner (`POST /api/approvals`), which mints a one-use token bound to exactly one action on one resource. An assistant can propose but never authorise. A recorded session ([`eval/reports/mcp_session.json`](eval/reports/mcp_session.json)) shows `plan_trip` returning options that passed 14 of 14 checks, `propose_repair` returning a repair, and `apply_repair` without a token refused with `approval_required`. Setup for Claude Desktop and Claude Code is in [`docs/MCP.md`](docs/MCP.md).
+
+## Try it live
+
+The whole product deploys to Vercel as one project: the web app plus one Python function that holds the planner, Trip Watch, the mock TBO platform and the booking layer. Import the repo on Vercel and deploy; there is nothing to configure. Steps and limits: [`docs/DEPLOY_VERCEL.md`](docs/DEPLOY_VERCEL.md).
+
+On **Live trips**, **Break a live booking** lets anyone cancel a flight, retime a connection, or make a hotel fail to reconfirm or overbook on a real booking at the mock TBO platform. Surely's normal checks catch it within the second, price the options and prove a fix. Nothing is scripted. **How it works** ends with a value calculator: enter TBO's yearly volume of complex trips and the average trip value, and it scales the per-trip results of the 60-trip simulation.
 
 ## Run it in 5 minutes
 
@@ -223,7 +229,7 @@ SOLVER_URL=http://127.0.0.1:8001 LLM_PROVIDER=mock go run ./cmd/gateway
 cd web && npm ci && npm run dev
 ```
 
-Then open **http://127.0.0.1:5173/** for the landing page, **http://127.0.0.1:5173/app** for the Copilot, or **http://127.0.0.1:5173/watch** for the control tower (Trip Watch), which links to each trip's traveller app. Press `Shift+R` in the Copilot to reset the seeded demo state, or add `?demo=safe` to any URL to switch off the WebGL and scroll effects on slow machines.
+Then open **http://127.0.0.1:5173/** for the story, **http://127.0.0.1:5173/planner** for the planner, or **http://127.0.0.1:5173/watch** for the control tower (Trip Watch), which links to each trip's traveller app. Press `Shift+R` in the planner to reset the seeded demo state, or add `?demo=safe` to any URL to switch off the WebGL and scroll effects on slow machines.
 
 > [!NOTE]
 > The scripted runners and CI target Windows. On Linux, the Python suite and the web build and tests have been run from a fresh clone. The gateway commands above follow `scripts/dev.ps1` exactly.
@@ -242,14 +248,14 @@ uv run pytest -q --ignore=eval/tests/test_journeys.py   # solver, checker, inven
 cd gateway && go vet ./... && go test ./...              # gateway, sagas, approvals, MCP, LLM client
 cd web && npx tsc --noEmit && npx vitest run              # web: types, unit tests, figures-match-reports test
 ```
-On a fresh Linux clone: 153 Python tests pass (6 skipped), including the mock TBO platform and Trip Watch, and 31 web tests pass with a clean type check and a production build.
+On a fresh Linux clone: 168 Python tests pass (12 skipped), including the mock TBO platform, Trip Watch, the TBO contract test and the hosted app, and 38 web tests pass with a clean type check and a production build.
 </details>
 
 ## Capabilities
 
 | A virtual travel agent should | Where Surely does it |
 |---|---|
-| Understand preferences, budget, dates and constraints in natural conversation | Copilot chat → typed `TripSpec`, with a "what I understood / what I assumed" confirmation |
+| Understand preferences, budget, dates and constraints in natural conversation | Planner chat → typed `TripSpec`, with a "what I understood / what I assumed" confirmation |
 | Ask relevant follow-up questions | Relaxations probed with the real solver; at most two questions, each with its measured effect |
 | Recommend destinations | Discover tab and `POST /api/recommend`, with an explained ranking |
 | Build itineraries combining hotels, flights, transfers and sightseeing | CP-SAT planner; every option checked against H1 to H12 |
@@ -266,7 +272,7 @@ On a fresh Linux clone: 153 Python tests pass (6 skipped), including the mock TB
 
 ```mermaid
 flowchart TB
-    UI["Advisor Copilot<br/>React + TypeScript + Vite"] -->|REST + SSE| GW
+    UI["Surely platform<br/>React + TypeScript + Vite"] -->|REST + SSE| GW
     AI["Claude · ChatGPT · any MCP client"] -->|MCP over stdio or HTTP| GW
     GW["Go gateway<br/>orchestration · approval tokens · sagas · idempotency · audit log · LLM client · MCP server"] -->|HTTP and JSON| SV
     SV["Python solver service<br/>OR-Tools CP-SAT planner · guard · repair · product layer"] --> CK["Independent checker<br/>H1 to H12 · imports shared types only"]
@@ -288,15 +294,17 @@ tbosim/      mock TBO platform: TBO-shaped Air, Hotel and Sightseeing APIs on sy
 models/      shared data types (TripSpec, Itinerary, ProofCard, RepairProposal)
 inventory/   seeded synthetic generator, fixtures, real-supplier provider stub
 facts/       sourced travel facts (visa, weather, holidays, phrases), each with source and date
-web/         React app: / (landing), /app (planner), /watch (control tower), /traveller/<id> (traveller app), /story-film (the scroll film)
+web/         React app: one shell, six tabs: / (story), /planner, /how-it-works, /explore, /watch (live trips), /traveller/<id>
 eval/        breaking test, impact simulation, latency, MCP recorder, journey tests, reports/
 docs/        architecture, decisions, API, MCP, demo script, assumptions, citations, licences
+hosted/      the whole backend as one Python app (planner, Trip Watch, mock TBO, booking layer): what runs on Vercel
+api/         Vercel entrypoint; api/_src is a copy of the packages above (scripts/build_vercel_api.py)
 scripts/     one-command runners
 ```
 
 ## Plugging in real inventory
 
-The solver reads all inventory through one interface, [`InventoryProvider`](inventory/sutra_inventory/provider.py). [`TBOProvider`](inventory/sutra_inventory/tbo.py) is a deliberate stub for a real supplier: **no supplier endpoint, field or behaviour has been invented.** Going live means implementing that interface (cities, flights with minimum connection times, hotels with last cancellation dates, transfers, activities) against a supplier's documented APIs. Holds, confirmations and cancellations go through the `Supplier` interface in [`gateway/internal/booking`](gateway/internal/booking), which is currently a mock. A real supplier implements the same interface, and the saga, idempotency and approval layers stay unchanged. After the booking, every supplier call goes through one class, [`TBOClient`](solver/sutra_solver/watch/client.py), which already uses TBO's method names and call order against the mock platform. Pointing it at the real APIs is an adapter change.
+The solver reads all inventory through one interface, [`InventoryProvider`](inventory/sutra_inventory/provider.py). [`TBOProvider`](inventory/sutra_inventory/tbo.py) is a deliberate stub for a real supplier: **no supplier endpoint, field or behaviour has been invented.** Going live means implementing that interface (cities, flights with minimum connection times, hotels with last cancellation dates, transfers, activities) against a supplier's documented APIs. Holds, confirmations and cancellations go through the `Supplier` interface in [`gateway/internal/booking`](gateway/internal/booking), which is currently a mock. A real supplier implements the same interface, and the saga, idempotency and approval layers stay unchanged. After the booking, every supplier call goes through one class, [`TBOClient`](solver/sutra_solver/watch/client.py), which already uses TBO's method names and call order against the mock platform. Pointing it at the real APIs is an adapter change. [`docs/TBO_INTEGRATION.md`](docs/TBO_INTEGRATION.md) lists every TBO method Surely calls, when, and exactly which fields it sends and reads; `solver/tests/test_tbo_contract.py` records a full journey (book, upgrade, add an activity, a cancelled flight and its fix) and fails if Surely sends or reads a field the list doesn't name.
 
 ## Honest limitations
 
@@ -317,6 +325,8 @@ The solver reads all inventory through one interface, [`InventoryProvider`](inve
 | [MCP](docs/MCP.md) | Tools, transports, Claude Desktop and Claude Code setup |
 | [DEMO](docs/DEMO.md) | Timed demo scripts with exact clicks and inputs |
 | [TRIP_WATCH](docs/TRIP_WATCH.md) | After the booking: philosophy, pain points, cadence, platform rules, business case, results |
+| [TBO_INTEGRATION](docs/TBO_INTEGRATION.md) | Every TBO method Surely calls, the fields it sends and reads, enforced by a contract test |
+| [DEPLOY_VERCEL](docs/DEPLOY_VERCEL.md) | One-project Vercel deploy, environment variables, what differs from local |
 | [TBO_MOCK](docs/TBO_MOCK.md) | The mock TBO platform: which TBO methods it copies and what it simulates |
 | [ASSUMPTIONS](docs/ASSUMPTIONS.md) | Every modelling assumption behind the simulations |
 | [CITATIONS](docs/CITATIONS.md) | Published figures, their exact conditions and sources |

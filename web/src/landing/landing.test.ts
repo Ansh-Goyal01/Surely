@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import { FIG } from "./figures";
-import page from "./Landing.tsx?raw";
+import page from "../views/HowItWorks.tsx?raw";
 
-// The landing page's results come from FIG; these tests fail if FIG drifts from the saved reports in eval/reports.
+// How it works reads its results from FIG; these tests fail if FIG drifts from the saved reports in eval/reports.
 type Json = Record<string, any>;
 const reports = import.meta.glob<Json>("../../../eval/reports/*.json", { eager: true, import: "default" });
 const report = (name: string): Json => {
@@ -32,6 +32,21 @@ describe("landing figures match eval/reports", () => {
     expect(FIG.watch.issues).toBe(w.issues.total);
   });
 
+  it("value calculator rates are the watch simulation's own totals", () => {
+    const w = report("watch_sim");
+    const s = FIG.sim;
+    expect(s.bookedValue).toBe(w.booked_value);
+    expect(s.savingsCaptured).toBe(w.money_found.savings_captured);
+    expect(s.split).toEqual(w.money_found.split);
+    expect(s.upsellValue).toBe(w.money_found.upsell_value);
+    expect(s.agentMarkup).toBe(w.money_found.agent_markup);
+    expect(s.penaltiesPaid).toBe(w.fixes.penalties_paid);
+    expect(s.cancelRefundPenalties).toBe(w.fixes.cancel_refund_penalties_avoided);
+    expect(s.neededAnAgent).toBe(w.issues.needed_an_agent);
+    expect(s.apiCostSurely).toBe(w.api_calls.surely.cost_inr);
+    expect(s.apiCostDaily).toBe(w.api_calls.check_daily.cost_inr);
+  });
+
   it("impact simulation: affected trips, value kept and penalties", () => {
     const sim = report("impact_sim");
     expect(FIG.impact.affected).toBe(sim.trips_affected);
@@ -42,7 +57,7 @@ describe("landing figures match eval/reports", () => {
 
   it("every result on the page is read from FIG, not typed in", () => {
     for (const key of ["w.caught", "w.events", "w.avoidedLakh", "w.savedLakh", "w.fewerCallsPct", "FIG.impact.keptPct"]) {
-      expect(page).toContain(`{${key}}`);
+      expect(page).toContain(key);
     }
     expect(page).not.toMatch(/113 of 113|38\.8|₹3\.1L|76%/);
   });

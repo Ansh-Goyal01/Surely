@@ -60,6 +60,10 @@ class ChangeRequest(BaseModel):
     days: int = 1
 
 
+class BreakRequest(BaseModel):
+    kind: str  # flight_cancelled | connection_retime | reconfirmation_failed | hotel_overbooked
+
+
 def build_watch_router(get_engine: Callable[[], Engine], watch: Callable[[], Watch] | None = None) -> APIRouter:
     @lru_cache(maxsize=1)
     def default_watch() -> Watch:
@@ -77,6 +81,22 @@ def build_watch_router(get_engine: Callable[[], Engine], watch: Callable[[], Wat
             raise HTTPException(409, str(exc)) from exc
         except httpx.TransportError as exc:
             raise HTTPException(503, "the TBO platform is not reachable (mock: start surely_tbosim on port 8010)") from exc
+
+    @r.get("/health")
+    def health() -> dict:
+        """What the Live trips page shows when it cannot load: is the TBO platform reachable, and is the store open."""
+        out: dict = {"watch": "ok", "tbo": "ok", "trips": 0}
+        try:
+            w = get()
+            out["trips"] = len(w.trips())
+        except Exception as exc:  # noqa: BLE001 - reported to the page, not raised
+            out["watch"] = f"error: {exc}"
+            return out
+        try:
+            out["tbo_clock"] = w.tbo.sim_now().isoformat()
+        except Exception as exc:  # noqa: BLE001
+            out["tbo"] = f"not reachable: {exc.__class__.__name__}"
+        return out
 
     @r.get("/state")
     def state() -> dict:
@@ -166,6 +186,10 @@ def build_watch_router(get_engine: Callable[[], Engine], watch: Callable[[], Wat
         if not body.question.strip():
             raise HTTPException(422, "ask a question")
         return guarded(lambda: concierge.ask(get(), trip_id, body.question[:500]))
+
+    @r.post("/trips/{trip_id}/break")
+    def break_trip(trip_id: str, body: BreakRequest) -> dict:
+        return guarded(lambda: get().break_trip(trip_id, body.kind))
 
     @r.get("/rules")
     def rules() -> dict:

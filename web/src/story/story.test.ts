@@ -86,10 +86,10 @@ describe("/story MCP console replays the recorded session", () => {
 });
 
 describe("/story links and assets", () => {
-  it("sends every Copilot button to /app", () => {
+  it("sends every planner button to /planner", () => {
     const copilot = page.match(/<Link [^>]*data-copilot[^>]*>/g) ?? [];
     expect(copilot).toHaveLength(3);
-    copilot.forEach((tag) => expect(tag).toContain('to="/app"'));
+    copilot.forEach((tag) => expect(tag).toContain('to="/planner"'));
   });
 
   it("serves every photo from /images/sutra, never inlined", () => {

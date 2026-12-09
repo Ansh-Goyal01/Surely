@@ -1,0 +1,51 @@
+/* The shell: a floating lacquer nav over every view, and the curtain that crosses the screen between tabs. */
+:root { --nav-h: 76px; }
+.shell-root { min-height: 100vh; }
+.shell-bar { position: fixed; z-index: 100; top: 12px; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0 clamp(12px, 2.2vw, 28px); pointer-events: none; }
+.shell-bar > * { pointer-events: auto; }
+.shell-mark { font-family: var(--font-display); font-weight: 500; font-size: 1.55rem; line-height: 1; color: #f3efe2; text-decoration: none;
+  padding: 0.55rem 1rem 0.6rem; border-radius: 999px; background: rgba(18, 36, 30, 0.82); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(198, 161, 90, 0.22); transition: transform 0.2s; }
+.shell-mark::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--brass-hi); margin-left: 3px; vertical-align: 0.55em; }
+.shell-mark:hover { transform: translateY(-1px); }
+.shell-nav { position: absolute; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 24px); }
+.shell-nav .gooey-nav { --gn-frame: rgba(18, 36, 30, 0.82) !important; --gn-frame-edge: rgba(198, 161, 90, 0.24) !important; --gn-muted: rgba(236, 232, 220, 0.72) !important; --gn-ink: #fff !important;
+  font-family: var(--font-text); }
+.shell-nav .gooey-nav__link { font-weight: 450; letter-spacing: 0.005em; }
+.shell-sim { font-size: 0.78rem; color: rgba(236, 232, 220, 0.85); padding: 0.45rem 0.85rem; border-radius: 999px; background: rgba(18, 36, 30, 0.82);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: inset 0 0 0 1px rgba(198, 161, 90, 0.22); }
+.shell-sim::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--brass-hi); margin-right: 0.45rem; vertical-align: 0.1em;
+  animation: shell-pulse 2.4s ease-in-out infinite; }
+@keyframes shell-pulse { 50% { opacity: 0.35; } }
+
+/* the curtain between tabs */
+.shell-curtain { position: fixed; inset: 0; z-index: 90; pointer-events: none; display: grid; place-items: center;
+  background: var(--lacquer) var(--grain-light); }
+.shell-curtain::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--brass-hi), transparent); }
+.shell-curtain-mark { font-family: var(--font-display); font-size: clamp(2.6rem, 7vw, 6rem); color: #f3efe2; letter-spacing: -0.02em; opacity: 0.9; }
+
+/* every view but the story starts below the nav */
+.shell-view { min-height: 100vh; }
+.shell-view > :not(.story):not(.home) { padding-top: var(--nav-h); }
+
+/* the story keeps its film; the shell's nav replaces the film's own */
+html.in-shell .story .nav { display: none !important; }
+
+@media (max-width: 1100px) {
+  .shell-sim { display: none; }
+}
+@media (max-width: 860px) {
+  :root { --nav-h: 118px; }
+  .shell-bar { flex-direction: column; align-items: stretch; gap: 8px; top: 8px; }
+  .shell-mark { align-self: flex-start; font-size: 1.3rem; padding: 0.45rem 0.85rem; }
+  .shell-nav { position: static; transform: none; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .shell-nav::-webkit-scrollbar { display: none; }
+  .shell-nav .gooey-nav__list { flex-wrap: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell-sim::before { animation: none; }
+}
+.shell-wait { min-height: 60vh; display: grid; place-items: center; color: var(--muted); font-size: 0.95rem; }
+.shell-wait .spinner { display: inline-block; width: 1rem; height: 1rem; border: 2px solid var(--line-strong); border-top-color: var(--brass); border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 0.6rem; vertical-align: -0.15em; }
+@keyframes spin { to { transform: rotate(360deg); } }

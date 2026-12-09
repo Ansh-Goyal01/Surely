@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 
 import { CITE, IMG } from "./content";
 import { initStory } from "./story";
+import ShinyText from "../vendor/reactbits/ShinyText";
 
 // Markup ported word for word from handoff/sutra-story/story.html (the approved design).
 // The page script (story.ts) runs once after mount; React never re-renders this tree.
@@ -41,7 +42,7 @@ export default function StoryPage() {
           <li><a href="#evidence">Evidence</a></li>
           <li><a href="#after">After the booking</a></li>
         </ul>
-        <Link className="btn btn-solid" to="/app" data-copilot="">Open the Copilot</Link>
+        <Link className="btn btn-solid" to="/planner" data-copilot="">Open the planner</Link>
       </nav>
 
       <main>
@@ -56,9 +57,9 @@ export default function StoryPage() {
             <h1 className="d"><span className="ln"><span>Complex trips,</span></span><span className="ln"><span>compiled and</span></span><span className="ln"><span>kept alive.</span></span></h1>
             <p className="hc-fade">Surely plans multi-city trips that pass every booking rule before you see them, and repairs them when a city closes mid-journey.</p>
             <div className="hero-ctas hc-fade">
-              <Link className="btn btn-solid" to="/app" data-copilot=""><span className="dot"></span>Open the Copilot</Link>
+              <Link className="btn btn-solid" to="/planner" data-copilot=""><span className="dot"></span>Open the planner</Link>
             <Link className="btn btn-ghost after-link" to="/watch">Open the control tower</Link>
-              <a className="btn btn-ghost" href="#steps">See how it works</a>
+              <Link className="btn btn-ghost" to="/how-it-works">See how it works</Link>
             </div>
           </div>
           <div className="clocks hc-fade" aria-label="Local times">
@@ -246,17 +247,17 @@ export default function StoryPage() {
           <section className="places" aria-label="Destinations">
             <div className="places-head">
               <h2 className="d">Where do you want to go?</h2>
-              <p>The Copilot ranks destinations with an explainable recommender: interests, season and flight from DEL, scored against the budget.</p>
+              <p>The planner ranks destinations with an explainable recommender: interests, season and flight from DEL, scored against the budget.</p>
             </div>
             <div className="strip" role="region" tabIndex={0} aria-label="Destination cards, scroll sideways">
-              <a className="card" href="#copilot"><div className="ph"><img loading="lazy" decoding="async" data-img="kyoto" src={IMG.kyoto} alt="A five-storey pagoda in morning mist, framed by red maple leaves" /><span className="num">Japan</span></div><h3>Kyoto</h3><span className="where">Temples and tea houses</span><p>Morning mist over the hills and maples turning red.</p></a>
-              <a className="card" href="#copilot"><div className="ph"><img loading="lazy" decoding="async" data-img="istanbul" src={IMG.istanbul} alt="A mosque silhouetted at sunset across the water, with a ferry and gulls" /><span className="num">Türkiye</span></div><h3>Istanbul</h3><span className="where">Two continents</span><p>Domes and minarets across the water, a ferry ride apart.</p></a>
-              <a className="card" href="#copilot"><div className="ph"><img loading="lazy" decoding="async" data-img="amsterdam" src={IMG.amsterdam} alt="Canal houses with lit windows reflected in a canal, bicycles on a bridge railing" /><span className="num">Netherlands</span></div><h3>Amsterdam</h3><span className="where">Canals and museums</span><p>Gabled houses, lit windows and a city that cycles.</p></a>
-              <a className="card" href="#copilot"><div className="ph"><img loading="lazy" decoding="async" data-img="dubai" src={IMG.dubai} alt="The Dubai skyline and Burj Khalifa reflected in still water at dusk" /><span className="num">UAE</span></div><h3>Dubai</h3><span className="where">Desert light</span><p>A skyline that glows at dusk, an easy hop from DEL.</p></a>
-              <a className="card" href="#copilot"><div className="ph"><img loading="lazy" decoding="async" data-img="paris" src={IMG.paris} alt="The Eiffel Tower lit at dusk over Paris rooftops" /><span className="num">France</span></div><h3>Paris</h3><span className="where">Museums and cafés</span><p>Long evenings, mansard roofs and a museum for every day.</p></a>
-              <a className="card" href="#copilot"><div className="ph"><img loading="lazy" decoding="async" data-img="rome" src={IMG.rome} alt="The Colosseum at dawn" /><span className="num">Italy</span></div><h3>Rome</h3><span className="where">Ancient streets</span><p>Three thousand years of city, best on foot at dawn.</p></a>
-              <a className="card" href="#copilot"><div className="ph"><img loading="lazy" decoding="async" data-img="barcelona" src={IMG.barcelona} alt="The Sagrada Família at golden hour" /><span className="num">Spain</span></div><h3>Barcelona</h3><span className="where">Gaudí and the sea</span><p>Spires, beaches and dinner that starts at ten.</p></a>
-              <a className="card" href="#copilot"><div className="ph"><img loading="lazy" decoding="async" data-img="florence" src={IMG.florence} alt="Florence cathedral dome at sunset" /><span className="num">Italy</span></div><h3>Florence</h3><span className="where">Renaissance art</span><p>The Uffizi, the Duomo and hills of cypress.</p></a>
+              <Link className="card" to="/explore"><div className="ph"><img loading="lazy" decoding="async" data-img="kyoto" src={IMG.kyoto} alt="A five-storey pagoda in morning mist, framed by red maple leaves" /><span className="num">Japan</span></div><h3>Kyoto</h3><span className="where">Temples and tea houses</span><p>Morning mist over the hills and maples turning red.</p></Link>
+              <Link className="card" to="/explore"><div className="ph"><img loading="lazy" decoding="async" data-img="istanbul" src={IMG.istanbul} alt="A mosque silhouetted at sunset across the water, with a ferry and gulls" /><span className="num">Türkiye</span></div><h3>Istanbul</h3><span className="where">Two continents</span><p>Domes and minarets across the water, a ferry ride apart.</p></Link>
+              <Link className="card" to="/explore"><div className="ph"><img loading="lazy" decoding="async" data-img="amsterdam" src={IMG.amsterdam} alt="Canal houses with lit windows reflected in a canal, bicycles on a bridge railing" /><span className="num">Netherlands</span></div><h3>Amsterdam</h3><span className="where">Canals and museums</span><p>Gabled houses, lit windows and a city that cycles.</p></Link>
+              <Link className="card" to="/explore"><div className="ph"><img loading="lazy" decoding="async" data-img="dubai" src={IMG.dubai} alt="The Dubai skyline and Burj Khalifa reflected in still water at dusk" /><span className="num">UAE</span></div><h3>Dubai</h3><span className="where">Desert light</span><p>A skyline that glows at dusk, an easy hop from DEL.</p></Link>
+              <Link className="card" to="/explore"><div className="ph"><img loading="lazy" decoding="async" data-img="paris" src={IMG.paris} alt="The Eiffel Tower lit at dusk over Paris rooftops" /><span className="num">France</span></div><h3>Paris</h3><span className="where">Museums and cafés</span><p>Long evenings, mansard roofs and a museum for every day.</p></Link>
+              <Link className="card" to="/explore"><div className="ph"><img loading="lazy" decoding="async" data-img="rome" src={IMG.rome} alt="The Colosseum at dawn" /><span className="num">Italy</span></div><h3>Rome</h3><span className="where">Ancient streets</span><p>Three thousand years of city, best on foot at dawn.</p></Link>
+              <Link className="card" to="/explore"><div className="ph"><img loading="lazy" decoding="async" data-img="barcelona" src={IMG.barcelona} alt="The Sagrada Família at golden hour" /><span className="num">Spain</span></div><h3>Barcelona</h3><span className="where">Gaudí and the sea</span><p>Spires, beaches and dinner that starts at ten.</p></Link>
+              <Link className="card" to="/explore"><div className="ph"><img loading="lazy" decoding="async" data-img="florence" src={IMG.florence} alt="Florence cathedral dome at sunset" /><span className="num">Italy</span></div><h3>Florence</h3><span className="where">Renaissance art</span><p>The Uffizi, the Duomo and hills of cypress.</p></Link>
             </div>
             <p className="drag-hint">Drag or scroll sideways</p>
           </section>
@@ -277,12 +278,12 @@ export default function StoryPage() {
           </section>
 
           {/* ============ FINALE ============ */}
-          <section className="finale" id="copilot" aria-label="Open the Copilot">
+          <section className="finale" id="copilot" aria-label="Open the planner">
             <canvas className="sky" id="sky-final" aria-hidden="true"></canvas>
             <img className="sky-img" data-img="cloudsNight" src={IMG.cloudsNight} alt="" />
             <h2 className="mark"><span className="sr">Surely</span><span aria-hidden="true">SURELY</span><svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C120 40 220 190 340 110 S560 30 660 120 S860 170 1000 70" /></svg></h2>
             <p className="tag">Every trip, provably possible.</p>
-            <Link className="btn btn-solid" to="/app" data-copilot=""><span className="dot"></span>Open the Copilot</Link>
+            <Link className="btn btn-solid" to="/planner" data-copilot=""><span className="dot"></span><ShinyText text="Open the planner" color="#74213A" shineColor="#F2A23C" speed={2.6} /></Link>
             <Link className="btn btn-ghost after-link" to="/watch">Open the control tower</Link>
             <div className="foot"><span>Surely by Team Low Cortisol, VoyageHack 4.0</span><span>Inventory on this page is synthetic. Figures are read from eval/reports.</span></div>
           </section>

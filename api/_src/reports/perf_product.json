@@ -1,0 +1,43 @@
+{
+ "simulated": true,
+ "machine": "Windows-11-10.0.26300-SP0",
+ "cases": [
+  "Rome, Florence, Barcelona, 10 nights, 2 adults, 4 lakh",
+  "Paris, Rome, 6 nights, 2 adults, 3 lakh",
+  "Rome, Florence, 8 nights, 4 adults, 5 lakh",
+  "Paris, Rome, Barcelona, Amsterdam, 12 nights, 2 adults, 6 lakh",
+  "Vienna, Prague, 5 nights, 2 adults, 2.5 lakh"
+ ],
+ "runs_per_case": 3,
+ "engine_plan_three_objectives": {
+  "n": 15,
+  "median_s": 0.814,
+  "p95_s": 1.828,
+  "max_s": 1.917
+ },
+ "product_plan_three_different_options": {
+  "n": 15,
+  "median_s": 1.138,
+  "p95_s": 2.43,
+  "max_s": 2.443
+ },
+ "edit_with_diff": {
+  "n": 15,
+  "median_s": 0.341,
+  "p95_s": 1.134,
+  "max_s": 1.14
+ },
+ "trip_bundle_for_the_tabs": {
+  "n": 15,
+  "median_s": 0.012,
+  "p95_s": 0.023,
+  "max_s": 0.024
+ },
+ "discover_four_ideas": {
+  "n": 3,
+  "median_s": 2.208,
+  "p95_s": 2.322,
+  "max_s": 2.322
+ },
+ "target_plan_s": 2.0
+}

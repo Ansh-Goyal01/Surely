@@ -1,0 +1,632 @@
+{
+ "seed": 20261107,
+ "requests": 50,
+ "inventory": {
+  "synthetic": true,
+  "seed": 20261107
+ },
+ "expected": {
+  "feasible": 42,
+  "infeasible": 8
+ },
+ "systems": {
+  "sutra": {
+   "model": "OR-Tools CP-SAT 9.15.6755 + independent checker",
+   "counts": {
+    "valid": 41,
+    "correct_infeasible": 8,
+    "invalid": 0,
+    "wrong_infeasible": 0,
+    "no_answer": 1
+   },
+   "violations_by_constraint": {},
+   "escalated_requests": 13,
+   "latency_s": {
+    "median": 1.86,
+    "p95": 17.53,
+    "max": 26.45
+   }
+  },
+  "llm_single": {
+   "status": "not_run",
+   "reason": "gemini-flash-latest reached its daily quota after 6 of 50 requests (partial answers listed separately, not compared)"
+  },
+  "llm_corrected": {
+   "status": "not_run",
+   "reason": "gemini-flash-latest reached its daily quota after 6 of 50 requests (partial answers listed separately, not compared)"
+  }
+ },
+ "llm_partial": {
+  "status": "partial",
+  "model": "gemini-flash-latest",
+  "requests_scored": 6,
+  "of": 50,
+  "tiers": {
+   "T1": 6
+  },
+  "single": {
+   "valid": 6,
+   "correct_infeasible": 0,
+   "invalid": 0,
+   "wrong_infeasible": 0,
+   "no_answer": 0
+  },
+  "corrected": {
+   "valid": 6,
+   "correct_infeasible": 0,
+   "invalid": 0,
+   "wrong_infeasible": 0,
+   "no_answer": 0
+  }
+ },
+ "sutra_by_tier": {
+  "T1": {
+   "valid": 12,
+   "correct_infeasible": 0,
+   "invalid": 0,
+   "wrong_infeasible": 0,
+   "no_answer": 0
+  },
+  "T2": {
+   "valid": 14,
+   "correct_infeasible": 0,
+   "invalid": 0,
+   "wrong_infeasible": 0,
+   "no_answer": 0
+  },
+  "T3": {
+   "valid": 9,
+   "correct_infeasible": 0,
+   "invalid": 0,
+   "wrong_infeasible": 0,
+   "no_answer": 1
+  },
+  "T4": {
+   "valid": 6,
+   "correct_infeasible": 0,
+   "invalid": 0,
+   "wrong_infeasible": 0,
+   "no_answer": 0
+  },
+  "I": {
+   "valid": 0,
+   "correct_infeasible": 8,
+   "invalid": 0,
+   "wrong_infeasible": 0,
+   "no_answer": 0
+  }
+ },
+ "claim": "On 50 hard synthetic requests (8 deliberately impossible), Surely gave 41 valid plans and 8 correct 'no valid trip' answers, 0 invalid plans (independent checker, simulated inventory). LLM-only baseline: NOT RUN to completion. An interrupted run saved gemini-flash-latest answers for 6 of 50 requests (T1: 6); 6 were valid. Too few to compare, so no comparison is claimed.",
+ "per_request": [
+  {
+   "id": "R01",
+   "tier": "T1",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 185570,
+   "sutra_latency_s": 1.68,
+   "sutra_escalated": false,
+   "llm_single": "valid",
+   "llm_single_failed": [],
+   "llm_corrected": "valid",
+   "llm_corrected_failed": [],
+   "llm_attempts": 1
+  },
+  {
+   "id": "R02",
+   "tier": "T1",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 140510,
+   "sutra_latency_s": 1.84,
+   "sutra_escalated": false,
+   "llm_single": "valid",
+   "llm_single_failed": [],
+   "llm_corrected": "valid",
+   "llm_corrected_failed": [],
+   "llm_attempts": 1
+  },
+  {
+   "id": "R03",
+   "tier": "T1",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 164700,
+   "sutra_latency_s": 1.86,
+   "sutra_escalated": false,
+   "llm_single": "valid",
+   "llm_single_failed": [],
+   "llm_corrected": "valid",
+   "llm_corrected_failed": [],
+   "llm_attempts": 1
+  },
+  {
+   "id": "R04",
+   "tier": "T1",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 147820,
+   "sutra_latency_s": 1.77,
+   "sutra_escalated": false,
+   "llm_single": "valid",
+   "llm_single_failed": [],
+   "llm_corrected": "valid",
+   "llm_corrected_failed": [],
+   "llm_attempts": 1
+  },
+  {
+   "id": "R05",
+   "tier": "T1",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 144020,
+   "sutra_latency_s": 1.83,
+   "sutra_escalated": false,
+   "llm_single": "valid",
+   "llm_single_failed": [],
+   "llm_corrected": "valid",
+   "llm_corrected_failed": [],
+   "llm_attempts": 1
+  },
+  {
+   "id": "R06",
+   "tier": "T1",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 222850,
+   "sutra_latency_s": 1.86,
+   "sutra_escalated": false,
+   "llm_single": "valid",
+   "llm_single_failed": [],
+   "llm_corrected": "valid",
+   "llm_corrected_failed": [],
+   "llm_attempts": 1
+  },
+  {
+   "id": "R07",
+   "tier": "T1",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 220120,
+   "sutra_latency_s": 1.75,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R08",
+   "tier": "T1",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 219850,
+   "sutra_latency_s": 1.78,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R09",
+   "tier": "T1",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 189810,
+   "sutra_latency_s": 1.7,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R10",
+   "tier": "T1",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 202920,
+   "sutra_latency_s": 1.56,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R11",
+   "tier": "T1",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 135700,
+   "sutra_latency_s": 1.8,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R12",
+   "tier": "T1",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 200620,
+   "sutra_latency_s": 1.78,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R13",
+   "tier": "T2",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 518140,
+   "sutra_latency_s": 1.81,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R14",
+   "tier": "T2",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 426780,
+   "sutra_latency_s": 1.9,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R15",
+   "tier": "T2",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 723280,
+   "sutra_latency_s": 1.99,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R16",
+   "tier": "T2",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 420660,
+   "sutra_latency_s": 1.8,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R17",
+   "tier": "T2",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 256180,
+   "sutra_latency_s": 2.14,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R18",
+   "tier": "T2",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 713120,
+   "sutra_latency_s": 1.95,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R19",
+   "tier": "T2",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 344100,
+   "sutra_latency_s": 5.66,
+   "sutra_escalated": true
+  },
+  {
+   "id": "R20",
+   "tier": "T2",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 383650,
+   "sutra_latency_s": 1.88,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R21",
+   "tier": "T2",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 673940,
+   "sutra_latency_s": 1.83,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R22",
+   "tier": "T2",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 434480,
+   "sutra_latency_s": 1.72,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R23",
+   "tier": "T2",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 492090,
+   "sutra_latency_s": 1.81,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R24",
+   "tier": "T2",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 392360,
+   "sutra_latency_s": 1.8,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R25",
+   "tier": "T2",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 467020,
+   "sutra_latency_s": 1.89,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R26",
+   "tier": "T2",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 610480,
+   "sutra_latency_s": 1.79,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R27",
+   "tier": "T3",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 664740,
+   "sutra_latency_s": 5.49,
+   "sutra_escalated": true
+  },
+  {
+   "id": "R28",
+   "tier": "T3",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 243080,
+   "sutra_latency_s": 5.61,
+   "sutra_escalated": true
+  },
+  {
+   "id": "R29",
+   "tier": "T3",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 447190,
+   "sutra_latency_s": 18.43,
+   "sutra_escalated": true
+  },
+  {
+   "id": "R30",
+   "tier": "T3",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 700510,
+   "sutra_latency_s": 5.69,
+   "sutra_escalated": true
+  },
+  {
+   "id": "R31",
+   "tier": "T3",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 449060,
+   "sutra_latency_s": 5.6,
+   "sutra_escalated": true
+  },
+  {
+   "id": "R32",
+   "tier": "T3",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 305530,
+   "sutra_latency_s": 17.67,
+   "sutra_escalated": true
+  },
+  {
+   "id": "R33",
+   "tier": "T3",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 439240,
+   "sutra_latency_s": 17.53,
+   "sutra_escalated": true
+  },
+  {
+   "id": "R34",
+   "tier": "T3",
+   "expected": "feasible",
+   "sutra": "no_answer",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": null,
+   "sutra_latency_s": 26.45,
+   "sutra_escalated": true
+  },
+  {
+   "id": "R35",
+   "tier": "T3",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 820550,
+   "sutra_latency_s": 2.01,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R36",
+   "tier": "T3",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 449020,
+   "sutra_latency_s": 2.19,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R37",
+   "tier": "T4",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 207290,
+   "sutra_latency_s": 1.68,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R38",
+   "tier": "T4",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 189540,
+   "sutra_latency_s": 0.16,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R39",
+   "tier": "T4",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 179590,
+   "sutra_latency_s": 1.33,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R40",
+   "tier": "T4",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 192740,
+   "sutra_latency_s": 1.91,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R41",
+   "tier": "T4",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 169990,
+   "sutra_latency_s": 0.12,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R42",
+   "tier": "T4",
+   "expected": "feasible",
+   "sutra": "valid",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": 173760,
+   "sutra_latency_s": 1.37,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R43",
+   "tier": "I",
+   "expected": "infeasible",
+   "sutra": "correct_infeasible",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": null,
+   "sutra_latency_s": 11.91,
+   "sutra_escalated": true
+  },
+  {
+   "id": "R44",
+   "tier": "I",
+   "expected": "infeasible",
+   "sutra": "correct_infeasible",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": null,
+   "sutra_latency_s": 14.25,
+   "sutra_escalated": true
+  },
+  {
+   "id": "R45",
+   "tier": "I",
+   "expected": "infeasible",
+   "sutra": "correct_infeasible",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": null,
+   "sutra_latency_s": 3.59,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R46",
+   "tier": "I",
+   "expected": "infeasible",
+   "sutra": "correct_infeasible",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": null,
+   "sutra_latency_s": 3.66,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R47",
+   "tier": "I",
+   "expected": "infeasible",
+   "sutra": "correct_infeasible",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": null,
+   "sutra_latency_s": 11.62,
+   "sutra_escalated": true
+  },
+  {
+   "id": "R48",
+   "tier": "I",
+   "expected": "infeasible",
+   "sutra": "correct_infeasible",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": null,
+   "sutra_latency_s": 1.54,
+   "sutra_escalated": false
+  },
+  {
+   "id": "R49",
+   "tier": "I",
+   "expected": "infeasible",
+   "sutra": "correct_infeasible",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": null,
+   "sutra_latency_s": 6.85,
+   "sutra_escalated": true
+  },
+  {
+   "id": "R50",
+   "tier": "I",
+   "expected": "infeasible",
+   "sutra": "correct_infeasible",
+   "sutra_failed": [],
+   "sutra_cheapest_cost": null,
+   "sutra_latency_s": 0.59,
+   "sutra_escalated": false
+  }
+ ]
+}

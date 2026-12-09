@@ -1,7 +1,7 @@
 /* Surely landing. Materials from theme.css: stone room, vellum documents, lacquer and brass.
    12 columns inside .lp-wrap, equal edges; every section one screen at 1440x900; one effect (the hero waves),
    one dealt moment (the brass light on the dark band), the hero card's loop, and the hover layer. */
-.lp { --gut: clamp(20px, 4.4vw, 64px); --col-gap: 24px; background: var(--bg) var(--grain); color: var(--ink); font-family: var(--font-text); overflow-x: clip; }
+.lp { font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; --gut: clamp(20px, 4.4vw, 64px); --col-gap: 24px; background: var(--bg) var(--grain); color: var(--ink); font-family: var(--font-text); overflow-x: clip; }
 .lp *, .lp *::before, .lp *::after { box-sizing: border-box; }
 .lp img { display: block; max-width: 100%; }
 .lp a { color: inherit; }
@@ -325,3 +325,8 @@
   .lp-hero[data-enter] *, .lp-hero[data-enter] .lp-art { animation: none !important; }
   .lp-option, .lp-option-photos img, .lp-photo img, .lp-proof-card li { transition: none; }
 }
+
+/* inside the home page, after the scroll film */
+html.lp-on .story .nav { opacity: 0 !important; visibility: hidden !important; pointer-events: none; transition: opacity 0.3s, visibility 0.3s; }
+.home .story .finale .foot { display: none; }
+.home-after { position: relative; z-index: 1; }

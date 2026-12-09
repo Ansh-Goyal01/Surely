@@ -62,3 +62,13 @@
 .tv .chat li { padding: 0.65rem 0.9rem; background: #fffdf8; border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; box-shadow: var(--shadow-doc); }
 .tv .chat li .code { font-size: 0.78rem; }
 .tv .chat li p { margin: 0.15rem 0 0; font-size: 0.92rem; }
+
+/* on a desktop the traveller app is shown in a phone, on the lacquer desk */
+@media (min-width: 900px) {
+  .shell-view:has(> .tv) { display: grid; justify-items: center; align-content: start; padding: calc(var(--nav-h) + 14px) 0 28px;
+    background: radial-gradient(60% 50% at 50% 30%, rgba(198, 161, 90, 0.16), transparent 70%), var(--lacquer) var(--grain-light); }
+  .shell-view > .tv { width: 400px; max-width: 400px; height: calc(100vh - var(--nav-h) - 42px); min-height: 560px; overflow-y: auto; margin: 0;
+    padding: 0 1rem 3rem !important; border-radius: 48px; border: 12px solid #081210; background: var(--bg) var(--grain);
+    box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(198, 161, 90, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.04); scrollbar-width: none; }
+  .shell-view > .tv::-webkit-scrollbar { display: none; }
+}

@@ -1,7 +1,10 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { ProofCardView } from "../ProofCard";
 import { fullMotion, gsap } from "../../motion/gsap";
+import { animate } from "motion/react";
+import ElectricBorder from "../../vendor/reactbits/ElectricBorder";
+import Stack from "../../vendor/reactbits/Stack";
 import { CityPhoto, Spinner, inr } from "./Bits";
 import type { Brief, Chip, OptionCard } from "./types";
 import { proposeEdit, selectOption, selectedOption, send, titleOf, useWorkspace } from "./useWorkspace";
@@ -155,10 +158,10 @@ export function BriefCard() {
 
 function OptionCardView({ c, selected, onOpen, busy }: { c: OptionCard; selected: boolean; onOpen: () => void; busy: boolean }) {
   const tone = c.label === "cheapest" ? "outline" : c.label === "best_experience" ? "rose" : "solid";
-  return (
+  const card = (
     <article className={`opt-card opt-${tone} ${selected ? "is-selected" : ""}`} aria-label={c.title}>
       <header><h3>{c.title}</h3><p className="opt-tag">{c.tagline}</p></header>
-      <p className="opt-price">{inr(c.total)}<span className="code"> · {inr(c.per_person)} per person</span></p>
+      <p className="opt-price"><Price value={c.total} /><span className="code"> · {inr(c.per_person)} per person</span></p>
       <p className="route-line">{c.route.map((r) => `${r.name} ${r.nights}n`).join(" → ")}</p>
       <div className="opt-photos">{c.route.map((r) => <CityPhoto key={r.city} code={r.city} name={r.name} />)}</div>
       <h4>Why this works for you</h4>
@@ -170,10 +173,47 @@ function OptionCardView({ c, selected, onOpen, busy }: { c: OptionCard; selected
       <button type="button" className="btn" disabled={busy} aria-pressed={selected} onClick={onOpen}>{selected ? "Open ✓" : "Open this trip"}</button>
     </article>
   );
+  return selected && !fullMotion() ? card : selected
+    ? <ElectricBorder className="opt-electric" color="#c6a15a" borderRadius={22} speed={0.8} chaos={0.6} thickness={2} theme="light">{card}</ElectricBorder>
+    : card;
+}
+
+/** Rupees with Indian grouping that count up once when a plan arrives. */
+function Price({ value }: { value: number }) {
+  const [shown, setShown] = useState(() => (fullMotion() ? Math.round(value * 0.86) : value));
+  useEffect(() => {
+    if (!fullMotion()) { setShown(value); return; }
+    const c = animate(value * 0.86, value, { duration: 1.1, ease: [0.2, 0.7, 0.2, 1], onUpdate: (v) => setShown(Math.round(v / 10) * 10) });
+    return () => c.stop();
+  }, [value]);
+  return <>{inr(shown)}</>;
+}
+
+/** The three options as a deck to deal: drag the top card away to bring the next one forward. */
+function OptionDeck({ cards, selected, busy }: { cards: OptionCard[]; selected: string | null; busy: boolean }) {
+  return (
+    <div className="opt-deck">
+      <Stack layout="deck" visible={3} spread={18} tilt={3} radius={22} frame={0} sendToBackOnClick={false}
+        cards={cards.map((c) => (
+          <article key={c.itinerary_id} className={`deck-card deck-${c.label}`}>
+            <div className="opt-photos">{c.route.map((r) => <CityPhoto key={r.city} code={r.city} name={r.name} />)}</div>
+            <div className="deck-body">
+              <div className="deck-top"><h3>{c.title}</h3><span className="seal seal-sm" aria-hidden="true">{c.checks_passed}/{c.checks_total}</span></div>
+              <p className="opt-price">{inr(c.total)}<span className="code"> · {inr(c.per_person)} per person</span></p>
+              <p className="route-line">{c.route.map((r) => `${r.name} ${r.nights}n`).join(" → ")}</p>
+              <p className="opt-tag">{c.tagline}</p>
+              <button type="button" className="btn" disabled={busy} onPointerDown={(e) => e.stopPropagation()} onClick={() => void selectOption(c.label)}>
+                {selected === c.label ? "Open ✓" : "Open this trip"}</button>
+            </div>
+          </article>))} />
+      <p className="code deck-hint">Drag the top card away to deal the next trip.</p>
+    </div>
+  );
 }
 
 export function Overview() {
   const s = useWorkspace();
+  const [view, setView] = useState<"grid" | "deck">("grid");
   const root = useRef<HTMLDivElement>(null);
   const planKey = s.options.map((o) => o.itinerary.id).join();
   useLayoutEffect(() => {
@@ -199,9 +239,16 @@ export function Overview() {
       {cmp && (
         <>
           <section aria-label="Your options">
-            <header className="pane-head"><h2>{cmp.cards.length === 1 ? "Your trip" : `${cmp.cards.length} different trips`}</h2><span className="code">Simulated · synthetic inventory</span></header>
-            <div className="opt-grid">{cmp.cards.map((c) => (
-              <OptionCardView key={c.itinerary_id} c={c} selected={s.selected === c.label} busy={s.busy !== "idle"} onOpen={() => void selectOption(c.label)} />))}</div>
+            <header className="pane-head"><h2>{cmp.cards.length === 1 ? "Your trip" : `${cmp.cards.length} different trips`}</h2>
+              {cmp.cards.length > 1 && (
+                <span className="view-toggle" role="group" aria-label="Show the options">
+                  <button type="button" aria-pressed={view === "grid"} onClick={() => setView("grid")}>Side by side</button>
+                  <button type="button" aria-pressed={view === "deck"} onClick={() => setView("deck")}>As a deck</button>
+                </span>)}</header>
+            {view === "deck" && cmp.cards.length > 1
+              ? <OptionDeck cards={cmp.cards} selected={s.selected} busy={s.busy !== "idle"} />
+              : <div className="opt-grid">{cmp.cards.map((c) => (
+                <OptionCardView key={c.itinerary_id} c={c} selected={s.selected === c.label} busy={s.busy !== "idle"} onOpen={() => void selectOption(c.label)} />))}</div>}
           </section>
           {cmp.cards.length > 1 && (
             <section aria-label="Side by side comparison">

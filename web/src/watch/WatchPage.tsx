@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import "./watch.css";
+import GradientWaves from "../vendor/reactbits/GradientWaves";
 import { along, boardDate, daysBetween, inr, inrCompact, KIND_LABEL, shortDate } from "./format";
-import { fetchReport, type Issue, type Rules, type State, type Trip, type TripBrief, watchApi } from "./watchApi";
+import { type BreakResult, fetchReport, type Health, type Issue, type Rules, type State, type Trip, type TripBrief, watchApi } from "./watchApi";
 
 type SimReport = {
   trips_booked: number;
@@ -274,6 +275,73 @@ function PortfolioPanel({ report }: { report: SimReport | null }) {
   );
 }
 
+/* ---------------- when Trip Watch is slow or not there ---------------- */
+
+function Connecting() {
+  const [secs, setSecs] = useState(0);
+  useEffect(() => { const t = window.setInterval(() => setSecs((x) => x + 1), 1000); return () => window.clearInterval(t); }, []);
+  return (
+    <section className="panel tw-wait" role="status">
+      <span className="spinner" aria-hidden="true" />
+      <div><h2>Opening the control tower…</h2>
+        <p className="small">{secs < 6 ? "Reading every watched trip from the mock TBO platform." : `Still waiting after ${secs} s. The first request after a start or a deploy loads the solver and the inventory, which can take a little while.`}</p></div>
+    </section>
+  );
+}
+
+function Unreachable({ error, onRetry }: { error: string; onRetry: () => void }) {
+  const [health, setHealth] = useState<Health | null>(null);
+  const [checked, setChecked] = useState(false);
+  useEffect(() => { watchApi.health().then(setHealth).catch(() => undefined).finally(() => setChecked(true)); }, []);
+  return (
+    <section className="panel tw-down" role="alert">
+      <h2>The control tower could not load</h2>
+      <p>{error}</p>
+      <ul className="tw-checks">
+        <li className={health ? "ok" : checked ? "bad" : ""}><b>Surely solver</b>{health ? "answering" : checked ? "not answering: is the solver running (port 8001 locally)?" : "checking…"}</li>
+        <li className={health?.tbo === "ok" ? "ok" : health ? "bad" : ""}><b>Mock TBO platform</b>{health ? (health.tbo === "ok" ? "answering" : `${health.tbo}. Locally, scripts\\dev.ps1 starts it on port 8010.`) : "checking…"}</li>
+        <li className={health?.watch === "ok" ? "ok" : health ? "bad" : ""}><b>Trip store</b>{health ? (health.watch === "ok" ? `open, ${health.trips} trips` : health.watch) : "checking…"}</li>
+      </ul>
+      <button type="button" className="btn" onClick={onRetry}>Try again</button>
+    </section>
+  );
+}
+
+/* ---------------- the chaos desk: a person breaks a live booking ---------------- */
+
+const CHAOS: { kind: string; label: string; line: string }[] = [
+  { kind: "flight_cancelled", label: "Cancel a flight", line: "The airline cancels the next flight" },
+  { kind: "connection_retime", label: "Break a connection", line: "The airline moves a flight so the next one is missed" },
+  { kind: "reconfirmation_failed", label: "Hotel won't reconfirm", line: "The next hotel does not reconfirm the booking" },
+  { kind: "hotel_overbooked", label: "Hotel overbooks", line: "The next hotel cancels on its side" },
+];
+
+function ChaosDesk({ trip, busy, onBreak, result }: { trip: Trip; busy: boolean; onBreak: (kind: string) => void; result: BreakResult | null }) {
+  const live = trip.status === "active";
+  return (
+    <section className="tw-chaos" aria-labelledby="chaos-h">
+      <div className="tw-chaos-copy">
+        <h2 id="chaos-h">Break a live booking</h2>
+        <p>Pick what goes wrong on <b>{trip.name}</b>’s trip. The mock TBO platform records it against the real booking, and
+          Surely’s normal checks catch it, price the options and prove a fix. Nothing here is scripted.</p>
+      </div>
+      <div className="tw-chaos-buttons" role="group" aria-label="Choose a failure">
+        {CHAOS.map((c) => (
+          <button key={c.kind} type="button" className="tw-chaos-btn" disabled={busy || !live} onClick={() => onBreak(c.kind)}>
+            <b>{c.label}</b><span>{c.line}</span>
+          </button>))}
+      </div>
+      {result && (
+        <div className="tw-chaos-result" role="status">
+          {result.issues.length
+            ? <><b>Caught in {result.seconds.toFixed(1)} s.</b> {result.issues[0].title}.{result.issues[0].proposal ? " A checked fix is waiting in the inbox." : " An agent is asked to call the traveller."}</>
+            : <><b>Already handled.</b> {result.item} has this problem open in the inbox.</>}
+        </div>)}
+      {!live && <p className="small">This trip has finished. Pick an active trip in the book above.</p>}
+    </section>
+  );
+}
+
 export function WatchPage() {
   const [state, setState] = useState<State | null>(null);
   const [trip, setTrip] = useState<Trip | null>(null);
@@ -285,17 +353,25 @@ export function WatchPage() {
   const [showDone, setShowDone] = useState(false);
   const [tripId, setTripId] = useState<string | null>(null);
   const [scope, setScope] = useState<"all" | "trip">("all");
+  const [chaos, setChaos] = useState<BreakResult | null>(null);
+  const loaded = useRef(false);
 
+  const shown = useRef<string | null>(null); // the trip on screen stays on screen when the book changes
   const load = useCallback(async () => {
     const s = await watchApi.state();
+    const want = tripId ?? shown.current;
+    const id = s.trips.find((t) => t.id === want)?.id ?? s.trips.find((t) => t.id === "T-0001")?.id ?? s.trips[0]?.id;
+    const t = id ? await watchApi.trip(id) : null;
+    shown.current = t?.id ?? null;
     setState(s);
-    const id = s.trips.find((t) => t.id === tripId)?.id ?? s.trips[0]?.id;
-    setTrip(id ? await watchApi.trip(id) : null);
+    setTrip(t);
   }, [tripId]);
 
-  useEffect(() => {
-    load().catch((e: Error) => setError(`Trip Watch is not reachable: ${e.message}`));
+  const firstLoad = useCallback(() => {
+    setError(null);
+    load().then(() => { loaded.current = true; }).catch((e: Error) => setError(`Trip Watch is not reachable: ${e.message}.`));
   }, [load]);
+  useEffect(() => { firstLoad(); }, [firstLoad]);
   useEffect(() => {
     fetchReport<SimReport>("watch_sim.json").then(setReport).catch(() => undefined);
   }, []);
@@ -327,20 +403,14 @@ export function WatchPage() {
   const decide: Decide = (id, action, by) => run("decide", () => (action === "dismiss" ? watchApi.dismiss(id) : watchApi.approve(id, by)));
 
   return (
-    <div className="shell watch">
-      <header className="topbar">
-        <Link to="/" className="brand">Surely</Link>
-        <nav aria-label="Sections">
-          <Link to="/app">Planner</Link>
-          <Link to="/watch" aria-current="page" className="current">Control tower</Link>
-          {trip && <Link to={`/traveller/${trip.id}`}>Traveller app</Link>}
-          <Link to="/">About</Link>
-        </nav>
-        <span className="banner">Mock TBO APIs · synthetic inventory · illustrative prices · simulated clock</span>
-      </header>
+    <div className="watch view">
 
       <main className="stack watch-stack">
         <section className="watch-hero">
+          <div className="watch-waves" aria-hidden="true">
+            <GradientWaves horizonColor="#c6a15a" waveColor="#1f3a31" crestColor="#f2e6c9" backgroundColor="#12241e" speed={0.2} amplitude={1.8}
+              swell={24} turbulence={12} tilt={64} height={4} fogDepth={18} grain={0.1} quality="medium" mouseInteraction={false} swellOnClick={false} opacity={0.55} />
+          </div>
           <div>
             <p className="code eyebrow">Control tower · after the booking</p>
             <h1>Booked months ahead.<br />Kept alive until they're home.</h1>
@@ -362,7 +432,9 @@ export function WatchPage() {
           )}
         </section>
 
-        {error && <p className="error" role="alert">{error}</p>}
+        {!state && !error && <Connecting />}
+        {!state && error && <Unreachable error={error} onRetry={firstLoad} />}
+        {state && error && <p className="error" role="alert">{error}</p>}
 
         {state && !trip && (
           <section className="panel empty">
@@ -388,6 +460,11 @@ export function WatchPage() {
                   {busy === "agency" ? "Planning and booking 18 trips…" : "Add the agency's book"}</button>
               </section>
             )}
+
+            <ChaosDesk trip={trip} busy={!!busy} result={chaos} onBreak={(kind) => {
+              setScope("trip");
+              void run("chaos", async () => { setChaos(await watchApi.breakTrip(trip.id, kind)); });
+            }} />
 
             <div className="watch-grid">
               <section className="panel" aria-labelledby="inbox-h">

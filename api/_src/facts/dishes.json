@@ -1,0 +1,125 @@
+{
+ "last_checked": "2026-11-09",
+ "cities": {
+  "ROM": [
+   {
+    "name": "Pizza al taglio (by the slice)",
+    "vegetarian_as_usually_made": true,
+    "source_name": "Wikivoyage: Rome",
+    "source_url": "https://en.wikivoyage.org/wiki/Rome",
+    "licence": "CC BY-SA 4.0",
+    "last_checked": "2026-11-09"
+   },
+   {
+    "name": "Gelato",
+    "vegetarian_as_usually_made": true,
+    "source_name": "Wikivoyage: Rome",
+    "source_url": "https://en.wikivoyage.org/wiki/Rome",
+    "licence": "CC BY-SA 4.0",
+    "last_checked": "2026-11-09"
+   },
+   {
+    "name": "Supplì (fried rice balls)",
+    "vegetarian_as_usually_made": false,
+    "source_name": "Wikivoyage: Rome",
+    "source_url": "https://en.wikivoyage.org/wiki/Rome",
+    "licence": "CC BY-SA 4.0",
+    "last_checked": "2026-11-09"
+   }
+  ],
+  "FLR": [
+   {
+    "name": "Schiacciata (Tuscan flatbread)",
+    "vegetarian_as_usually_made": true,
+    "source_name": "Wikivoyage: Florence",
+    "source_url": "https://en.wikivoyage.org/wiki/Florence",
+    "licence": "CC BY-SA 4.0",
+    "last_checked": "2026-11-09"
+   },
+   {
+    "name": "Gelato",
+    "vegetarian_as_usually_made": true,
+    "source_name": "Wikivoyage: Florence",
+    "source_url": "https://en.wikivoyage.org/wiki/Florence",
+    "licence": "CC BY-SA 4.0",
+    "last_checked": "2026-11-09"
+   },
+   {
+    "name": "Bistecca alla fiorentina",
+    "vegetarian_as_usually_made": false,
+    "source_name": "Wikivoyage: Florence",
+    "source_url": "https://en.wikivoyage.org/wiki/Florence",
+    "licence": "CC BY-SA 4.0",
+    "last_checked": "2026-11-09"
+   },
+   {
+    "name": "Lampredotto",
+    "vegetarian_as_usually_made": false,
+    "source_name": "Wikivoyage: Florence",
+    "source_url": "https://en.wikivoyage.org/wiki/Florence",
+    "licence": "CC BY-SA 4.0",
+    "last_checked": "2026-11-09"
+   }
+  ],
+  "PAR": [
+   {
+    "name": "Crêpes",
+    "vegetarian_as_usually_made": true,
+    "source_name": "Wikivoyage: Paris",
+    "source_url": "https://en.wikivoyage.org/wiki/Paris",
+    "licence": "CC BY-SA 4.0",
+    "last_checked": "2026-11-09"
+   },
+   {
+    "name": "Falafel in the Marais",
+    "vegetarian_as_usually_made": true,
+    "source_name": "Wikivoyage: Paris",
+    "source_url": "https://en.wikivoyage.org/wiki/Paris",
+    "licence": "CC BY-SA 4.0",
+    "last_checked": "2026-11-09"
+   },
+   {
+    "name": "Macarons",
+    "vegetarian_as_usually_made": true,
+    "source_name": "Wikivoyage: Paris",
+    "source_url": "https://en.wikivoyage.org/wiki/Paris",
+    "licence": "CC BY-SA 4.0",
+    "last_checked": "2026-11-09"
+   },
+   {
+    "name": "Baguette and cheese",
+    "vegetarian_as_usually_made": true,
+    "source_name": "Wikivoyage: Paris",
+    "source_url": "https://en.wikivoyage.org/wiki/Paris",
+    "licence": "CC BY-SA 4.0",
+    "last_checked": "2026-11-09"
+   }
+  ],
+  "BCN": [
+   {
+    "name": "Lunch at La Boqueria market",
+    "vegetarian_as_usually_made": true,
+    "source_name": "Wikivoyage: Barcelona",
+    "source_url": "https://en.wikivoyage.org/wiki/Barcelona",
+    "licence": "CC BY-SA 4.0",
+    "last_checked": "2026-11-09"
+   },
+   {
+    "name": "Tapas (ask about vegetarian options)",
+    "vegetarian_as_usually_made": false,
+    "source_name": "Wikivoyage: Barcelona",
+    "source_url": "https://en.wikivoyage.org/wiki/Barcelona",
+    "licence": "CC BY-SA 4.0",
+    "last_checked": "2026-11-09"
+   },
+   {
+    "name": "Paella",
+    "vegetarian_as_usually_made": false,
+    "source_name": "Wikivoyage: Barcelona",
+    "source_url": "https://en.wikivoyage.org/wiki/Barcelona",
+    "licence": "CC BY-SA 4.0",
+    "last_checked": "2026-11-09"
+   }
+  ]
+ }
+}

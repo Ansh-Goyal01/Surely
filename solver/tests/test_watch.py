@@ -180,3 +180,23 @@ def test_agency_book_risk_and_no_duplicate_alerts():
     for t in w.trips():
         r = w.risk(t)
         assert 0 <= r["score"] <= 100 and r["reasons"]
+
+
+@pytest.mark.parametrize("kind,expect", [
+    ("flight_cancelled", "flight_cancelled"),
+    ("connection_retime", "connection_broken"),
+    ("reconfirmation_failed", "reconfirmation_failed"),
+    ("hotel_overbooked", "supplier_cancelled"),
+])
+def test_chaos_button_breaks_a_live_booking_and_the_normal_path_fixes_it(demo, kind, expect):
+    w, trip = demo
+    out = w.break_trip(trip["id"], kind)
+    kinds = [i["kind"] for i in out["issues"]]
+    assert expect in kinds, (kind, kinds, out["item"])
+    issue = next(i for i in out["issues"] if i["kind"] == expect)
+    assert issue["status"] == "open" and issue["needs"] == "agent"
+    if issue.get("proposal"):
+        assert issue["proposal"]["proof"]["passed"] is True
+    assert out["seconds"] < 30
+    with pytest.raises(ValueError):
+        w.break_trip(trip["id"], "meteor")

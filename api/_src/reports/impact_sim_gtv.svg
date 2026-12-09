@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" font-family="monospace" font-size="12" aria-label="Trip value retained under each policy, SIMULATED">
+<rect width="640" height="340" fill="#F8F4E7"/>
+<text x="70" y="24" fill="#722F37" font-size="14">Booked value retained after the disruption (INR; 58 affected trips; SIMULATED)</text>
+<line x1="70" y1="270" x2="620" y2="270" stroke="#722F37"/>
+<rect x="100" y="270.0" width="110" height="0.0" fill="#B07B85"><title>Cancel and refund: 0 INR retained (0.0%)</title></rect>
+<text x="100" y="262.0" fill="#722F37">0.0%</text>
+<text x="100" y="290" fill="#722F37">Cancel and refund</text>
+<rect x="280" y="62.7" width="110" height="207.3" fill="#D7A7B1"><title>Manual rebook (assumed): 14,796,310 INR retained (95.4%)</title></rect>
+<text x="280" y="54.7" fill="#722F37">95.4%</text>
+<text x="280" y="290" fill="#722F37">Manual rebook (assumed)</text>
+<rect x="460" y="56.0" width="110" height="214.0" fill="#722F37"><title>Surely repair: 15,272,500 INR retained (98.5%)</title></rect>
+<text x="460" y="48.0" fill="#722F37">98.5%</text>
+<text x="460" y="290" fill="#722F37">Surely repair</text>
+</svg>

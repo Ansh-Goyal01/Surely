@@ -15,7 +15,7 @@ function TripProof() {
   const [at, setAt] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [sources, setSources] = useState<{ name: string; url: string; licence: string; checked: string; verification: string }[] | null>(null);
-  if (!opt || !s.brief) return <p className="note-box">Open a trip in the Copilot to see its proof: every rule that was checked, with the real values.</p>;
+  if (!opt || !s.brief) return <p className="note-box">Open a trip in the Planner tab to see its proof: every rule that was checked, with the real values.</p>;
   const checks = opt.itinerary.proof?.checks ?? [];
   const costs = s.bundle?.costs;
   const revalidate = async () => {

@@ -613,6 +613,55 @@ class Watch:
         self.store.put("issue", issue["id"], issue)
         return issue
 
+    # ---- chaos: a person breaks a live trip on purpose ------------------------------------
+    CHAOS_KINDS = ("flight_cancelled", "connection_retime", "reconfirmation_failed", "hotel_overbooked")
+
+    def break_trip(self, trip_id: str, kind: str) -> dict:
+        """Make the supplier break one booking on this trip right now, then run Surely's check on it at once.
+
+        This is the demo's chaos button: a judge picks the failure, the mock TBO platform records it against a
+        real booking, and the same detection, repair, proof and platform rules that run on the schedule handle
+        it. Nothing here bypasses the normal path; only the timing is forced."""
+        if kind not in self.CHAOS_KINDS:
+            raise ValueError(f"unknown failure '{kind}': choose one of {', '.join(self.CHAOS_KINDS)}")
+        started = datetime.now()
+        with self.lock:
+            trip = self.trip(trip_id)
+            if trip["status"] != "active":
+                raise ValueError("this trip is no longer active: pick a trip that has not finished")
+            now = self.now()
+            active = [i for i in trip["items"] if i["status"] == "active"]
+            flights = sorted((i for i in active if i["kind"] == "flight" and _d(i["date"]) > now.date()), key=lambda i: i["dep"])
+            stays = sorted((i for i in active if i["kind"] == "stay" and _d(i["date"]) > now.date()), key=lambda i: i["date"])
+            if kind in ("flight_cancelled", "connection_retime"):
+                if not flights:
+                    raise ValueError("no upcoming flight on this trip to break")
+                it, delta = flights[0], 0
+                if kind == "connection_retime":
+                    pairs = [(a, b) for a, b in zip(flights, flights[1:]) if a.get("connection") and b.get("connection")
+                             and a["dest"] == b["origin"] and a["arr"][:10] == b["dep"][:10]]
+                    if pairs:
+                        a, b = pairs[0]
+                        gap = int((datetime.fromisoformat(b["dep"]) - datetime.fromisoformat(a["arr"])).total_seconds() // 60)
+                        it, delta = a, max(30, gap - 25)  # land 25 minutes before the next flight leaves
+                    else:
+                        delta = 150
+                self.tbo.sim_inject(product="air", booking_id=it["booking_id"], at=now.isoformat(),
+                                    kind="schedule_change" if kind == "connection_retime" else "flight_cancelled", delta_min=delta)
+            else:
+                if not stays:
+                    raise ValueError("no upcoming hotel on this trip to break")
+                it = stays[0]
+                self.tbo.sim_inject(product="hotel", booking_id=it["booking_id"], at=now.isoformat(),
+                                    kind="reconfirmation_failed" if kind == "reconfirmation_failed" else "supplier_cancelled")
+            self._log(trip, now, f"Chaos test: a person made the supplier break {it['label']}.", "alert")
+            new = self._check_status(trip, it, now)
+            if it["status"] == "active":
+                self._schedule_status(it, now)
+            self._save(trip)
+        return {"kind": kind, "item": it["label"], "issues": new,
+                "seconds": round((datetime.now() - started).total_seconds(), 2), "simulated": True}
+
     # ---- customer change requests ---------------------------------------------------------
     def change_request(self, trip_id: str, kind: str, city: str | None = None, days: int = 1) -> dict:
         """Turn a traveller's request into a proved amendment, priced with the real penalties."""

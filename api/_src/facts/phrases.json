@@ -1,0 +1,148 @@
+{
+ "IT": {
+  "language": "Italian",
+  "phrases": [
+   {
+    "english": "Hello",
+    "local": "Buongiorno"
+   },
+   {
+    "english": "Please",
+    "local": "Per favore"
+   },
+   {
+    "english": "Thank you",
+    "local": "Grazie"
+   },
+   {
+    "english": "Excuse me",
+    "local": "Scusi"
+   },
+   {
+    "english": "Do you speak English?",
+    "local": "Parla inglese?"
+   },
+   {
+    "english": "How much is it?",
+    "local": "Quanto costa?"
+   },
+   {
+    "english": "The bill, please",
+    "local": "Il conto, per favore"
+   },
+   {
+    "english": "Where is the station?",
+    "local": "Dov'è la stazione?"
+   },
+   {
+    "english": "I am vegetarian",
+    "local": "Sono vegetariano/a"
+   },
+   {
+    "english": "Help!",
+    "local": "Aiuto!"
+   }
+  ],
+  "source_name": "Wikivoyage: Italian phrasebook",
+  "source_url": "https://en.wikivoyage.org/wiki/Italian_phrasebook",
+  "licence": "CC BY-SA 4.0",
+  "last_checked": "2026-11-09",
+  "note": "Each phrase is checked to occur in the phrasebook page."
+ },
+ "FR": {
+  "language": "French",
+  "phrases": [
+   {
+    "english": "Hello",
+    "local": "Bonjour"
+   },
+   {
+    "english": "Please",
+    "local": "S'il vous plaît"
+   },
+   {
+    "english": "Thank you",
+    "local": "Merci"
+   },
+   {
+    "english": "Excuse me",
+    "local": "Excusez-moi"
+   },
+   {
+    "english": "Do you speak English?",
+    "local": "Parlez-vous anglais ?"
+   },
+   {
+    "english": "How much is it?",
+    "local": "Combien ça coûte ?"
+   },
+   {
+    "english": "The bill, please",
+    "local": "L'addition, s'il vous plaît"
+   },
+   {
+    "english": "Where is the station?",
+    "local": "Où est la gare ?"
+   },
+   {
+    "english": "I am vegetarian",
+    "local": "Je suis végétarien(ne)"
+   },
+   {
+    "english": "Help!",
+    "local": "Au secours !"
+   }
+  ],
+  "source_name": "Wikivoyage: French phrasebook",
+  "source_url": "https://en.wikivoyage.org/wiki/French_phrasebook",
+  "licence": "CC BY-SA 4.0",
+  "last_checked": "2026-11-09",
+  "note": "Each phrase is checked to occur in the phrasebook page."
+ },
+ "ES": {
+  "language": "Spanish",
+  "phrases": [
+   {
+    "english": "Hello",
+    "local": "Hola"
+   },
+   {
+    "english": "Please",
+    "local": "Por favor"
+   },
+   {
+    "english": "Thank you",
+    "local": "Gracias"
+   },
+   {
+    "english": "Excuse me",
+    "local": "Perdón"
+   },
+   {
+    "english": "How much is it?",
+    "local": "¿Cuánto cuesta?"
+   },
+   {
+    "english": "The bill, please",
+    "local": "La cuenta, por favor"
+   },
+   {
+    "english": "Where is the station?",
+    "local": "¿Dónde está la estación?"
+   },
+   {
+    "english": "I am vegetarian",
+    "local": "Soy vegetariano/a"
+   },
+   {
+    "english": "Help!",
+    "local": "¡Socorro!"
+   }
+  ],
+  "source_name": "Wikivoyage: Spanish phrasebook",
+  "source_url": "https://en.wikivoyage.org/wiki/Spanish_phrasebook",
+  "licence": "CC BY-SA 4.0",
+  "last_checked": "2026-11-09",
+  "note": "Each phrase is checked to occur in the phrasebook page."
+ }
+}

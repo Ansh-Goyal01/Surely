@@ -1,3 +1,4 @@
+/* From React Bits (github.com/DavidHDev/react-bits), MIT with Commons Clause; see LICENSE.md in this folder. */
 // GradientWaves from React Bits (https://github.com/DavidHDev/react-bits), MIT + Commons Clause: see LICENSE.md beside this file.
 // Used unmodified as part of this website; not redistributed on its own.
 'use client';
