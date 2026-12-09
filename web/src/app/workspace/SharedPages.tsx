@@ -38,17 +38,17 @@ export function TripPage() {
     const p = data.payload as { brief: Brief; itinerary: Itinerary; today: string };
     ws.workspace(p.brief, p.itinerary, p.today).then(setBundle).catch((e: unknown) => setErr(e instanceof ApiError ? e.message : "Could not build the plan."));
   }, [data]);
-  if (error || err) return <Shell title="TRAVELLER PAGE"><p role="alert" className="error">{error ?? err}</p></Shell>;
-  if (!bundle) return <Shell title="TRAVELLER PAGE"><p className="plan-wait" role="status">Opening the trip…</p></Shell>;
+  if (error || err) return <Shell title="Traveller page"><p role="alert" className="error">{error ?? err}</p></Shell>;
+  if (!bundle) return <Shell title="Traveller page"><p className="plan-wait" role="status">Opening the trip…</p></Shell>;
   const route = bundle.map.cities.map((c) => c.name).join(" → ");
   return (
-    <Shell title="TRAVELLER PAGE · READ ONLY">
+    <Shell title="Traveller page · read only">
       <h1>{route}</h1>
       <p className="code">{dayMonth(bundle.dayplan.days[0].date)} TO {dayMonth(bundle.dayplan.days[bundle.dayplan.days.length - 1].date)} · BOOKABLE TOTAL {inr(bundle.costs.exact_total)} · LIKELY WITH ESTIMATES {inr(bundle.costs.likely_total)}</p>
       {bundle.dayplan.days.map((d) => (
         <article key={d.date} className="day-card">
-          <header className="day-head"><div><p className="code">{weekday(d.date).toUpperCase()} {dayMonth(d.date).toUpperCase()}</p><h3>{d.title}</h3></div>
-            {d.weather && <span className="wx"><span className="code">USUALLY</span> {Math.round(d.weather.low_c)}–{Math.round(d.weather.high_c)}°C <SourceChip source={d.weather.source} label="NASA POWER" /></span>}</header>
+          <header className="day-head"><div><p className="code">{weekday(d.date)} {dayMonth(d.date)}</p><h3>{d.title}</h3></div>
+            {d.weather && <span className="wx"><span className="code">Usually</span> {Math.round(d.weather.low_c)}–{Math.round(d.weather.high_c)}°C <SourceChip source={d.weather.source} label="NASA POWER" /></span>}</header>
           <ol className="timeline">{d.blocks.filter((b) => b.kind !== "free" && b.kind !== "travel").map((b) => (
             <li key={b.id} className={`tl-row tl-${b.kind}`}><span className="tl-time code">{clock(b.start)}</span><div className="tl-body"><p className="tl-title">{b.title}</p>{b.detail && <p className="tl-detail">{b.detail}</p>}</div></li>))}</ol>
         </article>))}
@@ -68,7 +68,7 @@ export function QuotePage() {
   const approve = async () => { try { setData(await ws.approve(token as string)); } catch (e) { setErr(e instanceof ApiError ? e.message : "Could not record the approval."); } };
   return (
     <Shell title="QUOTE">
-      <p className="code">{q.agency_name.toUpperCase()} · {q.quote_no} · VALID UNTIL {q.valid_until}</p>
+      <p className="code">{q.agency_name} · {q.quote_no} · valid until {q.valid_until}</p>
       <h1>Quote for {q.client_name}</h1>
       <div className="table-wrap"><table className="cost-table"><tbody>
         {q.lines.map((l) => <tr key={l.group}><th scope="row">{l.label}</th><td className="num code">{inr(l.amount)}</td></tr>)}

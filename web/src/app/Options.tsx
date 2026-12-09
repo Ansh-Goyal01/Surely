@@ -53,10 +53,10 @@ export function Options({ options, names, selected, onSelect }: {
             <ul>
               <li><span className="code">ROUTE</span>{route(o, names).join(" → ")}</li>
               <li><span className="code">NIGHTS</span>{nightsOf(o)}</li>
-              <li><span className="code">FREE CANCELLATION</span>{o.free_cancellation_items} items</li>
+              <li><span className="code">Free cancellation</span>{o.free_cancellation_items} items</li>
               <li><span className="code">CONSTRAINTS</span>{o.checks_passed}/{o.checks_total} ✓</li>
             </ul>
-            <span className="code opt-open">OPEN DEPARTURE BOARD →</span>
+            <span className="code opt-open">Open departure board →</span>
           </button>
         );
       })}

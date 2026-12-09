@@ -5,7 +5,7 @@ Three surfaces, one engine:
 | Surface | Who | Route |
 |---|---|---|
 | **Control tower** | TBO operations and agents | `/watch`: every watched trip ranked by risk, one inbox across the book, platform rules, the cost of watching |
-| **Traveller app** | The traveller, directly (D2C) | `/trip/<id>`: live day-by-day plan, decisions that are theirs, money credited back, things to do in their free time, answers about their booking |
+| **Traveller app** | The traveller, directly (D2C) | `/traveller/<id>`: live day-by-day plan, decisions that are theirs, money credited back, things to do in their free time, answers about their booking |
 | **Copilot** | Agents, while planning | `/app`: after confirmation, **Hand over to Trip Watch** books the itinerary through the TBO APIs and starts watching it |
 
 > Everything here is **simulated**: a mock TBO platform (`docs/TBO_MOCK.md`), synthetic inventory,

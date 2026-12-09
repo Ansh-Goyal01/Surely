@@ -67,7 +67,7 @@ function TripMap({ map, onCity }: { map: MapData; onCity: (c: string) => void })
         <g key={c.code} className="city-node" transform={`translate(${p.x} ${p.y})`} tabIndex={0} role="button" aria-label={`${c.name}, ${c.nights} nights. Show city detail`}
           onClick={() => onCity(c.code)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onCity(c.code); }}>
           <circle r={9} /><text x={dx} y={-2} textAnchor={anchor} className="city-label">{c.name}</text>
-          <text x={dx} y={14} textAnchor={anchor} className="code city-sub">{c.nights} NIGHTS · FROM DAY {c.first_day}</text>
+          <text x={dx} y={14} textAnchor={anchor} className="code city-sub">{c.nights} nights · from day {c.first_day}</text>
         </g>); })}
     </svg>
   );
@@ -98,7 +98,7 @@ export function MapTab() {
   const map = s.bundle.map;
   return (
     <div className="map-tab">
-      <header className="pane-head"><h2>Map</h2><span className="code">SCHEMATIC · COUNTRY OUTLINES: NATURAL EARTH · WORKS OFFLINE</span></header>
+      <header className="pane-head"><h2>Map</h2><span className="code">Schematic · country outlines: Natural Earth · works offline</span></header>
       <TripMap map={map} onCity={setCity} />
       <p className="code note">Arrows are flights between your destinations (flights to and from {map.home.name} are not drawn). Select a city for its hotel and numbered activity pins. {map.note}</p>
       <div className="map-cities" role="group" aria-label="City detail">
@@ -106,7 +106,7 @@ export function MapTab() {
         {map.cities.map((c) => <button key={c.code} type="button" className={`chip ${city === c.code ? "on" : ""}`} onClick={() => setCity(c.code)}>{c.name}</button>)}
       </div>
       {city && <CityMap map={map} code={city} names={s.names} />}
-      <ol className="route-list">{map.cities.map((c) => <li key={c.code}><b>{c.name}</b> <span className="code">DAY {c.first_day} · {c.nights} NIGHTS</span></li>)}</ol>
+      <ol className="route-list">{map.cities.map((c) => <li key={c.code}><b>{c.name}</b> <span className="code">day {c.first_day} · {c.nights} nights</span></li>)}</ol>
     </div>
   );
 }

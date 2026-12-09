@@ -134,7 +134,7 @@ Seeds are fixed. Solves are time-limited rather than proven optimal, so "cheapes
 
 ## The product: one workspace for the whole trip
 
-`/app` is the Advisor Copilot: chat on the left, the trip workspace on the right (tabs on a phone). `/story` is the landing page.
+`/` is the landing page, `/app` is the planner (the conversation on the left, the trip workspace on the right; tabs on a phone), and `/story-film` keeps the earlier scroll film.
 
 | Tab | What it does |
 |---|---|
@@ -161,7 +161,7 @@ Complex trips are booked months ahead, and most of the work comes after. Trip Wa
 | Surface | For | What it does |
 |---|---|---|
 | **Control tower** `/watch` | TBO operations and agents | Every watched trip ranked by risk, one inbox across the book, platform rules, the cost of watching, and a time machine that fast-forwards six months |
-| **Traveller app** `/trip/<id>` | The traveller, directly | Live day-by-day plan, the decisions that are theirs (upgrades, small changes), money credited back, things to do in their free time, and answers about their booking |
+| **Traveller app** `/traveller/<id>` | The traveller, directly | Live day-by-day plan, the decisions that are theirs (upgrades, small changes), money credited back, things to do in their free time, and answers about their booking |
 | **Copilot** `/app` | Agents, while planning | After confirmation, **Hand over to Trip Watch** books the itinerary through the TBO APIs and starts watching it |
 
 The scripted demo books the Mehra family's Florence, Barcelona and Paris trip on 15 December 2026. **Add the agency's book** adds 18 more trips, each with its own unscripted supplier events:
@@ -200,7 +200,7 @@ cd surely
 ### Windows (PowerShell): one command
 
 ```powershell
-scripts\demo.ps1              # solver :8001, gateway :8080, web :5173, then opens /story
+scripts\demo.ps1              # solver :8001, gateway :8080, web :5173, then opens the landing page
 scripts\demo.ps1 -Offline     # guaranteed no network calls
 scripts\test-journeys.ps1     # starts the stack, runs the demo journeys end to end, stops it
 ```
@@ -223,7 +223,7 @@ SOLVER_URL=http://127.0.0.1:8001 LLM_PROVIDER=mock go run ./cmd/gateway
 cd web && npm ci && npm run dev
 ```
 
-Then open **http://127.0.0.1:5173/story** for the landing page, **http://127.0.0.1:5173/app** for the Copilot, or **http://127.0.0.1:5173/watch** for the control tower (Trip Watch), which links to each trip's traveller app. Press `Shift+R` in the Copilot to reset the seeded demo state, or add `?demo=safe` to any URL to switch off the WebGL and scroll effects on slow machines.
+Then open **http://127.0.0.1:5173/** for the landing page, **http://127.0.0.1:5173/app** for the Copilot, or **http://127.0.0.1:5173/watch** for the control tower (Trip Watch), which links to each trip's traveller app. Press `Shift+R` in the Copilot to reset the seeded demo state, or add `?demo=safe` to any URL to switch off the WebGL and scroll effects on slow machines.
 
 > [!NOTE]
 > The scripted runners and CI target Windows. On Linux, the Python suite and the web build and tests have been run from a fresh clone. The gateway commands above follow `scripts/dev.ps1` exactly.
@@ -288,7 +288,7 @@ tbosim/      mock TBO platform: TBO-shaped Air, Hotel and Sightseeing APIs on sy
 models/      shared data types (TripSpec, Itinerary, ProofCard, RepairProposal)
 inventory/   seeded synthetic generator, fixtures, real-supplier provider stub
 facts/       sourced travel facts (visa, weather, holidays, phrases), each with source and date
-web/         React app: /story (landing), /app (Copilot), /watch (control tower), /trip/<id> (traveller app)
+web/         React app: / (landing), /app (planner), /watch (control tower), /traveller/<id> (traveller app), /story-film (the scroll film)
 eval/        breaking test, impact simulation, latency, MCP recorder, journey tests, reports/
 docs/        architecture, decisions, API, MCP, demo script, assumptions, citations, licences
 scripts/     one-command runners

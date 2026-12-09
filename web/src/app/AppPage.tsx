@@ -28,14 +28,14 @@ export function AppPage() {
   return (
     <div className="shell">
       <header className="topbar">
-        <Link to="/story" className="brand">SURELY</Link>
-        <nav aria-label="Sections" className="code">
-          <button type="button" aria-current={tab === "copilot"} onClick={() => setTab("copilot")}>COPILOT</button>
-          <button type="button" aria-current={tab === "evidence"} onClick={() => setTab("evidence")}>EVIDENCE</button>
-          <Link to="/watch">TRIP WATCH</Link>
-          <Link to="/story">STORY</Link>
+        <Link to="/" className="brand">Surely</Link>
+        <nav aria-label="Sections">
+          <button type="button" aria-current={tab === "copilot"} onClick={() => setTab("copilot")}>Planner</button>
+          <button type="button" aria-current={tab === "evidence"} onClick={() => setTab("evidence")}>Evidence</button>
+          <Link to="/watch">Control tower</Link>
+          <Link to="/">About</Link>
         </nav>
-        <span className="code banner">SYNTHETIC INVENTORY · SIMULATED · TODAY <span className="today">{today}</span> · SHIFT+R RESETS</span>
+        <span className="banner">Synthetic inventory · today is <span className="today">{today}</span> · Shift+R resets</span>
       </header>
       {tab === "evidence" ? <main className="stack"><Evidence /><Metrics /></main> : <main><Workspace /></main>}
     </div>

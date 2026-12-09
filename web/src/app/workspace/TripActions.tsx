@@ -52,7 +52,7 @@ function Documents({ booking, bundle }: { booking: Booking; bundle: Bundle | nul
       <ul className="doc-list">{rows.map((r) => (
         <li key={r.key}>
           <span>{r.label}{r.fact && <><br /><small>{r.fact.text}</small><SourceChip source={r.fact.source} /></>}</span>
-          {r.auto ? <span className="code badge">{r.auto.toUpperCase()}</span> : (
+          {r.auto ? <span className="code badge">{r.auto}</span> : (
             <select aria-label={`Status: ${r.label}`} value={status[r.key] ?? "To do"} onChange={(e) => set(r.key, e.target.value)}>
               <option>To do</option><option>In progress</option><option>Done</option></select>)}
         </li>))}</ul>
@@ -85,11 +85,11 @@ export function BookingsTab() {
   const doc = async (path: string, name: string) => { setErr(null); try { await saveFile(path, docBody, name); } catch (e) { setErr(e instanceof ApiError ? e.message : "Could not build the document."); } };
   return (
     <div className="bookings-tab">
-      <header className="pane-head"><h2>Bookings and documents</h2><span className="code">SIMULATED · NOTHING REAL IS BOOKED OR CHARGED</span></header>
+      <header className="pane-head"><h2>Bookings and documents</h2><span className="code">Simulated · nothing real is booked or charged</span></header>
       <ol className="steps" aria-label="Booking steps">{STEPS.map((x, i) => <li key={x} className={i < stepIdx ? "done" : i === stepIdx ? "now" : ""}><span className="code">{i + 1}</span> {x}</li>)}</ol>
       <p className="note-box">Total {inr(booking.total)}. Holding and booking each need your one-time approval; a failure part-way rolls everything back.</p>
       {booking.status === "held" && expires && (
-        <p role="status" className="code hold-line">HOLD EXPIRES AT {clock(expires.toISOString().replace("Z", ""))} UTC · {left} MIN LEFT (SIMULATED {HOLD_MINUTES}-MINUTE HOLD)</p>)}
+        <p role="status" className="code hold-line">Hold expires at {clock(expires.toISOString().replace("Z", ""))} UTC · {left} min left (simulated {HOLD_MINUTES}-minute hold)</p>)}
       {booking.status === "held" && !paid && (
         <section className="pay-card" aria-label="Payment step (simulated)"><h3>Payment (simulated)</h3>
           <p>This is a mock payment. No card number is asked for and no money moves.</p>
@@ -169,17 +169,17 @@ function TodayView({ booking }: { booking: Booking }) {
   const emergency = s.bundle.bygo.countries.flatMap((c) => c.sections).filter((x) => x.key === "safety").flatMap((x) => x.items).find((i) => i.title === "Emergency numbers");
   return (
     <section className="today" aria-label="Today view">
-      <h3>Today <span className="code">PRETEND IT IS…</span></h3>
+      <h3>Today <span className="code">Pretend it is…</span></h3>
       <div className="editor-grid">
         <label>Day<select value={dayIdx} onChange={(e) => setDayIdx(Number(e.target.value))}>{days.map((d, i) => <option key={d.date} value={i}>{d.title}</option>)}</select></label>
         <label>Time {clock(nowIso)}<input type="range" min={300} max={1380} step={15} value={minute} onChange={(e) => setMinute(Number(e.target.value))} /></label>
       </div>
       {next ? (
         <div className="today-next">
-          <p className="code">NEXT · IN {mins >= 60 ? `${Math.floor(mins / 60)} H ${mins % 60} MIN` : `${mins} MIN`}</p>
+          <p className="code">Next · in {mins >= 60 ? `${Math.floor(mins / 60)} H ${mins % 60} MIN` : `${mins} MIN`}</p>
           <p className="tl-title">{clock(next.start)} {next.title}</p>
           {next.detail && <p className="tl-detail">{next.detail}</p>}
-          <p className="code">BOOKING {booking.id} · {item ? `${item.status.toUpperCase()}${item.voucher ? ` · REF ${item.voucher}` : ""}` : "NOT A BOOKED ITEM"}</p>
+          <p className="code">Booking {booking.id} · {item ? `${item.status}${item.voucher ? ` · ref ${item.voucher}` : ""}` : "Not a booked item"}</p>
           {pos && <p><a href={osmLink(pos[0], pos[1])} target="_blank" rel="noreferrer noopener">Open on a map</a> <span className="code">(position is illustrative: the inventory is synthetic)</span></p>}
         </div>) : <p>Nothing else is scheduled today.</p>}
       {emergency && <p className="note-box"><b>Emergency:</b> {emergency.text} <SourceChip source={emergency.source} /></p>}
@@ -196,12 +196,12 @@ export function LiveTab() {
   if (!booking) return <p className="plan-wait"><Spinner label="Opening the trip…" /></p>;
   return (
     <div className="live-tab">
-      <header className="pane-head"><h2>Live trip</h2><span className="code">TRIP GUARDIAN · SIMULATED DISRUPTIONS</span></header>
+      <header className="pane-head"><h2>Live trip</h2><span className="code">Trip guardian · simulated disruptions</span></header>
       <TodayView booking={booking} />
       <DisruptionConsole booking={booking} names={s.names} onSim={setSim} />
       {sim?.alert && (
         <p role="status" className={`alert alert-${sim.alert.severity}`}>
-          <span className="code">GUARD · {sim.alert.severity.toUpperCase()}</span> {sim.alert.reasons.join(" ")} Money at risk: {inr(sim.alert.money_at_risk)}. Departure in {sim.alert.days_to_departure} days.
+          <span className="code">Guard · {sim.alert.severity}</span> {sim.alert.reasons.join(" ")} Money at risk: {inr(sim.alert.money_at_risk)}. Departure in {sim.alert.days_to_departure} days.
         </p>)}
       {sim && <RepairDiff key={sim.proposal_id ?? "none"} sim={sim} booking={booking} names={s.names} onApplied={setBooking} />}
     </div>

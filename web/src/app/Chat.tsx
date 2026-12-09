@@ -55,7 +55,7 @@ export function Chat({ onPlanned }: { onPlanned: (plan: PlanOut, draft: Draft) =
     <section className="panel chat" aria-label="Describe the trip">
       <header className="panel-head"><h2>Describe the trip</h2><span className="code">{draft ? `READ BY ${draft.source.toUpperCase()}` : "COMPILE"}</span></header>
       <form onSubmit={(e) => { e.preventDefault(); void send(); }}>
-        <label htmlFor="req" className="code">{draft ? "CHANGE SOMETHING" : "YOUR REQUEST"}</label>
+        <label htmlFor="req" className="code">{draft ? "Change something" : "Your request"}</label>
         <textarea id="req" rows={3} value={text} onChange={(e) => setText(e.target.value)}
           placeholder={draft ? REFINE_EXAMPLE : EXAMPLES[0]} />
         <div className="actions">

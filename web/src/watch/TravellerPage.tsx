@@ -8,6 +8,7 @@ import { type Issue, type Suggestion, type TravellerView, watchApi } from "./wat
 
 const WEEKDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const time = (iso: string) => iso.slice(11, 16);
+const PHOTO: Record<string, string> = { PAR: "paris", ROM: "rome", FLR: "florence", BCN: "barcelona", AMS: "amsterdam", IST: "istanbul", DXB: "dubai", KYO: "kyoto" };
 const dayName = (iso: string) => `${WEEKDAY[new Date(`${iso.slice(0, 10)}T12:00:00`).getDay()]} ${shortDate(iso)}`;
 
 /** Up to `perCity` ideas from each city, so the list covers the whole trip, not just the first stop. */
@@ -30,7 +31,7 @@ function Decision({ issue, busy, onYes, onNo }: { issue: Issue; busy: boolean; o
   if (issue.kind === "upgrade_offer") {
     return (
       <article className="tv-card tv-offer">
-        <p className="code">UPGRADE ON OFFER · {m.stars_from}★ → {m.stars_to}★</p>
+        <p className="code">Upgrade on offer · {m.stars_from}★ → {m.stars_to}★</p>
         <h3>{issue.title.replace(/^Upgrade on offer: /, "").replace(/ for .*$/, "")}</h3>
         <p>Usually <s>{inr(m.published)}</s> for your nights, on offer at {inr(m.offered)}. Your current room is still free
           to cancel, and the rest of your plan has been re-checked.</p>
@@ -44,7 +45,7 @@ function Decision({ issue, busy, onYes, onNo }: { issue: Issue; busy: boolean; o
   }
   return (
     <article className="tv-card tv-offer">
-      <p className="code">YOUR CHANGE, PRICED</p>
+      <p className="code">Your change, priced</p>
       <h3>{issue.title.replace(/^Traveller asks: /, "")}</h3>
       <p>{issue.detail}</p>
       {issue.proposal && issue.proposal.type === "itinerary" && (
@@ -122,28 +123,29 @@ export function TravellerPage() {
   if (error && !view) {
     return <div className="shell tv"><main className="stack"><p className="error" role="alert">{error}</p><Link to="/watch">Back to the control tower</Link></main></div>;
   }
-  if (!view) return <div className="shell tv"><main className="stack"><p className="code">LOADING YOUR TRIP…</p></main></div>;
+  if (!view) return <div className="shell tv"><main className="stack"><p className="code">Loading your trip…</p></main></div>;
 
   const active = view.trip_status === "active";
   return (
     <div className="shell tv">
       <header className="tv-top">
-        <span className="brand">SURELY</span>
-        <span className="code">YOUR TRIP · {view.id}</span>
+        <span className="brand">Surely</span>
+        <span className="code">Your trip · {view.id}</span>
       </header>
-      <p className="code tv-banner">DEMO · SIMULATED DATE {shortDate(view.now).toUpperCase()} {view.now.slice(0, 4)} · <Link to="/watch">CONTROL TOWER</Link></p>
+      <p className="code tv-banner">Demo · simulated date {shortDate(view.now)} {view.now.slice(0, 4)} · <Link to="/watch">Control tower</Link></p>
 
       <main className="tv-main">
         <section className="tv-hero">
-          <p className="code">{view.name.toUpperCase()} · {view.travellers} TRAVELLER{view.travellers > 1 ? "S" : ""}</p>
+          {PHOTO[view.cities[0]] && <img className="tv-photo" src={`/images/sutra/${PHOTO[view.cities[0]]}.jpg`} alt="" width={900} height={600} decoding="async" />}
+          <p className="code">{view.name} · {view.travellers} traveller{view.travellers > 1 ? "s" : ""}</p>
           <h1>{view.route.join(" · ")}</h1>
           <p className="tv-status">{view.status}</p>
-          <p className="code">{dayName(view.departure).toUpperCase()} → {dayName(view.return).toUpperCase()}</p>
+          <p className="code">{dayName(view.departure)} → {dayName(view.return)}</p>
         </section>
 
         {view.next && active && (
           <section className="tv-next" aria-label="Next up">
-            <p className="code">NEXT UP · {dayName(view.next.at).toUpperCase()}</p>
+            <p className="code">Next up · {dayName(view.next.at)}</p>
             <h2>{view.next.title}</h2>
             <p>{view.next.detail}</p>
           </section>
@@ -173,13 +175,13 @@ export function TravellerPage() {
           <ol className="tv-days">
             {view.days.map((d) => (
               <li key={d.date} className={d.date < view.now.slice(0, 10) ? "tv-past" : ""}>
-                <p className="code tv-day">{dayName(d.date).toUpperCase()}{d.city ? ` · ${d.city.toUpperCase()}` : ""}</p>
+                <p className="code tv-day">{dayName(d.date)}{d.city ? ` · ${d.city}` : ""}</p>
                 {d.events.length === 0 ? <p className="tv-free">Free day{active ? ": see ideas below" : ""}</p> : (
                   <ul>
                     {d.events.map((e, i) => (
                       <li key={i} className={`tv-ev tv-${e.kind}`}>
                         <span className="code">{time(e.at)}</span>
-                        <span><b>{e.title}</b>{e.changed && <span className="tv-flag code">NEW TIME</span>}<br /><small>{e.detail}</small></span>
+                        <span><b>{e.title}</b>{e.changed && <span className="tv-flag code">New time</span>}<br /><small>{e.detail}</small></span>
                       </li>
                     ))}
                   </ul>
@@ -196,7 +198,7 @@ export function TravellerPage() {
             <div className="tv-ideas">
               {pickVaried(ideas, 2, 6).map((s) => (
                 <article key={s.activity_id + s.day} className="tv-card">
-                  <p className="code">{dayName(s.day).toUpperCase()} · {time(s.start)}–{time(s.end)} · {s.city.toUpperCase()}</p>
+                  <p className="code">{dayName(s.day)} · {time(s.start)}–{time(s.end)} · {s.city}</p>
                   <h3>{s.name}</h3>
                   <p className="small">{s.why}</p>
                   <div className="actions">
@@ -235,7 +237,7 @@ export function TravellerPage() {
             <button type="submit" className="btn" disabled={busy || !q.trim()}>Ask</button>
           </form>
           {answers.map((a, i) => (
-            <div key={i} className="tv-qa"><p className="code">YOU: {a.q}</p><p>{a.a}</p><p className="code tiny">{a.source === "agent" ? "SENT TO YOUR AGENT" : "FROM YOUR BOOKING RECORD"}</p></div>
+            <div key={i} className="tv-qa"><p className="code">You asked: {a.q}</p><p>{a.a}</p><p className="code tiny">{a.source === "agent" ? "Sent to your agent" : "From your booking record"}</p></div>
           ))}
         </section>
 
@@ -243,10 +245,10 @@ export function TravellerPage() {
           <h2 className="tv-h">Messages</h2>
           <ol className="chat">
             {view.messages.map((m, i) => (
-              <li key={i}><span className="code">{shortDate(m.at).toUpperCase()}</span><p>{m.text}</p></li>
+              <li key={i}><span className="code">{shortDate(m.at)}</span><p>{m.text}</p></li>
             ))}
           </ol>
-          <p className="code tiny">YOUR AGENT: {view.agent.toUpperCase()}</p>
+          <p className="code tiny">Your agent: {view.agent}</p>
         </section>
       </main>
     </div>

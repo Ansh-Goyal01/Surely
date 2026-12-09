@@ -45,7 +45,7 @@ function Kpis({ state }: { state: State }) {
   return (
     <section className="kpis" aria-label="Across every watched trip">
       {tiles.map(([k, v, sub]) => (
-        <div key={k} className="kpi"><span className="code">{k.toUpperCase()}</span><b>{v}</b>{sub && <small>{sub}</small>}</div>
+        <div key={k} className="kpi"><span className="code">{k}</span><b>{v}</b>{sub && <small>{sub}</small>}</div>
       ))}
     </section>
   );
@@ -55,7 +55,7 @@ function RiskBar({ score, level }: { score: number; level: string }) {
   return (
     <span className={`risk risk-${level}`} title={`risk ${score}/100`}>
       <span className="risk-track"><span style={{ width: `${Math.max(4, score)}%` }} /></span>
-      <span className="code">{level === "done" ? "HOME" : level.toUpperCase()}</span>
+      <span className="code">{level === "done" ? "home" : level}</span>
     </span>
   );
 }
@@ -64,7 +64,7 @@ function Book({ trips, selected, now, onPick }: { trips: TripBrief[]; selected: 
   const rows = [...trips].sort((a, b) => b.risk.score - a.risk.score || a.departure.localeCompare(b.departure));
   return (
     <section className="panel" aria-labelledby="book-h">
-      <div className="panel-head"><h2 id="book-h">The book</h2><span className="code">{trips.length} TRIPS · SORTED BY RISK</span></div>
+      <div className="panel-head"><h2 id="book-h">The book</h2><span className="code">{trips.length} trips, riskiest first</span></div>
       <div className="table-wrap">
         <table className="book">
           <thead>
@@ -78,7 +78,7 @@ function Book({ trips, selected, now, onPick }: { trips: TripBrief[]; selected: 
                   <td><RiskBar score={t.risk.score} level={t.risk.level} /></td>
                   <td><button type="button" className="link" onClick={() => onPick(t.id)}>{t.id}</button> {t.name}</td>
                   <td className="code">{t.route.join(" · ")}</td>
-                  <td className="code">{t.status === "completed" ? "HOME" : d > 0 ? `T−${d}` : "TRAVELLING"}</td>
+                  <td className="code">{t.status === "completed" ? "Home" : d > 0 ? `T−${d}` : "Travelling"}</td>
                   <td>{t.agent.split(",")[0]}</td>
                   <td className="num">{inr(t.value)}</td>
                   <td className="num">{t.open || ""}</td>
@@ -112,9 +112,9 @@ function Journey({ trip, now, story }: { trip: Trip; now: string; story: State["
         <span className="journey-now" style={{ left: pct(now) }} />
       </div>
       <div className="journey-labels code">
-        <span>BOOKED {shortDate(start).toUpperCase()}</span>
-        <span>{trip.status === "completed" ? "TRIP COMPLETED" : left > 0 ? `${left} DAYS TO DEPARTURE` : left === 0 ? "DEPARTS TODAY" : "TRAVELLING"}</span>
-        <span>HOME {shortDate(end).toUpperCase()}</span>
+        <span>Booked {shortDate(start)}</span>
+        <span>{trip.status === "completed" ? "Trip completed" : left > 0 ? `${left} days to departure` : left === 0 ? "Departs today" : "Travelling"}</span>
+        <span>Home {shortDate(end)}</span>
       </div>
     </div>
   );
@@ -162,8 +162,8 @@ export function IssueCard({ issue, busy, onDecide, tripLabel }: { issue: Issue; 
   return (
     <article className={`issue issue-${issue.severity} ${open ? "" : "issue-done"}`}>
       <header className="issue-head code">
-        <span className="issue-kind">{KIND_LABEL[issue.kind] ?? issue.kind.toUpperCase()}</span>
-        <span>{tripLabel ? `${tripLabel} · ` : ""}{shortDate(issue.detected_at).toUpperCase()} · {issue.days_to_departure > 0 ? `T−${issue.days_to_departure}` : "IN TRIP"}</span>
+        <span className="issue-kind">{KIND_LABEL[issue.kind] ?? issue.kind}</span>
+        <span>{tripLabel ? `${tripLabel} · ` : ""}{shortDate(issue.detected_at)} · {issue.days_to_departure > 0 ? `T−${issue.days_to_departure}` : "In trip"}</span>
       </header>
       <h3>{issue.title}</h3>
       <p>{issue.detail}</p>
@@ -171,8 +171,8 @@ export function IssueCard({ issue, busy, onDecide, tripLabel }: { issue: Issue; 
       {p && p.type === "itinerary" && (
         <div className="fix">
           <p className="code fix-head">
-            PROPOSED FIX · {p.changed.length} CHANGE{p.changed.length === 1 ? "" : "S"} · {p.kept} KEPT
-            {p.proof.passed && <span className="stamp">PROVED {p.proof.checks}/{p.proof.checks}</span>}
+            Proposed fix · {p.changed.length} change{p.changed.length === 1 ? "" : "s"} · {p.kept} kept
+            {p.proof.passed && <span className="seal seal-sm" title="Proved">{p.proof.checks}/{p.proof.checks}</span>}
           </p>
           <ul>
             {p.changed.map((c, i) => (
@@ -182,7 +182,7 @@ export function IssueCard({ issue, busy, onDecide, tripLabel }: { issue: Issue; 
         </div>
       )}
       {p && p.type === "upgrade" && p.proof.passed && (
-        <p className="code fix-head">WHOLE PLAN RE-CHECKED <span className="stamp">PROVED {p.proof.checks}/{p.proof.checks}</span></p>
+        <p className="code fix-head">Whole plan re-checked <span className="seal seal-sm" title="Proved">{p.proof.checks}/{p.proof.checks}</span></p>
       )}
       {open ? (
         <div className="actions">
@@ -193,11 +193,11 @@ export function IssueCard({ issue, busy, onDecide, tripLabel }: { issue: Issue; 
           {issue.options.includes("keep") && btn("Keep booking", "approve")}
           {issue.options.includes("accept") && btn("Accept", "approve")}
           {issue.options.includes("dismiss") && btn(issue.kind === "upgrade_offer" ? "Not interested" : "Dismiss", "dismiss", undefined, true)}
-          <span className="code needs">{issue.needs === "traveller" ? "TRAVELLER'S CALL" : "NEEDS AGENT"}</span>
+          <span className="code needs">{issue.needs === "traveller" ? "Traveller's call" : "Needs agent"}</span>
         </div>
       ) : (
-        <p className="code decided">{issue.status === "auto_applied" ? "HANDLED AUTOMATICALLY" : issue.status.toUpperCase()}
-          {issue.decided_by ? ` · ${issue.decided_by.toUpperCase()}` : ""}</p>
+        <p className="code decided">{issue.status === "auto_applied" ? "Handled automatically" : issue.status}
+          {issue.decided_by ? ` · ${issue.decided_by}` : ""}</p>
       )}
     </article>
   );
@@ -213,17 +213,17 @@ function RulesPanel({ rules, busy, onChange }: { rules: Rules; busy: boolean; on
   );
   return (
     <section className="panel" aria-labelledby="rules-h">
-      <div className="panel-head"><h2 id="rules-h">Platform rules</h2><span className="code">SET BY TBO, NOT BY EACH AGENT</span></div>
+      <div className="panel-head"><h2 id="rules-h">Platform rules</h2><span className="code">Set by TBO, not by each agent</span></div>
       {toggle("auto_accept_safe_retimes", "Accept airline retimes automatically when every connection still works")}
       {toggle("auto_rebook_price_drops", "Rebook price drops automatically (same room, still free to cancel)")}
       {toggle("upgrade_offers", "Offer premium rooms on deal to travellers already booked in that city")}
       {toggle("auto_keep_at_deadline", "Keep bookings at their free-cancellation deadline when nothing on the trip is at risk")}
       <ul className="facts code">
-        <li>PRICE DROP WORTH ACTING ON: ≥ {inr(rules.price_drop_min_inr)} AND ≥ {pct(rules.price_drop_min_pct)}</li>
-        <li>SAVING SPLIT: TRAVELLER {pct(rules.share_traveller)} · AGENT {pct(rules.share_agent)} · PLATFORM {pct(rules.share_platform)}</li>
-        <li>UPGRADES: ≥ {pct(rules.upgrade_min_discount_pct)} BELOW PUBLISHED, ≤ {pct(rules.upgrade_max_extra_pct)} EXTRA · AGENT MARKUP {pct(rules.agent_markup_pct)}</li>
-        <li>TRAVELLER SELF-SERVE CHANGES UP TO {inr(rules.self_serve_change_max_inr)}</li>
-        <li>DEADLINE WARNING {rules.deadline_warning_days} DAYS AHEAD</li>
+        <li>Price drop worth acting on: ≥ {inr(rules.price_drop_min_inr)} and ≥ {pct(rules.price_drop_min_pct)}</li>
+        <li>Saving split: traveller {pct(rules.share_traveller)} · agent {pct(rules.share_agent)} · platform {pct(rules.share_platform)}</li>
+        <li>Upgrades: ≥ {pct(rules.upgrade_min_discount_pct)} below published, ≤ {pct(rules.upgrade_max_extra_pct)} extra · agent markup {pct(rules.agent_markup_pct)}</li>
+        <li>Traveller self-serve changes up to {inr(rules.self_serve_change_max_inr)}</li>
+        <li>Deadline warning {rules.deadline_warning_days} days ahead</li>
       </ul>
     </section>
   );
@@ -234,18 +234,18 @@ function MeterPanel({ state }: { state: State }) {
   const max = Math.max(1, m.check_daily.calls);
   return (
     <section className="panel" aria-labelledby="meter-h">
-      <div className="panel-head"><h2 id="meter-h">What watching costs</h2><span className="code">{m.saved_pct}% FEWER CALLS</span></div>
+      <div className="panel-head"><h2 id="meter-h">What watching costs</h2><span className="code">{m.saved_pct}% fewer calls</span></div>
       <p className="small">TBO's APIs do not push changes, so every check is a paid call. Surely checks rarely when nothing is at
         stake and often when it matters, and one city search covers both the price check and the upgrade radar.</p>
       <div className="bars">
-        <div className="bar-row"><span className="code">SURELY</span>
+        <div className="bar-row"><span className="code">Surely</span>
           <span className="bar"><span style={{ width: `${(100 * m.surely.calls) / max}%` }} /></span>
           <span className="code">{m.surely.calls.toLocaleString("en-IN")} · {inr(m.surely.cost_inr)}</span></div>
-        <div className="bar-row"><span className="code">CHECK DAILY</span>
+        <div className="bar-row"><span className="code">Check daily</span>
           <span className="bar bar-rose"><span style={{ width: "100%" }} /></span>
           <span className="code">{m.check_daily.calls.toLocaleString("en-IN")} · {inr(m.check_daily.cost_inr)}</span></div>
       </div>
-      <p className="code tiny">{m.note.toUpperCase()}</p>
+      <p className="code tiny">{m.note}</p>
     </section>
   );
 }
@@ -260,7 +260,7 @@ function PortfolioPanel({ report }: { report: SimReport | null }) {
   const e = report.events;
   return (
     <section className="panel" aria-labelledby="scale-h">
-      <div className="panel-head"><h2 id="scale-h">At scale</h2><span className="code">{report.trips_booked} TRIPS · SIMULATED</span></div>
+      <div className="panel-head"><h2 id="scale-h">At scale</h2><span className="code">{report.trips_booked} trips · simulated</span></div>
       <dl className="stats">
         <div><dt>Supplier changes caught before the day</dt><dd>{e.detected_before_service_date}/{e.supplier_events}</dd></div>
         <div><dt>Median time to notice</dt><dd>{e.lag_days_median} days</dd></div>
@@ -269,7 +269,7 @@ function PortfolioPanel({ report }: { report: SimReport | null }) {
         <div><dt>Found in price drops</dt><dd>{inrCompact(report.money_found.savings_captured)}</dd></div>
         <div><dt>Fewer API calls</dt><dd>{report.api_calls.saved_pct}%</dd></div>
       </dl>
-      <p className="code tiny">FROM EVAL/REPORTS/WATCH_SIM.JSON · MOCK TBO PLATFORM · SEEDED</p>
+      <p className="code tiny">From eval/reports/watch_sim.json · mock TBO platform · seeded</p>
     </section>
   );
 }
@@ -329,20 +329,20 @@ export function WatchPage() {
   return (
     <div className="shell watch">
       <header className="topbar">
-        <Link to="/story" className="brand">SURELY</Link>
-        <nav aria-label="Sections" className="code">
-          <Link to="/app">COPILOT</Link>
-          <Link to="/watch" aria-current="page" className="current">CONTROL TOWER</Link>
-          {trip && <Link to={`/trip/${trip.id}`}>TRAVELLER APP</Link>}
-          <Link to="/story">STORY</Link>
+        <Link to="/" className="brand">Surely</Link>
+        <nav aria-label="Sections">
+          <Link to="/app">Planner</Link>
+          <Link to="/watch" aria-current="page" className="current">Control tower</Link>
+          {trip && <Link to={`/traveller/${trip.id}`}>Traveller app</Link>}
+          <Link to="/">About</Link>
         </nav>
-        <span className="code banner">MOCK TBO APIS · SYNTHETIC INVENTORY · ILLUSTRATIVE PRICES · SIMULATED CLOCK</span>
+        <span className="banner">Mock TBO APIs · synthetic inventory · illustrative prices · simulated clock</span>
       </header>
 
       <main className="stack watch-stack">
         <section className="watch-hero">
           <div>
-            <p className="code eyebrow">CONTROL TOWER · AFTER THE BOOKING</p>
+            <p className="code eyebrow">Control tower · after the booking</p>
             <h1>Booked months ahead.<br />Kept alive until they're home.</h1>
             <p className="lede">Surely books through TBO's APIs, then watches every flight and hotel: retimes, cancellations,
               hotels that fail to reconfirm, prices that drop while a booking is still free to cancel, premium rooms going
@@ -350,7 +350,7 @@ export function WatchPage() {
           </div>
           {state && trip && (
             <div className="clock-box">
-              <span className="code">SIMULATED DATE</span>
+              <span className="code">Simulated date</span>
               <FlapDate iso={now} />
               <div className="actions">
                 <button type="button" className="btn" disabled={!!busy || !anyActive} onClick={() => run("ff", () => watchApi.advance(220, true))}>
@@ -395,7 +395,7 @@ export function WatchPage() {
                   <h2 id="inbox-h">Needs a decision</h2>
                   {state.trips.length > 1 && (
                     <span className="seg code" role="group" aria-label="Inbox scope">
-                      <button type="button" aria-pressed={scope === "all"} onClick={() => setScope("all")}>ALL TRIPS</button>
+                      <button type="button" aria-pressed={scope === "all"} onClick={() => setScope("all")}>All trips</button>
                       <button type="button" aria-pressed={scope === "trip"} onClick={() => setScope("trip")}>{trip.id}</button>
                     </span>
                   )}
@@ -407,7 +407,7 @@ export function WatchPage() {
                 {forAgent.slice(0, 12).map((i) => (
                   <IssueCard key={i.id} issue={i} busy={!!busy} onDecide={decide} tripLabel={scope === "all" ? `${i.trip_id} ${names.get(i.trip_id) ?? ""}` : undefined} />
                 ))}
-                {forAgent.length > 12 && <p className="code tiny">+{forAgent.length - 12} MORE, MOST URGENT SHOWN FIRST</p>}
+                {forAgent.length > 12 && <p className="code tiny">+{forAgent.length - 12} more, most urgent shown first</p>}
                 {forTraveller.length > 0 && (
                   <>
                     <h3 className="sub">Waiting on the traveller</h3>
@@ -421,25 +421,25 @@ export function WatchPage() {
               <section className="panel" aria-labelledby="trip-h">
                 <div className="panel-head">
                   <h2 id="trip-h">{trip.name} · {trip.spec.cities.map((c) => c.code).join(" · ")}</h2>
-                  <span className="code">{trip.id} · {trip.agent.split(",")[0].toUpperCase()}</span>
+                  <span className="code">{trip.id} · {trip.agent.split(",")[0]}</span>
                 </div>
                 <Journey trip={trip} now={now} story={trip.id === "T-0001" ? state.story : []} />
-                <p className="actions"><Link className="btn btn-ghost" to={`/trip/${trip.id}`}>Open the traveller app</Link></p>
+                <p className="actions"><Link className="btn btn-ghost" to={`/traveller/${trip.id}`}>Open the traveller app</Link></p>
 
                 <h3>Bookings at TBO</h3>
                 <ul className="items">
                   {trip.items.map((it) => (
                     <li key={it.key + it.booking_id} className={`item ${it.status === "cancelled" ? "item-cancelled" : ""}`}>
-                      <span className="code item-kind">{it.kind === "stay" ? "HOTEL" : it.kind.toUpperCase()}{it.connection ? " · CNX" : ""}</span>
+                      <span className="code item-kind">{it.kind === "stay" ? "Hotel" : it.kind}{it.connection ? " · connection" : ""}</span>
                       <span>{it.label}
                         <span className="code ref"> {it.pnr ? `PNR ${it.pnr}` : it.confirmation ? `CONF ${it.confirmation}` : `#${it.booking_id}`}</span>
-                        {it.status === "active" && it.next_status && <span className="code ref"> · NEXT CHECK {shortDate(it.next_status).toUpperCase()}</span>}
+                        {it.status === "active" && it.next_status && <span className="code ref"> · Next check {shortDate(it.next_status)}</span>}
                       </span>
                       <span className="item-amount">{inr(it.paid)}</span>
                     </li>
                   ))}
                 </ul>
-                {trip.transfers_note && <p className="code tiny">{trip.transfers_note.toUpperCase()}</p>}
+                {trip.transfers_note && <p className="code tiny">{trip.transfers_note}</p>}
 
                 <div className="cr">
                   <h3>Traveller asks for a change</h3>
@@ -463,21 +463,21 @@ export function WatchPage() {
 
                 {done.length > 0 && (
                   <button type="button" className="link code" onClick={() => setShowDone((v) => !v)}>
-                    {showDone ? "HIDE" : "SHOW"} {done.length} HANDLED ON THIS TRIP</button>
+                    {showDone ? "Hide" : "Show"} {done.length} handled on this trip</button>
                 )}
                 {showDone && done.map((i) => <IssueCard key={i.id} issue={i} busy onDecide={() => undefined} />)}
 
                 <h3>Messages to the traveller</h3>
                 <ol className="chat">
                   {trip.messages.filter((m) => m.to === "traveller").slice().reverse().map((m, i) => (
-                    <li key={i}><span className="code">{shortDate(m.at).toUpperCase()}</span><p>{m.text}</p></li>
+                    <li key={i}><span className="code">{shortDate(m.at)}</span><p>{m.text}</p></li>
                   ))}
                 </ol>
 
                 <h3>Timeline</h3>
                 <ol className="timeline">
                   {trip.timeline.slice().reverse().map((t, i) => (
-                    <li key={i} className={`tl-${t.kind}`}><span className="code">{shortDate(t.at).toUpperCase()}</span> {t.text}</li>
+                    <li key={i} className={`tl-${t.kind}`}><span className="code">{shortDate(t.at)}</span> {t.text}</li>
                   ))}
                 </ol>
               </section>
@@ -491,7 +491,7 @@ export function WatchPage() {
 
             <div className="actions">
               <button type="button" className="btn btn-ghost" disabled={!!busy} onClick={() => { setTripId(null); setScope("all"); run("demo", () => watchApi.demo()); }}>Restart the demo</button>
-              <span className="code tiny">EVERYTHING ON THIS PAGE IS SIMULATED: SEE DOCS/TBO_MOCK.MD</span>
+              <span className="code tiny">Everything on this page is simulated: see docs/TBO_MOCK.md</span>
             </div>
           </>
         )}

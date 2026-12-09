@@ -56,7 +56,7 @@ export function Metrics() {
   const impact = useReport<ImpactReport>("impact_sim.json");
   return (
     <section className="panel metrics" aria-label="Evidence">
-      <header className="panel-head"><h2>Evidence</h2><span className="code">EVERY NUMBER COMES FROM eval/reports · SIMULATED</span></header>
+      <header className="panel-head"><h2>Evidence</h2><span className="code">Every number comes from eval/reports · simulated</span></header>
 
       <h3>Breaking test: {breaking.state === "ready" ? `${breaking.data.requests} hard requests` : "50 hard requests"}</h3>
       {breaking.state === "loading" && <p className="code note">Loading report…</p>}
@@ -64,11 +64,11 @@ export function Metrics() {
       {breaking.state === "ready" && <>
         <p>{breaking.data.claim}</p>
         <table className="compare code">
-          <thead><tr><th>SYSTEM</th><th>VALID</th><th>CORRECTLY INFEASIBLE</th><th>INVALID</th><th>NO ANSWER</th></tr></thead>
+          <thead><tr><th>SYSTEM</th><th>VALID</th><th>Correctly infeasible</th><th>INVALID</th><th>No answer</th></tr></thead>
           <tbody>{distinctRows(breaking.data.systems).map(([k, s]) => s.counts ? (
             <tr key={k}><td>{SYSTEM_LABEL[k] ?? k}</td><td>{s.counts.valid}</td><td>{s.counts.correct_infeasible}</td><td>{s.counts.invalid}</td><td>{s.counts.no_answer}</td></tr>
           ) : (
-            <tr key={k}><td>{k.startsWith("llm") ? "LLM only" : SYSTEM_LABEL[k] ?? k}</td><td colSpan={4}>NOT RUN: {s.reason}</td></tr>))}</tbody>
+            <tr key={k}><td>{k.startsWith("llm") ? "LLM only" : SYSTEM_LABEL[k] ?? k}</td><td colSpan={4}>Not run: {s.reason}</td></tr>))}</tbody>
         </table>
         {breaking.data.systems.sutra?.latency_s && (
           <p className="code note">Surely plan latency on this machine: median {breaking.data.systems.sutra.latency_s.median}s, p95 {breaking.data.systems.sutra.latency_s.p95}s (target 2s: {targetVerdict(breaking.data.systems.sutra.latency_s, 2)}).</p>)}
@@ -80,7 +80,7 @@ export function Metrics() {
       {impact.state === "ready" && <>
         <p>{impact.data.claim}</p>
         <table className="compare code">
-          <thead><tr><th>POLICY</th><th>TRIPS KEPT</th><th>VALUE KEPT</th><th>PENALTIES PAID</th><th>AVOIDED VS CANCEL</th></tr></thead>
+          <thead><tr><th>POLICY</th><th>Trips kept</th><th>Value kept</th><th>Penalties paid</th><th>Avoided vs cancel</th></tr></thead>
           <tbody>{(Object.keys(POLICY_LABEL) as (keyof typeof POLICY_LABEL)[]).map((k) => {
             const p = impact.data.policies[k];
             return <tr key={k}><td>{POLICY_LABEL[k]}</td><td>{p.pct_trips_retained}%</td><td>{p.pct_gtv_retained}%</td>

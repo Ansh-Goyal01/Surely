@@ -54,7 +54,7 @@ export function ShareTab() {
 
   return (
     <div className="share-tab">
-      <header className="pane-head"><h2>Share</h2><span className="code">LOCAL · SIMULATED · NOTHING IS SENT ANYWHERE</span></header>
+      <header className="pane-head"><h2>Share</h2><span className="code">Local · simulated · nothing is sent anywhere</span></header>
       <section aria-label="Traveller page and files" className="share-grid">
         <div className="share-card"><h3>Traveller page</h3><p>A read-only page with the day-by-day plan. It never shows agent details.</p>
           <button type="button" className="btn" disabled={busy} onClick={makeLink}>Create link</button>
@@ -71,7 +71,7 @@ export function ShareTab() {
       {note && <p role="status" className="note-box">{note}</p>}
 
       <section aria-label="Agent tools" className="agent-tools">
-        <header className="pane-head"><h2>Agent tools</h2><span className="code">{s.mode === "agent" ? "AGENT MODE" : "SWITCH TO AGENT MODE TO USE THESE"}</span></header>
+        <header className="pane-head"><h2>Agent tools</h2><span className="code">{s.mode === "agent" ? "Agent mode" : "Switch to agent mode to use these"}</span></header>
         {s.mode !== "agent" ? <p>Agent mode adds markup, a service fee, a branded quote PDF and a client approval link. Commission stays visible only to you.</p> : (
           <>
             <div className="editor-grid">
@@ -89,7 +89,7 @@ export function ShareTab() {
             {quote && (
               <div className="quote-views">
                 <div className="quote-agent" aria-label="Agent view: only you see this">
-                  <h3>Agent view <span className="code">ONLY YOU SEE THIS</span></h3>
+                  <h3>Agent view <span className="code">Only you see this</span></h3>
                   <dl>
                     <dt>Net cost</dt><dd>{inr(quote.agent_view.net_cost)}</dd>
                     <dt>Markup</dt><dd>{inr(quote.agent_view.markup_amount)}</dd>
@@ -99,7 +99,7 @@ export function ShareTab() {
                   </dl>
                 </div>
                 <div className="quote-client" aria-label="Client view">
-                  <h3>Client view <span className="code">WHAT THE CLIENT SEES</span></h3>
+                  <h3>Client view <span className="code">What the client sees</span></h3>
                   <p className="code">{quote.client_view.quote_no} · valid until {quote.client_view.valid_until}</p>
                   <ul>{quote.client_view.lines.map((l) => <li key={l.group}>{l.label}: {inr(l.amount)}</li>)}</ul>
                   <p><b>Total {inr(quote.client_view.total)}</b> · {inr(quote.client_view.per_person)} per person</p>
@@ -108,7 +108,7 @@ export function ShareTab() {
                     <button type="button" className="btn btn-ghost" disabled={busy} onClick={clientLink}>Create client approval link</button>
                   </div>
                   {quoteToken && <p className="code share-link"><a href={`/quote/${quoteToken}`} target="_blank" rel="noreferrer">{location.origin}/quote/{quoteToken}</a></p>}
-                  {quoteToken && <p role="status" className="code">{approved ? `CLIENT APPROVED (SIMULATED) · ${approved}` : "WAITING FOR THE CLIENT TO APPROVE (SIMULATED)"}</p>}
+                  {quoteToken && <p role="status" className="code">{approved ? `CLIENT APPROVED (SIMULATED) · ${approved}` : "Waiting for the client to approve (simulated)"}</p>}
                 </div>
               </div>)}
           </>)}

@@ -1,43 +1,64 @@
-/* Traveller app: phone-first, same brand. */
-.tv { max-width: 34rem; margin: 0 auto; padding: 0 1rem 3rem; }
-.tv-top { display: flex; justify-content: space-between; align-items: baseline; padding: 1rem 0 0.4rem; border-bottom: 2px solid var(--burgundy); }
-.tv-top .brand { font-weight: 900; font-stretch: 125%; letter-spacing: 0.08em; }
-.tv-top .code { font-size: 0.66rem; }
-.tv-banner { font-size: 0.6rem; margin: 0.4rem 0 0; opacity: 0.85; }
-.tv-main { display: grid; gap: 1.4rem; margin-top: 1rem; }
-.tv-hero h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); margin: 0.2rem 0; line-height: 1.05; }
-.tv-hero .code { font-size: 0.68rem; }
-.tv-status { font-size: 1.4rem; font-weight: 800; font-stretch: 115%; margin: 0.3rem 0; }
-.tv-next { background: var(--burgundy); color: var(--cream); padding: 1rem 1.1rem; }
-.tv-next .code { font-size: 0.66rem; }
-.tv-next h2 { color: var(--cream); margin: 0.3rem 0; font-size: 1.3rem; }
-.tv-next p { margin: 0; }
-.tv-h { font-size: 1.15rem; margin: 0 0 0.5rem; }
-.tv-card { border: 2px solid var(--burgundy); padding: 0.9rem 1rem; background: var(--cream); }
-.tv-card h3 { margin: 0.3rem 0; font-size: 1.05rem; }
-.tv-card .code { font-size: 0.64rem; }
-.tv-card p { font-size: 0.9rem; }
-.tv-offer { box-shadow: 6px 6px 0 var(--rose); margin-bottom: 1rem; }
-.tv-price { font-size: 1.25rem !important; font-weight: 800; font-stretch: 115%; margin: 0.4rem 0; }
-.tv-changes { font-size: 0.85rem; padding-left: 1.1rem; margin: 0.3rem 0; }
-.tv-note { background: var(--rose); padding: 0.6rem 0.8rem; margin: 0; font-size: 0.9rem; }
-.tv-wallet { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--burgundy); border-bottom: var(--rule); }
-.tv-wallet div { padding: 0.7rem 0.6rem 0.8rem 0; display: grid; gap: 0.2rem; }
-.tv-wallet div + div { border-left: var(--rule); padding-left: 0.8rem; }
-.tv-wallet b { font-size: 1.6rem; font-weight: 800; font-stretch: 125%; }
-.tv-wallet span { font-size: 0.78rem; }
-.tv-days { list-style: none; margin: 0; padding: 0; }
-.tv-days > li { border-top: var(--rule); padding: 0.6rem 0; }
-.tv-days > li.tv-past { opacity: 0.55; }
-.tv-day { font-size: 0.68rem; margin: 0 0 0.3rem; }
-.tv-days ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
-.tv-ev { display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.5rem; font-size: 0.9rem; }
-.tv-ev > .code { font-size: 0.8rem; padding-top: 0.1rem; }
-.tv-ev small { font-size: 0.78rem; }
-.tv-flight b::before { content: "✈ "; }
-.tv-flag { background: var(--burgundy); color: var(--cream); font-size: 0.58rem; padding: 0.05rem 0.35rem; margin-left: 0.4rem; }
-.tv-free { font-size: 0.85rem; opacity: 0.8; margin: 0; }
-.tv-ideas { display: grid; gap: 0.8rem; }
-.tv-qa { border-top: var(--rule); margin-top: 0.7rem; padding-top: 0.5rem; }
-.tv-qa p { margin: 0.2rem 0; }
-.tv .cr-row input { flex: 1 1 12rem; }
+/* The traveller app: phone-first, a little travel wallet. A photograph of the first city, a lacquer "next up" card,
+   vellum cards for decisions and ideas, Garamond for times and money. Scoped under .tv. */
+.tv { max-width: 30rem; margin: 0 auto; padding: 0 1rem 4rem; min-height: 100vh; }
+.tv .tv-top { display: flex; justify-content: space-between; align-items: baseline; padding: 1.1rem 0 0.6rem; border-bottom: 1px solid var(--line-strong); }
+.tv .tv-top .brand { font-family: var(--font-display); font-weight: 500; font-size: 1.6rem; letter-spacing: 0; color: var(--ink); }
+.tv .tv-top .brand::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--brass); margin-left: 3px; vertical-align: 0.55em; }
+.tv .tv-top .code { font-size: 0.84rem; }
+.tv .tv-banner { font-size: 0.8rem; margin: 0.5rem 0 0; }
+.tv .tv-banner a { color: var(--ink); text-decoration-color: var(--brass); }
+.tv .tv-main { display: grid; gap: 1.6rem; margin-top: 1rem; }
+
+.tv .tv-hero { position: relative; border-radius: var(--r-lg); overflow: hidden; isolation: isolate; padding: 10rem 1.3rem 1.3rem; color: #f6f1e4; background: var(--lacquer); }
+.tv .tv-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.tv .tv-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(18, 36, 30, 0) 20%, rgba(18, 36, 30, 0.88) 100%); }
+.tv .tv-hero .code { color: rgba(246, 241, 228, 0.8); font-size: 0.84rem; margin: 0; }
+.tv .tv-hero h1 { font-size: clamp(2rem, 8.5vw, 2.6rem); margin: 0.2rem 0 0.3rem; line-height: 1.02; color: #fff; }
+.tv .tv-status { font-family: var(--font-display); font-size: 1.35rem; margin: 0 0 0.2rem; }
+
+.tv .tv-next { background: var(--lacquer) var(--grain-light); color: #ece8dc; padding: 1.1rem 1.2rem 1.2rem; border-radius: var(--r-md); box-shadow: var(--shadow-lift); position: relative; overflow: hidden; }
+.tv .tv-next::after { content: ""; position: absolute; right: -2.2rem; top: -2.2rem; width: 7rem; height: 7rem; border-radius: 50%; border: 1px solid rgba(198, 161, 90, 0.35); }
+.tv .tv-next .code { color: var(--brass-hi); font-size: 0.84rem; margin: 0; }
+.tv .tv-next h2 { color: #fff; margin: 0.3rem 0; font-size: 1.6rem; }
+.tv .tv-next p { margin: 0; color: rgba(236, 232, 220, 0.8); }
+.tv .tv-h { font-size: 1.45rem; margin: 0 0 0.6rem; }
+.tv .tv-card { border: 1px solid var(--line); border-radius: var(--r-md); padding: 1rem 1.1rem 1.1rem; background: #fffdf8 var(--grain); box-shadow: var(--shadow-doc); }
+.tv .tv-card h3 { margin: 0.3rem 0; font-size: 1.3rem; }
+.tv .tv-card .code { font-size: 0.82rem; }
+.tv .tv-card p { font-size: 0.92rem; }
+.tv .tv-offer { border-top: 3px solid var(--brass); margin-bottom: 1rem; box-shadow: var(--shadow-lift); }
+.tv .tv-offer > .code:first-child { color: var(--brass); }
+.tv .tv-price { font-family: var(--font-display); font-size: 1.7rem !important; font-weight: 500; margin: 0.4rem 0 0.6rem; font-variant-numeric: lining-nums; }
+.tv .tv-changes { font-size: 0.9rem; padding-left: 1.1rem; margin: 0.3rem 0; }
+.tv .tv-note { background: var(--brass-soft); padding: 0.7rem 0.9rem; margin: 0; font-size: 0.92rem; border-radius: 12px; }
+.tv .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+
+.tv .tv-wallet { display: grid; grid-template-columns: 1fr 1fr; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line); }
+.tv .tv-wallet div { padding: 0.9rem 0.8rem 1rem 0; display: grid; gap: 0.2rem; align-content: start; }
+.tv .tv-wallet div + div { border-left: 1px solid var(--line); padding-left: 1rem; }
+.tv .tv-wallet b { font-family: var(--font-display); font-size: 2.2rem; font-weight: 500; line-height: 1; font-variant-numeric: lining-nums; }
+.tv .tv-wallet span { font-size: 0.84rem; color: var(--muted); }
+
+.tv .tv-days { list-style: none; margin: 0; padding: 0; }
+.tv .tv-days > li { border-top: 1px solid var(--line); padding: 0.8rem 0; }
+.tv .tv-days > li.tv-past { opacity: 0.5; }
+.tv .tv-day { font-family: var(--font-display); font-size: 1.1rem !important; color: var(--ink) !important; margin: 0 0 0.4rem; }
+.tv .tv-days ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.tv .tv-ev { display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.6rem; font-size: 0.94rem; }
+.tv .tv-ev > .code { font-family: var(--font-display); font-size: 1.05rem; color: var(--ink); padding-top: 0.05rem; }
+.tv .tv-ev b { font-weight: 500; }
+.tv .tv-ev small { font-size: 0.82rem; color: var(--muted); }
+.tv .tv-flight b::before { content: "✈ "; color: var(--brass); }
+.tv .tv-flag { background: var(--oxblood); color: #fff !important; font-size: 0.72rem !important; padding: 0.05rem 0.5rem; margin-left: 0.4rem; border-radius: 999px; vertical-align: 0.1em; }
+.tv .tv-free { font-size: 0.9rem; color: var(--muted); margin: 0; }
+.tv .tv-ideas { display: grid; gap: 0.8rem; }
+.tv .tv-qa { border-top: 1px solid var(--line); margin-top: 0.8rem; padding-top: 0.6rem; }
+.tv .tv-qa p { margin: 0.2rem 0; }
+.tv .cr-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tv .cr-row select, .tv .cr-row input { flex: 1 1 10rem; padding: 0.55rem 0.75rem; font: inherit; }
+.tv .small { font-size: 0.86rem; color: var(--muted); margin-top: 0.5rem; }
+.tv .tiny { font-size: 0.8rem; }
+.tv .chat { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.tv .chat li { padding: 0.65rem 0.9rem; background: #fffdf8; border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; box-shadow: var(--shadow-doc); }
+.tv .chat li .code { font-size: 0.78rem; }
+.tv .chat li p { margin: 0.15rem 0 0; font-size: 0.92rem; }

@@ -24,6 +24,8 @@ export function Workspace() {
   useEffect(() => { void init(); }, []);
   // a new plan or an opened trip is something to look at: on a phone, bring the trip pane forward
   useEffect(() => { if (s.selected) setPane("trip"); }, [s.selected]);
+  // each tab opens at its top
+  useEffect(() => { document.querySelector(".ws-panel")?.scrollTo(0, 0); }, [s.tab]);
 
   const onTabKey = (e: React.KeyboardEvent, i: number) => {
     const next = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
@@ -53,7 +55,7 @@ export function Workspace() {
               <button type="button" aria-pressed={s.mode === "agent"} onClick={() => setMode("agent")}>Agent</button>
             </div>
           </div>
-          {s.selected && <p className="code trip-line">OPEN: {titleOf(s.selected).toUpperCase()}{s.bundle ? " · PROOF CHECKED JUST NOW" : ""}</p>}
+          {s.selected && <p className="trip-line"><span>Open</span> {titleOf(s.selected)}{s.bundle ? <i>Checked just now</i> : null}</p>}
           <div role="tabpanel" id={`panel-${s.tab}`} aria-labelledby={`tab-${s.tab}`} className="ws-panel">
             {s.tab === "overview" && <Overview />}
             {s.tab === "day" && <DayTab />}

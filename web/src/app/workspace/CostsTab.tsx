@@ -56,7 +56,7 @@ function Lines({ costs, cur }: { costs: CostBreakdown; cur: Cur }) {
           {costs.lines.filter((l) => l.group === g).map((l) => (
             <tr key={l.id + l.label}>
               <td>{l.label}<br /><small className="basis">{l.basis}</small>{l.source && <SourceChip source={l.source} />}</td>
-              <td><span className={`code kind kind-${l.kind}`}>{l.kind === "exact" ? "EXACT" : l.kind === "estimate" ? "ESTIMATE" : "NOT PRICED"}</span></td>
+              <td><span className={`code kind kind-${l.kind}`}>{l.kind === "exact" ? "Exact" : l.kind === "estimate" ? "Estimate" : "Not priced"}</span></td>
               <td className="num code">{l.kind === "not_priced" ? "—" : money(l.amount, cur, costs.fx)}</td>
             </tr>))}
         </>))}</tbody>
@@ -80,9 +80,9 @@ export function CostsTab() {
         <div className="cur-toggle" role="group" aria-label="Currency">{(["INR", "EUR", "USD"] as Cur[]).map((c) => (
           <button key={c} type="button" className={`chip ${cur === c ? "on" : ""}`} aria-pressed={cur === c} onClick={() => setCur(c)}>{c}</button>))}</div></header>
       <section className="cost-summary" aria-label="Totals">
-        <p className="big">{m(costs.exact_total)}<span className="code"> BOOKABLE TOTAL · EXACT, FROM THE SYNTHETIC INVENTORY</span></p>
+        <p className="big">{m(costs.exact_total)}<span className="code"> Bookable total · exact, from the synthetic inventory</span></p>
         <div className="budget-bar" role="img" aria-label={`${used.toFixed(0)}% of the budget used`}><span style={{ width: `${used}%` }} /></div>
-        <p className="code">BUDGET {m(costs.budget)} · {m(costs.headroom)} TO SPARE · {m(Math.round(costs.exact_total / Math.max(1, s.brief ? s.brief.adults + s.brief.children : 1)))} PER PERSON</p>
+        <p className="code">Budget {m(costs.budget)} · {m(costs.headroom)} to spare · {m(Math.round(costs.exact_total / Math.max(1, s.brief ? s.brief.adults + s.brief.children : 1)))} per person</p>
         <p>Add about <b>{m(costs.estimate_total)}</b> of estimates (food, local transport, visa fees, SIM) for a likely total of <b>{m(costs.likely_total)}</b>. Estimates carry their basis below; none is a quote.</p>
         {cur !== "INR" && <p className="code note">Converted at the ECB reference rate of {costs.fx_date} (1 EUR = ₹{costs.fx.INR?.toFixed(2)}). Indicative only.</p>}
       </section>
@@ -92,13 +92,13 @@ export function CostsTab() {
         <ul className="bars days">{Object.entries(costs.by_day).map(([d, v]) => <Bar key={d} value={v} max={maxDay} label={dayMonth(d)} text={m(v)} />)}</ul></section>
       <section aria-label="Every cost line"><h3>Every line</h3><Lines costs={costs} cur={cur} /></section>
       <section aria-label="Money calendar" className="money-cal">
-        <header className="pane-head"><h2>Money calendar</h2><span className="code">WHEN YOU CAN STILL CANCEL FOR FREE · UNIQUE TO Surely</span></header>
+        <header className="pane-head"><h2>Money calendar</h2><span className="code">When you can still cancel for free · unique to Surely</span></header>
         <p>{calendar.summary}</p>
         <RiskChart cal={calendar} />
         <p className="code note">The line shows what cancelling everything on that date would cost you.</p>
         <ol className="cal-list">{calendar.events.filter((e) => e.kind === "free_cancel_deadline").map((e) => (
-          <li key={e.item_id} className="cal-item"><span className="code">{dayMonth(e.date).toUpperCase()}</span><span>{e.text}</span></li>))}</ol>
-        <details><summary className="code">COMMITTED ONCE BOOKED ({calendar.events.filter((e) => e.kind === "committed").length})</summary>
+          <li key={e.item_id} className="cal-item"><span className="code">{dayMonth(e.date)}</span><span>{e.text}</span></li>))}</ol>
+        <details><summary className="code">Committed once booked ({calendar.events.filter((e) => e.kind === "committed").length})</summary>
           <ul>{calendar.events.filter((e) => e.kind === "committed").map((e) => <li key={e.item_id}>{e.text}</li>)}</ul></details>
       </section>
     </div>

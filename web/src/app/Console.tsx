@@ -30,12 +30,12 @@ function ItemRow({ item, onCancel }: { item: Item; onCancel?: () => void }) {
       <span className="item-amount">{inr(item.amount)}</span>
       <span className="code item-status">{item.status.toUpperCase()}</span>
       <span className="code item-policy">
-        {p ? (p.non_refundable ? "NON-REFUNDABLE" : p.free_until ? `FREE CANCEL TO ${humanDate(p.free_until).toUpperCase()}` : "NO FREE CANCEL") : ""}
-        {p && p.penalty_now > 0 ? ` · PENALTY NOW ${inr(p.penalty_now)}` : ""}
+        {p ? (p.non_refundable ? "Non-refundable" : p.free_until ? `FREE CANCEL TO ${humanDate(p.free_until).toUpperCase()}` : "No free cancel") : ""}
+        {p && p.penalty_now > 0 ? ` · Penalty now ${inr(p.penalty_now)}` : ""}
       </span>
       {item.voucher && <span className="code item-voucher">VOUCHER {item.voucher}</span>}
       {onCancel && item.status === "confirmed" && (
-        <button type="button" className="link code" onClick={onCancel}>CANCEL ITEM</button>
+        <button type="button" className="link code" onClick={onCancel}>Cancel item</button>
       )}
     </li>
   );
@@ -108,7 +108,7 @@ export function BookingPanel({ booking, names, onChange, bookGate }: {
         <p className="code note">{vouchers.length} voucher{vouchers.length > 1 ? "s" : ""} issued. Codes are shown beside each confirmed item.</p>
       )}
       <form className="ask" onSubmit={(e) => { e.preventDefault(); void ask(); }}>
-        <label htmlFor="ask" className="code">ASK ABOUT THIS BOOKING</label>
+        <label htmlFor="ask" className="code">Ask about this booking</label>
         <div className="ask-row">
           <input id="ask" value={question} onChange={(e) => setQuestion(e.target.value)}
             placeholder="What's my hotel's cancellation deadline in Rome?" />
@@ -166,13 +166,13 @@ export function RepairDiff({ sim, booking, names, onApplied }: {
       </div>
       {sim.comparison && (
         <table className="compare code">
-          <thead><tr><th>POLICY</th><th>TRIP KEPT</th><th>PENALTIES</th><th>EXTRA COST</th><th>ITEMS CHANGED</th></tr></thead>
+          <thead><tr><th>POLICY</th><th>Trip kept</th><th>PENALTIES</th><th>Extra cost</th><th>Items changed</th></tr></thead>
           <tbody>{sim.comparison.map((c) => (
             <tr key={c.name}><td>{c.name.replace("_", " ").toUpperCase()}</td><td>{c.trip_retained ? "YES" : "NO"}</td>
               <td>{inr(c.penalties)}</td><td>{inr(c.extra_cost)}</td><td>{c.changed_items}</td></tr>))}</tbody>
         </table>
       )}
-      <ProofCardView proof={p.proof} title="REPAIR PROOF" />
+      <ProofCardView proof={p.proof} title="Repair proof" />
       {state === "applied" ? <p role="status" className="ok">Repair applied. New vouchers are on the booking.</p>
         : state === "rejected" ? <p role="status" className="note">Repair rejected. The booking is unchanged.</p> : (
           <div className="actions">
@@ -223,7 +223,7 @@ export function DisruptionConsole({ booking, names, onSim }: {
   }
   return (
     <form className="panel console" onSubmit={(e) => { e.preventDefault(); void inject(); }} aria-label="Disruption console">
-      <header className="panel-head"><h2>Disruption console</h2><span className="code">SIMULATED EVENT</span></header>
+      <header className="panel-head"><h2>Disruption console</h2><span className="code">Simulated event</span></header>
       <label className="code" htmlFor="dk">EVENT</label>
       <select id="dk" value={kind} onChange={(e) => setKind(e.target.value as Disruption["kind"])}>
         <option value="city_closed">City closed for a date range</option>

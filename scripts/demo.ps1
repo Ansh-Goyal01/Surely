@@ -1,9 +1,9 @@
 <#
   One-command demo (Windows PowerShell). Starts the solver (8001), gateway (8080) and web (5173) on this machine,
-  uses a real language model when .env has a key (falling back to the offline parser by itself), opens the story
+  uses a real language model when .env has a key (falling back to the offline parser by itself), opens the landing page
   page, and stops everything on Ctrl+C.
 
-    scripts\demo.ps1             start and open http://127.0.0.1:5173/story
+    scripts\demo.ps1             start and open http://127.0.0.1:5173/ (the landing page)
     scripts\demo.ps1 -NoBrowser  start without opening a browser
     scripts\demo.ps1 -Offline    never touch the network: the offline parser reads the requests
 
@@ -37,7 +37,7 @@ if (-not $NoBrowser) {
     Start-Job -ScriptBlock {
         $deadline = (Get-Date).AddSeconds(120)
         while ((Get-Date) -lt $deadline) {
-            try { Invoke-RestMethod 'http://127.0.0.1:5173/api/hello' -TimeoutSec 2 | Out-Null; Start-Process 'http://127.0.0.1:5173/story'; return } catch { Start-Sleep -Seconds 2 }
+            try { Invoke-RestMethod 'http://127.0.0.1:5173/api/hello' -TimeoutSec 2 | Out-Null; Start-Process 'http://127.0.0.1:5173/'; return } catch { Start-Sleep -Seconds 2 }
         }
     } | Out-Null
 }

@@ -9,6 +9,8 @@ export const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 export const dayMonth = (iso: string) => new Date(iso + (iso.length === 10 ? "T00:00:00" : "")).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 export const weekday = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { weekday: "short" });
 export const clock = (iso: string) => iso.slice(11, 16);
+export const monthLong = (iso: string) => new Date(iso.slice(0, 10) + "T00:00:00").toLocaleDateString("en-GB", { month: "long" });
+export const weekdayLong = (iso: string) => new Date(iso.slice(0, 10) + "T00:00:00").toLocaleDateString("en-GB", { weekday: "long" });
 
 /** A small link that says where a fact came from and when it was last checked. */
 export function SourceChip({ source, label }: { source: Source | { name: string; url: string } | null | undefined; label?: string }) {
@@ -25,7 +27,7 @@ export function CityPhoto({ code, name, className = "" }: { code: string; name: 
   const file = PHOTO[code];
   return file
     ? <img className={`city-photo ${className}`} src={`/images/sutra/${file}.jpg`} alt="" width={320} height={200} loading="lazy" decoding="async" />
-    : <span className={`city-photo city-tile ${className}`} aria-hidden="true">{name.slice(0, 3).toUpperCase()}</span>;
+    : <span className={`city-photo city-tile ${className}`} aria-hidden="true">{name}</span>;
 }
 
 export function Spinner({ label }: { label: string }): ReactNode {

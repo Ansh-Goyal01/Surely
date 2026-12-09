@@ -1,5 +1,10 @@
 import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/eb-garamond/wght.css";
+import "@fontsource-variable/eb-garamond/wght-italic.css";
+import "@fontsource-variable/jost/wght.css";
+import "@fontsource/courier-prime/400.css";
 import "./styles.css";
+import "./theme/theme.css";
 
 import { lazy, StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
@@ -10,6 +15,8 @@ import { AppPage } from "./app/AppPage";
 
 // /story pulls in the WebGL sky, Lenis and the scroll scenes, so it loads on demand and /app stays light.
 const StoryPage = lazy(() => import("./story/StoryPage"));
+// the landing page (the travel-desk design); the scroll film stays at /story-film
+const Landing = lazy(() => import("./landing/Landing"));
 // the read-only traveller page and the client's quote page (links created in the Share tab)
 const TripPage = lazy(() => import("./app/workspace/SharedPages").then((m) => ({ default: m.TripPage })));
 // Trip Watch: the post-booking control tower (time machine over the mock TBO platform)
@@ -26,11 +33,12 @@ createRoot(root).render(
     <BrowserRouter>
       <Suspense fallback={<p className="code note" role="status">Loading…</p>}>
         <Routes>
-          <Route path="/" element={<Navigate to="/story" replace />} />
-          <Route path="/story" element={<StoryPage />} />
+          <Route path="/" element={<Landing />} />
+          <Route path="/story" element={<Landing />} />
+          <Route path="/story-film" element={<StoryPage />} />
           <Route path="/app" element={<AppPage />} />
           <Route path="/watch" element={<WatchPage />} />
-          <Route path="/trip/:id" element={<TravellerPage />} />
+          <Route path="/traveller/:id" element={<TravellerPage />} />
           <Route path="/trip/:token" element={<TripPage />} />
           <Route path="/quote/:token" element={<QuotePage />} />
           <Route path="/status" element={<App />} />

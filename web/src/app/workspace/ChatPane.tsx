@@ -30,9 +30,9 @@ function Diff({ edit, active }: { edit: EditResult; active: boolean }) {
   const groups = (["changed", "added", "removed"] as const).map((k) => [k, edit.lines.filter((l) => l.kind === k)] as const);
   return (
     <div className="diff" aria-label="Proposed change">
-      <p className="code diff-head">KEPT {edit.kept} · CHANGED {edit.changed} · ADDED {edit.added} · REMOVED {edit.removed}</p>
+      <p className="diff-head"><b>{edit.kept}</b> kept · <b>{edit.changed}</b> changed · <b>{edit.added}</b> added · <b>{edit.removed}</b> removed</p>
       {groups.map(([k, ls]) => ls.length > 0 && (
-        <ul key={k} className={`diff-list diff-${k}`}>{ls.map((l) => <li key={l.text}><span className="code">{k.toUpperCase()}</span> {l.text}</li>)}</ul>))}
+        <ul key={k} className={`diff-list diff-${k}`}>{ls.map((l) => <li key={l.text}><span className="diff-kind">{k}</span> {l.text}</li>)}</ul>))}
       <p className="diff-total">
         {inr(edit.cost_before)} → <strong>{inr(edit.cost_after)}</strong>{" "}
         <span className="code">({edit.delta >= 0 ? "+" : "−"}{inr(Math.abs(edit.delta))})</span> · all {edit.checks_total} hard rules still pass
@@ -69,7 +69,7 @@ function Bubble({ m, last }: { m: ChatMessage; last: boolean }) {
         </ul>)}
       {m.ideas && <IdeaCards ideas={m.ideas} names={s.names} />}
       {m.edit && <Diff edit={m.edit} active={last && s.pendingEdit !== null} />}
-      {m.agent && !live && <p className="code agent-line">{agentLabel(m.agent).toUpperCase()}</p>}
+      {m.agent && !live && <p className="code agent-line">{agentLabel(m.agent)}</p>}
       {m.chips && m.chips.length > 0 && last && (
         <div className="quick" role="group" aria-label="Quick replies">
           {m.chips.map((c) => <button key={c.label} type="button" className="chip" disabled={s.busy !== "idle"}
@@ -111,9 +111,9 @@ export function ChatPane() {
   return (
     <section className="chat-pane" aria-label="Conversation with Surely">
       <header className="pane-head">
-        <h2>Plan with Surely</h2>
+        <h2>Your travel desk</h2>
         <span className="code ai-pill" title={s.agent?.providers.map((p) => `${p.name} ${p.model}: ${p.state}${p.reason ? ` (${p.reason})` : ""}`).join("\n") ?? ""}>
-          {s.agent?.live ? `AI · ${s.agent.providers.find((p) => p.state === "ready")?.name ?? "paused"}` : "OFFLINE PARSER"}
+          {s.agent?.live ? `AI · ${s.agent.providers.find((p) => p.state === "ready")?.name ?? "paused"}` : "Offline parser"}
         </span>
       </header>
       <ol className="messages" aria-live="polite" ref={list}>

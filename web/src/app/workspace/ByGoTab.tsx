@@ -29,11 +29,11 @@ export function ByGoTab() {
   const b = s.bundle.bygo;
   return (
     <div className="bygo-tab">
-      <header className="pane-head"><h2>Before you go</h2><span className="code">EVERY FACT HAS A SOURCE AND A DATE · RULES CHANGE: CONFIRM OFFICIAL SITES</span></header>
+      <header className="pane-head"><h2>Before you go</h2><span className="code">Every fact has a source and a date · rules change: confirm official sites</span></header>
       <p className="note-box">{b.passport_note}</p>
       {b.countries.map((c) => (
         <section key={c.code} className="country" aria-label={c.name}>
-          <h3>{c.name} <span className="code">{c.cities.join(" · ").toUpperCase()}</span></h3>
+          <h3>{c.name} <span className="code">{c.cities.join(" · ")}</span></h3>
           {!c.covered && <p className="note-box">{c.note}</p>}
           {c.sections.map((sec) => (
             <details key={sec.key} open={sec.key === "entry_visa"}>
@@ -57,7 +57,7 @@ export function ByGoTab() {
             <details key={p.country}><summary><b>{p.language}</b> ({p.country})</summary>
               <ul>{p.phrases.map((x) => <li key={x.english}><span>{x.english}</span> <b>{x.local}</b></li>)}</ul>
               <SourceChip source={{ name: p.source_name, url: p.source_url, licence: p.licence }} /></details>))}</div></section>)}
-      <details className="assume-box"><summary className="code">ALL SOURCES USED ({b.sources.length})</summary>
+      <details className="assume-box"><summary className="code">All sources used ({b.sources.length})</summary>
         <ul>{b.sources.map((x) => <li key={x.url}><SourceChip source={x} /> <span className="code">{x.licence}</span></li>)}</ul></details>
     </div>
   );

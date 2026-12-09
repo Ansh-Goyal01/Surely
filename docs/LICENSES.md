@@ -24,6 +24,10 @@ Commercial-use-friendly licences only. Add a row whenever a dependency, font or 
 | `lenis` 1.3.27 | MIT | smooth scroll on `/story` |
 | `react-router-dom` 7.18.5 | MIT | `/story` and `/app` routes |
 | Newsreader (`@fontsource-variable/newsreader` 5.3.0, Production Type) | OFL-1.1 | `/story` body text (D-023) |
+| EB Garamond (`@fontsource-variable/eb-garamond` 5.3.1, Georg Duffner and Octavio Pardo) | OFL-1.1 | display type: names, dates and money (travel-desk design) |
+| Jost (`@fontsource-variable/jost` 5.3.1, indestructible type*) | OFL-1.1 | UI and reading type (travel-desk design) |
+| Courier Prime (`@fontsource/courier-prime` 5.3.1, Quote-Unquote Apps) | OFL-1.1 | the recorded MCP session on the landing page |
+| React Bits `GradientWaves` (DavidHDev/react-bits, copied into `web/src/vendor/reactbits/`) | MIT with Commons Clause (licence text in `web/src/vendor/reactbits/LICENSE.md`): free to use in a product, not to resell the component itself | the landing page hero background |
 
 `three` and `simplex-noise` were removed with the old story scenes (D-023). The `/story` sky is our own WebGL1 shader (`web/src/story/sky.ts`, from the team's handoff), not a library.
 | `httpx` | BSD-3-Clause | eval journeys and impact sim |

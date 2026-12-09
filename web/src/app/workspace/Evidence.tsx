@@ -71,14 +71,14 @@ function BreakIt() {
   };
   return (
     <section aria-label="Try to break it">
-      <header className="pane-head"><h2>Try to break it</h2><span className="code">TYPE ANYTHING IMPOSSIBLE</span></header>
-      <label htmlFor="break" className="code">YOUR REQUEST</label>
+      <header className="pane-head"><h2>Try to break it</h2><span className="code">Type anything impossible</span></header>
+      <label htmlFor="break" className="code">Your request</label>
       <textarea id="break" rows={3} value={text} onChange={(e) => setText(e.target.value)} className="break-box" />
       <button type="button" className="btn" disabled={busy || !text.trim()} onClick={go}>{busy ? <Spinner label="Asking the solver…" /> : "Try it"}</button>
       {out && (
         <div className="break-out" role="status">
           <h3>{out.title}</h3><p>{out.body}</p>
-          {out.fixes.length > 0 && <><p className="code">THE SMALLEST CHANGES THAT WOULD WORK (EACH MEASURED):</p>
+          {out.fixes.length > 0 && <><p className="code">The smallest changes that would work (each measured):</p>
             <ul>{out.fixes.map((f) => <li key={f.label}>{f.label}{f.min_cost ? ` · the cheapest trip would then cost ${inr(f.min_cost)}` : ""}</li>)}</ul></>}
         </div>)}
     </section>
@@ -90,7 +90,7 @@ export function Evidence() {
     <div className="ws-shell evidence-panel">
       <TripProof />
       <BreakIt />
-      <header className="pane-head"><h2>How Surely was tested</h2><span className="code">PLAIN LANGUAGE · FULL REPORTS BELOW · EVERY NUMBER IS FROM A SEEDED SCRIPT</span></header>
+      <header className="pane-head"><h2>How Surely was tested</h2><span className="code">Plain language · full reports below · every number is from a seeded script</span></header>
       <p>The breaking test gives 50 hard requests to Surely and checks every answer with an independent checker. The impact simulation replays one disruption over hundreds of synthetic trips. Both are simulated, with exact model names and honest caveats in the reports below.</p>
     </div>
   );

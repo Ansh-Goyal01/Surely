@@ -37,9 +37,9 @@ export function along(start: string, end: string, at: string): number {
 }
 
 export const KIND_LABEL: Record<string, string> = {
-  price_drop: "PRICE DROP", schedule_change: "RETIME", connection_broken: "CONNECTION BROKEN",
-  flight_cancelled: "FLIGHT CANCELLED", supplier_cancelled: "HOTEL CANCELLED", reconfirmation_failed: "NOT RECONFIRMED",
-  deadline: "DEADLINE", change_request: "CHANGE REQUEST", upgrade_offer: "UPGRADE ON OFFER",
+  price_drop: "Price drop", schedule_change: "Retime", connection_broken: "Connection broken",
+  flight_cancelled: "Flight cancelled", supplier_cancelled: "Hotel cancelled", reconfirmation_failed: "Not reconfirmed",
+  deadline: "Deadline", change_request: "Change request", upgrade_offer: "Upgrade on offer",
 };
 
 /** "₹38.0L", "₹2.9Cr", "₹45,200": compact rupees for KPI tiles. */

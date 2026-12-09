@@ -2,15 +2,50 @@ import { useLayoutEffect, useRef, useState } from "react";
 
 import { ProofCardView } from "../ProofCard";
 import { fullMotion, gsap } from "../../motion/gsap";
-import { CityPhoto, Empty, Spinner, inr } from "./Bits";
+import { CityPhoto, Spinner, inr } from "./Bits";
 import type { Brief, Chip, OptionCard } from "./types";
-import { proposeEdit, selectOption, selectedOption, titleOf, useWorkspace } from "./useWorkspace";
+import { proposeEdit, selectOption, selectedOption, send, titleOf, useWorkspace } from "./useWorkspace";
 
 const INTERESTS = ["museums", "food", "history", "architecture", "nightlife", "beaches", "temples", "nature", "shopping", "cooking"];
 const FOODS = ["vegetarian", "vegan", "jain", "halal", "no_beef", "egg_free"];
 const ACCESS = ["wheelchair", "limited_mobility"];
 const AREAS = [["any", "Any area"], ["central", "Central"], ["near_transport", "Near the station"], ["quiet", "Quiet area"]] as const;
 const label = (s: string) => s.replace(/_/g, " ");
+
+// three ways in, each a real request the planner answers from the inventory
+const STARTERS = [
+  { photo: "florence", title: "Rome, Florence and Barcelona", line: "10 nights · 2 adults · ₹4 lakh · museums and food",
+    send: "Rome, Florence and Barcelona, 10 nights, 2 adults, ₹4 lakh, museums and food" },
+  { photo: "paris", title: "Paris and Rome", line: "6 nights · 2 adults · ₹3 lakh",
+    send: "Paris and Rome, 6 nights, 2 adults, ₹3 lakh" },
+  { photo: "amsterdam", title: "Not sure where yet", line: "10 days in Europe in June · food and history · vegetarian · ₹4 lakh for two",
+    send: "10 days in Europe in June, food and history, ₹4 lakh for two, vegetarian" },
+];
+
+function Welcome({ busy }: { busy: boolean }) {
+  return (
+    <div className="ws-welcome">
+      <h2>Where are they going?</h2>
+      <p className="ws-lead">Type the request the way the customer said it. Surely returns three trips that pass every booking rule,
+        each with a day-by-day plan, a map, costs and a visa and packing pack.</p>
+      <ul className="ws-starters" aria-label="Start from a request">
+        {STARTERS.map((st) => (
+          <li key={st.title}>
+            <button type="button" className="starter" disabled={busy} onClick={() => void send(st.send)}>
+              <img src={`/images/sutra/${st.photo}.jpg`} alt="" width={480} height={600} decoding="async" />
+              <span className="starter-body"><b>{st.title}</b><small>{st.line}</small><i>Plan this trip</i></span>
+            </button>
+          </li>))}
+      </ul>
+      <ol className="ws-howto">
+        <li><b>Describe it</b><p>Cities, dates, budget, tastes and food needs. Surely shows what it understood and what it assumed.</p></li>
+        <li><b>Compare three trips</b><p>A solver builds them and a separate checker re-reads every time and price against twelve rules.</p></li>
+        <li><b>Change and book</b><p>Edit by chat or by chip and see the change first. Holds, bookings and repairs each need an approval.</p></li>
+      </ol>
+      <p className="note">Synthetic inventory and simulated bookings: no real supplier is called.</p>
+    </div>
+  );
+}
 
 function Toggle({ options, value, onChange }: { options: string[]; value: string[]; onChange: (v: string[]) => void }) {
   return (
@@ -104,11 +139,11 @@ export function BriefCard() {
   const chip = chips.find((c) => c.key === open);
   return (
     <section className="brief-card" aria-label="Trip brief">
-      <header className="pane-head"><h2>Your trip brief</h2><span className="code">EDIT ANY CHIP · CHANGES SHOW A DIFF FIRST</span></header>
+      <header className="pane-head"><h2>Your trip brief</h2><span className="code">Edit any chip; you see the change before it applies</span></header>
       <ul className="brief-chips">{chips.map((c) => (
         <li key={c.key}>
           <button type="button" className={`brief-chip ${c.assumed ? "assumed" : ""} ${open === c.key ? "on" : ""}`} aria-expanded={open === c.key} onClick={() => setOpen(open === c.key ? null : c.key)}>
-            <span className="code">{c.label.toUpperCase()}</span><b>{c.value}</b>{c.assumed && <span className="code assumed-tag">I ASSUMED</span>}
+            <span className="code">{c.label}</span><b>{c.value}</b>{c.assumed && <span className="code assumed-tag">I assumed</span>}
           </button>
         </li>))}
       </ul>
@@ -122,7 +157,7 @@ function OptionCardView({ c, selected, onOpen, busy }: { c: OptionCard; selected
   const tone = c.label === "cheapest" ? "outline" : c.label === "best_experience" ? "rose" : "solid";
   return (
     <article className={`opt-card opt-${tone} ${selected ? "is-selected" : ""}`} aria-label={c.title}>
-      <header><span className="code">{c.label.replace("_", " ").toUpperCase()}</span><h3>{c.title}</h3><p className="opt-tag">{c.tagline}</p></header>
+      <header><h3>{c.title}</h3><p className="opt-tag">{c.tagline}</p></header>
       <p className="opt-price">{inr(c.total)}<span className="code"> · {inr(c.per_person)} per person</span></p>
       <p className="route-line">{c.route.map((r) => `${r.name} ${r.nights}n`).join(" → ")}</p>
       <div className="opt-photos">{c.route.map((r) => <CityPhoto key={r.city} code={r.city} name={r.name} />)}</div>
@@ -131,7 +166,7 @@ function OptionCardView({ c, selected, onOpen, busy }: { c: OptionCard; selected
       <h4>What you give up</h4>
       <p className="give-up">{c.give_up.replace(/^You give up: /, "")}</p>
       {c.differs.length > 0 && <><h4>How it differs</h4><ul className="differs">{c.differs.map((d) => <li key={d}>{d}</li>)}</ul></>}
-      <p className="code checks">{c.checks_passed}/{c.checks_total} HARD RULES ✓</p>
+      <p className="checks"><span className="seal seal-sm" aria-hidden="true">{c.checks_passed}/{c.checks_total}</span>Every hard rule passed, checked separately</p>
       <button type="button" className="btn" disabled={busy} aria-pressed={selected} onClick={onOpen}>{selected ? "Open ✓" : "Open this trip"}</button>
     </article>
   );
@@ -152,27 +187,19 @@ export function Overview() {
   const sel = selectedOption(s);
   return (
     <div className="overview" ref={root}>
-      {!s.brief && !s.plan && (
-        <Empty title="One place to plan the whole trip">
-          <ol className="ws-howto">
-            <li><span className="code">01 · TELL</span><b>Describe it in your words</b><p>Cities, dates, budget, tastes, food needs. I show what I understood and what I assumed.</p></li>
-            <li><span className="code">02 · PROVE</span><b>Three genuinely different trips</b><p>A solver builds them and an independent checker proves 12 hard rules on each. Day by day, map, costs and a visa-and-packing pack follow.</p></li>
-            <li><span className="code">03 · KEEP</span><b>Change anything, book safely</b><p>Edit by chat or by chip and see a diff first. Holds, bookings and repairs each need your approval.</p></li>
-          </ol>
-          <p className="code note">SYNTHETIC INVENTORY · SIMULATED BOOKINGS · NO REAL SUPPLIER IS CALLED</p>
-        </Empty>)}
+      {!s.brief && !s.plan && <Welcome busy={s.busy !== "idle"} />}
       <BriefCard />
       {s.busy === "plan" && <p className="plan-wait"><Spinner label="Building three trips…" /></p>}
       {s.plan && s.plan.status !== "ok" && (
         <section className="panel" role="status" aria-label="No valid trip">
-          <header className="panel-head"><h2>No valid trip with those rules</h2><span className="code">PROVEN BY THE SOLVER</span></header>
+          <header className="panel-head"><h2>No valid trip with those rules</h2><span className="code">Proven by the solver</span></header>
           <p>{s.plan.note || "No trip satisfies every hard rule."} The nearest changes, each measured:</p>
           <ul>{s.plan.relaxations.filter((r) => r.feasible).map((r) => <li key={r.label}>{r.label}{r.min_cost ? ` · the cheapest trip would then cost ${inr(r.min_cost)}` : ""}</li>)}</ul>
         </section>)}
       {cmp && (
         <>
           <section aria-label="Your options">
-            <header className="pane-head"><h2>{cmp.cards.length === 1 ? "Your trip" : `${cmp.cards.length} different trips`}</h2><span className="code">SIMULATED · SYNTHETIC INVENTORY</span></header>
+            <header className="pane-head"><h2>{cmp.cards.length === 1 ? "Your trip" : `${cmp.cards.length} different trips`}</h2><span className="code">Simulated · synthetic inventory</span></header>
             <div className="opt-grid">{cmp.cards.map((c) => (
               <OptionCardView key={c.itinerary_id} c={c} selected={s.selected === c.label} busy={s.busy !== "idle"} onOpen={() => void selectOption(c.label)} />))}</div>
           </section>
@@ -187,7 +214,7 @@ export function Overview() {
               <p className="code note">{cmp.note}</p>
             </section>)}
         </>)}
-      {sel && <ProofCardView proof={sel.itinerary.proof} title={`PROOF CARD · ${titleOf(sel.label).toUpperCase()}`} />}
+      {sel && <ProofCardView proof={sel.itinerary.proof} title={`Proof card · ${titleOf(sel.label)}`} />}
     </div>
   );
 }
