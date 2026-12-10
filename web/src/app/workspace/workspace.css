@@ -475,6 +475,8 @@ table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 /* ---- the real map (Leaflet) ------------------------------------------------------------------------------------ */
 .lm-wrap { position: relative; margin-top: 0.4rem; }
 .lm { height: clamp(380px, 58vh, 560px); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: #d9e4e6; box-shadow: var(--shadow-doc); font-family: var(--font-text); }
+/* calm the standard OpenStreetMap colours so the trip's pins stay the loudest thing on the map */
+.lm .lm-tiles { filter: saturate(0.55) sepia(0.12) brightness(1.03); }
 .lm .leaflet-control-attribution { font-size: 10px; background: rgba(251, 248, 241, 0.85); }
 .lm .leaflet-control-zoom a { color: var(--ink); }
 .lm-offline { position: absolute; z-index: 1000; left: 0.8rem; bottom: 0.8rem; margin: 0; padding: 0.3rem 0.6rem; border-radius: 8px; background: rgba(251, 248, 241, 0.92); font-size: 0.75rem; }

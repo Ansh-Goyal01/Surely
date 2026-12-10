@@ -60,7 +60,7 @@ Rebuild with `scripts\build-facts.ps1`. The Groq and Gemini free-tier keys are u
 | Item | Licence | Use |
 |---|---|---|
 | Leaflet 1.9.4 | BSD-2-Clause | the Map tab (web/src/app/workspace/MapTab.tsx) |
-| OpenStreetMap data, via CARTO "Voyager" raster tiles | ODbL (data), CARTO basemap terms (free for non-commercial use with attribution) | street map under the trip; both credited on the map. Loaded by the browser, not stored here |
+| OpenStreetMap standard tiles (tile.openstreetmap.org) | ODbL data; OSMF tile usage policy (no key, attribution, light use) | street map under the trip, credited on the map. Loaded by the browser, not stored here. CARTO tiles were dropped when they began requiring an API key |
 | Wikipedia lead images (Explore city cards for cities without a team image, and Mecca) | each image's own licence, mostly CC BY-SA or public domain | loaded in the browser from Wikipedia's REST API, not stored here; the Explore page links every article, where the author and licence of each photo are given |
 | Attraction names and positions for the world cities | facts, from Wikivoyage city guides (CC BY-SA 4.0) | facts/attractions.json, facts/attractions_world.py |
 | Euromonitor International, Top 100 City Destinations Index 2025 (press release) | facts, cited with a link | the "most visited cities of 2025" ranking on Explore |

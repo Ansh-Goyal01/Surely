@@ -8,12 +8,14 @@ import { countryRings, type Topology } from "./outlines";
 import type { MapData } from "./types";
 import { useWorkspace } from "./useWorkspace";
 
-/* The trip on a real map: OpenStreetMap streets and labels (CARTO tiles) over Natural Earth country outlines. The
+/* The trip on a real map: OpenStreetMap's standard tiles (no API key) over Natural Earth country outlines. The
    outlines come from the app's own files and stay visible offline; the street tiles need the internet. City
    positions are real, named attractions are at their real locations, hotels are illustrative (synthetic inventory). */
 
-const TILES = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
-const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a> · outlines: Natural Earth';
+// OpenStreetMap's own tile server: free, no key, attribution required (operations.osmfoundation.org/policies/tiles).
+// CARTO's basemaps now answer "API key required", so they are no longer used.
+const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · outlines: Natural Earth';
 
 type LatLon = { lat: number; lon: number };
 
@@ -52,7 +54,7 @@ function TripLeaflet({ map, city, onCity }: { map: MapData; city: string | null;
     const m = L.map(box.current, { zoomControl: true, scrollWheelZoom: false, worldCopyJump: true, preferCanvas: true, attributionControl: true });
     m.attributionControl.setPrefix(false);
     m.createPane("outlines").style.zIndex = "150"; // under the street tiles, which cover it when they load
-    const tiles = L.tileLayer(TILES, { subdomains: "abcd", maxZoom: 19, attribution: ATTRIBUTION, detectRetina: true });
+    const tiles = L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIBUTION, className: "lm-tiles" });
     let loaded = 0, failed = 0;
     tiles.on("tileload", () => { loaded++; setOffline(false); });
     tiles.on("tileerror", () => { failed++; if (failed >= 4 && loaded === 0) setOffline(true); });
@@ -128,7 +130,7 @@ export function MapTab() {
   const shown = city && map.cities.some((c) => c.code === city) ? city : null;
   return (
     <div className="map-tab">
-      <header className="pane-head"><h2>Map</h2><span className="code">OpenStreetMap · CARTO · Natural Earth</span></header>
+      <header className="pane-head"><h2>Map</h2><span className="code">OpenStreetMap · Natural Earth</span></header>
       <div className="map-cities" role="group" aria-label="What the map shows">
         <button type="button" className={`chip ${shown === null ? "on" : ""}`} onClick={() => setCity(null)}>Whole trip</button>
         {map.cities.map((c) => <button key={c.code} type="button" className={`chip ${shown === c.code ? "on" : ""}`} onClick={() => setCity(c.code)}>{c.name}</button>)}
