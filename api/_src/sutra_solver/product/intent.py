@@ -148,15 +148,32 @@ def _travellers(t: str) -> dict[str, Any]:
     return out
 
 
+def _date_range(t: str) -> tuple[int, int] | None:
+    """'18 to 24 June', '18-24 june', 'june 18 to 24' -> (18, 24) in June."""
+    for name, num in MONTHS.items():
+        if num != 6:
+            continue
+        m = re.search(rf"(\d{{1,2}})(?:st|nd|rd|th)?\s*(?:-|–|to|until|till)\s*(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?{name}"
+                      rf"|{name}\s+(\d{{1,2}})\s*(?:-|–|to|until|till)\s*(\d{{1,2}})", t)
+        if m:
+            a, b = (int(m.group(1)), int(m.group(2))) if m.group(1) else (int(m.group(3)), int(m.group(4)))
+            if 1 <= a < b <= 30:
+                return a, b
+    return None
+
+
 def _depart(t: str, notes: list[str]) -> date | None:
+    if rng := _date_range(t):
+        return date(2027, 6, rng[0])
     for name, num in MONTHS.items():
         m = re.search(rf"(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?{name}|{name}\s+(\d{{1,2}})", t)
         if m:
             day = int(m.group(1) or m.group(2))
             if num != 6:
-                notes.append("Surely's synthetic inventory covers June 2027 only, so I planned in June.")
+                notes.append(f"Surely's synthetic inventory has flights and hotels from 1 to 30 June 2027 only, so I can't "
+                             f"move the trip to {day} {name.title()}: pick a June date, for example \"move the trip to 15 June\".")
                 return None
-            return date(2027, 6, min(max(day, 1), 28))
+            return date(2027, 6, min(max(day, 1), 29))
         if re.search(rf"\b{name}\b", t):
             if num != 6:
                 notes.append("Surely's synthetic inventory covers June 2027 only, so I planned in June.")
@@ -172,7 +189,9 @@ def _brief_fields(t: str, names: dict[str, str], notes: list[str]) -> dict[str, 
     if amount:
         n = (f.get("adults") or 2) + (f.get("children") or 0)
         f["budget"], f["budget_per_person"] = (amount * n if per else amount), per
-    if m := re.search(r"(\d+)\s*[- ]?\s*nights?", t):
+    if rng := _date_range(t):
+        f["nights"] = rng[1] - rng[0]
+    elif m := re.search(r"(\d+)\s*[- ]?\s*nights?", t):
         f["nights"] = int(m.group(1))
     elif m := re.search(r"(\d+)\s*[- ]?\s*days?\b", t):
         f["nights"] = max(1, int(m.group(1)) - 1)
@@ -247,6 +266,9 @@ def parse(text: str, cat, *, has_trip: bool = False, trip_cities: list[str] | No
         label = "cheapest" if re.search(r"cheapest|saver", t) else "most_flexible" if "flexible" in t else "best_experience"
         return intent.model_copy(update={"kind": "select", "option": label})
 
+    if has_trip and re.search(r"\b(cheaper|less expensive|save (some )?money|lower (the )?(price|cost)|too expensive)\b", t):
+        return intent.model_copy(update={"kind": "select", "option": "cheapest"})
+
     cities_here = _find_cities(t, names)
     dest = [c for c in cities_here if c != "DEL"]
     attractions = attraction_index()
@@ -262,6 +284,17 @@ def parse(text: str, cat, *, has_trip: bool = False, trip_cities: list[str] | No
             day = None
         if re.search(r"(lighter|easier|less busy|too busy|too much|slow(er)?|fewer|relax(ed)?\b|free up|take it easy)", t) and (day or "day" in t):
             ops.append({"op": "light_day", "n": day})
+        more = re.search(r"\b(?:add|extend(?:\s+(?:it|the trip))?\s+by|another|(a|one|two|three|\d+)\s+more)\s*(a|an|one|two|three|\d+)?\s*(?:more|extra)?\s*(nights?|days?)\b", t)
+        less = re.search(r"\b(?:remove|cut|shorten(?:\s+(?:it|the trip))?\s+by|drop)\s+(a|one|two|three|\d+)?\s*(nights?|days?)\b"
+                         r"|\b(a|one|two|three|\d+)\s+(nights?|days?)\s+(?:less|fewer|shorter)\b", t)
+        if more and not re.search(r"\bday\s*\d", t):
+            patch.pop("nights", None)  # "add 2 nights" is two more, not a 2-night trip
+            k = _num(more.group(2) or more.group(1) or "1") or 1
+            ops.append({"op": "nights_delta", "delta": k})
+        elif less:
+            patch.pop("nights", None)
+            k = _num(less.group(1) or less.group(3) or "1") or 1
+            ops.append({"op": "nights_delta", "delta": -k})
         if re.search(r"rest day|day off|do nothing|day to rest", t):
             ops.append({"op": "rest_day", "n": day})
         swap = re.search(r"(?:swap|replace|switch|change)\s+([a-z ]+?)\s+(?:for|with|to|by)\s+([a-z ]+?)(?:\s+and\b|,|\.|$)", t)
@@ -293,7 +326,7 @@ def parse(text: str, cat, *, has_trip: bool = False, trip_cities: list[str] | No
             ops.append({"op": "accessibility_add", "value": patch.pop("accessibility")})
         if "interests" in patch and not (wants and tag) and not re.search(r"interest|into|love|enjoy|like", t):
             patch.pop("interests")
-        keys = set(patch) - {"adults", "children"} if not re.search(r"adult|people|kids?|child|family", t) else set(patch)
+        keys = set(patch) - {"adults", "children"} if not re.search(r"adult|people|kids?|child|family|travell?ers?|persons|pax|of us", t) else set(patch)
         patch = {k: v for k, v in patch.items() if k in keys}
         topics_here = _ask_topics(t)
         only_incidental = bool(topics_here) and not ops and not EDIT_VERB.search(t)  # "weather in Rome on 14 June"

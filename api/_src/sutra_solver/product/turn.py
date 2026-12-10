@@ -159,6 +159,12 @@ def apply_ops(brief: Brief, intent: Intent, itn: Itinerary | None, cat, lab: Lab
                 problems.append(f"{names.get(op['from'], op['from'])} is not in this trip, so there is nothing to swap.")
                 continue
             cur = cur.model_copy(update={"cities": [BriefCity(code=op["to"], must=c.must) if c.code == op["from"] else c for c in cur.cities]})
+        elif kind == "nights_delta":
+            nights = cur.nights + int(op["delta"])
+            if nights < max(1, len(cur.cities)):
+                problems.append(f"A trip to {len(cur.cities)} cities needs at least {len(cur.cities)} nights.")
+                continue
+            cur = cur.model_copy(update={"nights": nights})
         elif kind == "remove_city":
             if op["city"] not in in_trip or len(in_trip) == 1:
                 problems.append("I can't remove that city: it is not in the trip, or it is the only one.")
@@ -384,9 +390,10 @@ def run_turn(engine: Engine, lab: Labeler, message: str, st: TurnState, *, inten
                               reply=f"Noted: {what}. The trip itself does not change.{tail}" + (" " + " ".join(it.notes) if it.notes else ""), chips=sug())
         res = apply_brief_change(engine, new_b, st.itinerary, today=st.today, lab=lab)
         if res.status != "ok" or res.itinerary is None:
-            alt = [f"{r.label} (cheapest then {money(r.min_cost)})" for r in res.relaxations if r.feasible and r.min_cost][:2]
-            return TurnResult(kind="edit", source=src, edit=res, notes=it.notes + problems, chips=sug(),
-                              reply=f"{res.note} " + (f"The closest changes that would work: {'; '.join(alt)}." if alt else "") + " " + " ".join(problems))
+            fix_chips = [{"label": f["label"], "patch": f["patch"]} for f in res.fixes]
+            tail = " Tap a fix below to try it." if fix_chips else " Try other dates, cities or a higher budget."
+            return TurnResult(kind="edit", source=src, edit=res, notes=it.notes + problems, chips=fix_chips or sug(),
+                              reply=f"{res.note}{tail}" + (" " + " ".join(problems) if problems else ""))
         delta = res.delta
         move = f"{money(abs(delta))} {'more' if delta > 0 else 'less'}" if delta else "the same price"
         return TurnResult(kind="edit", source=src, edit=res, brief=new_b, notes=it.notes + problems, chips=sug(),
@@ -394,5 +401,7 @@ def run_turn(engine: Engine, lab: Labeler, message: str, st: TurnState, *, inten
                           reply=(f"Here is the change. Kept {res.kept} items, changed {res.changed}, added {res.added}, removed {res.removed}; "
                                  f"the trip becomes {money(res.cost_after)} ({move}), and all {res.checks_total} hard rules still pass. Apply it?")
                           + (" " + " ".join(it.notes + problems) if it.notes or problems else ""))
+    if it.notes:  # understood, but cannot be done (a date outside the inventory, for example): say why
+        return TurnResult(kind="unknown", source=src, chips=sug(), reply=" ".join(it.notes))
     return TurnResult(kind="unknown", source=src, chips=sug(), notes=it.notes,
                       reply="I didn't quite catch that. Describe a trip (\"Rome and Florence, 6 nights, 2 adults, ₹3 lakh\"), change it (\"make day 3 lighter\"), or ask something (\"do we need a visa?\").")

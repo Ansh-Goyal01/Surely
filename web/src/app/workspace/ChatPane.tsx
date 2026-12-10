@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { CityPhoto, SourceChip, Spinner, inr } from "./Bits";
 import type { ChatMessage, EditResult, Followup, Idea } from "./types";
-import { agentLabel, answerFollowup, applyEdit, cancelEdit, pickIdea, replanAll, send, useWorkspace } from "./useWorkspace";
+import { agentLabel, answerFollowup, applyEdit, applyFix, cancelEdit, pickIdea, replanAll, send, useWorkspace } from "./useWorkspace";
 
 const STARTERS = [
   { label: "10 days in Europe in June, food and history, ₹4 lakh for two, vegetarian", send: "10 days in Europe in June, food and history, ₹4 lakh for two, vegetarian" },
@@ -73,7 +73,7 @@ function Bubble({ m, last }: { m: ChatMessage; last: boolean }) {
       {m.chips && m.chips.length > 0 && last && (
         <div className="quick" role="group" aria-label="Quick replies">
           {m.chips.map((c) => <button key={c.label} type="button" className="chip" disabled={s.busy !== "idle"}
-            onClick={() => (c.send === "__replan__" ? void replanAll() : void send(c.send))}>{c.label}</button>)}
+            onClick={() => (c.patch ? void applyFix(c.patch) : c.send === "__replan__" ? void replanAll() : c.send ? void send(c.send) : undefined)}>{c.label}</button>)}
         </div>)}
     </li>
   );

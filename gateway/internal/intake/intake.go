@@ -261,6 +261,10 @@ func buildSpec(f llm.Fields) map[string]any {
 	if f.Nights < maxN {
 		maxN = f.Nights
 	}
+	// a city may hold more than five nights when the trip needs it (Paris alone for 7 nights)
+	if n := len(f.Cities); n > 0 && (f.Nights+n-1)/n > maxN {
+		maxN = (f.Nights + n - 1) / n
+	}
 	var rules []map[string]any
 	for _, c := range f.Cities {
 		rules = append(rules, map[string]any{"code": c, "must": true, "min_nights": minN, "max_nights": maxN})

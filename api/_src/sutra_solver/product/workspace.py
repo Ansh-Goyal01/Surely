@@ -20,6 +20,7 @@ from sutra_solver.engine import Engine
 from sutra_solver.planner import CPUS
 from sutra_solver.product.brief import Brief, chips, money, to_spec
 from sutra_solver.product.compare import Comparison, compare
+from sutra_solver.product.diagnose import explain, relaxation_fixes
 from sutra_solver.product.diverse import DiverseOption, _variant, activity_floor, catalog_for, plan_diverse
 from sutra_solver.product.labels import Labeler
 from sutra_solver.utility import Weights
@@ -41,6 +42,8 @@ class WorkspacePlan(BaseModel):
     counts: dict[str, int] = {}
     note: str = ""
     synthetic: bool = True
+    reason: str = ""  # when no trip fits: the plain-language reason, if the inventory shows one
+    fixes: list[dict[str, Any]] = []  # one-tap brief patches: {label, patch}
 
 
 class Followup(BaseModel):
@@ -111,6 +114,9 @@ def plan_workspace(engine: Engine, lab: Labeler, brief: Brief, *, today: date, e
     out = WorkspacePlan(status=res.status, brief=brief, spec=spec.model_dump(mode="json"), chips=chips(brief, names), options=res.options,
                         relaxations=relaxations,
                         invalid=res.invalid, seconds=res.seconds, counts=res.counts, note=res.note)
+    if res.status != "ok" and not res.options:
+        reason, fixes = explain(brief, engine.cat)
+        out = out.model_copy(update={"reason": reason, "fixes": fixes or relaxation_fixes(brief, relaxations)})
     if res.options:
         out = out.model_copy(update={"comparison": compare([(o.itinerary, o.differs) for o in res.options], brief, cat, lab, today=today)})
     return out

@@ -121,9 +121,14 @@ export async function runPlan(brief: Brief) {
     if (plan.status !== "ok") {
       set({ plan, busy: "idle" });
       patchMessage(pid, (m) => ({ ...m, text: "No valid trip fits those rules" }));
+      if (plan.reason) {
+        say(`No valid trip: ${plan.reason}${plan.fixes?.length ? " Tap a fix to try it:" : ""}`, { chips: plan.fixes ?? [] });
+        return;
+      }
       const fixes = plan.relaxations.filter((r) => r.feasible && r.min_cost).slice(0, 3)
         .map((r) => `${r.label.replace(/^accept /, "accept ").replace("budget +10%", "a 10% higher budget").replace("budget +25%", "a 25% higher budget")}: the cheapest trip would then cost ₹${(r.min_cost ?? 0).toLocaleString("en-IN")}`);
-      say(`I can prove there is no valid trip with those exact rules (${plan.note || "every hard rule must hold"}).` + (fixes.length ? ` The nearest changes that work: ${fixes.join("; ")}.` : " Try changing the dates, budget or hotel rating."));
+      say(`I can prove there is no valid trip with those exact rules (${plan.note || "every hard rule must hold"}).` + (fixes.length ? ` The nearest changes that work: ${fixes.join("; ")}.` : " Try changing the dates, budget or hotel rating."),
+        { chips: plan.fixes ?? [] });
       return;
     }
     const reg = await ws.register(plan.spec, plan.options.map((o) => o.itinerary));
@@ -170,12 +175,19 @@ export async function loadBundle() {
 function presentEdit(res: EditResult) {
   set({ busy: "idle" });
   if (res.status !== "ok") {
-    const alt = res.relaxations.filter((r) => r.feasible && r.min_cost).slice(0, 2).map((r) => r.label).join("; ");
-    say(`${res.note}${alt ? ` Closest changes that work: ${alt}.` : ""}`);
+    const fixes = res.fixes ?? [];
+    say(`${res.note}${fixes.length ? " Tap a fix to try it:" : " Try other dates, cities or a higher budget."}`, { chips: fixes });
     return;
   }
   set({ pendingEdit: res });
   say("Here is the change. Apply it?", { edit: res, kind: "diff" });
+}
+
+/** A one-tap fix: re-plan with the patched brief when no trip is open yet, otherwise propose it as an edit. */
+export async function applyFix(patch: Partial<Brief>) {
+  if (!state.brief || state.busy !== "idle") return;
+  if (!selectedOption(state)) { await runPlan({ ...state.brief, ...patch } as Brief); return; }
+  await proposeEdit(patch);
 }
 
 export async function proposeEdit(patch: Partial<Brief>) {

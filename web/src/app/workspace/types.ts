@@ -39,8 +39,11 @@ export type Relaxation = { label: string; feasible: boolean; min_cost: number | 
 export type WorkspacePlan = {
   status: "ok" | "infeasible" | "unknown"; brief: Brief; spec: Record<string, unknown>; chips: Chip[]; options: DiverseOption[];
   comparison: Comparison | null; relaxations: Relaxation[]; invalid: number; seconds: number; counts: Record<string, number>;
-  note: string; synthetic: boolean;
+  note: string; synthetic: boolean; reason?: string; fixes?: Fix[];
 };
+
+/** A one-tap change to the Trip Brief, offered when a request has no valid trip; it is re-solved and proved as usual. */
+export type Fix = { label: string; patch: Partial<Brief> };
 export type FollowupChip = { label: string; patch: Partial<Brief> | null };
 export type Followup = { id: string; text: string; effect: string; chips: FollowupChip[] };
 
@@ -100,7 +103,7 @@ export type DiffLine = { kind: "kept" | "changed" | "added" | "removed"; group: 
 export type EditResult = {
   status: "ok" | "infeasible" | "unknown"; brief: Brief; itinerary: Itinerary | null; lines: DiffLine[]; kept: number;
   changed: number; added: number; removed: number; cost_before: number; cost_after: number; delta: number;
-  checks_passed: number; checks_total: number; seconds: number; note: string; relaxations: Relaxation[];
+  checks_passed: number; checks_total: number; seconds: number; note: string; relaxations: Relaxation[]; fixes?: Fix[];
 };
 export type AgentMeta = { source: "llm" | "rules"; provider?: string; model?: string; fallback?: string };
 export type TurnResult = {
@@ -110,7 +113,7 @@ export type TurnResult = {
 };
 
 export type ChatMessage = {
-  id: string; role: "user" | "sutra"; text: string; cards?: FactCard[]; chips?: { label: string; send: string }[];
+  id: string; role: "user" | "sutra"; text: string; cards?: FactCard[]; chips?: { label: string; send?: string; patch?: Partial<Brief> }[];
   ideas?: Idea[]; edit?: EditResult; followups?: Followup[]; progress?: string[]; agent?: AgentMeta; notes?: string[];
   kind?: "text" | "progress" | "ideas" | "diff" | "plan";
 };

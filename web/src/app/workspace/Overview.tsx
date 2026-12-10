@@ -61,6 +61,15 @@ function Toggle({ options, value, onChange }: { options: string[]; value: string
   );
 }
 
+const WINDOW_END = "2027-06-30"; // the synthetic inventory's last day
+/** The latest departure that still gets home by the end of the inventory window. */
+function lastDeparture(nights: number): string {
+  const d = new Date(`${WINDOW_END}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - Math.max(1, nights));
+  return d.toISOString().slice(0, 10);
+}
+const dayMonthOf = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+
 /** The editor for one chip of the Trip Brief. Saving proposes an edit: a re-solve with a diff, applied only on confirm. */
 function ChipEditor({ chip, brief, onClose }: { chip: Chip; brief: Brief; onClose: () => void }) {
   const s = useWorkspace();
@@ -75,9 +84,10 @@ function ChipEditor({ chip, brief, onClose }: { chip: Chip; brief: Brief; onClos
       case "travellers": return (<>{numInput("ed-ad", d.adults, 1, 8, (n) => upd("adults", n), "Adults")}{numInput("ed-ch", d.children, 0, 6, (n) => upd("children", n), "Children")}
         <button className="btn" type="button" onClick={() => save({ adults: d.adults, children: d.children })}>Update</button></>);
       case "dates": return (<>
-        <label htmlFor="ed-dep">Leaving<input id="ed-dep" type="date" min="2027-06-01" max="2027-06-28" value={d.depart} onChange={(e) => upd("depart", e.target.value)} /></label>
+        <label htmlFor="ed-dep">Leaving<input id="ed-dep" type="date" min="2027-06-01" max={lastDeparture(d.nights)} value={d.depart} onChange={(e) => upd("depart", e.target.value)} /></label>
         {numInput("ed-n", d.nights, 1, 21, (n) => upd("nights", n), "Nights")}{numInput("ed-fx", d.flex_days, 0, 5, (n) => upd("flex_days", n), "Flexible by (days)")}
-        <p className="code note">Dates run on June 2027 only, because the inventory is synthetic.</p>
+        <p className="code note">The synthetic inventory runs from 1 to 30 June 2027, so for {d.nights} nights leave by {dayMonthOf(lastDeparture(d.nights))}.
+          {d.depart > lastDeparture(d.nights) || d.depart < "2027-06-01" ? " These dates fall outside it." : ""}</p>
         <button className="btn" type="button" onClick={() => save({ depart: d.depart, nights: d.nights, flex_days: d.flex_days })}>Update</button></>);
       case "budget": return (<>
         <label htmlFor="ed-b">{d.budget_per_person ? "Per person (₹)" : "Total (₹)"}

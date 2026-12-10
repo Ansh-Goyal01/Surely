@@ -83,6 +83,8 @@ def to_spec(brief: Brief, cat: Catalog | None = None) -> TripSpec:
     per = brief.nights // n if n else brief.nights
     min_n = 2 if per >= 3 else 1
     max_n = min(5, brief.nights)
+    if n:  # a city may hold more than five nights when the trip needs it (Paris alone for 7 nights)
+        max_n = max(max_n, -(-brief.nights // n))
     rules = [CityRule(code=c.code, must=c.must, min_nights=min_n, max_nights=max(max_n, min_n)) for c in brief.cities]
     ids: list[str] = []
     tags: list[str] = []

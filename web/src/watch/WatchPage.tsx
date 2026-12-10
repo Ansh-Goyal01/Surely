@@ -481,10 +481,15 @@ export function WatchPage() {
               <Book trips={state.trips} selected={trip.id} now={now} onPick={(id) => { setTripId(id); setScope("trip"); }} />
             ) : (
               <section className="panel add-book">
-                <p>One trip is a demo. An agency has hundreds. Add 18 more trips, each with its own unscripted supplier events,
-                  and watch the whole book at once.</p>
-                <button type="button" className="btn" disabled={!!busy} onClick={() => run("agency", () => watchApi.agency(18))}>
-                  {busy === "agency" ? "Planning and booking 18 trips…" : "Add the agency's book"}</button>
+                {now && now.slice(0, 10) >= "2027-06-01" ? (
+                  <p>One trip is a demo. An agency has hundreds, but its trips leave in June 2027 and the simulated date is
+                    already past that. Restart the demo to add the agency's book.</p>
+                ) : (<>
+                  <p>One trip is a demo. An agency has hundreds. Add 18 more trips, each with its own unscripted supplier events,
+                    and watch the whole book at once.</p>
+                  <button type="button" className="btn" disabled={!!busy} onClick={() => run("agency", () => watchApi.agency(18))}>
+                    {busy === "agency" ? "Planning and booking 18 trips…" : "Add the agency's book"}</button>
+                </>)}
               </section>
             )}
 

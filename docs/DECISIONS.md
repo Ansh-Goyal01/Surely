@@ -143,3 +143,6 @@ The inventory gains 15 world cities: the most visited cities of 2025 by internat
 
 ## D-036: A real map (2026-12-10)
 The Map tab draws the trip with Leaflet on OpenStreetMap streets (CARTO tiles) over the Natural Earth outlines already in the app. The outlines sit under the tiles, so the map still shows coastlines and borders offline. Hotels stay at approximate positions, marked as such, because the inventory is synthetic.
+
+## D-037: Infeasible changes explain themselves and offer one-tap fixes (2026-12-10)
+Changing dates, cities or travellers could end in "That change cannot be made without breaking a rule" with no way forward. Three fixes. A city may now hold more than five nights when the trip needs it (one city for seven nights used to be impossible). When no trip fits, `product/diagnose.py` names the reason from the inventory: dates past the 1 to 30 June 2027 window, a city with no same-day flight home or no same-day flight in, or cities with no flight between them. It returns fixes as Trip Brief patches ("Leave on 24 Jun", "Add London on the way home", "Raise the budget 25%"), shown as buttons; a fix is re-solved and proved like any other change. The chat also understands date ranges ("18 to 24 June"), "add a night", "one night less", "3 travellers", "cheaper", and says why a date outside June cannot be used.

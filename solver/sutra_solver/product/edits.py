@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 import time
 from datetime import date
+from typing import Any
 
 from pydantic import BaseModel
 from sutra_models import Itinerary, Relaxation
@@ -18,6 +19,7 @@ from sutra_solver.catalog import Catalog
 from sutra_solver.engine import Engine
 from sutra_solver.planner import CPUS, RepairContext
 from sutra_solver.product.brief import Brief, to_spec
+from sutra_solver.product.diagnose import explain, relaxation_fixes
 from sutra_solver.product.diverse import _variant, activity_floor, catalog_for
 from sutra_solver.product.labels import Labeler
 from sutra_solver.relax import probe
@@ -48,6 +50,7 @@ class EditResult(BaseModel):
     seconds: float = 0.0
     note: str = ""
     relaxations: list[Relaxation] = []
+    fixes: list[dict[str, Any]] = []  # one-tap brief patches that are known to work or worth trying: {label, patch}
 
 
 def _when(dt) -> str:
@@ -139,11 +142,22 @@ def apply_brief_change(engine: Engine, new_brief: Brief, current: Itinerary | No
             break
     if out is None or out.itinerary is None:
         proven = out is not None and out.status == "INFEASIBLE"
-        relax = [r for r in probe(spec, cat) if not r.label.startswith(("skip", "drop"))] if proven else []
-        return EditResult(status="infeasible" if proven else "unknown", brief=new_brief, relaxations=relax,
-                          cost_before=current.total_cost if current else 0, seconds=round(time.perf_counter() - started, 3),
-                          note="That change cannot be made without breaking a rule." if proven
-                          else "I could not settle on a trip for that change within the time limit.")
+        reason, fixes = explain(new_brief, engine.cat)
+        relax = [] if reason else ([r for r in probe(spec, cat) if not r.label.startswith(("skip", "drop"))] if proven else [])
+        fixes = fixes or relaxation_fixes(new_brief, relax)
+        added = [c for c in new_brief.cities if current is not None and c.code not in {s.city for s in current.stays}]
+        if not reason and added and len(added) < len(new_brief.cities):
+            names = ", ".join(engine.cat.city[c.code].name for c in added if c.code in engine.cat.city)
+            others = [c.model_dump() for c in new_brief.cities if c not in added]
+            reason = (f"no valid trip fits {names} together with the rest of this trip in {new_brief.nights} nights "
+                      f"(flights, connections, nights per city or budget).")
+            fixes = [*fixes, {"label": f"Keep the trip without {names}", "patch": {"cities": others}}]
+        return EditResult(status="infeasible" if proven or reason else "unknown", brief=new_brief, relaxations=relax,
+                          fixes=fixes, cost_before=current.total_cost if current else 0,
+                          seconds=round(time.perf_counter() - started, 3),
+                          note=(f"That change cannot be made: {reason}" if reason
+                                else "That change cannot be made without breaking a rule." if proven
+                                else "I could not settle on a trip for that change within the time limit."))
     eng = copy.copy(engine)
     eng.cat = cat
     proved = eng.prove(out.itinerary.model_copy(update={"label": current.label if current else "best_experience"}), spec)
