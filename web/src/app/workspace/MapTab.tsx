@@ -8,14 +8,19 @@ import { countryRings, type Topology } from "./outlines";
 import type { MapData } from "./types";
 import { useWorkspace } from "./useWorkspace";
 
-/* The trip on a real map: OpenStreetMap's standard tiles (no API key) over Natural Earth country outlines. The
+/* The trip on a real map: keyless street tiles (Esri, then OpenStreetMap) over Natural Earth country outlines. The
    outlines come from the app's own files and stay visible offline; the street tiles need the internet. City
    positions are real, named attractions are at their real locations, hotels are illustrative (synthetic inventory). */
 
-// OpenStreetMap's own tile server: free, no key, attribution required (operations.osmfoundation.org/policies/tiles).
-// CARTO's basemaps now answer "API key required", so they are no longer used.
-const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · outlines: Natural Earth';
+// Street maps that need no API key, tried in order: if one cannot be reached from this network (no tile loads,
+// several fail), the next takes over; if none can, the Natural Earth outlines below still show the trip.
+// CARTO's basemaps now answer "API key required", so they are not used.
+const PROVIDERS: { url: string; attribution: string; maxZoom: number }[] = [
+  { url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", maxZoom: 19,
+    attribution: 'Tiles &copy; <a href="https://www.esri.com">Esri</a> (HERE, Garmin, OpenStreetMap contributors and others) · outlines: Natural Earth' },
+  { url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · outlines: Natural Earth' },
+];
 
 type LatLon = { lat: number; lon: number };
 
@@ -54,11 +59,20 @@ function TripLeaflet({ map, city, onCity }: { map: MapData; city: string | null;
     const m = L.map(box.current, { zoomControl: true, scrollWheelZoom: false, worldCopyJump: true, preferCanvas: true, attributionControl: true });
     m.attributionControl.setPrefix(false);
     m.createPane("outlines").style.zIndex = "150"; // under the street tiles, which cover it when they load
-    const tiles = L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIBUTION, className: "lm-tiles" });
-    let loaded = 0, failed = 0;
-    tiles.on("tileload", () => { loaded++; setOffline(false); });
-    tiles.on("tileerror", () => { failed++; if (failed >= 4 && loaded === 0) setOffline(true); });
-    tiles.addTo(m);
+    const useProvider = (i: number) => {
+      const p = PROVIDERS[i];
+      const tiles = L.tileLayer(p.url, { maxZoom: p.maxZoom, attribution: p.attribution, className: "lm-tiles" });
+      let loaded = 0, failed = 0;
+      tiles.on("tileload", () => { loaded++; setOffline(false); });
+      tiles.on("tileerror", () => {
+        failed++;
+        if (failed < 4 || loaded > 0) return;
+        tiles.off(); m.removeLayer(tiles);
+        if (i + 1 < PROVIDERS.length) useProvider(i + 1); else setOffline(true);
+      });
+      tiles.addTo(m);
+    };
+    useProvider(0);
     let alive = true; // React may mount twice in development: never draw on a removed map
     void loadOutlines().then((rings) => {
       if (!rings || !alive) return;
@@ -116,7 +130,7 @@ function TripLeaflet({ map, city, onCity }: { map: MapData; city: string | null;
   return (
     <div className="lm-wrap">
       <div ref={box} className="lm" role="region" aria-label={city ? `Map of ${map.cities.find((c) => c.code === city)?.name ?? city}` : `Route map: ${map.cities.map((c) => c.name).join(", ")}`} />
-      {offline && <p className="lm-offline code">Street map unavailable offline: showing country outlines only.</p>}
+      {offline && <p className="lm-offline code">The street map could not load on this network: showing country outlines only.</p>}
     </div>
   );
 }
@@ -130,7 +144,7 @@ export function MapTab() {
   const shown = city && map.cities.some((c) => c.code === city) ? city : null;
   return (
     <div className="map-tab">
-      <header className="pane-head"><h2>Map</h2><span className="code">OpenStreetMap · Natural Earth</span></header>
+      <header className="pane-head"><h2>Map</h2><span className="code">Esri · OpenStreetMap · Natural Earth</span></header>
       <div className="map-cities" role="group" aria-label="What the map shows">
         <button type="button" className={`chip ${shown === null ? "on" : ""}`} onClick={() => setCity(null)}>Whole trip</button>
         {map.cities.map((c) => <button key={c.code} type="button" className={`chip ${shown === c.code ? "on" : ""}`} onClick={() => setCity(c.code)}>{c.name}</button>)}

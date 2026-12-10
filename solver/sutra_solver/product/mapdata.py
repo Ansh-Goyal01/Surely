@@ -1,6 +1,6 @@
 """Map data (spec 3.6): flight arcs, hotel pins and numbered activity pins for the trip, as plain JSON.
 
-The web app draws it on a street map (OpenStreetMap's standard tiles) over Natural Earth country outlines, which
+The web app draws it on a street map (keyless Esri or OpenStreetMap tiles) over Natural Earth country outlines, which
 stay visible offline. City positions are real; named attractions are at their real locations; hotels and unnamed
 activities are at illustrative positions inside the city (the inventory is synthetic).
 """
