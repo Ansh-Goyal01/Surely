@@ -84,7 +84,7 @@ export type MapCity = { code: string; name: string; lat: number; lon: number; ni
 export type MapData = {
   cities: MapCity[]; home: MapCity; note: string;
   arcs: { flight_id: string; origin: string; dest: string; day: number; label: string }[];
-  pins: { id: string; kind: "hotel" | "activity"; city: string; lat: number; lon: number; label: string; day: number | null; order: number | null }[];
+  pins: { id: string; kind: "hotel" | "activity"; city: string; lat: number; lon: number; label: string; day: number | null; order: number | null; real?: boolean }[];
 };
 export type Bundle = {
   validated: boolean; spec: Record<string, unknown>; dayplan: DayPlan; costs: CostBreakdown; calendar: MoneyCalendar;

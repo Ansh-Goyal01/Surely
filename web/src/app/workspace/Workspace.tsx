@@ -1,16 +1,17 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 
 import { ByGoTab } from "./ByGoTab";
 import { ChatPane } from "./ChatPane";
 import { CostsTab } from "./CostsTab";
 import { DayTab } from "./DayTab";
-import { MapTab } from "./MapTab";
 import { Overview } from "./Overview";
 import { ShareTab } from "./ShareTab";
 import { BookingsTab, LiveTab } from "./TripActions";
 import type { TabId } from "./types";
 import { init, setMode, setTab, titleOf, useWorkspace } from "./useWorkspace";
 import "./workspace.css";
+
+const MapTab = lazy(() => import("./MapTab").then((m) => ({ default: m.MapTab }))); // Leaflet loads only with the map
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "overview", label: "Overview" }, { id: "day", label: "Day by day" }, { id: "map", label: "Map" }, { id: "costs", label: "Costs" },
@@ -59,7 +60,7 @@ export function Workspace() {
           <div role="tabpanel" id={`panel-${s.tab}`} aria-labelledby={`tab-${s.tab}`} className="ws-panel">
             {s.tab === "overview" && <Overview />}
             {s.tab === "day" && <DayTab />}
-            {s.tab === "map" && <MapTab />}
+            {s.tab === "map" && <Suspense fallback={<p className="plan-wait">Loading the map…</p>}><MapTab /></Suspense>}
             {s.tab === "costs" && <CostsTab />}
             {s.tab === "go" && <ByGoTab />}
             {s.tab === "bookings" && <BookingsTab />}

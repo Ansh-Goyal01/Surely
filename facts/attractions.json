@@ -10,56 +10,72 @@
      0
     ],
     "url": "https://galleriaborghese.beniculturali.it/en/visita/",
-    "src": "Galleria Borghese (official)"
+    "src": "Galleria Borghese (official)",
+    "lat": 41.9142,
+    "lon": 12.4922
    },
    {
     "name": "Capitoline Museums",
     "tag": "museums",
     "closed": [],
     "url": "https://www.museicapitolini.org/en",
-    "src": "Musei Capitolini (official)"
+    "src": "Musei Capitolini (official)",
+    "lat": 41.893,
+    "lon": 12.4828
    },
    {
     "name": "Colosseum and Roman Forum visit",
     "tag": "history",
     "closed": [],
     "url": "https://colosseo.it/en/",
-    "src": "Parco archeologico del Colosseo (official)"
+    "src": "Parco archeologico del Colosseo (official)",
+    "lat": 41.8902,
+    "lon": 12.4922
    },
    {
     "name": "Palatine Hill walk",
     "tag": "history",
     "closed": [],
     "url": "https://colosseo.it/en/",
-    "src": "Parco archeologico del Colosseo (official)"
+    "src": "Parco archeologico del Colosseo (official)",
+    "lat": 41.8892,
+    "lon": 12.4875
    },
    {
     "name": "Trastevere food walk",
     "tag": "food",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Rome",
-    "src": "Wikivoyage: Rome"
+    "src": "Wikivoyage: Rome",
+    "lat": 41.8897,
+    "lon": 12.47
    },
    {
     "name": "Testaccio market tasting",
     "tag": "food",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Rome",
-    "src": "Wikivoyage: Rome"
+    "src": "Wikivoyage: Rome",
+    "lat": 41.877,
+    "lon": 12.476
    },
    {
     "name": "Pantheon and Piazza Navona walk",
     "tag": "architecture",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Rome",
-    "src": "Wikivoyage: Rome"
+    "src": "Wikivoyage: Rome",
+    "lat": 41.8986,
+    "lon": 12.4769
    },
    {
     "name": "St Peter's Basilica visit",
     "tag": "architecture",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Rome",
-    "src": "Wikivoyage: Rome"
+    "src": "Wikivoyage: Rome",
+    "lat": 41.9022,
+    "lon": 12.4539
    }
   ],
   "FLR": [
@@ -70,7 +86,9 @@
      0
     ],
     "url": "https://uffizi.it/en/the-uffizi",
-    "src": "Gallerie degli Uffizi (official)"
+    "src": "Gallerie degli Uffizi (official)",
+    "lat": 43.7678,
+    "lon": 11.2553
    },
    {
     "name": "Galleria dell'Accademia",
@@ -79,49 +97,63 @@
      0
     ],
     "url": "https://www.accademia.org/",
-    "src": "Galleria dell'Accademia (official)"
+    "src": "Galleria dell'Accademia (official)",
+    "lat": 43.7768,
+    "lon": 11.2586
    },
    {
     "name": "Central Market food tour",
     "tag": "food",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Florence",
-    "src": "Wikivoyage: Florence"
+    "src": "Wikivoyage: Florence",
+    "lat": 43.7764,
+    "lon": 11.2534
    },
    {
     "name": "Oltrarno artisan lunch",
     "tag": "food",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Florence",
-    "src": "Wikivoyage: Florence"
+    "src": "Wikivoyage: Florence",
+    "lat": 43.766,
+    "lon": 11.248
    },
    {
     "name": "Duomo and Brunelleschi's Dome",
     "tag": "architecture",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Florence",
-    "src": "Wikivoyage: Florence"
+    "src": "Wikivoyage: Florence",
+    "lat": 43.7731,
+    "lon": 11.256
    },
    {
     "name": "Ponte Vecchio and Oltrarno walk",
     "tag": "architecture",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Florence",
-    "src": "Wikivoyage: Florence"
+    "src": "Wikivoyage: Florence",
+    "lat": 43.768,
+    "lon": 11.2531
    },
    {
     "name": "Tuscan cooking class",
     "tag": "cooking",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Florence",
-    "src": "Wikivoyage: Florence"
+    "src": "Wikivoyage: Florence",
+    "lat": 43.77,
+    "lon": 11.265
    },
    {
     "name": "Handmade pasta class",
     "tag": "cooking",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Florence",
-    "src": "Wikivoyage: Florence"
+    "src": "Wikivoyage: Florence",
+    "lat": 43.774,
+    "lon": 11.249
    }
   ],
   "PAR": [
@@ -132,7 +164,9 @@
      0
     ],
     "url": "https://www.musee-orsay.fr/en",
-    "src": "Musée d'Orsay (official)"
+    "src": "Musée d'Orsay (official)",
+    "lat": 48.86,
+    "lon": 2.3266
    },
    {
     "name": "Musée Rodin",
@@ -141,49 +175,63 @@
      0
     ],
     "url": "https://www.musee-rodin.fr/en",
-    "src": "Musée Rodin (official)"
+    "src": "Musée Rodin (official)",
+    "lat": 48.8553,
+    "lon": 2.3159
    },
    {
     "name": "Le Marais food walk",
     "tag": "food",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Paris",
-    "src": "Wikivoyage: Paris"
+    "src": "Wikivoyage: Paris",
+    "lat": 48.8575,
+    "lon": 2.362
    },
    {
     "name": "Saint-Germain pastry tasting",
     "tag": "food",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Paris",
-    "src": "Wikivoyage: Paris"
+    "src": "Wikivoyage: Paris",
+    "lat": 48.853,
+    "lon": 2.333
    },
    {
     "name": "Notre-Dame and Île de la Cité walk",
     "tag": "architecture",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Paris",
-    "src": "Wikivoyage: Paris"
+    "src": "Wikivoyage: Paris",
+    "lat": 48.853,
+    "lon": 2.3499
    },
    {
     "name": "Eiffel Tower visit",
     "tag": "architecture",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Paris",
-    "src": "Wikivoyage: Paris"
+    "src": "Wikivoyage: Paris",
+    "lat": 48.8584,
+    "lon": 2.2945
    },
    {
     "name": "Galeries Lafayette Haussmann visit",
     "tag": "shopping",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Paris",
-    "src": "Wikivoyage: Paris"
+    "src": "Wikivoyage: Paris",
+    "lat": 48.8738,
+    "lon": 2.332
    },
    {
     "name": "Rue Montorgueil shopping stroll",
     "tag": "shopping",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Paris",
-    "src": "Wikivoyage: Paris"
+    "src": "Wikivoyage: Paris",
+    "lat": 48.865,
+    "lon": 2.347
    }
   ],
   "BCN": [
@@ -192,57 +240,1194 @@
     "tag": "architecture",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Barcelona",
-    "src": "Wikivoyage: Barcelona"
+    "src": "Wikivoyage: Barcelona",
+    "lat": 41.4036,
+    "lon": 2.1744
    },
    {
     "name": "Casa Batlló visit",
     "tag": "architecture",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Barcelona",
-    "src": "Wikivoyage: Barcelona"
+    "src": "Wikivoyage: Barcelona",
+    "lat": 41.3917,
+    "lon": 2.1649
    },
    {
     "name": "La Boqueria market tapas tour",
     "tag": "food",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Barcelona",
-    "src": "Wikivoyage: Barcelona"
+    "src": "Wikivoyage: Barcelona",
+    "lat": 41.3818,
+    "lon": 2.1716
    },
    {
     "name": "El Born tapas walk",
     "tag": "food",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Barcelona",
-    "src": "Wikivoyage: Barcelona"
+    "src": "Wikivoyage: Barcelona",
+    "lat": 41.385,
+    "lon": 2.183
    },
    {
     "name": "Barceloneta beach afternoon",
     "tag": "beaches",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Barcelona",
-    "src": "Wikivoyage: Barcelona"
+    "src": "Wikivoyage: Barcelona",
+    "lat": 41.378,
+    "lon": 2.1925
    },
    {
     "name": "Bogatell beach afternoon",
     "tag": "beaches",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Barcelona",
-    "src": "Wikivoyage: Barcelona"
+    "src": "Wikivoyage: Barcelona",
+    "lat": 41.3945,
+    "lon": 2.2075
    },
    {
     "name": "Flamenco show",
     "tag": "nightlife",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Barcelona",
-    "src": "Wikivoyage: Barcelona"
+    "src": "Wikivoyage: Barcelona",
+    "lat": 41.38,
+    "lon": 2.174
    },
    {
     "name": "Paella cooking class",
     "tag": "cooking",
     "closed": [],
     "url": "https://en.wikivoyage.org/wiki/Barcelona",
-    "src": "Wikivoyage: Barcelona"
+    "src": "Wikivoyage: Barcelona",
+    "lat": 41.383,
+    "lon": 2.18
+   }
+  ],
+  "BKK": [
+   {
+    "name": "Yaowarat (Chinatown) street-food walk",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Bangkok",
+    "src": "Wikivoyage: Bangkok",
+    "lat": 13.7406,
+    "lon": 100.51
+   },
+   {
+    "name": "Or Tor Kor market tasting",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Bangkok",
+    "src": "Wikivoyage: Bangkok",
+    "lat": 13.7987,
+    "lon": 100.5488
+   },
+   {
+    "name": "Grand Palace and Wat Phra Kaew",
+    "tag": "temples",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Bangkok",
+    "src": "Wikivoyage: Bangkok",
+    "lat": 13.75,
+    "lon": 100.4913
+   },
+   {
+    "name": "Wat Pho and the Reclining Buddha",
+    "tag": "temples",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Bangkok",
+    "src": "Wikivoyage: Bangkok",
+    "lat": 13.7465,
+    "lon": 100.493
+   },
+   {
+    "name": "Chao Phraya dinner cruise",
+    "tag": "nightlife",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Bangkok",
+    "src": "Wikivoyage: Bangkok",
+    "lat": 13.7235,
+    "lon": 100.5148
+   },
+   {
+    "name": "Asiatique riverfront night market",
+    "tag": "nightlife",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Bangkok",
+    "src": "Wikivoyage: Bangkok",
+    "lat": 13.7045,
+    "lon": 100.5033
+   },
+   {
+    "name": "ICONSIAM riverside mall",
+    "tag": "shopping",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Bangkok",
+    "src": "Wikivoyage: Bangkok",
+    "lat": 13.7266,
+    "lon": 100.5103
+   },
+   {
+    "name": "Siam Paragon and Siam Square",
+    "tag": "shopping",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Bangkok",
+    "src": "Wikivoyage: Bangkok",
+    "lat": 13.7462,
+    "lon": 100.5347
+   }
+  ],
+  "HKG": [
+   {
+    "name": "Dim sum at a Central teahouse",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Hong_Kong",
+    "src": "Wikivoyage: Hong Kong",
+    "lat": 22.283,
+    "lon": 114.155
+   },
+   {
+    "name": "Temple Street night market food stalls",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Hong_Kong",
+    "src": "Wikivoyage: Hong Kong",
+    "lat": 22.306,
+    "lon": 114.17
+   },
+   {
+    "name": "Ladies' Market, Mong Kok",
+    "tag": "shopping",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Hong_Kong",
+    "src": "Wikivoyage: Hong Kong",
+    "lat": 22.319,
+    "lon": 114.171
+   },
+   {
+    "name": "Harbour City, Tsim Sha Tsui",
+    "tag": "shopping",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Hong_Kong",
+    "src": "Wikivoyage: Hong Kong",
+    "lat": 22.2965,
+    "lon": 114.168
+   },
+   {
+    "name": "Lan Kwai Fong evening",
+    "tag": "nightlife",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Hong_Kong",
+    "src": "Wikivoyage: Hong Kong",
+    "lat": 22.281,
+    "lon": 114.1555
+   },
+   {
+    "name": "Symphony of Lights from the harbour",
+    "tag": "nightlife",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Hong_Kong",
+    "src": "Wikivoyage: Hong Kong",
+    "lat": 22.2935,
+    "lon": 114.1717
+   },
+   {
+    "name": "Victoria Peak by the Peak Tram",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Hong_Kong",
+    "src": "Wikivoyage: Hong Kong",
+    "lat": 22.2759,
+    "lon": 114.1455
+   },
+   {
+    "name": "Dragon's Back trail",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Hong_Kong",
+    "src": "Wikivoyage: Hong Kong",
+    "lat": 22.24,
+    "lon": 114.242
+   }
+  ],
+  "LON": [
+   {
+    "name": "British Museum",
+    "tag": "museums",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/London",
+    "src": "Wikivoyage: London",
+    "lat": 51.5194,
+    "lon": -0.127
+   },
+   {
+    "name": "National Gallery",
+    "tag": "museums",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/London",
+    "src": "Wikivoyage: London",
+    "lat": 51.5089,
+    "lon": -0.1283
+   },
+   {
+    "name": "Tower of London",
+    "tag": "history",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/London",
+    "src": "Wikivoyage: London",
+    "lat": 51.5081,
+    "lon": -0.0759
+   },
+   {
+    "name": "Westminster Abbey",
+    "tag": "history",
+    "closed": [
+     6
+    ],
+    "url": "https://en.wikivoyage.org/wiki/London",
+    "src": "Wikivoyage: London",
+    "lat": 51.4994,
+    "lon": -0.1273
+   },
+   {
+    "name": "Covent Garden market",
+    "tag": "shopping",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/London",
+    "src": "Wikivoyage: London",
+    "lat": 51.5117,
+    "lon": -0.124
+   },
+   {
+    "name": "Oxford Street and Liberty",
+    "tag": "shopping",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/London",
+    "src": "Wikivoyage: London",
+    "lat": 51.5136,
+    "lon": -0.1404
+   },
+   {
+    "name": "Borough Market tasting",
+    "tag": "food",
+    "closed": [
+     0
+    ],
+    "url": "https://en.wikivoyage.org/wiki/London",
+    "src": "Wikivoyage: London",
+    "lat": 51.5055,
+    "lon": -0.091
+   },
+   {
+    "name": "Brick Lane and Spitalfields food walk",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/London",
+    "src": "Wikivoyage: London",
+    "lat": 51.5205,
+    "lon": -0.0716
+   }
+  ],
+  "MFM": [
+   {
+    "name": "Ruins of St Paul's and Senado Square",
+    "tag": "history",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Macau",
+    "src": "Wikivoyage: Macau",
+    "lat": 22.1975,
+    "lon": 113.5409
+   },
+   {
+    "name": "A-Ma Temple",
+    "tag": "history",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Macau",
+    "src": "Wikivoyage: Macau",
+    "lat": 22.1863,
+    "lon": 113.531
+   },
+   {
+    "name": "Guia Fortress and Lighthouse",
+    "tag": "history",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Macau",
+    "src": "Wikivoyage: Macau",
+    "lat": 22.1966,
+    "lon": 113.5496
+   },
+   {
+    "name": "Portuguese egg tarts in Coloane",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Macau",
+    "src": "Wikivoyage: Macau",
+    "lat": 22.118,
+    "lon": 113.56
+   },
+   {
+    "name": "Rua do Cunha snack street, Taipa",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Macau",
+    "src": "Wikivoyage: Macau",
+    "lat": 22.1532,
+    "lon": 113.5566
+   },
+   {
+    "name": "Macanese lunch in Taipa Village",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Macau",
+    "src": "Wikivoyage: Macau",
+    "lat": 22.1545,
+    "lon": 113.557
+   },
+   {
+    "name": "Cotai Strip evening",
+    "tag": "nightlife",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Macau",
+    "src": "Wikivoyage: Macau",
+    "lat": 22.144,
+    "lon": 113.564
+   },
+   {
+    "name": "Macau Tower at night",
+    "tag": "nightlife",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Macau",
+    "src": "Wikivoyage: Macau",
+    "lat": 22.1797,
+    "lon": 113.5369
+   }
+  ],
+  "AYT": [
+   {
+    "name": "Konyaaltı beach afternoon",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Antalya",
+    "src": "Wikivoyage: Antalya",
+    "lat": 36.871,
+    "lon": 30.634
+   },
+   {
+    "name": "Lara beach afternoon",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Antalya",
+    "src": "Wikivoyage: Antalya",
+    "lat": 36.855,
+    "lon": 30.85
+   },
+   {
+    "name": "Kemer bay boat trip",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Antalya",
+    "src": "Wikivoyage: Antalya",
+    "lat": 36.6,
+    "lon": 30.56
+   },
+   {
+    "name": "Kaleiçi old town and Hadrian's Gate",
+    "tag": "history",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Antalya",
+    "src": "Wikivoyage: Antalya",
+    "lat": 36.8853,
+    "lon": 30.7085
+   },
+   {
+    "name": "Aspendos Roman theatre",
+    "tag": "history",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Antalya",
+    "src": "Wikivoyage: Antalya",
+    "lat": 36.9389,
+    "lon": 31.1722
+   },
+   {
+    "name": "Perge ancient city",
+    "tag": "history",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Antalya",
+    "src": "Wikivoyage: Antalya",
+    "lat": 36.96,
+    "lon": 30.854
+   },
+   {
+    "name": "Düden waterfalls",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Antalya",
+    "src": "Wikivoyage: Antalya",
+    "lat": 36.851,
+    "lon": 30.781
+   },
+   {
+    "name": "Köprülü Canyon rafting",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Antalya",
+    "src": "Wikivoyage: Antalya",
+    "lat": 37.19,
+    "lon": 31.17
+   }
+  ],
+  "KUL": [
+   {
+    "name": "Jalan Alor street-food night",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Kuala_Lumpur",
+    "src": "Wikivoyage: Kuala Lumpur",
+    "lat": 3.1456,
+    "lon": 101.7088
+   },
+   {
+    "name": "Kampung Baru Malay breakfast",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Kuala_Lumpur",
+    "src": "Wikivoyage: Kuala Lumpur",
+    "lat": 3.165,
+    "lon": 101.704
+   },
+   {
+    "name": "Pavilion Kuala Lumpur",
+    "tag": "shopping",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Kuala_Lumpur",
+    "src": "Wikivoyage: Kuala Lumpur",
+    "lat": 3.149,
+    "lon": 101.7134
+   },
+   {
+    "name": "Central Market (Pasar Seni)",
+    "tag": "shopping",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Kuala_Lumpur",
+    "src": "Wikivoyage: Kuala Lumpur",
+    "lat": 3.1456,
+    "lon": 101.6955
+   },
+   {
+    "name": "Petronas Twin Towers skybridge",
+    "tag": "architecture",
+    "closed": [
+     0
+    ],
+    "url": "https://en.wikivoyage.org/wiki/Kuala_Lumpur",
+    "src": "Wikivoyage: Kuala Lumpur",
+    "lat": 3.1579,
+    "lon": 101.7116
+   },
+   {
+    "name": "Sultan Abdul Samad Building and Merdeka Square",
+    "tag": "architecture",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Kuala_Lumpur",
+    "src": "Wikivoyage: Kuala Lumpur",
+    "lat": 3.1486,
+    "lon": 101.6936
+   },
+   {
+    "name": "Batu Caves",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Kuala_Lumpur",
+    "src": "Wikivoyage: Kuala Lumpur",
+    "lat": 3.2379,
+    "lon": 101.684
+   },
+   {
+    "name": "KL Forest Eco Park canopy walk",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Kuala_Lumpur",
+    "src": "Wikivoyage: Kuala Lumpur",
+    "lat": 3.152,
+    "lon": 101.704
+   }
+  ],
+  "TYO": [
+   {
+    "name": "Tsukiji Outer Market tasting",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Tokyo",
+    "src": "Wikivoyage: Tokyo",
+    "lat": 35.6655,
+    "lon": 139.7707
+   },
+   {
+    "name": "Omoide Yokocho yakitori evening",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Tokyo",
+    "src": "Wikivoyage: Tokyo",
+    "lat": 35.693,
+    "lon": 139.6995
+   },
+   {
+    "name": "Tokyo National Museum",
+    "tag": "museums",
+    "closed": [
+     0
+    ],
+    "url": "https://en.wikivoyage.org/wiki/Tokyo",
+    "src": "Wikivoyage: Tokyo",
+    "lat": 35.7188,
+    "lon": 139.7765
+   },
+   {
+    "name": "Mori Art Museum",
+    "tag": "museums",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Tokyo",
+    "src": "Wikivoyage: Tokyo",
+    "lat": 35.6604,
+    "lon": 139.7292
+   },
+   {
+    "name": "Ginza department stores",
+    "tag": "shopping",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Tokyo",
+    "src": "Wikivoyage: Tokyo",
+    "lat": 35.6717,
+    "lon": 139.765
+   },
+   {
+    "name": "Harajuku and Takeshita Street",
+    "tag": "shopping",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Tokyo",
+    "src": "Wikivoyage: Tokyo",
+    "lat": 35.6716,
+    "lon": 139.7031
+   },
+   {
+    "name": "Senso-ji, Asakusa",
+    "tag": "temples",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Tokyo",
+    "src": "Wikivoyage: Tokyo",
+    "lat": 35.7148,
+    "lon": 139.7967
+   },
+   {
+    "name": "Shibuya Crossing at dusk",
+    "tag": "nightlife",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Tokyo",
+    "src": "Wikivoyage: Tokyo",
+    "lat": 35.6595,
+    "lon": 139.7005
+   }
+  ],
+  "SEL": [
+   {
+    "name": "Gwangjang Market tasting",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Seoul",
+    "src": "Wikivoyage: Seoul",
+    "lat": 37.57,
+    "lon": 126.9996
+   },
+   {
+    "name": "Myeongdong street-food evening",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Seoul",
+    "src": "Wikivoyage: Seoul",
+    "lat": 37.5636,
+    "lon": 126.986
+   },
+   {
+    "name": "Dongdaemun Design Plaza and markets",
+    "tag": "shopping",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Seoul",
+    "src": "Wikivoyage: Seoul",
+    "lat": 37.5665,
+    "lon": 127.0092
+   },
+   {
+    "name": "COEX Mall and Starfield Library",
+    "tag": "shopping",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Seoul",
+    "src": "Wikivoyage: Seoul",
+    "lat": 37.5125,
+    "lon": 127.059
+   },
+   {
+    "name": "Gyeongbokgung Palace",
+    "tag": "history",
+    "closed": [
+     1
+    ],
+    "url": "https://en.wikivoyage.org/wiki/Seoul",
+    "src": "Wikivoyage: Seoul",
+    "lat": 37.5796,
+    "lon": 126.977
+   },
+   {
+    "name": "Bukchon Hanok Village",
+    "tag": "history",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Seoul",
+    "src": "Wikivoyage: Seoul",
+    "lat": 37.5826,
+    "lon": 126.983
+   },
+   {
+    "name": "Hongdae evening",
+    "tag": "nightlife",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Seoul",
+    "src": "Wikivoyage: Seoul",
+    "lat": 37.5563,
+    "lon": 126.922
+   },
+   {
+    "name": "N Seoul Tower at night",
+    "tag": "nightlife",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Seoul",
+    "src": "Wikivoyage: Seoul",
+    "lat": 37.5512,
+    "lon": 126.9882
+   }
+  ],
+  "HKT": [
+   {
+    "name": "Patong beach afternoon",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Phuket",
+    "src": "Wikivoyage: Phuket",
+    "lat": 7.8961,
+    "lon": 98.2964
+   },
+   {
+    "name": "Kata beach afternoon",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Phuket",
+    "src": "Wikivoyage: Phuket",
+    "lat": 7.82,
+    "lon": 98.298
+   },
+   {
+    "name": "Freedom Beach by longtail boat",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Phuket",
+    "src": "Wikivoyage: Phuket",
+    "lat": 7.874,
+    "lon": 98.273
+   },
+   {
+    "name": "Phi Phi islands day trip",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Phuket",
+    "src": "Wikivoyage: Phuket",
+    "lat": 7.7407,
+    "lon": 98.7784
+   },
+   {
+    "name": "Phang Nga Bay and James Bond Island",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Phuket",
+    "src": "Wikivoyage: Phuket",
+    "lat": 8.2747,
+    "lon": 98.501
+   },
+   {
+    "name": "Big Buddha viewpoint",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Phuket",
+    "src": "Wikivoyage: Phuket",
+    "lat": 7.8278,
+    "lon": 98.3128
+   },
+   {
+    "name": "Bangla Road evening",
+    "tag": "nightlife",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Phuket",
+    "src": "Wikivoyage: Phuket",
+    "lat": 7.8938,
+    "lon": 98.299
+   },
+   {
+    "name": "Simon Cabaret show",
+    "tag": "nightlife",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Phuket",
+    "src": "Wikivoyage: Phuket",
+    "lat": 7.8828,
+    "lon": 98.293
+   }
+  ],
+  "MLE": [
+   {
+    "name": "Hulhumalé beach afternoon",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Maldives",
+    "src": "Wikivoyage: Maldives",
+    "lat": 4.215,
+    "lon": 73.542
+   },
+   {
+    "name": "Maafushi island day trip",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Maldives",
+    "src": "Wikivoyage: Maldives",
+    "lat": 3.943,
+    "lon": 73.49
+   },
+   {
+    "name": "Sandbank picnic, South Malé Atoll",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Maldives",
+    "src": "Wikivoyage: Maldives",
+    "lat": 3.98,
+    "lon": 73.4
+   },
+   {
+    "name": "Fihalhohi island day trip",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Maldives",
+    "src": "Wikivoyage: Maldives",
+    "lat": 3.88,
+    "lon": 73.43
+   },
+   {
+    "name": "Banana Reef snorkelling",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Maldives",
+    "src": "Wikivoyage: Maldives",
+    "lat": 4.237,
+    "lon": 73.533
+   },
+   {
+    "name": "Sunset dolphin cruise",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Maldives",
+    "src": "Wikivoyage: Maldives",
+    "lat": 4.17,
+    "lon": 73.48
+   },
+   {
+    "name": "Manta and whale-shark trip, South Ari Atoll",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Maldives",
+    "src": "Wikivoyage: Maldives",
+    "lat": 3.48,
+    "lon": 72.83
+   },
+   {
+    "name": "Seaplane flight over the atolls",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Maldives",
+    "src": "Wikivoyage: Maldives",
+    "lat": 4.19,
+    "lon": 73.53
+   }
+  ],
+  "NYC": [
+   {
+    "name": "Museum of Modern Art (MoMA)",
+    "tag": "museums",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/New_York_City",
+    "src": "Wikivoyage: New York City",
+    "lat": 40.7614,
+    "lon": -73.9776
+   },
+   {
+    "name": "American Museum of Natural History",
+    "tag": "museums",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/New_York_City",
+    "src": "Wikivoyage: New York City",
+    "lat": 40.7813,
+    "lon": -73.974
+   },
+   {
+    "name": "Chelsea Market tasting",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/New_York_City",
+    "src": "Wikivoyage: New York City",
+    "lat": 40.7424,
+    "lon": -74.0061
+   },
+   {
+    "name": "Lower East Side deli and bagel walk",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/New_York_City",
+    "src": "Wikivoyage: New York City",
+    "lat": 40.7222,
+    "lon": -73.9874
+   },
+   {
+    "name": "Fifth Avenue shopping",
+    "tag": "shopping",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/New_York_City",
+    "src": "Wikivoyage: New York City",
+    "lat": 40.758,
+    "lon": -73.9765
+   },
+   {
+    "name": "SoHo boutiques",
+    "tag": "shopping",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/New_York_City",
+    "src": "Wikivoyage: New York City",
+    "lat": 40.7233,
+    "lon": -74.003
+   },
+   {
+    "name": "Brooklyn Bridge walk",
+    "tag": "architecture",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/New_York_City",
+    "src": "Wikivoyage: New York City",
+    "lat": 40.7061,
+    "lon": -73.9969
+   },
+   {
+    "name": "Broadway show",
+    "tag": "nightlife",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/New_York_City",
+    "src": "Wikivoyage: New York City",
+    "lat": 40.759,
+    "lon": -73.9845
+   }
+  ],
+  "SYD": [
+   {
+    "name": "Bondi to Coogee coastal walk",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Sydney",
+    "src": "Wikivoyage: Sydney",
+    "lat": -33.8915,
+    "lon": 151.2767
+   },
+   {
+    "name": "Manly by ferry",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Sydney",
+    "src": "Wikivoyage: Sydney",
+    "lat": -33.7969,
+    "lon": 151.287
+   },
+   {
+    "name": "Blue Mountains day trip",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Sydney",
+    "src": "Wikivoyage: Sydney",
+    "lat": -33.732,
+    "lon": 150.311
+   },
+   {
+    "name": "Royal Botanic Garden",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Sydney",
+    "src": "Wikivoyage: Sydney",
+    "lat": -33.8642,
+    "lon": 151.2166
+   },
+   {
+    "name": "The Rocks food walk",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Sydney",
+    "src": "Wikivoyage: Sydney",
+    "lat": -33.8599,
+    "lon": 151.209
+   },
+   {
+    "name": "Sydney Fish Market tasting",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Sydney",
+    "src": "Wikivoyage: Sydney",
+    "lat": -33.8722,
+    "lon": 151.1925
+   },
+   {
+    "name": "Sydney Opera House tour",
+    "tag": "architecture",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Sydney",
+    "src": "Wikivoyage: Sydney",
+    "lat": -33.8568,
+    "lon": 151.2153
+   },
+   {
+    "name": "Harbour Bridge climb",
+    "tag": "architecture",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Sydney",
+    "src": "Wikivoyage: Sydney",
+    "lat": -33.8523,
+    "lon": 151.2108
+   }
+  ],
+  "CPT": [
+   {
+    "name": "Table Mountain by cableway",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Cape_Town",
+    "src": "Wikivoyage: Cape Town",
+    "lat": -33.948,
+    "lon": 18.403
+   },
+   {
+    "name": "Cape Point and the Boulders penguins",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Cape_Town",
+    "src": "Wikivoyage: Cape Town",
+    "lat": -34.357,
+    "lon": 18.497
+   },
+   {
+    "name": "Kirstenbosch Botanical Garden",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Cape_Town",
+    "src": "Wikivoyage: Cape Town",
+    "lat": -33.9875,
+    "lon": 18.4327
+   },
+   {
+    "name": "Camps Bay beach afternoon",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Cape_Town",
+    "src": "Wikivoyage: Cape Town",
+    "lat": -33.951,
+    "lon": 18.377
+   },
+   {
+    "name": "Clifton beaches",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Cape_Town",
+    "src": "Wikivoyage: Cape Town",
+    "lat": -33.938,
+    "lon": 18.377
+   },
+   {
+    "name": "Muizenberg surf lesson",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Cape_Town",
+    "src": "Wikivoyage: Cape Town",
+    "lat": -34.108,
+    "lon": 18.47
+   },
+   {
+    "name": "V&A Waterfront food market",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Cape_Town",
+    "src": "Wikivoyage: Cape Town",
+    "lat": -33.9036,
+    "lon": 18.4207
+   },
+   {
+    "name": "Stellenbosch wine tasting",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Cape_Town",
+    "src": "Wikivoyage: Cape Town",
+    "lat": -33.9346,
+    "lon": 18.861
+   }
+  ],
+  "ZRH": [
+   {
+    "name": "Jungfraujoch day trip",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Zurich",
+    "src": "Wikivoyage: Zurich",
+    "lat": 46.5475,
+    "lon": 7.9853
+   },
+   {
+    "name": "Mount Rigi by cogwheel train",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Zurich",
+    "src": "Wikivoyage: Zurich",
+    "lat": 47.0567,
+    "lon": 8.4853
+   },
+   {
+    "name": "Lake Zurich cruise",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Zurich",
+    "src": "Wikivoyage: Zurich",
+    "lat": 47.3667,
+    "lon": 8.543
+   },
+   {
+    "name": "Old Town and the Grossmünster",
+    "tag": "architecture",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Zurich",
+    "src": "Wikivoyage: Zurich",
+    "lat": 47.37,
+    "lon": 8.544
+   },
+   {
+    "name": "Lucerne and the Chapel Bridge",
+    "tag": "architecture",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Zurich",
+    "src": "Wikivoyage: Zurich",
+    "lat": 47.0516,
+    "lon": 8.3075
+   },
+   {
+    "name": "Fraumünster and its Chagall windows",
+    "tag": "architecture",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Zurich",
+    "src": "Wikivoyage: Zurich",
+    "lat": 47.3697,
+    "lon": 8.5413
+   },
+   {
+    "name": "Swiss cheese fondue evening",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Zurich",
+    "src": "Wikivoyage: Zurich",
+    "lat": 47.372,
+    "lon": 8.543
+   },
+   {
+    "name": "Lindt Home of Chocolate, Kilchberg",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Zurich",
+    "src": "Wikivoyage: Zurich",
+    "lat": 47.317,
+    "lon": 8.553
+   }
+  ],
+  "JTR": [
+   {
+    "name": "Red Beach, Akrotiri",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Santorini",
+    "src": "Wikivoyage: Santorini",
+    "lat": 36.3489,
+    "lon": 25.394
+   },
+   {
+    "name": "Perissa black-sand beach",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Santorini",
+    "src": "Wikivoyage: Santorini",
+    "lat": 36.354,
+    "lon": 25.477
+   },
+   {
+    "name": "Kamari beach afternoon",
+    "tag": "beaches",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Santorini",
+    "src": "Wikivoyage: Santorini",
+    "lat": 36.378,
+    "lon": 25.482
+   },
+   {
+    "name": "Caldera sailing cruise",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Santorini",
+    "src": "Wikivoyage: Santorini",
+    "lat": 36.42,
+    "lon": 25.4
+   },
+   {
+    "name": "Fira to Oia caldera hike",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Santorini",
+    "src": "Wikivoyage: Santorini",
+    "lat": 36.433,
+    "lon": 25.414
+   },
+   {
+    "name": "Oia sunset",
+    "tag": "nature",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Santorini",
+    "src": "Wikivoyage: Santorini",
+    "lat": 36.4618,
+    "lon": 25.3753
+   },
+   {
+    "name": "Santorini winery tasting",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Santorini",
+    "src": "Wikivoyage: Santorini",
+    "lat": 36.395,
+    "lon": 25.458
+   },
+   {
+    "name": "Ammoudi Bay seafood lunch",
+    "tag": "food",
+    "closed": [],
+    "url": "https://en.wikivoyage.org/wiki/Santorini",
+    "src": "Wikivoyage: Santorini",
+    "lat": 36.459,
+    "lon": 25.372
    }
   ]
- }
+ },
+ "world_note": "World-city names (BKK, HKG, LON, MFM, AYT, KUL, TYO, SEL, HKT, MLE, NYC, SYD, CPT, ZRH, JTR) added 2026-12-10 from Wikivoyage city guides; closing days are the operators' published weekly closures. `lat`/`lon` are real positions, used only to draw map pins."
 }

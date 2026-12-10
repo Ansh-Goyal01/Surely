@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 
 import type { Source } from "./types";
+import { PLACES } from "../../views/places";
+import { usePhoto } from "../../views/usePhoto";
 
 const PHOTO: Record<string, string> = { PAR: "paris", ROM: "rome", FLR: "florence", BCN: "barcelona", AMS: "amsterdam", IST: "istanbul", DXB: "dubai", KYO: "kyoto" };
 
@@ -25,8 +27,11 @@ export function SourceChip({ source, label }: { source: Source | { name: string;
 /** City photo from the local story photos; cities without one get a designed tile (no stock image is invented). */
 export function CityPhoto({ code, name, className = "" }: { code: string; name: string; className?: string }) {
   const file = PHOTO[code];
-  return file
-    ? <img className={`city-photo ${className}`} src={`/images/sutra/${file}.jpg`} alt="" width={320} height={200} loading="lazy" decoding="async" />
+  // cities without a team image use the same Wikipedia photo as their Explore card, once it loads
+  const remote = usePhoto(file ? undefined : PLACES[code]);
+  const src = file ? `/images/sutra/${file}.jpg` : remote;
+  return src
+    ? <img className={`city-photo ${className}`} src={src} alt="" width={320} height={200} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
     : <span className={`city-photo city-tile ${className}`} aria-hidden="true">{name}</span>;
 }
 

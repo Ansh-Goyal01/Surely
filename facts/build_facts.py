@@ -25,6 +25,8 @@ from pathlib import Path
 
 import httpx
 
+from attractions_world import merged  # world cities and real map positions (no network)
+
 ROOT = Path(__file__).resolve().parent
 TODAY = dt.date.today().isoformat()
 # Wikimedia's policy asks API clients to name the tool and give a project link.
@@ -252,7 +254,7 @@ def build_attractions() -> dict:
                      "only on a slot whose synthetic closing days include it, so Surely never shows an attraction on a "
                      f"day it is really closed. Museum closing days were checked against official pages on {TODAY}; "
                      "hours change, confirm before you go."),
-            "last_checked": TODAY, "cities": ATTRACTIONS}
+            "last_checked": TODAY, "cities": merged(ATTRACTIONS)}
 
 
 def build_climate(cities: list[dict]) -> dict:

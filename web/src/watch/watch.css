@@ -205,3 +205,16 @@
   .watch .tw-checks li { grid-template-columns: 1fr; gap: 0.1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .watch .tw-wait .spinner, .watch .tw-chaos-result { animation: none; } }
+
+/* demo picker: seven trips around the world, each with the same scripted year */
+.tw-demos { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 0.8rem; }
+.tw-demo { all: unset; box-sizing: border-box; width: 100%; height: 100%; display: grid; gap: 0.2rem; align-content: start; padding: 1rem 1.1rem 1.05rem; border: 1px solid var(--line); border-radius: 16px; background: var(--paper, #fbf8f1); cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+.tw-demo:hover:not(:disabled), .tw-demo:focus-visible { border-color: var(--brass); box-shadow: 0 10px 28px rgba(18, 36, 30, 0.1); transform: translateY(-2px); }
+.tw-demo:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.tw-demo:disabled { cursor: progress; opacity: 0.65; }
+.tw-demo.on { border-color: var(--brass); opacity: 1; }
+.tw-demo small { font-size: 0.76rem; color: var(--muted); }
+.tw-demo b { font-family: var(--font-display); font-weight: 500; font-size: 1.35rem; line-height: 1.1; color: var(--ink); }
+.tw-demo span { font-size: 0.9rem; color: var(--ink); }
+.tw-demo .tw-demo-meta { font-size: 0.78rem; color: var(--muted); }
+.tw-demo i { font-style: normal; font-size: 0.82rem; justify-self: start; margin-top: 0.6rem; padding: 0.22rem 0.8rem; border-radius: 999px; background: var(--ink); color: #f4efe1; }

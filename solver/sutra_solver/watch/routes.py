@@ -17,7 +17,7 @@ from sutra_solver.engine import Engine
 from sutra_solver.watch.client import SupplierError, TBOClient
 from sutra_solver.watch import concierge
 from sutra_solver.watch.book import seed_agency_book
-from sutra_solver.watch.demo import setup_demo
+from sutra_solver.watch.demo import DEMOS, list_demos, setup_demo
 from sutra_solver.watch.engine import Watch
 from sutra_solver.watch.policy import PlatformRules
 from sutra_solver.watch.store import Store
@@ -58,6 +58,10 @@ class ChangeRequest(BaseModel):
     kind: Literal["extend_city", "shorten_city", "shift_dates"]
     city: str | None = None
     days: int = 1
+
+
+class DemoRequest(BaseModel):
+    key: str = "mehra"
 
 
 class BreakRequest(BaseModel):
@@ -128,8 +132,14 @@ def build_watch_router(get_engine: Callable[[], Engine], watch: Callable[[], Wat
                 "issues": sorted(issues, key=lambda i: i["id"], reverse=True), "simulated": True}
 
     @r.post("/demo")
-    def demo() -> dict:
-        return guarded(lambda: setup_demo(get()))
+    def demo(body: DemoRequest = DemoRequest()) -> dict:
+        if body.key not in DEMOS:
+            raise HTTPException(422, f"no demo {body.key!r}; choose one of {', '.join(DEMOS)}")
+        return guarded(lambda: setup_demo(get(), body.key))
+
+    @r.get("/demos")
+    def demos() -> list[dict]:
+        return list_demos()
 
     @r.post("/agency")
     def agency(body: AgencyRequest = AgencyRequest()) -> dict:

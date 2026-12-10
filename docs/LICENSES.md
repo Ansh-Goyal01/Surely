@@ -55,3 +55,12 @@ No code was copied from animmasterlib.dev or any paid library; `/design-refs/` i
 | Museum closing days | facts only, official pages checked 2026-11-09 | facts/attractions.json |
 | Natural Earth country outlines (public domain), packaged by world-atlas 2.0.2 (ISC) | public domain data, ISC packaging | web/public/data/countries-50m.topo.json, the map tab outlines; unmodified copy, licence beside it |
 Rebuild with `scripts\build-facts.ps1`. The Groq and Gemini free-tier keys are used under their own terms; one Groq account only.
+
+## World cities and the real map (2026-12-10)
+| Item | Licence | Use |
+|---|---|---|
+| Leaflet 1.9.4 | BSD-2-Clause | the Map tab (web/src/app/workspace/MapTab.tsx) |
+| OpenStreetMap data, via CARTO "Voyager" raster tiles | ODbL (data), CARTO basemap terms (free for non-commercial use with attribution) | street map under the trip; both credited on the map. Loaded by the browser, not stored here |
+| Wikipedia lead images (Explore city cards for cities without a team image, and Mecca) | each image's own licence, mostly CC BY-SA or public domain | loaded in the browser from Wikipedia's REST API, not stored here; the Explore page links every article, where the author and licence of each photo are given |
+| Attraction names and positions for the world cities | facts, from Wikivoyage city guides (CC BY-SA 4.0) | facts/attractions.json, facts/attractions_world.py |
+| Euromonitor International, Top 100 City Destinations Index 2025 (press release) | facts, cited with a link | the "most visited cities of 2025" ranking on Explore |

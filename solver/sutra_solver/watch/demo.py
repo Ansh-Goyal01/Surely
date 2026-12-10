@@ -1,4 +1,5 @@
-"""The scripted demo: one family's Europe trip, booked six months out, and what happens next.
+"""The scripted demos: a family's Europe trip (the default) and six more around the world, each booked six months
+out, and what happens next.
 
 The events are scripted on the mock TBO platform against whatever the planner booked, so the story
 is the same on every run even if the solver picks slightly different flights:
@@ -12,6 +13,7 @@ Customer change requests and free-cancellation deadlines come up along the way.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 
 from sutra_models import Itinerary
@@ -23,6 +25,47 @@ BOOKED_ON = datetime(2026, 12, 15, 9, 0)
 DEPART = date(2027, 6, 11)
 
 
+@dataclass(frozen=True)
+class Demo:
+    key: str
+    name: str
+    agent: str
+    cities: tuple[str, ...]
+    nights: int
+    budget: int
+    adults: int = 2
+    interests: tuple[str, ...] = ("food",)
+    min_stars: int = 4
+    region: str = ""
+    blurb: str = ""
+
+
+# Every one books on the mock TBO platform and runs the same scripted year (see the module docstring); each is
+# checked by solver/tests/test_watch.py::test_every_demo_books_and_scripts_its_year.
+DEMOS: dict[str, Demo] = {d.key: d for d in [
+    Demo("mehra", "Mehra family", "Riya, Wanderlust Travels", ("FLR", "BCN", "PAR"), 9, 700_000,
+         interests=("museums", "food"), region="Europe", blurb="Florence, Barcelona and Paris"),
+    Demo("iyer", "Iyer family", "Arjun, Horizon Holidays", ("TYO", "KYO"), 8, 800_000, adults=4,
+         interests=("temples", "food"), region="East Asia", blurb="Tokyo and Kyoto"),
+    Demo("sharma", "Sharma couple", "Neha, Skyline Tours", ("LON", "PAR"), 7, 600_000,
+         interests=("museums", "shopping"), region="Europe", blurb="London and Paris"),
+    Demo("khan", "Khan family", "Imran, Oasis Travel", ("DXB", "CPT"), 8, 700_000,
+         interests=("nature", "beaches"), region="Middle East and Africa", blurb="Dubai and Cape Town"),
+    Demo("reddy", "Reddy friends", "Kavya, Blue Lagoon Trips", ("SIN", "SYD"), 9, 700_000,
+         interests=("nature", "food"), region="Asia and the Pacific", blurb="Singapore and Sydney"),
+    Demo("banerjee", "Banerjee couple", "Rohan, Metro Journeys", ("NYC", "LON"), 8, 900_000,
+         interests=("museums", "food"), region="The Americas and Europe", blurb="New York and London"),
+    Demo("gill", "Gill family", "Simran, Tropic Holidays", ("BKK", "HKT"), 7, 400_000, adults=4,
+         interests=("beaches", "food"), min_stars=3, region="Southeast Asia", blurb="Bangkok and Phuket"),
+]}
+
+
+def list_demos() -> list[dict]:
+    return [{"key": d.key, "name": d.name, "agent": d.agent.split(",")[0], "agency": d.agent.split(", ")[-1],
+             "cities": list(d.cities), "route": d.blurb, "nights": d.nights, "travellers": d.adults,
+             "region": d.region} for d in DEMOS.values()]
+
+
 def _connection_first_leg(itn: Itinerary):
     legs = sorted(itn.flights, key=lambda x: x.dep_local)
     for a, b in zip(legs, legs[1:]):
@@ -31,17 +74,20 @@ def _connection_first_leg(itn: Itinerary):
     return None, None
 
 
-def setup_demo(w: Watch) -> dict:
+def setup_demo(w: Watch, key: str = "mehra") -> dict:
+    demo = DEMOS.get(key)
+    if demo is None:
+        raise KeyError(f"no demo {key!r}; choose one of {', '.join(DEMOS)}")
     w.reset()
     w.tbo.sim_config(seeded_life=False)
     w.tbo.sim_set(BOOKED_ON)
-    spec = make_spec(("FLR", "BCN", "PAR"), nights=9, budget=700_000, depart=DEPART,
-                     interests=("museums", "food"), min_stars=4)
+    spec = make_spec(demo.cities, nights=demo.nights, budget=demo.budget, depart=DEPART, adults=demo.adults,
+                     interests=demo.interests, min_stars=demo.min_stars)
     plan = w.engine.plan(spec, time_limit=1.5)
     if not plan.itineraries:
-        raise RuntimeError("demo plan failed")
+        raise RuntimeError(f"demo plan failed: {demo.name}")
     itn = plan.itineraries[0]
-    trip = w.book(spec, itn, name="Mehra family", agent="Riya, Wanderlust Travels")
+    trip = w.book(spec, itn, name=demo.name, agent=demo.agent)
     story: list[dict] = []
 
     # 1. price drop on a refundable hotel whose free cancellation lasts well beyond January
@@ -94,4 +140,4 @@ def setup_demo(w: Watch) -> dict:
 
     story.sort(key=lambda e: e["at"])
     w.store.put("demo", "story", story)
-    return {"trip": trip, "story": story}
+    return {"trip": trip, "story": story, "demo": demo.key}

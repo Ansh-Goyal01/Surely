@@ -24,10 +24,14 @@ function TripProof() {
   };
   return (
     <section aria-label="This trip's proof">
-      <header className="pane-head"><h2>This trip&apos;s proof</h2><span className="code">{checks.filter((c) => c.passed).length}/{checks.length} CHECKS PASSED</span></header>
+      <header className="pane-head"><h2>This trip&apos;s proof</h2><span className="pv-score">{checks.filter((c) => c.passed).length} of {checks.length} checks passed</span></header>
       <ul className="proof-values">{checks.map((c) => (
-        <li key={c.id}><span className="code">{c.passed ? "✓" : "✗"} {c.id}</span> <b>{c.name}</b><p>{c.detail}</p>
-          {Object.keys(c.values ?? {}).length > 0 && <details><summary className="code">VALUES</summary><pre className="code">{JSON.stringify(c.values, null, 1)}</pre></details>}</li>))}</ul>
+        <li key={c.id} className={c.passed ? "pv-ok" : "pv-bad"}>
+          <span className="pv-mark" aria-label={c.passed ? "passed" : "failed"}>{c.passed ? "✓" : "✗"}</span>
+          <span className="pv-id code">{c.id}</span>
+          <div className="pv-body"><b>{c.name}</b><p>{c.detail}</p>
+            {Object.keys(c.values ?? {}).length > 0 && <details><summary>Show the values</summary><pre className="code">{JSON.stringify(c.values, null, 1)}</pre></details>}</div>
+        </li>))}</ul>
       <div className="share-card">
         <h3>Price freshness</h3>
         <p>Prices come from the inventory snapshot the checker verified (rule H12 compares every price with the inventory). {at ? `Re-validated at ${at}.` : "Re-validate to run the checker again now."}</p>

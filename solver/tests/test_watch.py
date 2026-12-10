@@ -200,3 +200,15 @@ def test_chaos_button_breaks_a_live_booking_and_the_normal_path_fixes_it(demo, k
     assert out["seconds"] < 30
     with pytest.raises(ValueError):
         w.break_trip(trip["id"], "meteor")
+
+
+@pytest.mark.parametrize("key", ["iyer", "sharma", "khan", "reddy", "banerjee", "gill"])
+def test_every_demo_books_and_scripts_its_year(key):
+    """The demos around the world book on the mock TBO platform like the Mehra family's and get a scripted year."""
+    from sutra_solver.watch.demo import DEMOS
+
+    w = Watch(get_engine, TBOClient(http=TestClient(tbo_app)), Store())
+    out = setup_demo(w, key)
+    assert out["demo"] == key and out["trip"]["name"] == DEMOS[key].name
+    assert {s["city"] for s in out["trip"]["itinerary"]["stays"]} == set(DEMOS[key].cities)
+    assert len(out["story"]) >= 3  # at least a price drop, a harmless retime and a failed reconfirmation

@@ -1,7 +1,8 @@
 """Map data (spec 3.6): flight arcs, hotel pins and numbered activity pins for the trip, as plain JSON.
 
-Works offline. The web app draws it as a schematic map (country outlines from Natural Earth, public domain, when the
-build has produced them; otherwise a graticule). City positions are real; positions INSIDE a city are illustrative.
+The web app draws it on a street map (OpenStreetMap data, CARTO tiles) over Natural Earth country outlines, which
+stay visible offline. City positions are real; named attractions are at their real locations; hotels and unnamed
+activities are at illustrative positions inside the city (the inventory is synthetic).
 """
 
 from __future__ import annotations
@@ -41,6 +42,7 @@ class Pin(BaseModel):
     label: str
     day: int | None = None
     order: int | None = None
+    real: bool = False  # True when the pin is at the attraction's real location
 
 
 class MapData(BaseModel):
@@ -66,8 +68,9 @@ def build_map(itn: Itinerary, cat: Catalog, lab: Labeler) -> MapData:
         lat, lon = lab.position("hotel", s.hotel_id, s.city)
         pins.append(Pin(id=s.hotel_id, kind="hotel", city=s.city, lat=lat, lon=lon, label=lab.hotel_name(s.hotel_id)))
     for n, a in enumerate(sorted(itn.activities, key=lambda a: a.start_local), start=1):
-        lat, lon = lab.position("activity", a.activity_id, a.city)
+        (lat, lon), real = lab.map_position("activity", a.activity_id, a.city)
         pins.append(Pin(id=a.activity_id, kind="activity", city=a.city, lat=lat, lon=lon, label=lab.activity_name(a.activity_id),
-                        day=day_no(a.day), order=n))
+                        day=day_no(a.day), order=n, real=real))
     return MapData(cities=cities, arcs=arcs, pins=pins, home=home,
-                   note="City positions are real. Pins inside a city are illustrative (the inventory is synthetic).")
+                   note=("City positions are real, and so are named attractions. Hotels and unnamed activities are at "
+                         "illustrative positions inside the city: the inventory is synthetic."))

@@ -1,8 +1,12 @@
 """Seeded SYNTHETIC inventory: plausible structure, not real TBO data (honesty rule 2).
 
-13 cities (origin DEL + 12 destinations), a hub-and-spoke flight network with real time zones
-and per-airport MCTs, hotels with last-cancellation-date (LCD) policies, transfers and
-activities with closed days. Every flight departs and arrives on the same local calendar day.
+The original 13 cities (origin DEL + 12 destinations) and, added after them, 15 world cities: a hub-and-spoke
+flight network with real time zones and per-airport MCTs, hotels with last-cancellation-date (LCD) policies,
+transfers and activities with closed days. Every flight departs and arrives on the same local calendar day.
+
+The world cities are generated from their own seeded stream after the original 13, so the original inventory, and
+every figure computed from it, is unchanged. None of them is a hub, so a trip among the original cities never routes
+through one.
 """
 
 from __future__ import annotations
@@ -33,6 +37,41 @@ _CITIES = [
     ("DPS", "Bali", "ID", "Asia/Makassar", -8.65, 115.22, 60, False, 5500, 7, ["beaches", "nature", "temples", "cooking"]),
     ("KYO", "Kyoto", "JP", "Asia/Tokyo", 35.01, 135.77, 60, False, 10000, 4, ["temples", "history", "food", "nature", "cooking"]),
     ("SIN", "Singapore", "SG", "Asia/Singapore", 1.35, 103.82, 75, True, 13000, 7, ["food", "nature", "shopping", "nightlife"]),
+]
+
+# World cities, added 2026-12-10: the most-visited cities of 2025 by international arrivals (Euromonitor Top 100 City
+# Destinations 2025: Bangkok, Hong Kong, London, Macau, Antalya, Kuala Lumpur; Istanbul, Dubai and Paris were already
+# here) and other cities travellers from India book most. Same columns as _CITIES; none is a hub.
+_WORLD_CITIES = [
+    ("BKK", "Bangkok", "TH", "Asia/Bangkok", 13.75, 100.50, 60, False, 6000, 12, ["food", "temples", "nightlife", "shopping"]),
+    ("HKG", "Hong Kong", "HK", "Asia/Hong_Kong", 22.32, 114.17, 60, False, 13000, 11, ["food", "shopping", "nightlife", "nature"]),
+    ("LON", "London", "GB", "Europe/London", 51.51, -0.13, 75, False, 15000, 7, ["museums", "history", "shopping", "food"]),
+    ("MFM", "Macau", "MO", "Asia/Macau", 22.20, 113.54, 45, False, 11000, 11, ["history", "food", "nightlife"]),
+    ("AYT", "Antalya", "TR", "Europe/Istanbul", 36.90, 30.70, 45, False, 7000, 7, ["beaches", "history", "nature"]),
+    ("KUL", "Kuala Lumpur", "MY", "Asia/Kuala_Lumpur", 3.14, 101.69, 60, False, 6000, 7, ["food", "shopping", "architecture", "nature"]),
+    ("TYO", "Tokyo", "JP", "Asia/Tokyo", 35.68, 139.69, 60, False, 13000, 4, ["food", "museums", "shopping", "temples", "nightlife"]),
+    ("SEL", "Seoul", "KR", "Asia/Seoul", 37.57, 126.98, 60, False, 10000, 10, ["food", "shopping", "history", "nightlife"]),
+    ("HKT", "Phuket", "TH", "Asia/Bangkok", 7.88, 98.39, 45, False, 7000, 1, ["beaches", "nature", "nightlife"]),
+    ("MLE", "Maldives", "MV", "Indian/Maldives", 4.18, 73.51, 60, False, 22000, 2, ["beaches", "nature"]),
+    ("NYC", "New York", "US", "America/New_York", 40.71, -74.01, 90, False, 18000, 6, ["museums", "food", "shopping", "architecture", "nightlife"]),
+    ("SYD", "Sydney", "AU", "Australia/Sydney", -33.87, 151.21, 75, False, 14000, 12, ["beaches", "nature", "food", "architecture"]),
+    ("CPT", "Cape Town", "ZA", "Africa/Johannesburg", -33.92, 18.42, 60, False, 8000, 1, ["nature", "beaches", "food"]),
+    ("ZRH", "Zurich", "CH", "Europe/Zurich", 47.38, 8.54, 45, False, 16000, 7, ["nature", "architecture", "food"]),
+    ("JTR", "Santorini", "GR", "Europe/Athens", 36.39, 25.46, 45, False, 14000, 7, ["beaches", "nature", "food"]),
+]
+_WORLD_LINKS = [
+    # from Delhi (a flight that cannot land the same local day is dropped, as for every route)
+    *[("DEL", x) for x in ["BKK", "HKG", "LON", "KUL", "TYO", "SEL", "HKT", "MLE", "NYC", "SYD", "ZRH"]],
+    # through the existing hubs (Amsterdam, Istanbul, Dubai, Singapore)
+    *[("DXB", x) for x in ["BKK", "LON", "MLE", "CPT", "ZRH", "JTR", "NYC"]],
+    *[("IST", x) for x in ["AYT", "JTR", "LON", "ZRH"]],
+    *[("SIN", x) for x in ["BKK", "HKG", "MFM", "KUL", "HKT", "SYD", "TYO", "SEL", "MLE"]],
+    *[("AMS", x) for x in ["LON", "NYC", "ZRH"]],
+    # within a region, for the classic combinations
+    ("BKK", "HKT"), ("BKK", "HKG"), ("BKK", "KUL"), ("BKK", "MFM"), ("HKT", "KUL"), ("HKG", "MFM"), ("HKG", "TYO"),
+    ("HKG", "SEL"), ("TYO", "SEL"), ("TYO", "KYO"), ("TYO", "SYD"), ("LON", "PAR"), ("LON", "ROM"), ("LON", "NYC"),
+    ("LON", "ZRH"), ("ZRH", "PAR"), ("ZRH", "ROM"), ("ZRH", "VIE"), ("ZRH", "FLR"), ("JTR", "ROM"), ("JTR", "AYT"),
+    ("NYC", "PAR"), ("MLE", "KUL"),
 ]
 
 _EU = ["PAR", "ROM", "FLR", "BCN", "AMS", "PRG", "VIE"]
@@ -69,11 +108,11 @@ def _season(peak: int) -> dict[int, int]:
     return out
 
 
-def _make_cities() -> list[City]:
+def _make_cities(rows: list = _CITIES) -> list[City]:
     return [
         City(code=c, name=n, country=cc, tz=tz, lat=la, lon=lo, mct_minutes=mct, hub=hub,
              season=_season(peak), tags=tags)
-        for c, n, cc, tz, la, lo, mct, hub, _base, peak, tags in _CITIES
+        for c, n, cc, tz, la, lo, mct, hub, _base, peak, tags in rows
     ]
 
 
@@ -81,9 +120,9 @@ def _days(start: date, end: date) -> list[date]:
     return [start + timedelta(i) for i in range((end - start).days + 1)]
 
 
-def _make_flights(rng: random.Random, cities: dict[str, City], days: list[date]) -> list[Flight]:
+def _make_flights(rng: random.Random, cities: dict[str, City], days: list[date], links: list = _LINKS) -> list[Flight]:
     flights: list[Flight] = []
-    for a, b in _LINKS:
+    for a, b in links:
         km = _haversine_km((cities[a].lat, cities[a].lon), (cities[b].lat, cities[b].lon))
         for origin, dest in ((a, b), (b, a)):
             o_tz, d_tz = ZoneInfo(cities[origin].tz), ZoneInfo(cities[dest].tz)
@@ -106,9 +145,9 @@ def _make_flights(rng: random.Random, cities: dict[str, City], days: list[date])
     return flights
 
 
-def _make_hotels(rng: random.Random, days: list[date]) -> list[Hotel]:
+def _make_hotels(rng: random.Random, days: list[date], rows: list = _CITIES) -> list[Hotel]:
     hotels: list[Hotel] = []
-    for code, name, *_rest, base, _peak, _tags in [(c[0], c[1], *c[2:8], c[8], c[9], c[10]) for c in _CITIES]:
+    for code, name, *_rest, base, _peak, _tags in [(c[0], c[1], *c[2:8], c[8], c[9], c[10]) for c in rows]:
         if code == "DEL":
             continue
         for idx, stars in enumerate((3, 4, 4, 5)):
@@ -126,14 +165,14 @@ def _make_hotels(rng: random.Random, days: list[date]) -> list[Hotel]:
     return hotels
 
 
-def _make_transfers(rng: random.Random) -> list[Transfer]:
+def _make_transfers(rng: random.Random, rows: list = _CITIES) -> list[Transfer]:
     return [Transfer(city=c[0], price=rng.randrange(1500, 3600, 100), duration_min=rng.randint(30, 70))
-            for c in _CITIES]
+            for c in rows]
 
 
-def _make_activities(rng: random.Random) -> list[Activity]:
+def _make_activities(rng: random.Random, rows: list = _CITIES) -> list[Activity]:
     acts: list[Activity] = []
-    for code, name, *_r, tags in [(c[0], c[1], c[10]) for c in _CITIES]:
+    for code, name, *_r, tags in [(c[0], c[1], c[10]) for c in rows]:
         if code == "DEL":
             continue
         for i in range(8):
@@ -152,7 +191,17 @@ def generate(seed: int = DEFAULT_SEED, start: date = DEFAULT_START, end: date = 
     cities = _make_cities()
     by_code = {c.code: c for c in cities}
     days = _days(start, end)
+    flights, hotels = _make_flights(rng, by_code, days), _make_hotels(rng, days)
+    transfers, activities = _make_transfers(rng), _make_activities(rng)
+
+    # the world cities, from their own stream: the original 13 above are exactly as they were
+    world_rng = random.Random(f"{seed}:world")
+    world = _make_cities(_WORLD_CITIES)
+    by_code |= {c.code: c for c in world}
+    flights += _make_flights(world_rng, by_code, days, _WORLD_LINKS)
+    hotels += _make_hotels(world_rng, days, _WORLD_CITIES)
+    transfers += _make_transfers(world_rng, _WORLD_CITIES)
+    activities += _make_activities(world_rng, _WORLD_CITIES)
     return Inventory(
-        seed=seed, synthetic=True, currency="INR", window_start=start, window_end=end, cities=cities,
-        flights=_make_flights(rng, by_code, days), hotels=_make_hotels(rng, days),
-        transfers=_make_transfers(rng), activities=_make_activities(rng))
+        seed=seed, synthetic=True, currency="INR", window_start=start, window_end=end, cities=cities + world,
+        flights=flights, hotels=hotels, transfers=transfers, activities=activities)

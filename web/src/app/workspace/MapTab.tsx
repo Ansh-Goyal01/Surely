@@ -1,92 +1,121 @@
-import { useEffect, useMemo, useState } from "react";
+import "leaflet/dist/leaflet.css";
+
+import L from "leaflet";
+import { useEffect, useRef, useState } from "react";
 
 import { Empty, Spinner } from "./Bits";
-import { countryRings, outlinePath, type Pos, type Topology, type Window } from "./outlines";
+import { countryRings, type Topology } from "./outlines";
 import type { MapData } from "./types";
 import { useWorkspace } from "./useWorkspace";
 
-const W = 760;
-const H = 460;
-const PAD = 70;
+/* The trip on a real map: OpenStreetMap streets and labels (CARTO tiles) over Natural Earth country outlines. The
+   outlines come from the app's own files and stay visible offline; the street tiles need the internet. City
+   positions are real, named attractions are at their real locations, hotels are illustrative (synthetic inventory). */
 
-type Pt = { x: number; y: number };
+const TILES = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
+const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a> · outlines: Natural Earth';
 
-type Projection = { to: (p: { lat: number; lon: number }) => Pt; win: Window };
+type LatLon = { lat: number; lon: number };
 
-/** Schematic route map, drawn from real city coordinates (equirectangular, so shapes are indicative, not cartographic).
- *  `win` is the longitude/latitude window the picture covers, used to draw only the outlines that are in view. */
-function project(points: { lat: number; lon: number }[]): Projection {
-  const lats = points.map((p) => p.lat), lons = points.map((p) => p.lon);
-  const [minLat, maxLat, minLon, maxLon] = [Math.min(...lats), Math.max(...lats), Math.min(...lons), Math.max(...lons)];
-  const k = Math.cos(((minLat + maxLat) / 2) * Math.PI / 180);
-  const spanX = Math.max((maxLon - minLon) * k, 0.01), spanY = Math.max(maxLat - minLat, 0.01);
-  const scale = Math.min((W - 2 * PAD) / spanX, (H - 2 * PAD) / spanY);
-  const offX = (W - spanX * scale) / 2, offY = (H - spanY * scale) / 2;
-  const win = { minLon: minLon - offX / (k * scale), maxLon: minLon + (W - offX) / (k * scale),
-    minLat: minLat - offY / scale, maxLat: minLat + (H - offY) / scale };
-  return { win, to: (p) => ({ x: offX + (p.lon - minLon) * k * scale, y: H - offY - (p.lat - minLat) * scale }) };
+let outlinesLoad: Promise<L.LatLngExpression[][] | null> | null = null;
+function loadOutlines(): Promise<L.LatLngExpression[][] | null> {
+  outlinesLoad ??= fetch("/data/countries-50m.topo.json").then((r) => (r.ok ? r.json() : null))
+    .then((t: Topology | null) => (t ? countryRings(t).map((ring) => ring.map(([lon, lat]) => [lat, lon] as L.LatLngTuple)) : null))
+    .catch(() => null);
+  return outlinesLoad;
 }
 
-let outlinesLoad: Promise<Pos[][] | null> | null = null;
-/** Natural Earth country outlines, fetched once from the app's own static files (works offline); null if unavailable. */
-function useOutlines(): Pos[][] | null {
-  const [rings, setRings] = useState<Pos[][] | null>(null);
+/** A gentle great-circle-looking arc between two places, as a polyline (Leaflet draws straight segments). */
+function arc(a: LatLon, b: LatLon, lift = 0.18, steps = 32): L.LatLngTuple[] {
+  const mx = (a.lat + b.lat) / 2, my = (a.lon + b.lon) / 2;
+  const dx = b.lat - a.lat, dy = b.lon - a.lon;
+  const cx = mx + dy * lift, cy = my - dx * lift;
+  const out: L.LatLngTuple[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps, u = 1 - t;
+    out.push([u * u * a.lat + 2 * u * t * cx + t * t * b.lat, u * u * a.lon + 2 * u * t * cy + t * t * b.lon]);
+  }
+  return out;
+}
+
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+function TripLeaflet({ map, city, onCity }: { map: MapData; city: string | null; onCity: (c: string | null) => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  const lmap = useRef<L.Map | null>(null);
+  const layer = useRef<L.LayerGroup | null>(null);
+  const [offline, setOffline] = useState(false);
+
+  // the map itself, once
   useEffect(() => {
-    outlinesLoad ??= fetch("/data/countries-50m.topo.json").then((r) => (r.ok ? r.json() : null))
-      .then((t: Topology | null) => (t ? countryRings(t) : null)).catch(() => null);
-    let live = true;
-    void outlinesLoad.then((r) => { if (live) setRings(r); });
-    return () => { live = false; };
+    if (!box.current) return;
+    const m = L.map(box.current, { zoomControl: true, scrollWheelZoom: false, worldCopyJump: true, preferCanvas: true, attributionControl: true });
+    m.attributionControl.setPrefix(false);
+    m.createPane("outlines").style.zIndex = "150"; // under the street tiles, which cover it when they load
+    const tiles = L.tileLayer(TILES, { subdomains: "abcd", maxZoom: 19, attribution: ATTRIBUTION, detectRetina: true });
+    let loaded = 0, failed = 0;
+    tiles.on("tileload", () => { loaded++; setOffline(false); });
+    tiles.on("tileerror", () => { failed++; if (failed >= 4 && loaded === 0) setOffline(true); });
+    tiles.addTo(m);
+    let alive = true; // React may mount twice in development: never draw on a removed map
+    void loadOutlines().then((rings) => {
+      if (!rings || !alive) return;
+      L.polygon(rings, { pane: "outlines", color: "#7d8f86", weight: 0.8, fillColor: "#efe9da", fillOpacity: 1, interactive: false, smoothFactor: 1.2 }).addTo(m);
+    });
+    layer.current = L.layerGroup().addTo(m);
+    lmap.current = m;
+    return () => { alive = false; m.remove(); lmap.current = null; };
   }, []);
-  return rings;
-}
 
-function arc(a: Pt, b: Pt, lift = 0.22): string {
-  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-  const dx = b.x - a.x, dy = b.y - a.y;
-  return `M ${a.x} ${a.y} Q ${mx - dy * lift} ${my + dx * lift} ${b.x} ${b.y}`;
-}
+  // what is drawn: the whole trip, or one city's hotel and activities
+  useEffect(() => {
+    const m = lmap.current, g = layer.current;
+    if (!m || !g) return;
+    g.clearLayers();
+    const byCode = new Map(map.cities.map((c) => [c.code, c]));
+    const at = (code: string): LatLon | null => byCode.get(code) ?? (code === map.home.code ? map.home : null);
 
-function TripMap({ map, onCity }: { map: MapData; onCity: (c: string) => void }) {
-  const dest = map.cities;
-  const { to: proj, win } = useMemo(() => project(dest.length > 1 ? dest : [...dest, { ...dest[0], lat: dest[0].lat + 0.5, lon: dest[0].lon + 0.5 }]), [dest]);
-  const rings = useOutlines();
-  const land = useMemo(() => (rings ? outlinePath(rings, win, ([lon, lat]) => proj({ lat, lon })) : ""), [rings, win, proj]);
-  const at = (code: string) => { const c = dest.find((x) => x.code === code); return c ? proj(c) : null; };
-  const grid = [];
-  for (let i = 1; i < 6; i++) { grid.push(<line key={"h" + i} x1={0} x2={W} y1={(H / 6) * i} y2={(H / 6) * i} />); grid.push(<line key={"v" + i} y1={0} y2={H} x1={(W / 6) * i} x2={(W / 6) * i} />); }
-  const between = map.arcs.filter((a) => at(a.origin) && at(a.dest));
+    if (city === null) {
+      for (const a of map.arcs) {
+        const p = at(a.origin), q = at(a.dest);
+        if (!p || !q) continue;
+        const home = a.origin === map.home.code || a.dest === map.home.code;
+        L.polyline(arc(p, q), { color: home ? "#7d8f86" : "#9c7633", weight: home ? 1.6 : 2.6, dashArray: home ? "4 6" : undefined, interactive: false }).addTo(g);
+      }
+      L.marker([map.home.lat, map.home.lon], { icon: L.divIcon({ className: "lm-home", html: "<span></span>", iconSize: [12, 12] }), keyboard: false })
+        .bindTooltip(`${esc(map.home.name)} · home`, { permanent: true, direction: "right", offset: [8, 0], className: "lm-tip lm-tip-quiet" }).addTo(g);
+      map.cities.forEach((c, i) => {
+        L.marker([c.lat, c.lon], { icon: L.divIcon({ className: "lm-city", html: `<span>${i + 1}</span>`, iconSize: [28, 28] }), title: `${c.name}: show its hotel and activities` })
+          .bindTooltip(`<b>${esc(c.name)}</b> ${c.nights} nights · from day ${c.first_day}`, { permanent: true, direction: "right", offset: [14, 0], className: "lm-tip" })
+          .on("click", () => onCity(c.code)).addTo(g);
+      });
+      const pts = map.cities.map((c) => [c.lat, c.lon] as L.LatLngTuple);
+      if (pts.length === 1) m.setView(pts[0], 8);
+      else m.fitBounds(L.latLngBounds(pts), { padding: [70, 70], maxZoom: 8 });
+      return;
+    }
+
+    const pins = map.pins.filter((p) => p.city === city);
+    for (const p of pins) {
+      const real = p.kind === "hotel" ? false : !!p.real;
+      const icon = p.kind === "hotel"
+        ? L.divIcon({ className: "lm-hotel", html: "<span>H</span>", iconSize: [24, 24] })
+        : L.divIcon({ className: `lm-act ${real ? "" : "lm-approx"}`, html: `<span>${p.order}</span>`, iconSize: [26, 26] });
+      const label = p.kind === "hotel" ? `${esc(p.label)} <i>hotel · approximate position</i>`
+        : `${esc(p.label)} <i>day ${p.day}${real ? "" : " · approximate position"}</i>`;
+      L.marker([p.lat, p.lon], { icon, keyboard: false }).bindTooltip(label, { permanent: true, direction: "auto", offset: [12, 0], className: "lm-tip" }).addTo(g);
+    }
+    const pts = pins.map((p) => [p.lat, p.lon] as L.LatLngTuple);
+    const c = byCode.get(city);
+    if (pts.length > 1) m.fitBounds(L.latLngBounds(pts), { padding: [60, 60], maxZoom: 15 });
+    else if (c) m.setView([c.lat, c.lon], 12);
+  }, [map, city, onCity]);
+
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Route map: ${dest.map((c) => c.name).join(", ")}`} className="trip-map">
-      <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" /></marker></defs>
-      <g className="grid">{grid}</g>
-      {land && <path d={land} className="land" fillRule="evenodd" aria-hidden="true" />}
-      {between.map((a) => <path key={a.flight_id} d={arc(at(a.origin)!, at(a.dest)!)} className="flight-arc" markerEnd="url(#arr)" />)}
-      {between.map((a) => { const p = at(a.origin)!, q = at(a.dest)!; const nx = (q.y - p.y), ny = -(q.x - p.x), len = Math.hypot(nx, ny) || 1; return <text key={"l" + a.flight_id} x={(p.x + q.x) / 2 - (nx / len) * 46} y={(p.y + q.y) / 2 - (ny / len) * 46} className="arc-label code" textAnchor="middle">DAY {a.day}</text>; })}
-      {dest.map((c) => { const p = proj(c); const left = p.x > W * 0.55; const dx = left ? -18 : 18; const anchor = left ? "end" : "start"; return (
-        <g key={c.code} className="city-node" transform={`translate(${p.x} ${p.y})`} tabIndex={0} role="button" aria-label={`${c.name}, ${c.nights} nights. Show city detail`}
-          onClick={() => onCity(c.code)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onCity(c.code); }}>
-          <circle r={9} /><text x={dx} y={-2} textAnchor={anchor} className="city-label">{c.name}</text>
-          <text x={dx} y={14} textAnchor={anchor} className="code city-sub">{c.nights} nights · from day {c.first_day}</text>
-        </g>); })}
-    </svg>
-  );
-}
-
-function CityMap({ map, code, names }: { map: MapData; code: string; names: Record<string, string> }) {
-  const pins = map.pins.filter((p) => p.city === code);
-  const { to: proj } = useMemo(() => project(pins.length > 1 ? pins : [...pins, ...(pins[0] ? [{ ...pins[0], lat: pins[0].lat + 0.004, lon: pins[0].lon + 0.004 }] : [])]), [pins]);
-  if (!pins.length) return null;
-  return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${names[code] ?? code}: hotel and activity pins (illustrative positions)`} className="trip-map city-map">
-      <rect x={0} y={0} width={W} height={H} className="city-bg" />
-      {pins.map((p) => { const q = proj(p); return (
-        <g key={p.id} transform={`translate(${q.x} ${q.y})`} className={`pin pin-${p.kind}`}>
-          {p.kind === "hotel" ? <rect x={-9} y={-9} width={18} height={18} /> : <circle r={11} />}
-          {p.kind === "activity" && <text textAnchor="middle" y={4} className="pin-n">{p.order}</text>}
-          <text y={p.kind === "hotel" ? 26 : 28} textAnchor="middle" className="pin-label">{p.label}{p.day ? ` · day ${p.day}` : ""}</text>
-        </g>); })}
-    </svg>
+    <div className="lm-wrap">
+      <div ref={box} className="lm" role="region" aria-label={city ? `Map of ${map.cities.find((c) => c.code === city)?.name ?? city}` : `Route map: ${map.cities.map((c) => c.name).join(", ")}`} />
+      {offline && <p className="lm-offline code">Street map unavailable offline: showing country outlines only.</p>}
+    </div>
   );
 }
 
@@ -96,16 +125,18 @@ export function MapTab() {
   if (!s.selected) return <Empty title="Open a trip to see its map">Choose one of the options on the Overview tab.</Empty>;
   if (!s.bundle) return <p className="plan-wait"><Spinner label="Drawing the map…" /></p>;
   const map = s.bundle.map;
+  const shown = city && map.cities.some((c) => c.code === city) ? city : null;
   return (
     <div className="map-tab">
-      <header className="pane-head"><h2>Map</h2><span className="code">Schematic · country outlines: Natural Earth · works offline</span></header>
-      <TripMap map={map} onCity={setCity} />
-      <p className="code note">Arrows are flights between your destinations (flights to and from {map.home.name} are not drawn). Select a city for its hotel and numbered activity pins. {map.note}</p>
-      <div className="map-cities" role="group" aria-label="City detail">
-        <button type="button" className={`chip ${city === null ? "on" : ""}`} onClick={() => setCity(null)}>Whole trip</button>
-        {map.cities.map((c) => <button key={c.code} type="button" className={`chip ${city === c.code ? "on" : ""}`} onClick={() => setCity(c.code)}>{c.name}</button>)}
+      <header className="pane-head"><h2>Map</h2><span className="code">OpenStreetMap · CARTO · Natural Earth</span></header>
+      <div className="map-cities" role="group" aria-label="What the map shows">
+        <button type="button" className={`chip ${shown === null ? "on" : ""}`} onClick={() => setCity(null)}>Whole trip</button>
+        {map.cities.map((c) => <button key={c.code} type="button" className={`chip ${shown === c.code ? "on" : ""}`} onClick={() => setCity(c.code)}>{c.name}</button>)}
       </div>
-      {city && <CityMap map={map} code={city} names={s.names} />}
+      <TripLeaflet map={map} city={shown} onCity={setCity} />
+      <p className="code note">{shown === null
+        ? `Gold arcs are flights between your destinations; dashed lines are the flights to and from ${map.home.name}. Select a city for its hotel and day-by-day activities.`
+        : "Numbered pins are your activities in order; a dashed ring means the position is approximate."} {map.note}</p>
       <ol className="route-list">{map.cities.map((c) => <li key={c.code}><b>{c.name}</b> <span className="code">day {c.first_day} · {c.nights} nights</span></li>)}</ol>
     </div>
   );

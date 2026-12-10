@@ -46,6 +46,7 @@ class ActLabel:
     real: bool  # a real attraction's name is used (the slot's price/time/availability are still synthetic)
     source_name: str
     source_url: str
+    where: tuple[float, float] | None = None  # the real attraction's (lat, lon), for the map pin only
 
 
 class Labeler:
@@ -60,7 +61,8 @@ class Labeler:
                 pick = next((p for p in pool if p["tag"] == a.tag and set(p["closed"]) <= closed), None)
                 if pick is not None:
                     pool.remove(pick)
-                    self.acts[a.id] = ActLabel(pick["name"], True, pick["src"], pick["url"])
+                    where = (pick["lat"], pick["lon"]) if "lat" in pick else None
+                    self.acts[a.id] = ActLabel(pick["name"], True, pick["src"], pick["url"], where)
                 else:
                     city_name = cat.city[city].name
                     self.acts[a.id] = ActLabel(f"{TAG_NAMES.get(a.tag, a.tag.title())} in {city_name}", False,
@@ -80,6 +82,14 @@ class Labeler:
 
     def hotel_area(self, hotel_id: str) -> str:
         return hotel_area(self.cat.hotel[hotel_id])
+
+    def map_position(self, kind: str, item_id: str, city: str) -> tuple[tuple[float, float], bool]:
+        """Where to draw a pin: a named attraction's real location, otherwise the illustrative position. Only the map
+        uses this; travel times between stops keep using `position`, so every plan and its proof stay as they were."""
+        label = self.acts.get(item_id) if kind == "activity" else None
+        if label is not None and label.where is not None:
+            return label.where, True
+        return self.position(kind, item_id, city), False
 
     def position(self, kind: str, item_id: str, city: str) -> tuple[float, float]:
         """An illustrative (lat, lon) inside the city; stable for a given id."""

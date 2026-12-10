@@ -21,8 +21,9 @@ def test_different_seed_changes_prices():
     assert other.model_dump_json() != INV.model_dump_json()
 
 
-def test_thirteen_cities_with_time_zones_and_mcts():
-    assert len(INV.cities) == 13
+def test_cities_with_time_zones_and_mcts():
+    assert len(INV.cities) == 28  # the original 13, then 15 world cities
+    assert [c.code for c in INV.cities[:13]] == ["DEL", "PAR", "ROM", "FLR", "BCN", "AMS", "PRG", "VIE", "IST", "DXB", "DPS", "KYO", "SIN"]
     assert all(c.mct_minutes >= 45 for c in INV.cities)
     for c in INV.cities:
         ZoneInfo(c.tz)
@@ -58,3 +59,24 @@ def test_injectors_return_new_inventories():
 
     gone = without_flights(INV, [INV.flights[0].id])
     assert len(gone.flights) == len(INV.flights) - 1
+
+
+def test_world_cities_leave_the_original_inventory_unchanged(monkeypatch):
+    """The world cities come from their own stream after the original 13, so every original flight, hotel, transfer
+    and activity (and every figure computed from them) is exactly what it was before they were added."""
+    import sutra_inventory.generator as g
+
+    monkeypatch.setattr(g, "_WORLD_CITIES", [])
+    monkeypatch.setattr(g, "_WORLD_LINKS", [])
+    original = g.generate(seed=7, start=date(2027, 6, 1), end=date(2027, 6, 10))
+    for field in ("cities", "flights", "hotels", "transfers", "activities"):
+        before, now = getattr(original, field), getattr(INV, field)
+        assert now[: len(before)] == before, field
+
+
+def test_world_cities_are_not_hubs_and_are_reachable_from_delhi():
+    codes = {c.code for c in INV.cities[13:]}
+    assert not any(c.hub for c in INV.cities[13:])
+    reach = {f.dest for f in INV.flights if f.origin == "DEL"} | {
+        f.dest for f in INV.flights if f.origin in {"DXB", "IST", "SIN", "AMS"}}
+    assert codes <= reach

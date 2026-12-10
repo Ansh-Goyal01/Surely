@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 import { Empty, SourceChip, Spinner, dayMonth, inr } from "./Bits";
 import type { CostBreakdown, MoneyCalendar } from "./types";
@@ -51,15 +51,15 @@ function Lines({ costs, cur }: { costs: CostBreakdown; cur: Cur }) {
     <div className="table-wrap"><table className="cost-table">
       <thead><tr><th scope="col">Item</th><th scope="col">Kind</th><th scope="col" className="num">Amount</th></tr></thead>
       <tbody>{groups.map((g) => (
-        <>
-          <tr key={g} className="group-row"><th colSpan={2} scope="rowgroup">{GROUPS[g]}</th><td className="num code">{money(costs.by_group[g] ?? 0, cur, costs.fx)}</td></tr>
+        <Fragment key={g}>
+          <tr className="group-row"><th colSpan={2} scope="rowgroup">{GROUPS[g]}</th><td className="num code">{money(costs.by_group[g] ?? 0, cur, costs.fx)}</td></tr>
           {costs.lines.filter((l) => l.group === g).map((l) => (
             <tr key={l.id + l.label}>
               <td>{l.label}<br /><small className="basis">{l.basis}</small>{l.source && <SourceChip source={l.source} />}</td>
               <td><span className={`code kind kind-${l.kind}`}>{l.kind === "exact" ? "Exact" : l.kind === "estimate" ? "Estimate" : "Not priced"}</span></td>
               <td className="num code">{l.kind === "not_priced" ? "—" : money(l.amount, cur, costs.fx)}</td>
             </tr>))}
-        </>))}</tbody>
+        </Fragment>))}</tbody>
     </table></div>
   );
 }

@@ -68,6 +68,8 @@ export type Suggestion = {
 };
 export type Advance = { now: string; steps: { day: string; issues: string[] }[]; new_issues: Issue[] };
 
+export type DemoInfo = { key: string; name: string; agent: string; agency: string; cities: string[]; route: string; nights: number; travellers: number; region: string };
+
 export type Health = { watch: string; tbo: string; trips: number; tbo_clock?: string };
 export type BreakResult = { kind: string; item: string; issues: Issue[]; seconds: number };
 
@@ -99,7 +101,8 @@ async function call<T>(method: string, path: string, body?: unknown, timeoutMs =
 export const watchApi = {
   state: () => call<State>("GET", "/state"),
   health: () => call<Health>("GET", "/health", undefined, 15_000),
-  demo: () => call<{ trip: Trip }>("POST", "/demo", undefined, 120_000),
+  demo: (key = "mehra") => call<{ trip: Trip; demo: string }>("POST", "/demo", { key }, 120_000),
+  demos: () => call<DemoInfo[]>("GET", "/demos", undefined, 15_000),
   reset: () => call<{ ok: boolean }>("POST", "/reset"),
   advance: (days: number, stopOnAction: boolean) => call<Advance>("POST", "/advance", { days, stop_on_action: stopOnAction }, 240_000),
   breakTrip: (tripId: string, kind: string) => call<BreakResult>("POST", `/trips/${tripId}/break`, { kind }, 60_000),

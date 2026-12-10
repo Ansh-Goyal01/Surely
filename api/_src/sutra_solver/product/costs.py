@@ -21,7 +21,7 @@ from sutra_solver.product.brief import Brief
 from sutra_solver.product.labels import Labeler
 
 Kind = Literal["exact", "estimate", "not_priced"]
-SCHENGEN_COUNTRIES = {"FR", "IT", "ES", "NL", "AT", "CZ"}
+SCHENGEN_COUNTRIES = {"FR", "IT", "ES", "NL", "AT", "CZ", "CH", "GR"}
 FOOD_PER_PERSON_DAY = {"budget": 1800, "mid": 3200, "upscale": 6000}  # INR, planning assumption A-P7-5
 LOCAL_TRANSPORT_PER_PERSON_DAY = 600  # INR, planning assumption A-P7-5
 CHILD_FACTOR = 0.6  # children eat and travel for less (assumption A-P7-5)

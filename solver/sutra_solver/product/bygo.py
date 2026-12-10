@@ -18,10 +18,13 @@ from sutra_solver.product.brief import Brief
 from sutra_solver.product.labels import Labeler
 
 COUNTRY_NAMES = {"FR": "France", "IT": "Italy", "ES": "Spain", "NL": "Netherlands", "CZ": "Czechia", "AT": "Austria",
-                 "TR": "Türkiye", "AE": "United Arab Emirates", "ID": "Indonesia", "JP": "Japan", "SG": "Singapore"}
+                 "TR": "Türkiye", "AE": "United Arab Emirates", "ID": "Indonesia", "JP": "Japan", "SG": "Singapore",
+                 "TH": "Thailand", "HK": "Hong Kong", "GB": "United Kingdom", "MO": "Macau", "MY": "Malaysia",
+                 "KR": "South Korea", "MV": "Maldives", "US": "United States", "AU": "Australia", "ZA": "South Africa",
+                 "CH": "Switzerland", "GR": "Greece"}
 SECTION_TITLES = {"entry_visa": "Entry and visa", "insurance": "Insurance", "money": "Money", "connectivity": "Connectivity and power",
                   "transport": "Getting around", "food": "Food", "safety": "Safety", "packing": "Dress and culture"}
-SCHENGEN = {"FR", "IT", "ES", "NL", "CZ", "AT"}
+SCHENGEN = {"FR", "IT", "ES", "NL", "CZ", "AT", "CH", "GR"}  # Switzerland and Greece are Schengen members too
 PASSPORT_NOTE = ("This pack assumes an Indian passport. Rules change: confirm on the official site before you apply or travel.")
 
 
@@ -154,8 +157,9 @@ def _packing(itn: Itinerary, brief: Brief, cat: Catalog, weather: list[WeatherRo
     src = facts.climate_source()
     items: list[PackItem] = [
         PackItem(item="Passport, visa and printed bookings", reason="Needed at the border and at check-in"),
-        PackItem(item="Travel medical insurance certificate", reason="Required for a Schengen visa application"),
     ]
+    if set(countries) & SCHENGEN:  # only a Schengen visa requires the insurance certificate
+        items.append(PackItem(item="Travel medical insurance certificate", reason="Required for a Schengen visa application"))
     if weather:
         hi, lo = max(w.high_c for w in weather), min(w.low_c for w in weather)
         wet = max(w.rainy_days_pct for w in weather)

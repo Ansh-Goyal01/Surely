@@ -15,8 +15,9 @@ function PackingList({ items }: { items: PackItem[] }) {
       <li key={p.item}>
         <label className={`pack ${done.includes(p.item) ? "done" : ""}`}>
           <input type="checkbox" checked={done.includes(p.item)} onChange={() => setDone(done.includes(p.item) ? done.filter((x) => x !== p.item) : [...done, p.item])} />
-          <span><b>{p.item}</b><small>{p.reason}</small></span>
-        </label>{p.source && <SourceChip source={p.source} />}
+          <span className="pack-text"><b>{p.item}</b><small>{p.reason}</small></span>
+        </label>
+        {p.source && <div className="pack-src"><SourceChip source={p.source} /></div>}
       </li>))}
     </ul>
   );

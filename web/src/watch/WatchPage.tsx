@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import "./watch.css";
 import GradientWaves from "../vendor/reactbits/GradientWaves";
 import { along, boardDate, daysBetween, inr, inrCompact, KIND_LABEL, shortDate } from "./format";
-import { type BreakResult, fetchReport, type Health, type Issue, type Rules, type State, type Trip, type TripBrief, watchApi } from "./watchApi";
+import { type BreakResult, type DemoInfo, fetchReport, type Health, type Issue, type Rules, type State, type Trip, type TripBrief, watchApi } from "./watchApi";
 
 type SimReport = {
   trips_booked: number;
@@ -277,6 +277,33 @@ function PortfolioPanel({ report }: { report: SimReport | null }) {
 
 /* ---------------- when Trip Watch is slow or not there ---------------- */
 
+/** The demo trips: the Mehra family's Europe trip and six more around the world, each with the same scripted year. */
+function DemoPicker({ busy, onPick }: { busy: string | null; onPick: (key: string) => void }) {
+  const [demos, setDemos] = useState<DemoInfo[] | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
+  useEffect(() => { watchApi.demos().then(setDemos).catch(() => setDemos([])); }, []);
+  if (demos === null) return <p className="code tiny">Loading the demo trips…</p>;
+  if (!demos.length) {
+    return <button type="button" className="btn" disabled={!!busy} onClick={() => onPick("mehra")}>
+      {busy === "demo" ? "Booking through the TBO APIs…" : "Book the demo trip"}</button>;
+  }
+  return (
+    <ul className="tw-demos" aria-label="Demo trips">
+      {demos.map((d) => (
+        <li key={d.key}>
+          <button type="button" className={`tw-demo ${picked === d.key ? "on" : ""}`} disabled={!!busy}
+            onClick={() => { setPicked(d.key); onPick(d.key); }}>
+            <small>{d.region}</small>
+            <b>{d.name}</b>
+            <span>{d.route}</span>
+            <span className="tw-demo-meta">{d.nights} nights · {d.travellers} travellers · agent {d.agent}, {d.agency}</span>
+            <i>{busy === "demo" && picked === d.key ? "Booking through the TBO APIs…" : "Book this trip"}</i>
+          </button>
+        </li>))}
+    </ul>
+  );
+}
+
 function Connecting() {
   const [secs, setSecs] = useState(0);
   useEffect(() => { const t = window.setInterval(() => setSecs((x) => x + 1), 1000); return () => window.clearInterval(t); }, []);
@@ -352,6 +379,7 @@ export function WatchPage() {
   const [crCity, setCrCity] = useState("");
   const [showDone, setShowDone] = useState(false);
   const [tripId, setTripId] = useState<string | null>(null);
+  const [demoKey, setDemoKey] = useState("mehra");
   const [scope, setScope] = useState<"all" | "trip">("all");
   const [chaos, setChaos] = useState<BreakResult | null>(null);
   const loaded = useRef(false);
@@ -439,11 +467,10 @@ export function WatchPage() {
         {state && !trip && (
           <section className="panel empty">
             <h2>Start the six-month story</h2>
-            <p>Book the Mehra family's Florence, Barcelona and Paris trip on 15 December 2026 through the TBO APIs, then
-              fast-forward to June. Along the way: hotel promotions, a premium upgrade on offer, two airline retimes (one
-              harmless, one that breaks a connection) and a hotel that fails to reconfirm a week before arrival.</p>
-            <button type="button" className="btn" disabled={!!busy} onClick={() => run("demo", () => watchApi.demo())}>
-              {busy === "demo" ? "Booking through the TBO APIs…" : "Book the demo trip"}</button>
+            <p>Pick a trip. Surely books it on 15 December 2026 through the TBO APIs, then you fast-forward to June. Along
+              the way: hotel promotions, a premium upgrade on offer, airline retimes (one harmless, one that can break a
+              connection) and a hotel that fails to reconfirm a week before arrival.</p>
+            <DemoPicker busy={busy} onPick={(key) => { setDemoKey(key); run("demo", () => watchApi.demo(key)); }} />
           </section>
         )}
 
@@ -567,7 +594,8 @@ export function WatchPage() {
             </div>
 
             <div className="actions">
-              <button type="button" className="btn btn-ghost" disabled={!!busy} onClick={() => { setTripId(null); setScope("all"); run("demo", () => watchApi.demo()); }}>Restart the demo</button>
+              <button type="button" className="btn btn-ghost" disabled={!!busy} onClick={() => { setTripId(null); setScope("all"); run("demo", () => watchApi.demo(demoKey)); }}>Restart this demo</button>
+              <button type="button" className="btn btn-ghost" disabled={!!busy} onClick={() => { setTripId(null); setScope("all"); run("reset", () => watchApi.reset()); }}>Choose another demo</button>
               <span className="code tiny">Everything on this page is simulated: see docs/TBO_MOCK.md</span>
             </div>
           </>

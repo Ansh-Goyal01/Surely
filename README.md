@@ -104,7 +104,7 @@ The checker has unit tests per rule, property-based tests (Hypothesis) and mutat
 
 ## Results
 
-All results are **simulated**: synthetic inventory with 13 cities, 8,098 flights, 48 hotels and 96 activities, seed `20261107`. Each row links to the report that produced it.
+All results are **simulated**: synthetic inventory, seed `20261107`. They were measured on its original 13 cities (8,098 flights, 48 hotels, 96 activities). The inventory now also has 15 world cities (Bangkok, Hong Kong, London, Tokyo, New York, Sydney and more), generated after the original ones from their own seeded stream, so every original flight, hotel and price, and every figure below, is unchanged (`inventory/tests/test_generator.py` checks this). Each row links to the report that produced it.
 
 | What we measured | Result | Report |
 |---|---|---|
@@ -191,6 +191,8 @@ No MCP tool can issue a token. An advisor presses **Approve** in the planner (`P
 ## Try it live
 
 The whole product deploys to Vercel as one project: the web app plus one Python function that holds the planner, Trip Watch, the mock TBO platform and the booking layer. Import the repo on Vercel and deploy; there is nothing to configure. Steps and limits: [`docs/DEPLOY_VERCEL.md`](docs/DEPLOY_VERCEL.md).
+
+**Explore** opens with the ten most visited cities of 2025 (Euromonitor) and every city the inventory covers, from Bangkok to New York, plus 15 ready-made trips; each one plans. **Live trips** has seven demo trips on four continents, each with the same scripted year. The planner's **Map** tab draws the trip on OpenStreetMap streets, with named attractions at their real locations.
 
 On **Live trips**, **Break a live booking** lets anyone cancel a flight, retime a connection, or make a hotel fail to reconfirm or overbook on a real booking at the mock TBO platform. Surely's normal checks catch it within the second, price the options and prove a fix. Nothing is scripted. **How it works** ends with a value calculator: enter TBO's yearly volume of complex trips and the average trip value, and it scales the per-trip results of the 60-trip simulation.
 
