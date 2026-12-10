@@ -47,7 +47,7 @@ measured industry rates.
 
 ## Pointing Surely at the real TBO APIs
 
-All of Surely's post-booking traffic goes through one class, `solver/sutra_solver/watch/client.py`
+All of Surely's post-booking traffic goes through one class, `solver/surely_solver/watch/client.py`
 (`TBOClient`), using TBO's method names and call order. Moving to the real APIs means swapping the
 base URL, adding TBO's authentication and mapping TBO's field names where the mock simplified them.
 The engine, the cadence and the platform rules stay as they are.

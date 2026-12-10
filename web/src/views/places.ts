@@ -15,7 +15,7 @@ export type Place = {
   request: string;
   /** short label for the card's button */
   cta: string;
-  /** a local photo in /images/sutra, or a Wikipedia article whose lead photo to show */
+  /** a local photo in /images/surely, or a Wikipedia article whose lead photo to show */
   photo?: string;
   wiki?: string;
 };

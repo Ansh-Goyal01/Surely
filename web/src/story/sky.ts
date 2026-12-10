@@ -1,5 +1,5 @@
 /* Surely sky: raymarched cloud sea at golden hour (WebGL1).
-   Ported from handoff/sutra-story/sky.js. The shader source is byte-for-byte; the class gains destroy(). */
+   Ported from handoff/surely-story/sky.js. The shader source is byte-for-byte; the class gains destroy(). */
 const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FRAG = `
 precision highp float;

@@ -2,7 +2,7 @@
 touches. Built once (planning the book is not timed) and saved, so every profiling run repairs exactly the same
 bookings. SIMULATED: synthetic trips on synthetic inventory.
 
-  uv run --package sutra-eval python -m perf.cases          # writes eval/perf/repair_cases.json
+  uv run --package surely-eval python -m perf.cases          # writes eval/perf/repair_cases.json
 """
 
 from __future__ import annotations
@@ -12,9 +12,9 @@ from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 from pathlib import Path
 
-from sutra_inventory.tools import load_default
-from sutra_models import Itinerary, TripSpec
-from sutra_solver.engine import Engine
+from surely_inventory.tools import load_default
+from surely_models import Itinerary, TripSpec
+from surely_solver.engine import Engine
 
 from impact_sim.run import SCENARIO_DISRUPTION, _book, _init_worker
 from impact_sim.trips import generate_trips

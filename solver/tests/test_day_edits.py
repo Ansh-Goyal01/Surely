@@ -9,10 +9,10 @@ from __future__ import annotations
 from datetime import date
 
 import pytest
-from sutra_solver.product.brief import Brief, BriefCity
-from sutra_solver.product.day_edits import DayEdit, alternatives, apply_day_edit, movable_days
-from sutra_solver.product.labels import Labeler
-from sutra_solver.product.workspace import plan_workspace
+from surely_solver.product.brief import Brief, BriefCity
+from surely_solver.product.day_edits import DayEdit, alternatives, apply_day_edit, movable_days
+from surely_solver.product.labels import Labeler
+from surely_solver.product.workspace import plan_workspace
 
 TODAY = date(2026, 11, 9)
 

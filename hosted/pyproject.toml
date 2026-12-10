@@ -6,12 +6,12 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.115",
     "httpx>=0.27",
-    "sutra-solver",
+    "surely-solver",
     "surely-tbosim",
 ]
 
 [tool.uv.sources]
-sutra-solver = { workspace = true }
+surely-solver = { workspace = true }
 surely-tbosim = { workspace = true }
 
 [dependency-groups]

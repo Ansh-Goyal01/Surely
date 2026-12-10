@@ -27,17 +27,17 @@ from fastapi.responses import FileResponse, JSONResponse  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 from surely_tbosim.app import app as tbo_app  # noqa: E402
-from sutra_solver.app import app as solver_app, get_engine  # noqa: E402
-from sutra_solver.product.routes import build_router  # noqa: E402
-from sutra_solver.watch.client import TBOClient  # noqa: E402
-from sutra_solver.watch.engine import Watch  # noqa: E402
-from sutra_solver.watch.routes import build_watch_router  # noqa: E402
-from sutra_solver.watch.store import Store  # noqa: E402
+from surely_solver.app import app as solver_app, get_engine  # noqa: E402
+from surely_solver.product.routes import build_router  # noqa: E402
+from surely_solver.watch.client import TBOClient  # noqa: E402
+from surely_solver.watch.engine import Watch  # noqa: E402
+from surely_solver.watch.routes import build_watch_router  # noqa: E402
+from surely_solver.watch.store import Store  # noqa: E402
 
 from surely_hosted.agent import Agent  # noqa: E402
 from surely_hosted.bookings import ApprovalRequired, Approvals, Bookings, NotFound, WrongState, ask  # noqa: E402
 
-TODAY = os.environ.get("SUTRA_TODAY", "2027-05-20")  # the demo clock, as in the gateway
+TODAY = os.environ.get("SURELY_TODAY", "2027-05-20")  # the demo clock, as in the gateway
 _HERE = Path(__file__).resolve()
 REPORTS = Path(os.environ.get("REPORTS_DIR") or next(
     (p for p in (_HERE.parents[1] / "reports", _HERE.parents[2] / "eval" / "reports") if p.is_dir()), _HERE.parents[2] / "eval" / "reports"))

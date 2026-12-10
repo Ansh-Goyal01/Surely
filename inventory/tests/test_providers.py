@@ -1,6 +1,6 @@
 import pytest
 
-from sutra_inventory import InventoryProvider, SyntheticProvider, TBOProvider
+from surely_inventory import InventoryProvider, SyntheticProvider, TBOProvider
 
 
 def test_synthetic_provider_labels_itself_synthetic_and_seeded():

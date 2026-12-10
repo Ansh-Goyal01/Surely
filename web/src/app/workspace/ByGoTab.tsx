@@ -4,7 +4,7 @@ import { Empty, SourceChip, Spinner, dayMonth } from "./Bits";
 import type { PackItem } from "./types";
 import { useWorkspace } from "./useWorkspace";
 
-const KEY = "sutra.packed.v1";
+const KEY = "surely.packed.v1";
 const loadPacked = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? "[]"); } catch { return []; } };
 
 function PackingList({ items }: { items: PackItem[] }) {

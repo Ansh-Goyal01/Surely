@@ -142,11 +142,11 @@ shift a little; `/story` and its test read the saved report.
 ```bash
 # 4 terminals (Linux/macOS), or scripts\dev.ps1 on Windows, which starts all of them
 uv run --package surely-tbosim uvicorn surely_tbosim.app:app --host 127.0.0.1 --port 8010
-uv run --package sutra-solver uvicorn sutra_solver.app:app --host 127.0.0.1 --port 8001
+uv run --package surely-solver uvicorn surely_solver.app:app --host 127.0.0.1 --port 8001
 cd gateway && SOLVER_URL=http://127.0.0.1:8001 LLM_PROVIDER=mock go run ./cmd/gateway
 cd web && npm run dev          # then open http://127.0.0.1:5173/watch
 ```
 
-Evaluation: `uv run --package sutra-eval python -m watch_sim.run` (about 2 minutes for 60 trips).
-Tests: `uv run --package sutra-solver pytest solver/tests/test_watch.py` and
+Evaluation: `uv run --package surely-eval python -m watch_sim.run` (about 2 minutes for 60 trips).
+Tests: `uv run --package surely-solver pytest solver/tests/test_watch.py` and
 `uv run --package surely-tbosim pytest tbosim/tests`.

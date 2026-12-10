@@ -12,8 +12,8 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from sutra_checker import Checker
-from sutra_models import Inventory
+from surely_checker import Checker
+from surely_models import Inventory
 
 from breaking_test.digest import inventory_digest
 from breaking_test.llm import LLM

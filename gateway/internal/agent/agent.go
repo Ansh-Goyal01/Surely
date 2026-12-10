@@ -15,8 +15,8 @@ import (
 	"sync"
 	"time"
 
-	"sutra/gateway/internal/llm"
-	"sutra/gateway/internal/solver"
+	"surely/gateway/internal/llm"
+	"surely/gateway/internal/solver"
 )
 
 const (

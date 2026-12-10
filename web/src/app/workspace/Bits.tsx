@@ -29,7 +29,7 @@ export function CityPhoto({ code, name, className = "" }: { code: string; name: 
   const file = PHOTO[code];
   // cities without a team image use the same Wikipedia photo as their Explore card, once it loads
   const remote = usePhoto(file ? undefined : PLACES[code]);
-  const src = file ? `/images/sutra/${file}.jpg` : remote;
+  const src = file ? `/images/surely/${file}.jpg` : remote;
   return src
     ? <img className={`city-photo ${className}`} src={src} alt="" width={320} height={200} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
     : <span className={`city-photo city-tile ${className}`} aria-hidden="true">{name}</span>;

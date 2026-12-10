@@ -5,5 +5,5 @@
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path -Parent $PSScriptRoot)
 $env:LLM_PROVIDER = 'mock'
-& uv run --package sutra-eval python eval\mcp_session\record.py
+& uv run --package surely-eval python eval\mcp_session\record.py
 exit $LASTEXITCODE

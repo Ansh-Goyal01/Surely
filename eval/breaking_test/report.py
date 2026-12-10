@@ -9,7 +9,9 @@ from pathlib import Path
 from breaking_test.scoring import OUTCOMES
 
 BURGUNDY, ROSE, CREAM = "#722F37", "#D7A7B1", "#F8F4E7"
-SERIES_COLOUR = {"sutra": BURGUNDY, "llm_single": ROSE, "llm_corrected": "#B07B85"}
+SERIES_COLOUR = {"surely": BURGUNDY, "llm_single": ROSE, "llm_corrected": "#B07B85"}
+# what each system is called in the reports (the data keys stay as they are, so saved runs still load)
+DISPLAY = {"surely": "Surely", "llm_single": "LLM only (1 attempt)", "llm_corrected": "LLM only (self-corrected)"}
 LABELS = {"valid": "valid plan", "correct_infeasible": "correctly declared infeasible", "invalid": "invalid plan",
           "wrong_infeasible": "wrongly declared infeasible", "no_answer": "no answer"}
 
@@ -34,10 +36,10 @@ def _chart(data: dict) -> str:
             n = s["violations_by_constraint"].get(cid, 0)
             bh = (h - bottom - 40) * n / top
             out.append(f'<rect x="{x0 + j * (bar_w + 2)}" y="{h - bottom - bh:.1f}" width="{bar_w}" height="{bh:.1f}" '
-                       f'fill="{SERIES_COLOUR.get(name, BURGUNDY)}"><title>{name} {cid}: {n}</title></rect>')
+                       f'fill="{SERIES_COLOUR.get(name, BURGUNDY)}"><title>{DISPLAY.get(name, name)} {cid}: {n}</title></rect>')
     for j, name in enumerate(systems):
         out.append(f'<rect x="{left + j * 150}" y="{h - 26}" width="12" height="12" fill="{SERIES_COLOUR.get(name, BURGUNDY)}"/>'
-                   f'<text x="{left + 18 + j * 150}" y="{h - 16}" fill="{BURGUNDY}">{name}</text>')
+                   f'<text x="{left + 18 + j * 150}" y="{h - 16}" fill="{BURGUNDY}">{DISPLAY.get(name, name)}</text>')
     return "\n".join([*out, "</svg>"])
 
 
@@ -47,19 +49,19 @@ def _markdown(data: dict) -> str:
              "|---|---|" + "---|" * len(OUTCOMES)]
     for name, s in data["systems"].items():
         if s.get("status") == "not_run":
-            lines.append(f"| {name} | NOT RUN: {s['reason']} |" + " |" * len(OUTCOMES))
+            lines.append(f"| {DISPLAY.get(name, name)} | NOT RUN: {s['reason']} |" + " |" * len(OUTCOMES))
         else:
-            lines.append(f"| {name} | {s['model']} | " + " | ".join(str(s["counts"][o]) for o in OUTCOMES) + " |")
+            lines.append(f"| {DISPLAY.get(name, name)} | {s['model']} | " + " | ".join(str(s["counts"][o]) for o in OUTCOMES) + " |")
     if p := data.get("llm_partial"):
         tiers = ", ".join(f"{t}: {k}" for t, k in sorted(p["tiers"].items()))
         lines += ["", f"**Partial baseline (not a comparison):** saved {p['model']} answers for {p['requests_scored']} of "
                   f"{p['of']} requests ({tiers}). Single attempt: " + ", ".join(f"{LABELS[o]} {p['single'][o]}" for o in OUTCOMES)
                   + ". After self-correction: " + ", ".join(f"{LABELS[o]} {p['corrected'][o]}" for o in OUTCOMES) + "."]
     lines += ["", "## Surely by tier", "", "| Tier | Requests | Valid | Correctly infeasible | Invalid | Other |", "|---|---|---|---|---|---|"]
-    for tier, c in data["sutra_by_tier"].items():
+    for tier, c in data["surely_by_tier"].items():
         other = c["wrong_infeasible"] + c["no_answer"]
         lines.append(f"| {tier} | {sum(c.values())} | {c['valid']} | {c['correct_infeasible']} | {c['invalid']} | {other} |")
-    lat = data["systems"]["sutra"]["latency_s"]
+    lat = data["systems"]["surely"]["latency_s"]
     lines += ["", f"Surely latency (all requests, this machine): median {lat['median']} s, p95 {lat['p95']} s, max {lat['max']} s.",
               "", "Ground truth: 'feasible' = CP-SAT found a plan with a long limit; 'infeasible' = proven by CP-SAT. "
               "See docs/ASSUMPTIONS.md for limitations.", "", "![violations](breaking_test_violations.svg)"]

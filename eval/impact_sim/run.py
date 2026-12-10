@@ -1,7 +1,7 @@
 """Run the impact simulation: a book of synthetic trips, one disruption, three recovery policies.
 
-  uv run --package sutra-eval python -m impact_sim.run              # 500 trips, writes eval/reports/impact_sim.*
-  uv run --package sutra-eval python -m impact_sim.run --trips 40   # quick check
+  uv run --package surely-eval python -m impact_sim.run              # 500 trips, writes eval/reports/impact_sim.*
+  uv run --package surely-eval python -m impact_sim.run --trips 40   # quick check
 
 Everything is SIMULATED (synthetic inventory, synthetic trips). Planning the book runs in parallel and is not
 timed. Repairs run one at a time so the reported latencies are not inflated by CPU contention.
@@ -15,12 +15,12 @@ from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 from pathlib import Path
 
-from sutra_inventory.tools import load_default
-from sutra_models import Itinerary, TripSpec
-from sutra_solver.disruption import Disruption
-from sutra_solver.engine import Engine
-from sutra_solver.planner import plan
-from sutra_solver.policies import item_policies
+from surely_inventory.tools import load_default
+from surely_models import Itinerary, TripSpec
+from surely_solver.disruption import Disruption
+from surely_solver.engine import Engine
+from surely_solver.planner import plan
+from surely_solver.policies import item_policies
 
 from impact_sim.summary import aggregate, write_reports
 from impact_sim.trips import SEED, TripRequest, booked_budget, generate_trips
@@ -31,7 +31,7 @@ PLAN_LIMIT_S = 10.0
 MANUAL_MINUTES = 45  # assumption A-IMP-2: an advisor needs about 45 minutes to re-plan one trip by hand
 SCENARIO_DISRUPTION = Disruption(kind="city_closed", city="PAR", start=date(2027, 6, 15), end=date(2027, 6, 17),
                                  at=date(2027, 6, 10), note="Paris closed 15-17 Jun")
-POLICY_OF = {"cancel_refund": "cancel_refund", "naive_replan": "manual_rebook", "sutra_repair": "sutra_repair"}
+POLICY_OF = {"cancel_refund": "cancel_refund", "naive_replan": "manual_rebook", "surely_repair": "surely_repair"}
 
 _engine: Engine | None = None
 
@@ -71,7 +71,7 @@ def _row(engine: Engine, trip_id: str, spec: TripSpec, itn: Itinerary) -> dict |
     cancel_pen = sum(p.penalty_now for p in item_policies(itn, engine.cat, SCENARIO_DISRUPTION.at))
     items = len(itn.flights) + len(itn.stays) + len(itn.activities)
     fallback = _cell(False, 0, cancel_pen, cancel_pen, items, itn.total_cost)  # no repair: cancelled and refunded
-    cells = {"cancel_refund": fallback, "manual_rebook": fallback, "sutra_repair": fallback}
+    cells = {"cancel_refund": fallback, "manual_rebook": fallback, "surely_repair": fallback}
     if resp.status == "ok":
         for outcome in resp.comparison:
             cells[POLICY_OF[outcome.name]] = _cell(outcome.trip_retained, outcome.gtv_retained, outcome.penalties,
@@ -82,7 +82,7 @@ def _row(engine: Engine, trip_id: str, spec: TripSpec, itn: Itinerary) -> dict |
 
 def _claim(data: dict) -> str:
     p = data["policies"]
-    s, m, c = p["sutra_repair"], p["manual_rebook"], p["cancel_refund"]
+    s, m, c = p["surely_repair"], p["manual_rebook"], p["cancel_refund"]
     return (f"In a SIMULATED disruption (Paris closed 15-17 Jun 2027) over {data['trips_total']} synthetic trips, "
             f"{data['trips_affected']} were affected. Surely repair kept {s['pct_trips_retained']}% of them and "
             f"{s['pct_gtv_retained']}% of their booked value, versus {m['pct_trips_retained']}% / {m['pct_gtv_retained']}% for a "

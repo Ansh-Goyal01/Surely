@@ -50,8 +50,8 @@ describe("landing figures match eval/reports", () => {
   it("impact simulation: affected trips, value kept and penalties", () => {
     const sim = report("impact_sim");
     expect(FIG.impact.affected).toBe(sim.trips_affected);
-    expect(FIG.impact.keptPct).toBe(sim.policies.sutra_repair.pct_gtv_retained);
-    expect(FIG.impact.surelyLakh).toBe(lakh(sim.policies.sutra_repair.penalties_paid));
+    expect(FIG.impact.keptPct).toBe(sim.policies.surely_repair.pct_gtv_retained);
+    expect(FIG.impact.surelyLakh).toBe(lakh(sim.policies.surely_repair.penalties_paid));
     expect(FIG.impact.cancelCrore).toBe(Math.round(sim.policies.cancel_refund.penalties_paid / 100_000) / 100);
   });
 

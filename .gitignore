@@ -43,7 +43,7 @@ Thumbs.db
 *.log
 .run/
 handoff/
-sutra-story-handoff.zip
+surely-story-handoff.zip
 web/.vitest/
 var/
 web/.taste-skill/

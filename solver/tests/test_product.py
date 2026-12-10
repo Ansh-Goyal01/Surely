@@ -10,19 +10,19 @@ import re
 from datetime import date, timedelta
 
 import pytest
-from sutra_solver.planner import SLOTS  # noqa: F401  (import check: planner untouched)
-from sutra_solver.policies import item_policies
-from sutra_solver.product import facts
-from sutra_solver.product.brief import Brief, BriefCity, MustDo, chips, money, to_spec
-from sutra_solver.product.compare import compare
-from sutra_solver.product.costs import breakdown, money_calendar
-from sutra_solver.product.dayplan import build_day_plan, validate
-from sutra_solver.product.diverse import city_order
-from sutra_solver.product.grounding import ungrounded
-from sutra_solver.product.intent import parse
-from sutra_solver.product.labels import Labeler
-from sutra_solver.product.turn import TurnState, run_turn
-from sutra_solver.product.workspace import followups, plan_workspace
+from surely_solver.planner import SLOTS  # noqa: F401  (import check: planner untouched)
+from surely_solver.policies import item_policies
+from surely_solver.product import facts
+from surely_solver.product.brief import Brief, BriefCity, MustDo, chips, money, to_spec
+from surely_solver.product.compare import compare
+from surely_solver.product.costs import breakdown, money_calendar
+from surely_solver.product.dayplan import build_day_plan, validate
+from surely_solver.product.diverse import city_order
+from surely_solver.product.grounding import ungrounded
+from surely_solver.product.intent import parse
+from surely_solver.product.labels import Labeler
+from surely_solver.product.turn import TurnState, run_turn
+from surely_solver.product.workspace import followups, plan_workspace
 
 TODAY = date(2026, 11, 9)
 AIRPORT_CODE = re.compile(r"\b(DEL|PAR|ROM|FLR|BCN|AMS|PRG|VIE|IST|DXB|DPS|KYO|SIN)\b")  # the inventory's city codes
@@ -203,7 +203,7 @@ def test_compound_question_gets_every_topic(engine):
 # ---- F1/F2/F3: suggestions, follow-ups and wording --------------------------------------------------------------------
 
 def test_suggestion_chips_only_mention_cities_that_are_in_the_trip(engine, state, lab):
-    from sutra_solver.product.turn import _chips_for
+    from surely_solver.product.turn import _chips_for
     in_trip = {lab.city_name(s.city) for s in state.itinerary.stays}
     every = {c.name for c in engine.cat.inv.cities} - {"Delhi"}
     for chip in _chips_for(state.brief, state.itinerary, engine.cat, lab, TODAY):

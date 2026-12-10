@@ -38,7 +38,7 @@ Commercial-use-friendly licences only. Add a row whenever a dependency, font or 
 `html2canvas` and `d3-contour` (D-011) were never needed; the scenes that would have used them were replaced by the approved story design (D-023).
 
 ## Media
-No third-party photographs are in the repository. The `/story` images in `web/public/images/sutra/` (Amsterdam, Barcelona, Dubai, Florence, Istanbul, Kyoto, Paris, Rome, clouds at night, golden sky) were generated with Google Gemini by the team and are owned by the team; they came with the approved handoff (D-023). They are illustrations, not photographs of real bookings. If third-party photos are ever added, record each source URL and author here first.
+No third-party photographs are in the repository. The `/story` images in `web/public/images/surely/` (Amsterdam, Barcelona, Dubai, Florence, Istanbul, Kyoto, Paris, Rome, clouds at night, golden sky) were generated with Google Gemini by the team and are owned by the team; they came with the approved handoff (D-023). They are illustrations, not photographs of real bookings. If third-party photos are ever added, record each source URL and author here first.
 
 No code was copied from animmasterlib.dev or any paid library; `/design-refs/` is gitignored and unused.
 

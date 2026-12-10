@@ -9,22 +9,22 @@ def _cell(retained, gtv, pen, extra, changed):
     return {"retained": retained, "gtv_retained": gtv, "penalties": pen, "extra_cost": extra, "changed": changed}
 
 
-def _row(trip_id, cost, cancel_pen, status="ok", seconds=1.0, proposal=0.8, sutra=None):
+def _row(trip_id, cost, cancel_pen, status="ok", seconds=1.0, proposal=0.8, surely=None):
     lost = _cell(0, 0, cancel_pen, cancel_pen, 6)
     return {"trip_id": trip_id, "original_cost": cost, "cancel_penalty": cancel_pen, "status": status,
             "seconds": seconds, "proposal_seconds": proposal,
-            "policies": {"cancel_refund": lost, "manual_rebook": lost, "sutra_repair": sutra or lost}}
+            "policies": {"cancel_refund": lost, "manual_rebook": lost, "surely_repair": surely or lost}}
 
 
 ROWS = [
-    _row("T001", 100_000, 40_000, sutra=_cell(1, 100_000, 10_000, 15_000, 3), proposal=0.5, seconds=1.0),
-    _row("T002", 200_000, 60_000, sutra=_cell(1, 180_000, 20_000, 30_000, 4), proposal=1.5, seconds=2.0),
+    _row("T001", 100_000, 40_000, surely=_cell(1, 100_000, 10_000, 15_000, 3), proposal=0.5, seconds=1.0),
+    _row("T002", 200_000, 60_000, surely=_cell(1, 180_000, 20_000, 30_000, 4), proposal=1.5, seconds=2.0),
     _row("T003", 100_000, 30_000, status="infeasible", proposal=0.0, seconds=3.0),
 ]
 
 
 def test_policy_totals_use_original_value_as_the_denominator():
-    totals = policy_totals(ROWS, "sutra_repair")
+    totals = policy_totals(ROWS, "surely_repair")
 
     assert totals["trips_retained"] == 2
     assert totals["pct_trips_retained"] == 66.7
@@ -33,7 +33,7 @@ def test_policy_totals_use_original_value_as_the_denominator():
 
 
 def test_penalties_avoided_are_measured_against_cancel_and_refund():
-    totals = policy_totals(ROWS, "sutra_repair")
+    totals = policy_totals(ROWS, "surely_repair")
 
     # cancel and refund pays 130k; Surely pays 10k + 20k + the 30k a failed repair falls back to
     assert totals["penalties_paid"] == 60_000

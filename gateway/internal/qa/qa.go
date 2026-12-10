@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"sutra/gateway/internal/llm"
-	"sutra/gateway/internal/money"
-	"sutra/gateway/internal/trips"
+	"surely/gateway/internal/llm"
+	"surely/gateway/internal/money"
+	"surely/gateway/internal/trips"
 )
 
 const notInBooking = "That is not in the booking record."

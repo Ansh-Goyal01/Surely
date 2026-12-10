@@ -13,7 +13,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"sutra/gateway/internal/core"
+	"surely/gateway/internal/core"
 )
 
 type (

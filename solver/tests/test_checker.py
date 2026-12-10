@@ -3,9 +3,9 @@
 from datetime import datetime, time, timedelta
 
 import pytest
-from sutra_checker import Checker
-from sutra_models import CityRule
-from sutra_solver.samples import make_spec
+from surely_checker import Checker
+from surely_models import CityRule
+from surely_solver.samples import make_spec
 
 SPEC = make_spec(("PAR", "ROM", "BCN"), nights=8, required_activity_tags=["museums"])
 CONNECTION_SPEC = make_spec(("FLR",), nights=3, max_city_nights=3)  # no direct DEL-FLR flight

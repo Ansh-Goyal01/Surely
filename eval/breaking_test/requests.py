@@ -19,11 +19,11 @@ from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel
-from sutra_inventory.tools import load_default, with_city_closed, with_sold_out
-from sutra_models import Inventory, TripSpec
-from sutra_solver.catalog import Catalog
-from sutra_solver.planner import plan
-from sutra_solver.samples import make_spec
+from surely_inventory.tools import load_default, with_city_closed, with_sold_out
+from surely_models import Inventory, TripSpec
+from surely_solver.catalog import Catalog
+from surely_solver.planner import plan
+from surely_solver.samples import make_spec
 
 SEED = 20261107
 REQUESTS_PATH = Path(__file__).with_name("requests.json")

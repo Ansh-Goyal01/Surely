@@ -1,16 +1,16 @@
 <#
   Re-encodes the /story photos from the handoff originals for the web (D-026).
     scripts\optimize-images.ps1              1400 px wide, JPEG quality 78 (4.0 MB -> 1.8 MB for the set)
-  Originals stay untouched in handoff\sutra-story\images\sutra (gitignored); the served copies in
-  web\public\images\sutra keep their names, so no markup changes. On screen the photos are at most about
+  Originals stay untouched in handoff\surely-story\images\surely (gitignored); the served copies in
+  web\public\images\surely keep their names, so no markup changes. On screen the photos are at most about
   700 CSS px wide, so 1400 px still covers a 2x display. Uses .NET System.Drawing only (no installs).
 #>
 param([int]$MaxWidth = 1400, [int]$Quality = 78)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$src = Join-Path $root 'handoff\sutra-story\images\sutra'
-$dst = Join-Path $root 'web\public\images\sutra'
+$src = Join-Path $root 'handoff\surely-story\images\surely'
+$dst = Join-Path $root 'web\public\images\surely'
 if (-not (Test-Path $src)) { throw "Originals not found at $src (the handoff folder is gitignored; restore it first)." }
 
 Add-Type -AssemblyName System.Drawing

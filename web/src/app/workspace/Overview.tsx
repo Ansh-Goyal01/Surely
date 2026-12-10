@@ -35,7 +35,7 @@ function Welcome({ busy }: { busy: boolean }) {
         {STARTERS.map((st) => (
           <li key={st.title}>
             <button type="button" className="starter" disabled={busy} onClick={() => void send(st.send)}>
-              <img src={`/images/sutra/${st.photo}.jpg`} alt="" width={480} height={600} decoding="async" />
+              <img src={`/images/surely/${st.photo}.jpg`} alt="" width={480} height={600} decoding="async" />
               <span className="starter-body"><b>{st.title}</b><small>{st.line}</small><i>Plan this trip</i></span>
             </button>
           </li>))}

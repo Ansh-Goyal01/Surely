@@ -6,7 +6,7 @@ import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
 import { LOG } from "../story/content";
 import "./parts.css";
 
-export const IMG = (name: string) => `/images/sutra/${name}.jpg`;
+export const IMG = (name: string) => `/images/surely/${name}.jpg`;
 
 export function useReducedMotion(): boolean {
   const [reduce, setReduce] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);

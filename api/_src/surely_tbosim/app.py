@@ -26,7 +26,7 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
-from sutra_inventory.tools import load_default
+from surely_inventory.tools import load_default
 
 from surely_tbosim import market
 from surely_tbosim.store import Store

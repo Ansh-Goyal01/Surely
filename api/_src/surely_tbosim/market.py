@@ -13,7 +13,7 @@ import math
 import random
 from datetime import date, datetime, timedelta
 
-from sutra_models import Flight, Hotel
+from surely_models import Flight, Hotel
 
 SEED = 20261107
 

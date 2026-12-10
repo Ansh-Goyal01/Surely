@@ -1,6 +1,6 @@
 """Write eval/reports/perf.md comparing two profiling runs (perf_<a>.json vs perf_<b>.json).
 
-  uv run --package sutra-eval python -m perf.compare before after
+  uv run --package surely-eval python -m perf.compare before after
 """
 
 from __future__ import annotations
@@ -65,7 +65,7 @@ def main(a_label: str, b_label: str) -> None:
            "All SIMULATED: synthetic inventory, the 50 breaking-test requests and "
            f"{ra['cases']} fixed bookings hit by \"Paris closed 15-17 Jun 2027\" (`eval/perf/repair_cases.json`). "
            f"One request at a time on {A['machine']['os']}, {A['machine']['cpus']} logical CPUs. "
-           "Reproduce: `uv run --package sutra-eval python -m perf.run --label <name>`, then "
+           "Reproduce: `uv run --package surely-eval python -m perf.run --label <name>`, then "
            f"`python -m perf.compare {a_label} {b_label}`. Raw data: `eval/reports/perf_{a_label}.json`, "
            f"`perf_{b_label}.json`.", "",
            "## Headline", "", f"| Metric | {a_label} | {b_label} | Change |", "|---|---|---|---|"]

@@ -9,12 +9,12 @@ resolution-markers = [
 
 [manifest]
 members = [
+    "surely-eval",
     "surely-hosted",
+    "surely-inventory",
+    "surely-models",
+    "surely-solver",
     "surely-tbosim",
-    "sutra-eval",
-    "sutra-inventory",
-    "sutra-models",
-    "sutra-solver",
 ]
 
 [[package]]
@@ -511,14 +511,43 @@ wheels = [
 ]
 
 [[package]]
+name = "surely-eval"
+version = "0.1.0"
+source = { editable = "eval" }
+dependencies = [
+    { name = "httpx" },
+    { name = "surely-inventory" },
+    { name = "surely-models" },
+    { name = "surely-solver" },
+    { name = "surely-tbosim" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.27" },
+    { name = "surely-inventory", editable = "inventory" },
+    { name = "surely-models", editable = "models" },
+    { name = "surely-solver", editable = "solver" },
+    { name = "surely-tbosim", editable = "tbosim" },
+]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest", specifier = ">=8" }]
+
+[[package]]
 name = "surely-hosted"
 version = "0.0.1"
 source = { editable = "hosted" }
 dependencies = [
     { name = "fastapi" },
     { name = "httpx" },
+    { name = "surely-solver" },
     { name = "surely-tbosim" },
-    { name = "sutra-solver" },
 ]
 
 [package.dev-dependencies]
@@ -530,79 +559,19 @@ dev = [
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115" },
     { name = "httpx", specifier = ">=0.27" },
+    { name = "surely-solver", editable = "solver" },
     { name = "surely-tbosim", editable = "tbosim" },
-    { name = "sutra-solver", editable = "solver" },
 ]
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = ">=8" }]
 
 [[package]]
-name = "surely-tbosim"
-version = "0.0.1"
-source = { editable = "tbosim" }
-dependencies = [
-    { name = "fastapi" },
-    { name = "sutra-inventory" },
-    { name = "sutra-models" },
-    { name = "uvicorn" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "httpx" },
-    { name = "pytest" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "fastapi", specifier = ">=0.115" },
-    { name = "sutra-inventory", editable = "inventory" },
-    { name = "sutra-models", editable = "models" },
-    { name = "uvicorn", specifier = ">=0.30" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "httpx", specifier = ">=0.27" },
-    { name = "pytest", specifier = ">=8" },
-]
-
-[[package]]
-name = "sutra-eval"
-version = "0.1.0"
-source = { editable = "eval" }
-dependencies = [
-    { name = "httpx" },
-    { name = "surely-tbosim" },
-    { name = "sutra-inventory" },
-    { name = "sutra-models" },
-    { name = "sutra-solver" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "httpx", specifier = ">=0.27" },
-    { name = "surely-tbosim", editable = "tbosim" },
-    { name = "sutra-inventory", editable = "inventory" },
-    { name = "sutra-models", editable = "models" },
-    { name = "sutra-solver", editable = "solver" },
-]
-
-[package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = ">=8" }]
-
-[[package]]
-name = "sutra-inventory"
+name = "surely-inventory"
 version = "0.0.1"
 source = { editable = "inventory" }
 dependencies = [
-    { name = "sutra-models" },
+    { name = "surely-models" },
 ]
 
 [package.dev-dependencies]
@@ -612,7 +581,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "sutra-models", editable = "models" }]
+requires-dist = [{ name = "surely-models", editable = "models" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -621,7 +590,7 @@ dev = [
 ]
 
 [[package]]
-name = "sutra-models"
+name = "surely-models"
 version = "0.1.0"
 source = { editable = "models" }
 dependencies = [
@@ -636,7 +605,7 @@ requires-dist = [
 ]
 
 [[package]]
-name = "sutra-solver"
+name = "surely-solver"
 version = "0.0.1"
 source = { editable = "solver" }
 dependencies = [
@@ -644,8 +613,8 @@ dependencies = [
     { name = "httpx" },
     { name = "ortools" },
     { name = "reportlab" },
-    { name = "sutra-inventory" },
-    { name = "sutra-models" },
+    { name = "surely-inventory" },
+    { name = "surely-models" },
     { name = "uvicorn" },
 ]
 
@@ -663,8 +632,8 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.27" },
     { name = "ortools", specifier = ">=9.15,<9.16" },
     { name = "reportlab", specifier = ">=5.1.0" },
-    { name = "sutra-inventory", editable = "inventory" },
-    { name = "sutra-models", editable = "models" },
+    { name = "surely-inventory", editable = "inventory" },
+    { name = "surely-models", editable = "models" },
     { name = "uvicorn", specifier = ">=0.30" },
 ]
 
@@ -674,6 +643,37 @@ dev = [
     { name = "hypothesis", specifier = ">=6" },
     { name = "pytest", specifier = ">=8" },
     { name = "surely-tbosim", editable = "tbosim" },
+]
+
+[[package]]
+name = "surely-tbosim"
+version = "0.0.1"
+source = { editable = "tbosim" }
+dependencies = [
+    { name = "fastapi" },
+    { name = "surely-inventory" },
+    { name = "surely-models" },
+    { name = "uvicorn" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "httpx" },
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "fastapi", specifier = ">=0.115" },
+    { name = "surely-inventory", editable = "inventory" },
+    { name = "surely-models", editable = "models" },
+    { name = "uvicorn", specifier = ">=0.30" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "httpx", specifier = ">=0.27" },
+    { name = "pytest", specifier = ">=8" },
 ]
 
 [[package]]

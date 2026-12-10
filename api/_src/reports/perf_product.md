@@ -1,6 +1,6 @@
 # Product layer latency (SIMULATED inventory, warm solver, one request at a time)
 
-Machine: Windows-11-10.0.26300-SP0. 5 fixed trips x 3 runs. Reproduce: `uv run --package sutra-eval python -m perf.product`.
+Machine: Windows-11-10.0.26300-SP0. 5 fixed trips x 3 runs. Reproduce: `uv run --package surely-eval python -m perf.product`.
 
 | Step | n | median | p95 | max |
 |---|---|---|---|---|

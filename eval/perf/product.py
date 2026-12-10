@@ -1,6 +1,6 @@
 """Latency of the Phase 7 product layer, one request at a time, in process, warm solver (SIMULATED inventory).
 
-  uv run --package sutra-eval python -m perf.product      # writes eval/reports/perf_product.json and .md
+  uv run --package surely-eval python -m perf.product      # writes eval/reports/perf_product.json and .md
 
 Measures, for five fixed demo trips: the engine's own three-option plan (the pre-Phase-7 path, for reference), the
 product plan (three genuinely different options, checked, compared), a chat edit with a diff, the trip bundle that fills
@@ -18,17 +18,17 @@ import time
 from datetime import date
 from pathlib import Path
 
-from sutra_inventory.tools import load_default
-from sutra_solver.engine import Engine
-from sutra_solver.product.brief import Brief, BriefCity, to_spec
-from sutra_solver.product.bygo import before_you_go
-from sutra_solver.product.costs import breakdown, money_calendar
-from sutra_solver.product.dayplan import build_day_plan
-from sutra_solver.product.discover import discover
-from sutra_solver.product.edits import apply_brief_change
-from sutra_solver.product.labels import Labeler
-from sutra_solver.product.mapdata import build_map
-from sutra_solver.product.workspace import plan_workspace
+from surely_inventory.tools import load_default
+from surely_solver.engine import Engine
+from surely_solver.product.brief import Brief, BriefCity, to_spec
+from surely_solver.product.bygo import before_you_go
+from surely_solver.product.costs import breakdown, money_calendar
+from surely_solver.product.dayplan import build_day_plan
+from surely_solver.product.discover import discover
+from surely_solver.product.edits import apply_brief_change
+from surely_solver.product.labels import Labeler
+from surely_solver.product.mapdata import build_map
+from surely_solver.product.workspace import plan_workspace
 
 ROOT = Path(__file__).resolve().parents[2]
 TODAY = date(2027, 5, 20)
@@ -102,7 +102,7 @@ def main() -> None:
             ("Edit with diff", result["edit_with_diff"]), ("Trip bundle (day by day, costs, calendar, before you go, map)", result["trip_bundle_for_the_tabs"]),
             ("Discover (4 priced ideas)", result["discover_four_ideas"])]
     md = ["# Product layer latency (SIMULATED inventory, warm solver, one request at a time)", "",
-          f"Machine: {result['machine']}. {len(CASES)} fixed trips x {RUNS} runs. Reproduce: `uv run --package sutra-eval python -m perf.product`.", "",
+          f"Machine: {result['machine']}. {len(CASES)} fixed trips x {RUNS} runs. Reproduce: `uv run --package surely-eval python -m perf.product`.", "",
           "| Step | n | median | p95 | max |", "|---|---|---|---|---|"]
     md += [f"| {name} | {s['n']} | {s['median_s']} s | {s['p95_s']} s | {s['max_s']} s |" for name, s in rows]
     md += ["", f"Plan target: {result['target_plan_s']} s at the median. The engine-level before and after of the earlier optimisations is in `perf.md`."]

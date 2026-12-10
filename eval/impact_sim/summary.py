@@ -2,7 +2,7 @@
 
 Pure formatting and arithmetic: every figure is a sum, count or percentile of the rows (honesty rule 1).
 A row is one AFFECTED trip: {trip_id, original_cost, cancel_penalty, status, seconds, proposal_seconds,
-policies: {cancel_refund|manual_rebook|sutra_repair: {retained, gtv_retained, penalties, extra_cost, changed}}}.
+policies: {cancel_refund|manual_rebook|surely_repair: {retained, gtv_retained, penalties, extra_cost, changed}}}.
 """
 
 from __future__ import annotations
@@ -11,10 +11,10 @@ import json
 import statistics
 from pathlib import Path
 
-POLICIES = ("cancel_refund", "manual_rebook", "sutra_repair")
-LABELS = {"cancel_refund": "Cancel and refund", "manual_rebook": "Manual rebook (assumed)", "sutra_repair": "Surely repair"}
+POLICIES = ("cancel_refund", "manual_rebook", "surely_repair")
+LABELS = {"cancel_refund": "Cancel and refund", "manual_rebook": "Manual rebook (assumed)", "surely_repair": "Surely repair"}
 BURGUNDY, ROSE, CREAM = "#722F37", "#D7A7B1", "#F8F4E7"
-COLOURS = {"cancel_refund": "#B07B85", "manual_rebook": ROSE, "sutra_repair": BURGUNDY}
+COLOURS = {"cancel_refund": "#B07B85", "manual_rebook": ROSE, "surely_repair": BURGUNDY}
 
 
 def _pct(part: float, whole: float) -> float:

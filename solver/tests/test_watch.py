@@ -7,12 +7,12 @@ import pytest
 from fastapi.testclient import TestClient
 from surely_tbosim.app import app as tbo_app
 
-from sutra_solver.app import get_engine
-from sutra_solver.watch.client import TBOClient
-from sutra_solver.watch.demo import setup_demo
-from sutra_solver.watch.engine import Watch
-from sutra_solver.watch.policy import PlatformRules, price_interval, status_interval
-from sutra_solver.watch.store import Store
+from surely_solver.app import get_engine
+from surely_solver.watch.client import TBOClient
+from surely_solver.watch.demo import setup_demo
+from surely_solver.watch.engine import Watch
+from surely_solver.watch.policy import PlatformRules, price_interval, status_interval
+from surely_solver.watch.store import Store
 
 
 @pytest.fixture()
@@ -101,7 +101,7 @@ def test_cadence_tightens_as_departure_nears():
 def test_http_api_runs_the_demo_story():
     from fastapi import FastAPI
 
-    from sutra_solver.watch.routes import build_watch_router
+    from surely_solver.watch.routes import build_watch_router
 
     w = Watch(get_engine, TBOClient(http=TestClient(tbo_app)), Store())
     api = FastAPI()
@@ -150,7 +150,7 @@ def test_declined_upgrade_is_not_offered_again(demo):
 
 
 def test_traveller_app_view_suggestions_and_questions(demo):
-    from sutra_solver.watch import concierge
+    from surely_solver.watch import concierge
 
     w, trip = demo
     v = concierge.traveller_view(w, trip["id"])
@@ -167,7 +167,7 @@ def test_traveller_app_view_suggestions_and_questions(demo):
 
 
 def test_agency_book_risk_and_no_duplicate_alerts():
-    from sutra_solver.watch.book import seed_agency_book
+    from surely_solver.watch.book import seed_agency_book
 
     w = Watch(get_engine, TBOClient(http=TestClient(tbo_app)), Store())
     setup_demo(w)
@@ -205,7 +205,7 @@ def test_chaos_button_breaks_a_live_booking_and_the_normal_path_fixes_it(demo, k
 @pytest.mark.parametrize("key", ["iyer", "sharma", "khan", "reddy", "banerjee", "gill"])
 def test_every_demo_books_and_scripts_its_year(key):
     """The demos around the world book on the mock TBO platform like the Mehra family's and get a scripted year."""
-    from sutra_solver.watch.demo import DEMOS
+    from surely_solver.watch.demo import DEMOS
 
     w = Watch(get_engine, TBOClient(http=TestClient(tbo_app)), Store())
     out = setup_demo(w, key)

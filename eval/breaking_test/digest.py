@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 
-from sutra_models import Inventory, TripSpec
+from surely_models import Inventory, TripSpec
 
 
 def inventory_digest(inv: Inventory, spec: TripSpec) -> str:

@@ -3,10 +3,10 @@
 import pytest
 from breaking_test.llm import config_from_env
 from breaking_test.scoring import counts, extract_json, verdict_for_reply, violations_by_constraint
-from sutra_checker import Checker
-from sutra_inventory.tools import load_default
-from sutra_solver.engine import Engine
-from sutra_solver.samples import make_spec
+from surely_checker import Checker
+from surely_inventory.tools import load_default
+from surely_solver.engine import Engine
+from surely_solver.samples import make_spec
 
 SPEC = make_spec(("PAR", "ROM"), nights=5)
 

@@ -1,6 +1,6 @@
 """Structural guard for decision D-005: the checker is independent of the solver.
 
-sutra_checker may import sutra_models only. sutra_models imports nothing from its siblings.
+surely_checker may import surely_models only. surely_models imports nothing from its siblings.
 """
 
 import ast
@@ -22,9 +22,9 @@ def imported_top_level_packages(package_dir: Path) -> set[str]:
 
 
 def test_checker_never_imports_the_solver():
-    assert "sutra_solver" not in imported_top_level_packages(SOLVER_ROOT / "sutra_checker")
+    assert "surely_solver" not in imported_top_level_packages(SOLVER_ROOT / "surely_checker")
 
 
 def test_models_import_neither_solver_nor_checker():
-    imports = imported_top_level_packages(SOLVER_ROOT.parent / "models" / "sutra_models")
-    assert imports.isdisjoint({"sutra_solver", "sutra_checker"})
+    imports = imported_top_level_packages(SOLVER_ROOT.parent / "models" / "surely_models")
+    assert imports.isdisjoint({"surely_solver", "surely_checker"})

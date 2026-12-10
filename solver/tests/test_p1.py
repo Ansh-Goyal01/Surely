@@ -8,13 +8,13 @@ from datetime import date, datetime, timezone
 
 import pytest
 from fastapi.testclient import TestClient
-from sutra_solver.app import app
-from sutra_solver.product import documents, share
-from sutra_solver.product.brief import Brief, BriefCity
-from sutra_solver.product.costs import breakdown
-from sutra_solver.product.dayplan import build_day_plan
-from sutra_solver.product.labels import Labeler
-from sutra_solver.product.workspace import plan_workspace
+from surely_solver.app import app
+from surely_solver.product import documents, share
+from surely_solver.product.brief import Brief, BriefCity
+from surely_solver.product.costs import breakdown
+from surely_solver.product.dayplan import build_day_plan
+from surely_solver.product.labels import Labeler
+from surely_solver.product.workspace import plan_workspace
 
 TODAY = date(2027, 5, 20)
 FIXED = {"flight", "transfer", "checkin", "checkout", "activity"}

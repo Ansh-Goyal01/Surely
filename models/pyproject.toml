@@ -1,5 +1,5 @@
 [project]
-name = "sutra-models"
+name = "surely-models"
 version = "0.1.0"
 description = "Surely shared data types: inventory entities, TripSpec, Itinerary, ProofCard, RepairProposal"
 requires-python = ">=3.12,<3.13"
@@ -10,4 +10,4 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["sutra_models"]
+packages = ["surely_models"]

@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"sutra/gateway/internal/llm"
+	"surely/gateway/internal/llm"
 )
 
 func TestJourneyOneRequestIsUnderstood(t *testing.T) {

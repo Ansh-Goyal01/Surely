@@ -1,6 +1,6 @@
 import pytest
-from sutra_inventory.tools import load_default
-from sutra_solver.engine import Engine
+from surely_inventory.tools import load_default
+from surely_solver.engine import Engine
 
 
 @pytest.fixture(scope="session")

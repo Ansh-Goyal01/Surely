@@ -4,10 +4,10 @@ and every repaired plan passes the independent checker."""
 from datetime import date, timedelta
 
 import pytest
-from sutra_solver.planner import plan
-from sutra_solver.disruption import Disruption, closed_days
-from sutra_solver.guard import severity_for
-from sutra_solver.samples import make_spec
+from surely_solver.planner import plan
+from surely_solver.disruption import Disruption, closed_days
+from surely_solver.guard import severity_for
+from surely_solver.samples import make_spec
 
 
 def _non_paris_nonrefundable(engine, itn):
@@ -76,12 +76,12 @@ def test_paris_closed_keeps_every_non_refundable_stay_elsewhere(engine, booked, 
         assert not (s.city == "PAR" and nights & closed), "no night may be spent in the closed city"
     assert _non_paris_nonrefundable(engine, itn) <= set(prop.kept), "all non-refundable stays elsewhere are kept"
     by = {c.name: c for c in resp.comparison}
-    assert by["sutra_repair"].trip_retained and by["sutra_repair"].gtv_retained > 0
-    assert by["sutra_repair"].penalties <= by["cancel_refund"].penalties
+    assert by["surely_repair"].trip_retained and by["surely_repair"].gtv_retained > 0
+    assert by["surely_repair"].penalties <= by["cancel_refund"].penalties
     # Penalties are what the repair objective minimises, so that is the claim we assert. Change counts
     # are reported, not asserted: the objective trades them against cost and utility, and the naive
     # baseline is a time-limited solve whose change count varies between runs (observed 4 to 6).
-    assert by["sutra_repair"].penalties <= by["naive_replan"].penalties
+    assert by["surely_repair"].penalties <= by["naive_replan"].penalties
     assert resp.seconds < 5.0
 
 

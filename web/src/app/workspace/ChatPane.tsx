@@ -52,7 +52,7 @@ function Bubble({ m, last }: { m: ChatMessage; last: boolean }) {
   const live = m.kind === "progress";
   const running = live && s.busy === "plan" && last;
   return (
-    <li className={`msg msg-sutra ${live ? "msg-progress" : ""}`}>
+    <li className={`msg msg-surely ${live ? "msg-progress" : ""}`}>
       {live ? (
         <>
           <p className="msg-title">{running ? <Spinner label={m.text} /> : <><span aria-hidden="true">✓ </span>{m.text}</>}</p>
@@ -118,7 +118,7 @@ export function ChatPane() {
       </header>
       <ol className="messages" aria-live="polite" ref={list}>
         {s.messages.length === 0 && (
-          <li className="msg msg-sutra">
+          <li className="msg msg-surely">
             <p>Hello. Tell me about your trip in your own words, or start from one of these. I plan it, prove it against 12 rules, and answer your travel questions from sourced notes.</p>
             <div className="quick">{STARTERS.map((c) => <button key={c.label} type="button" className="chip" onClick={() => setText(c.send)}>{c.label}</button>)}</div>
           </li>)}

@@ -13,7 +13,7 @@ param([switch]$KeepDir)
 $ErrorActionPreference = 'Stop'
 $source = Split-Path -Parent $PSScriptRoot
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$clone = Join-Path $env:TEMP "sutra-fresh-$stamp"
+$clone = Join-Path $env:TEMP "surely-fresh-$stamp"
 $results = [ordered]@{}
 $started = Get-Date
 $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')

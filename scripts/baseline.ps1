@@ -17,7 +17,7 @@ Set-Location (Join-Path $root 'eval')
 $env:LLM_PROVIDER = 'openai'
 $env:LLM_MODEL = $Model
 $env:PYTHONUNBUFFERED = '1'
-& uv run --package sutra-eval python -u -m breaking_test.run --resume --baseline-only
+& uv run --package surely-eval python -u -m breaking_test.run --resume --baseline-only
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $report = Get-Content (Join-Path $root 'eval\reports\breaking_test.json') -Raw | ConvertFrom-Json

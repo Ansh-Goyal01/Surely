@@ -16,7 +16,7 @@ const report = (name: string): Json => {
 
 describe("/story figures match eval/reports", () => {
   it("98% is Surely's valid plans plus correct 'no valid trip' answers on the breaking test", () => {
-    const c = report("breaking_test").systems.sutra.counts;
+    const c = report("breaking_test").systems.surely.counts;
     const total = c.valid + c.correct_infeasible + c.invalid + c.wrong_infeasible + c.no_answer;
     expect(total).toBe(50);
     expect(((c.valid + c.correct_infeasible) / total) * 100).toBe(98); // exact, not rounded
@@ -36,7 +36,7 @@ describe("/story figures match eval/reports", () => {
 
   it("100%, 98.5% and 58 trips come from the impact simulation", () => {
     const sim = report("impact_sim");
-    const s = sim.policies.sutra_repair;
+    const s = sim.policies.surely_repair;
     expect(sim.trips_affected).toBe(58);
     expect(s.trips_retained).toBe(sim.trips_affected); // "kept every trip" is exact, not rounded
     expect(s.pct_gtv_retained).toBe(98.5);
@@ -92,8 +92,8 @@ describe("/story links and assets", () => {
     copilot.forEach((tag) => expect(tag).toContain('to="/planner"'));
   });
 
-  it("serves every photo from /images/sutra, never inlined", () => {
-    Object.values(IMG).forEach((src) => expect(src).toMatch(/^\/images\/sutra\/[a-z-]+\.jpg$/));
+  it("serves every photo from /images/surely, never inlined", () => {
+    Object.values(IMG).forEach((src) => expect(src).toMatch(/^\/images\/surely\/[a-z-]+\.jpg$/));
   });
 
   it("after-the-booking figures come from the post-booking simulation", () => {

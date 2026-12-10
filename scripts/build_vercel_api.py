@@ -20,11 +20,11 @@ OUT = ROOT / "api" / "_src"
 
 # source folder -> name inside api/_src
 COPIES = {
-    "models/sutra_models": "sutra_models",
-    "inventory/sutra_inventory": "sutra_inventory",
-    "inventory/fixtures": "fixtures",  # sutra_inventory looks for ../fixtures next to itself
-    "solver/sutra_solver": "sutra_solver",
-    "solver/sutra_checker": "sutra_checker",
+    "models/surely_models": "surely_models",
+    "inventory/surely_inventory": "surely_inventory",
+    "inventory/fixtures": "fixtures",  # surely_inventory looks for ../fixtures next to itself
+    "solver/surely_solver": "surely_solver",
+    "solver/surely_checker": "surely_checker",
     "tbosim/surely_tbosim": "surely_tbosim",
     "hosted/surely_hosted": "surely_hosted",
     "facts": "facts",

@@ -6,8 +6,8 @@ import json
 from dataclasses import dataclass, field
 from typing import Literal
 
-from sutra_checker import Checker
-from sutra_models import Itinerary, TripSpec
+from surely_checker import Checker
+from surely_models import Itinerary, TripSpec
 
 Outcome = Literal["valid", "correct_infeasible", "invalid", "wrong_infeasible", "no_answer"]
 OUTCOMES: tuple[Outcome, ...] = ("valid", "correct_infeasible", "invalid", "wrong_infeasible", "no_answer")

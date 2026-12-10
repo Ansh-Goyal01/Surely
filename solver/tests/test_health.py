@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from sutra_solver.app import app
+from surely_solver.app import app
 
 client = TestClient(app)
 

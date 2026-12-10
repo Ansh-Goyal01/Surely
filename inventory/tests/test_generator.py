@@ -1,8 +1,8 @@
 from datetime import date
 from zoneinfo import ZoneInfo
 
-from sutra_inventory.generator import generate
-from sutra_inventory.tools import with_city_closed, with_sold_out, without_flights
+from surely_inventory.generator import generate
+from surely_inventory.tools import with_city_closed, with_sold_out, without_flights
 
 INV = generate(seed=7, start=date(2027, 6, 1), end=date(2027, 6, 10))
 
@@ -64,7 +64,7 @@ def test_injectors_return_new_inventories():
 def test_world_cities_leave_the_original_inventory_unchanged(monkeypatch):
     """The world cities come from their own stream after the original 13, so every original flight, hotel, transfer
     and activity (and every figure computed from them) is exactly what it was before they were added."""
-    import sutra_inventory.generator as g
+    import surely_inventory.generator as g
 
     monkeypatch.setattr(g, "_WORLD_CITIES", [])
     monkeypatch.setattr(g, "_WORLD_LINKS", [])

@@ -4,7 +4,7 @@ The session is what the J4 journey describes: an AI client plans a trip, asks fo
 and is REFUSED when it calls apply_repair without a human approval token. Nothing here is scripted output: every
 reply below is what the gateway returned. The solver must be running (scripts\\dev.ps1).
 
-  uv run --package sutra-eval python eval\\mcp_session\\record.py        (or scripts\\record-mcp.ps1)
+  uv run --package surely-eval python eval\\mcp_session\\record.py        (or scripts\\record-mcp.ps1)
 """
 
 from __future__ import annotations

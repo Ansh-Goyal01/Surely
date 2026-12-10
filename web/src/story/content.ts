@@ -2,16 +2,16 @@
 
 /* ---------- images: one map, swap paths here when real photos arrive ---------- */
 export const IMG = {
-  rome: "/images/sutra/rome.jpg",
-  florence: "/images/sutra/florence.jpg",
-  paris: "/images/sutra/paris.jpg",
-  barcelona: "/images/sutra/barcelona.jpg",
-  amsterdam: "/images/sutra/amsterdam.jpg",
-  kyoto: "/images/sutra/kyoto.jpg",
-  istanbul: "/images/sutra/istanbul.jpg",
-  dubai: "/images/sutra/dubai.jpg",
-  cloudsNight: "/images/sutra/clouds-night.jpg",
-  skyGolden: "/images/sutra/sky-golden.jpg",
+  rome: "/images/surely/rome.jpg",
+  florence: "/images/surely/florence.jpg",
+  paris: "/images/surely/paris.jpg",
+  barcelona: "/images/surely/barcelona.jpg",
+  amsterdam: "/images/surely/amsterdam.jpg",
+  kyoto: "/images/surely/kyoto.jpg",
+  istanbul: "/images/surely/istanbul.jpg",
+  dubai: "/images/surely/dubai.jpg",
+  cloudsNight: "/images/surely/clouds-night.jpg",
+  skyGolden: "/images/surely/sky-golden.jpg",
 } as const;
 export type ImgKey = keyof typeof IMG;
 

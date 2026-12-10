@@ -2,8 +2,8 @@
 
 import pytest
 from fastapi.testclient import TestClient
-from sutra_solver.app import app, get_engine
-from sutra_solver.samples import make_spec
+from surely_solver.app import app, get_engine
+from surely_solver.samples import make_spec
 
 
 @pytest.fixture(scope="module")

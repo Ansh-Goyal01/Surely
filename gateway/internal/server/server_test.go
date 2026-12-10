@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"sutra/gateway/internal/server"
+	"surely/gateway/internal/server"
 )
 
 func solverStub(t *testing.T, status int, body string) *httptest.Server {

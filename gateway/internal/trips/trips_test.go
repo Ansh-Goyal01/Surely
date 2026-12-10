@@ -8,10 +8,10 @@ import (
 	"sync"
 	"testing"
 
-	"sutra/gateway/internal/audit"
-	"sutra/gateway/internal/booking"
-	"sutra/gateway/internal/saga"
-	"sutra/gateway/internal/trips"
+	"surely/gateway/internal/audit"
+	"surely/gateway/internal/booking"
+	"surely/gateway/internal/saga"
+	"surely/gateway/internal/trips"
 )
 
 // itinerary builds the subset of the solver's itinerary JSON the gateway reads.

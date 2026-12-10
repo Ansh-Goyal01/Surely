@@ -41,7 +41,7 @@ $env:TBOSIM_DB = if ($env:TBOSIM_DB) { $env:TBOSIM_DB } else { "$root\.run\tbosi
 $env:WATCH_DB = if ($env:WATCH_DB) { $env:WATCH_DB } else { "$root\.run\watch.db" }
 $services = @(
     @{ Name = 'tbosim';  File = 'uv';              Args = 'run --package surely-tbosim uvicorn surely_tbosim.app:app --host 127.0.0.1 --port 8010'; Dir = $root },
-    @{ Name = 'solver';  File = 'uv';              Args = "run --package sutra-solver uvicorn sutra_solver.app:app --host 127.0.0.1 --port $solverPort"; Dir = $root },
+    @{ Name = 'solver';  File = 'uv';              Args = "run --package surely-solver uvicorn surely_solver.app:app --host 127.0.0.1 --port $solverPort"; Dir = $root },
     @{ Name = 'gateway'; File = "$root\gateway\bin\gateway.exe"; Args = '';              Dir = "$root\gateway" },
     @{ Name = 'web';     File = 'npm.cmd';         Args = 'run dev';                      Dir = "$root\web" }
 )

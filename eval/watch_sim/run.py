@@ -1,7 +1,7 @@
 """Post-booking simulation: a book of trips bought months ahead, watched by Surely until everyone is home.
 
-  uv run --package sutra-eval python -m watch_sim.run              # 60 trips, writes eval/reports/watch_sim.*
-  uv run --package sutra-eval python -m watch_sim.run --trips 12   # quick check
+  uv run --package surely-eval python -m watch_sim.run              # 60 trips, writes eval/reports/watch_sim.*
+  uv run --package surely-eval python -m watch_sim.run --trips 12   # quick check
 
 Everything is SIMULATED. Trips come from the impact simulation's seeded generator; the mock TBO
 platform gives every booked flight and hotel a seeded "life" (airline retimes and cancellations,
@@ -23,12 +23,12 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 from impact_sim.trips import booked_budget, generate_trips
 from surely_tbosim.app import app as tbo_app
-from sutra_solver.app import get_engine
-from sutra_solver.watch.client import TBOClient
-from sutra_solver.watch.engine import Watch
-from sutra_solver.watch.engine import _money as rupees
-from sutra_solver.watch.policy import PlatformRules
-from sutra_solver.watch.store import Store
+from surely_solver.app import get_engine
+from surely_solver.watch.client import TBOClient
+from surely_solver.watch.engine import Watch
+from surely_solver.watch.engine import _money as rupees
+from surely_solver.watch.policy import PlatformRules
+from surely_solver.watch.store import Store
 
 ROOT = Path(__file__).resolve().parents[2]
 REPORT_DIR = ROOT / "eval" / "reports"

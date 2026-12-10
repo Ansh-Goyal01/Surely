@@ -1,5 +1,5 @@
 """The TBO contract: the whole post-booking journey runs against the mock, every supplier call is recorded, and the
-calls must match `sutra_solver.watch.contract.CONTRACT` exactly. If Surely starts calling a new TBO method, sends a
+calls must match `surely_solver.watch.contract.CONTRACT` exactly. If Surely starts calling a new TBO method, sends a
 new field or reads a field the mock does not return, this test fails until the contract (and docs/TBO_INTEGRATION.md)
 says so. That keeps the list of fields to map for TBO's live APIs complete."""
 
@@ -9,14 +9,14 @@ import pytest
 from fastapi.testclient import TestClient
 from surely_tbosim.app import app as tbo_app
 
-from sutra_solver.app import get_engine
-from sutra_solver.watch import concierge
-from sutra_solver.watch.client import TBOClient
-from sutra_solver.watch.contract import CONTRACT, resolve
-from sutra_solver.watch.demo import setup_demo
-from sutra_solver.watch.engine import Watch
-from sutra_solver.watch.policy import PlatformRules
-from sutra_solver.watch.store import Store
+from surely_solver.app import get_engine
+from surely_solver.watch import concierge
+from surely_solver.watch.client import TBOClient
+from surely_solver.watch.contract import CONTRACT, resolve
+from surely_solver.watch.demo import setup_demo
+from surely_solver.watch.engine import Watch
+from surely_solver.watch.policy import PlatformRules
+from surely_solver.watch.store import Store
 
 DOC = Path(__file__).resolve().parents[2] / "docs" / "TBO_INTEGRATION.md"
 

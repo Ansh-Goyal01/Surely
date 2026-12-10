@@ -25,7 +25,7 @@ the `api` service with the path unchanged.
    | `LLM_API_KEY` | Gemini key (OpenAI-compatible endpoint) for the agent and the request parser | offline rule parser |
    | `LLM_MODEL`, `LLM_BASE_URL` | Override the Gemini model or endpoint | `gemini-flash-latest` |
    | `GROQ_API_KEY` | Backup provider if Gemini fails | none |
-   | `SUTRA_TODAY` | The demo's "today" for the planner | `2027-05-20` |
+   | `SURELY_TODAY` | The demo's "today" for the planner | `2027-05-20` |
 
 4. Deploy. Open `https://<project>.vercel.app/` for the story, `/planner`, `/how-it-works`, `/explore`, `/watch`.
    `https://<project>.vercel.app/api/ws/watch/health` should answer `{"watch":"ok","tbo":"ok",...}`.

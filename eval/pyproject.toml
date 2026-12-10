@@ -1,14 +1,14 @@
 [project]
-name = "sutra-eval"
+name = "surely-eval"
 version = "0.1.0"
 description = "Surely evaluation: breaking test (Surely vs LLM-only) and impact simulation"
 requires-python = ">=3.12,<3.13"
-dependencies = ["sutra-models", "sutra-inventory", "sutra-solver", "surely-tbosim", "httpx>=0.27"]
+dependencies = ["surely-models", "surely-inventory", "surely-solver", "surely-tbosim", "httpx>=0.27"]
 
 [tool.uv.sources]
-sutra-models = { workspace = true }
-sutra-inventory = { workspace = true }
-sutra-solver = { workspace = true }
+surely-models = { workspace = true }
+surely-inventory = { workspace = true }
+surely-solver = { workspace = true }
 surely-tbosim = { workspace = true }
 
 [dependency-groups]

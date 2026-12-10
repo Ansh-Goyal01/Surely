@@ -9,8 +9,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"sutra/gateway/internal/agent"
-	"sutra/gateway/internal/solver"
+	"surely/gateway/internal/agent"
+	"surely/gateway/internal/solver"
 )
 
 // scripted is a language model that returns canned replies in order.

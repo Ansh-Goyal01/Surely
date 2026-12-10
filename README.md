@@ -66,7 +66,7 @@ flowchart LR
 
 1. **Compile.** The language model maps a conversation to a typed `TripSpec`: travellers, dates, cities, nights, budget, hotel stars, pace, interests, accessibility. Every constraint is tagged hard or soft. Its output is schema-validated and retried once. It never produces a price, a time or a feasibility judgement. Offline, a deterministic rule parser takes its place, so the whole demo runs with no API key.
 2. **Solve.** A CP-SAT model picks flights, hotels, transfers and activities from inventory and returns up to three genuinely different trips: cheapest, best experience and most flexible cancellation. Before asking a follow-up question, Surely probes the solver with candidate relaxations and asks only about the one that changes the trip most.
-3. **Prove.** A separate checker (`solver/sutra_checker`) re-verifies every itinerary against the rule table. It imports only shared data types and none of the solver's code, so "0 invalid plans" means something.
+3. **Prove.** A separate checker (`solver/surely_checker`) re-verifies every itinerary against the rule table. It imports only shared data types and none of the solver's code, so "0 invalid plans" means something.
 4. **Guard.** Disruption events (city closed, flight cancelled, hotel overbooked, supplier failure) are matched to affected bookings, with severity based on time to departure and money at risk.
 5. **Repair.** Surely re-solves with consumed and non-refundable items locked. It minimises cancellation penalties (judged against each item's last cancellation date), price change and number of changes, and compares the result with "cancel and refund" and a naive re-plan. Nothing changes until an advisor approves.
 
@@ -125,9 +125,9 @@ All results are **simulated**: synthetic inventory, seed `20261107`. They were m
 <summary><b>Reproduce every number</b></summary>
 
 ```bash
-uv run --package sutra-eval python -m breaking_test.run   # eval/reports/breaking_test.{json,md,svg}
-uv run --package sutra-eval python -m impact_sim.run      # eval/reports/impact_sim.{json,md,svg}
-uv run --package sutra-eval python -m perf.run --label after   # eval/reports/perf_after.json
+uv run --package surely-eval python -m breaking_test.run   # eval/reports/breaking_test.{json,md,svg}
+uv run --package surely-eval python -m impact_sim.run      # eval/reports/impact_sim.{json,md,svg}
+uv run --package surely-eval python -m perf.run --label after   # eval/reports/perf_after.json
 ```
 Seeds are fixed. Solves are time-limited rather than proven optimal, so "cheapest" prices can differ by a few percent between runs. The manual-rebook policy and its 45-minute handling time are assumptions, listed in [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md). The web app reads every figure it shows from these report files, and a test fails if the landing page drifts from them.
 </details>
@@ -221,7 +221,7 @@ uv run --package surely-tbosim uvicorn surely_tbosim.app:app --host 127.0.0.1 --
 
 # 1 · solver
 uv sync --all-packages
-uv run --package sutra-solver uvicorn sutra_solver.app:app --host 127.0.0.1 --port 8001
+uv run --package surely-solver uvicorn surely_solver.app:app --host 127.0.0.1 --port 8001
 
 # 2 · gateway
 cd gateway
@@ -290,8 +290,8 @@ flowchart TB
 ```
 gateway/     Go: REST, SSE, MCP server, approvals, sagas, audit, LLM client
 solver/      Python: CP-SAT planner, guard, repair, product layer, FastAPI app
-  sutra_checker/   independent H1 to H12 checker (no solver imports)
-  sutra_solver/watch/  Trip Watch: TBO client, cadence, platform rules, post-booking engine
+  surely_checker/   independent H1 to H12 checker (no solver imports)
+  surely_solver/watch/  Trip Watch: TBO client, cadence, platform rules, post-booking engine
 tbosim/      mock TBO platform: TBO-shaped Air, Hotel and Sightseeing APIs on synthetic inventory
 models/      shared data types (TripSpec, Itinerary, ProofCard, RepairProposal)
 inventory/   seeded synthetic generator, fixtures, real-supplier provider stub
@@ -306,7 +306,7 @@ scripts/     one-command runners
 
 ## Plugging in real inventory
 
-The solver reads all inventory through one interface, [`InventoryProvider`](inventory/sutra_inventory/provider.py). [`TBOProvider`](inventory/sutra_inventory/tbo.py) is a deliberate stub for a real supplier: **no supplier endpoint, field or behaviour has been invented.** Going live means implementing that interface (cities, flights with minimum connection times, hotels with last cancellation dates, transfers, activities) against a supplier's documented APIs. Holds, confirmations and cancellations go through the `Supplier` interface in [`gateway/internal/booking`](gateway/internal/booking), which is currently a mock. A real supplier implements the same interface, and the saga, idempotency and approval layers stay unchanged. After the booking, every supplier call goes through one class, [`TBOClient`](solver/sutra_solver/watch/client.py), which already uses TBO's method names and call order against the mock platform. Pointing it at the real APIs is an adapter change. [`docs/TBO_INTEGRATION.md`](docs/TBO_INTEGRATION.md) lists every TBO method Surely calls, when, and exactly which fields it sends and reads; `solver/tests/test_tbo_contract.py` records a full journey (book, upgrade, add an activity, a cancelled flight and its fix) and fails if Surely sends or reads a field the list doesn't name.
+The solver reads all inventory through one interface, [`InventoryProvider`](inventory/surely_inventory/provider.py). [`TBOProvider`](inventory/surely_inventory/tbo.py) is a deliberate stub for a real supplier: **no supplier endpoint, field or behaviour has been invented.** Going live means implementing that interface (cities, flights with minimum connection times, hotels with last cancellation dates, transfers, activities) against a supplier's documented APIs. Holds, confirmations and cancellations go through the `Supplier` interface in [`gateway/internal/booking`](gateway/internal/booking), which is currently a mock. A real supplier implements the same interface, and the saga, idempotency and approval layers stay unchanged. After the booking, every supplier call goes through one class, [`TBOClient`](solver/surely_solver/watch/client.py), which already uses TBO's method names and call order against the mock platform. Pointing it at the real APIs is an adapter change. [`docs/TBO_INTEGRATION.md`](docs/TBO_INTEGRATION.md) lists every TBO method Surely calls, when, and exactly which fields it sends and reads; `solver/tests/test_tbo_contract.py` records a full journey (book, upgrade, add an activity, a cancelled flight and its fix) and fails if Surely sends or reads a field the list doesn't name.
 
 ## Honest limitations
 

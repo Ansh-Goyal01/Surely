@@ -7,7 +7,7 @@ Surely is also a headless trip engine: any MCP client can call it. The server is
 | stdio | `gateway\bin\gateway.exe -mcp-stdio` (for Claude Desktop and Claude Code) |
 | streamable HTTP | `http://127.0.0.1:8080/mcp` while the stack runs |
 
-The solver must be running (`scripts\dev.ps1`, or `uv run --package sutra-solver uvicorn sutra_solver.app:app --port 8001`) because the gateway calls it. `scripts\dev.ps1` builds `gateway\bin\gateway.exe`.
+The solver must be running (`scripts\dev.ps1`, or `uv run --package surely-solver uvicorn surely_solver.app:app --port 8001`) because the gateway calls it. `scripts\dev.ps1` builds `gateway\bin\gateway.exe`.
 
 ## Tools
 Read tools are free to call and change nothing:
@@ -35,7 +35,7 @@ There is deliberately no MCP tool that issues a token: the advisor presses Appro
 
 ## Claude Code
 ```powershell
-claude mcp add sutra --env SOLVER_URL=http://127.0.0.1:8001 --env LLM_PROVIDER=mock -- D:\voyagehack-sutra\gateway\bin\gateway.exe -mcp-stdio
+claude mcp add surely --env SOLVER_URL=http://127.0.0.1:8001 --env LLM_PROVIDER=mock -- D:\voyagehack-sutra\gateway\bin\gateway.exe -mcp-stdio
 ```
 (Adjust the path if you cloned elsewhere. Check the flag order against `claude mcp add --help` for your version.)
 
@@ -44,7 +44,7 @@ Add to `%APPDATA%\Claude\claude_desktop_config.json`, then restart Claude Deskto
 ```json
 {
   "mcpServers": {
-    "sutra": {
+    "surely": {
       "command": "D:\\voyagehack-sutra\\gateway\\bin\\gateway.exe",
       "args": ["-mcp-stdio"],
       "env": { "SOLVER_URL": "http://127.0.0.1:8001", "LLM_PROVIDER": "mock" }

@@ -32,8 +32,8 @@ function findFact(bundle: Bundle, section: string, title: string): FactItem | un
 const STEPS = ["Review", "Hold all items", "Pay (simulated)", "Confirm"];
 
 function Documents({ booking, bundle }: { booking: Booking; bundle: Bundle | null }) {
-  const [status, setStatus] = useState<Record<string, string>>(() => { try { return JSON.parse(read("sutra.docs.v1") ?? "{}"); } catch { return {}; } });
-  const set = (k: string, v: string) => { const next = { ...status, [k]: v }; setStatus(next); write("sutra.docs.v1", JSON.stringify(next)); };
+  const [status, setStatus] = useState<Record<string, string>>(() => { try { return JSON.parse(read("surely.docs.v1") ?? "{}"); } catch { return {}; } });
+  const set = (k: string, v: string) => { const next = { ...status, [k]: v }; setStatus(next); write("surely.docs.v1", JSON.stringify(next)); };
   const rows = useMemo(() => {
     const out: { key: string; label: string; fact?: FactItem; auto?: string }[] = [];
     if (bundle) {
@@ -69,16 +69,16 @@ export function BookingsTab() {
   const [now, setNow] = useState(() => Date.now());
   const [err, setErr] = useState<string | null>(null);
   const id = booking?.id;
-  useEffect(() => { if (id) setPaid(read(`sutra.paid.${id}`) === "1"); }, [id]);
+  useEffect(() => { if (id) setPaid(read(`surely.paid.${id}`) === "1"); }, [id]);
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 20_000); return () => clearInterval(t); }, []);
-  useEffect(() => { if (booking?.status === "held" && !read(`sutra.hold.${booking.id}`)) write(`sutra.hold.${booking.id}`, new Date().toISOString()); }, [booking?.status, booking?.id]);
+  useEffect(() => { if (booking?.status === "held" && !read(`surely.hold.${booking.id}`)) write(`surely.hold.${booking.id}`, new Date().toISOString()); }, [booking?.status, booking?.id]);
 
   if (!opt || !s.brief) return <Empty title="Open a trip to book it">Choose one of the options on the Overview tab.</Empty>;
   if (error) return <p role="alert" className="error">{error}</p>;
   if (!booking) return <p className="plan-wait"><Spinner label="Opening the booking…" /></p>;
 
   const stepIdx = booking.status === "confirmed" ? 3 : booking.status === "held" ? (paid ? 3 : 2) : 1;
-  const heldAt = read(`sutra.hold.${booking.id}`);
+  const heldAt = read(`surely.hold.${booking.id}`);
   const expires = heldAt ? new Date(Date.parse(heldAt) + HOLD_MINUTES * 60_000) : null;
   const left = expires ? Math.max(0, Math.round((expires.getTime() - now) / 60_000)) : null;
   const docBody = { brief: s.brief, itinerary: opt.itinerary, today: s.today, booking };
@@ -93,7 +93,7 @@ export function BookingsTab() {
       {booking.status === "held" && !paid && (
         <section className="pay-card" aria-label="Payment step (simulated)"><h3>Payment (simulated)</h3>
           <p>This is a mock payment. No card number is asked for and no money moves.</p>
-          <button type="button" className="btn" onClick={() => { write(`sutra.paid.${booking.id}`, "1"); setPaid(true); }}>Pay {inr(booking.total)} (simulated)</button></section>)}
+          <button type="button" className="btn" onClick={() => { write(`surely.paid.${booking.id}`, "1"); setPaid(true); }}>Pay {inr(booking.total)} (simulated)</button></section>)}
       <BookingPanel booking={booking} names={s.names} onChange={setBooking}
         bookGate={{ allowed: paid, hint: "Complete the simulated payment above, then approve and book." }} />
       <section aria-label="Wallet"><h3>Wallet</h3>

@@ -1,5 +1,5 @@
 [project]
-name = "sutra-solver"
+name = "surely-solver"
 version = "0.0.1"
 description = "Surely solver service: models, CP-SAT planner, repair, independent checker"
 requires-python = ">=3.12,<3.13"
@@ -7,19 +7,19 @@ dependencies = [
     "fastapi>=0.115",
     "uvicorn>=0.30",
     "ortools>=9.15,<9.16",
-    "sutra-models",
-    "sutra-inventory",
+    "surely-models",
+    "surely-inventory",
     "reportlab>=5.1.0",
     "httpx>=0.27",
 ]
 
 [tool.uv.sources]
-sutra-models = { workspace = true }
-sutra-inventory = { workspace = true }
+surely-models = { workspace = true }
+surely-inventory = { workspace = true }
 surely-tbosim = { workspace = true }
 
 [project.scripts]
-sutra = "sutra_solver.cli:main"
+surely = "surely_solver.cli:main"
 
 [dependency-groups]
 dev = [
@@ -34,7 +34,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["sutra_solver", "sutra_checker"]
+packages = ["surely_solver", "surely_checker"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

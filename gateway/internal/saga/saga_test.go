@@ -7,7 +7,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"sutra/gateway/internal/saga"
+	"surely/gateway/internal/saga"
 )
 
 func step(name string, log *[]string, failDo bool) saga.Step {

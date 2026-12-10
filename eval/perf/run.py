@@ -1,8 +1,8 @@
 """Profile plan and repair end to end; save the numbers for a before/after comparison.
 
-  uv run --package sutra-eval python -m perf.run --label before            # eval/reports/perf_before.json
-  uv run --package sutra-eval python -m perf.run --label after --llm gemini-flash-latest
-  uv run --package sutra-eval python -m perf.compare before after         # eval/reports/perf.md
+  uv run --package surely-eval python -m perf.run --label before            # eval/reports/perf_before.json
+  uv run --package surely-eval python -m perf.run --label after --llm gemini-flash-latest
+  uv run --package surely-eval python -m perf.compare before after         # eval/reports/perf.md
 
 Stages:
 - cold start: a fresh solver service (uvicorn) from process start to its first and second /plan answers;
@@ -27,9 +27,9 @@ import time
 from pathlib import Path
 
 import httpx
-from sutra_inventory.tools import load_default
-from sutra_solver.catalog import Catalog
-from sutra_solver.engine import Engine
+from surely_inventory.tools import load_default
+from surely_solver.catalog import Catalog
+from surely_solver.engine import Engine
 
 from breaking_test.requests import apply_injections, load_requests
 from breaking_test.run import load_dotenv
@@ -67,7 +67,7 @@ def _wait_port(port: int, timeout: float = 60.0) -> float:
 
 def _spawn_solver(warm: bool = True) -> subprocess.Popen:
     env = {**os.environ, "SOLVER_WARMUP": "1" if warm else "0"}
-    return subprocess.Popen([sys.executable, "-m", "uvicorn", "sutra_solver.app:app", "--host", "127.0.0.1",
+    return subprocess.Popen([sys.executable, "-m", "uvicorn", "surely_solver.app:app", "--host", "127.0.0.1",
                              "--port", str(SOLVER_PORT), "--log-level", "warning"], cwd=ROOT, env=env,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 

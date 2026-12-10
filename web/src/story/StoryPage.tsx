@@ -9,7 +9,7 @@ import { CITE, IMG } from "./content";
 import { initStory } from "./story";
 import ShinyText from "../vendor/reactbits/ShinyText";
 
-// Markup ported word for word from handoff/sutra-story/story.html (the approved design).
+// Markup ported word for word from handoff/surely-story/story.html (the approved design).
 // The page script (story.ts) runs once after mount; React never re-renders this tree.
 const TITLE = "Surely: every trip, provably possible";
 const LEDE = "A chatbot can describe ten nights across four European cities in seconds. It can't tell you the connection is shorter than the airport allows, the museum is closed on the day it booked, or the total is over budget. Surely checks all of that before you see a single option.";

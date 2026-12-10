@@ -167,7 +167,7 @@ export function TravellerPage() {
 
       <main className="tv-main">
         <section className="tv-hero">
-          {PHOTO[view.cities[0]] && <img className="tv-photo" src={`/images/sutra/${PHOTO[view.cities[0]]}.jpg`} alt="" width={900} height={600} decoding="async" />}
+          {PHOTO[view.cities[0]] && <img className="tv-photo" src={`/images/surely/${PHOTO[view.cities[0]]}.jpg`} alt="" width={900} height={600} decoding="async" />}
           <p className="code">{view.name} · {view.travellers} traveller{view.travellers > 1 ? "s" : ""}</p>
           <h1>{view.route.join(" · ")}</h1>
           <p className="tv-status">{view.status}</p>

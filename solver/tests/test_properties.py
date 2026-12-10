@@ -4,7 +4,7 @@ from datetime import date
 
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
-from sutra_solver.samples import make_spec
+from surely_solver.samples import make_spec
 
 CITIES = ["PAR", "ROM", "FLR", "BCN", "AMS", "PRG", "VIE", "IST"]
 

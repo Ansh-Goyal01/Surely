@@ -113,7 +113,7 @@ export type TurnResult = {
 };
 
 export type ChatMessage = {
-  id: string; role: "user" | "sutra"; text: string; cards?: FactCard[]; chips?: { label: string; send?: string; patch?: Partial<Brief> }[];
+  id: string; role: "user" | "surely"; text: string; cards?: FactCard[]; chips?: { label: string; send?: string; patch?: Partial<Brief> }[];
   ideas?: Idea[]; edit?: EditResult; followups?: Followup[]; progress?: string[]; agent?: AgentMeta; notes?: string[];
   kind?: "text" | "progress" | "ideas" | "diff" | "plan";
 };

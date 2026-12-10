@@ -23,9 +23,9 @@ Advisor Copilot UI (React + TypeScript)      Claude / ChatGPT / any MCP client
 ## Python packages (under `solver/`)
 | Package | Role | May import |
 |---|---|---|
-| `sutra_models` | shared data types | nothing from the others |
-| `sutra_solver` | planner, repair, FastAPI app | `sutra_models` |
-| `sutra_checker` | independent H1-H12 checker | `sutra_models` only |
+| `surely_models` | shared data types | nothing from the others |
+| `surely_solver` | planner, repair, FastAPI app | `surely_models` |
+| `surely_checker` | independent H1-H12 checker | `surely_models` only |
 
 See `docs/DECISIONS.md` for why.
 
@@ -38,8 +38,8 @@ See `docs/DECISIONS.md` for why.
 | Approval | `internal/approval` | one-use tokens bound to an action and a resource; issued only by `POST /api/approvals` (the human step) |
 | Sagas | `internal/saga`, `internal/trips`, `internal/booking` | hold, confirm, cancel and repair-apply as idempotent steps with compensation; a mock supplier stands in for the real one |
 | Booking Q&A | `internal/qa` | answers only from the booking record |
-| Planning | `solver/sutra_solver/planner.py` | CP-SAT model; up to 3 modes (cheapest, utility, flexible); fast-then-escalate time limits |
-| Proof | `solver/sutra_checker` | independent H1 to H12 checker; imports only `sutra_models` |
+| Planning | `solver/surely_solver/planner.py` | CP-SAT model; up to 3 modes (cheapest, utility, flexible); fast-then-escalate time limits |
+| Proof | `solver/surely_checker` | independent H1 to H12 checker; imports only `surely_models` |
 | Guard and repair | `guard.py`, `disruption.py`, `repair.py`, `policies.py` | affected items, severity, lock-first penalty-aware re-solve, comparison with cancel-and-refund and a naive re-plan |
 | Relaxations | `relax.py` | probes what would make a request feasible or cheaper; reports only found or proven-infeasible variants |
 | Evaluation | `eval/` | `breaking_test`, `impact_sim`, `mcp_session`, `perf` (stage-timed plan and repair latency, before/after report), journey tests; every UI statistic is read from `eval/reports/*.json` through `GET /api/reports/{name}` |

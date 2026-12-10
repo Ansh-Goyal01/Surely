@@ -14,9 +14,9 @@ import (
 	"strings"
 	"time"
 
-	"sutra/gateway/internal/llm"
-	"sutra/gateway/internal/money"
-	"sutra/gateway/internal/solver"
+	"surely/gateway/internal/llm"
+	"surely/gateway/internal/money"
+	"surely/gateway/internal/solver"
 )
 
 const (

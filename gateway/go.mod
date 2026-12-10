@@ -1,4 +1,4 @@
-module sutra/gateway
+module surely/gateway
 
 go 1.27.3
 

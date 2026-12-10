@@ -16,7 +16,7 @@ export type WsState = {
   ready: boolean;
 };
 
-const KEY = "sutra.workspace.v1";
+const KEY = "surely.workspace.v1";
 const PERSISTED: (keyof WsState)[] = ["messages", "brief", "plan", "options", "selected", "bundle", "followups", "pendingEdit", "tab", "mode"];
 const initial: WsState = {
   today: "2027-05-20", names: {}, messages: [], brief: null, plan: null, options: [], selected: null, bundle: null, followups: [],
@@ -56,7 +56,7 @@ const message = (m: Omit<ChatMessage, "id">): ChatMessage => ({ id: newId(), ...
 const push = (m: ChatMessage) => set((s) => ({ messages: [...s.messages, m] }));
 const patchMessage = (id: string, fn: (m: ChatMessage) => ChatMessage) =>
   set((s) => ({ messages: s.messages.map((m) => (m.id === id ? fn(m) : m)) }));
-const say = (text: string, extra: Partial<ChatMessage> = {}) => push(message({ role: "sutra", text, kind: "text", ...extra }));
+const say = (text: string, extra: Partial<ChatMessage> = {}) => push(message({ role: "surely", text, kind: "text", ...extra }));
 const fail = (e: unknown) => {
   const text = e instanceof ApiError ? e.message : "Something went wrong. Please try again.";
   set({ error: text, busy: "idle" });
@@ -90,7 +90,7 @@ export async function send(text: string) {
   try {
     const s = state;
     const r = await ws.turn(words, { brief: s.brief, itinerary: selectedOption(s)?.itinerary ?? null, options: s.options.map((o) => o.itinerary), today: s.today });
-    push(message({ role: "sutra", text: r.reply, cards: r.cards, chips: r.chips, ideas: r.ideas ?? undefined, notes: r.notes,
+    push(message({ role: "surely", text: r.reply, cards: r.cards, chips: r.chips, ideas: r.ideas ?? undefined, notes: r.notes,
       edit: r.edit && r.edit.status === "ok" ? r.edit : undefined, agent: r.agent, kind: r.ideas ? "ideas" : r.edit?.status === "ok" ? "diff" : "text" }));
     set({ busy: "idle", ...(r.kind === "discover" && r.brief ? { brief: r.brief } : {}) }); // ideas are planned from this brief
     await runActions(r);
@@ -113,7 +113,7 @@ async function runActions(r: TurnResult) {
 export async function runPlan(brief: Brief) {
   set({ busy: "plan", brief, error: null, plan: null, options: [], selected: null, bundle: null, followups: [], pendingEdit: null, tab: "overview" });
   const pid = newId();
-  push({ id: pid, role: "sutra", kind: "progress", text: "Planning your trip", progress: [] });
+  push({ id: pid, role: "surely", kind: "progress", text: "Planning your trip", progress: [] });
   try {
     const plan = await ws.planStream(brief, state.today, (e) => {
       if (e.message) patchMessage(pid, (m) => ({ ...m, progress: [...(m.progress ?? []), e.message!] }));

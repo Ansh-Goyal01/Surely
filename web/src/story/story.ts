@@ -1,4 +1,4 @@
-// The /story page script, ported from handoff/sutra-story/story.html. initStory() runs once after mount and
+// The /story page script, ported from handoff/surely-story/story.html. initStory() runs once after mount and
 // returns a cleanup that reverts every GSAP tween and pin, destroys Lenis, stops both skies, disconnects the
 // observers, clears every timer and removes the page-level classes, so leaving for /app leaves nothing behind.
 import Lenis from "lenis";

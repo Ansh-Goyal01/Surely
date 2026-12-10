@@ -1,7 +1,7 @@
 # Surely: rules for Claude Code sessions
 
 Neuro-symbolic trip engine for TBO VoyageHack 4.0. The user is Ansh; address him as "boss".
-Full specs: `SUTRA_PROMPT.md` (master) and `SUTRA_UI_ADDENDUM.md` (authoritative for Phase 5 UI and `/story`).
+Full specs: `SURELY_PROMPT.md` (master) and `SURELY_UI_ADDENDUM.md` (authoritative for Phase 5 UI and `/story`).
 Decisions and deviations: `docs/DECISIONS.md`.
 
 ## Architecture
@@ -11,7 +11,7 @@ Go gateway (REST, SSE, MCP, sagas, LLM client) -> Python solver service (OR-Tool
 1. Every number in UI, README, deck or video comes from a seeded script in `eval/` with a saved report. Literature figures live in `docs/CITATIONS.md` and are labelled "published, not ours".
 2. Simulated results and synthetic inventory are labelled as such, everywhere.
 3. Never invent TBO API endpoints, fields or behaviour. `TBOProvider` stays a stub.
-4. The checker (`solver/sutra_checker`) is independent of the solver: shared types only (`sutra_models`), no shared constraint code.
+4. The checker (`solver/surely_checker`) is independent of the solver: shared types only (`surely_models`), no shared constraint code.
 5. The LLM translates, code computes. LLM output is JSON-Schema validated, retried once, then falls back to asking the user.
 6. Consequential actions (hold, book, cancel, apply repair) need an explicit approval token. Sagas use idempotency keys and compensate on failure.
 7. Breaking test must be fair and honest, even if the baseline does better than expected.

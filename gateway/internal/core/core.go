@@ -14,16 +14,16 @@ import (
 	"strings"
 	"sync"
 
-	"sutra/gateway/internal/agent"
-	"sutra/gateway/internal/approval"
-	"sutra/gateway/internal/audit"
-	"sutra/gateway/internal/booking"
-	"sutra/gateway/internal/intake"
-	"sutra/gateway/internal/money"
-	"sutra/gateway/internal/qa"
-	"sutra/gateway/internal/saga"
-	"sutra/gateway/internal/solver"
-	"sutra/gateway/internal/trips"
+	"surely/gateway/internal/agent"
+	"surely/gateway/internal/approval"
+	"surely/gateway/internal/audit"
+	"surely/gateway/internal/booking"
+	"surely/gateway/internal/intake"
+	"surely/gateway/internal/money"
+	"surely/gateway/internal/qa"
+	"surely/gateway/internal/saga"
+	"surely/gateway/internal/solver"
+	"surely/gateway/internal/trips"
 )
 
 var ErrNoProposal = errors.New("repair proposal not found")

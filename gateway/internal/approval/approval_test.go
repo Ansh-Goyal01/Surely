@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"sutra/gateway/internal/approval"
+	"surely/gateway/internal/approval"
 )
 
 func issuer() *approval.Issuer { return approval.NewIssuer([]byte("test-secret"), time.Minute) }

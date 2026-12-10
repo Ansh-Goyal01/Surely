@@ -11,7 +11,7 @@ type Policy = { trips_retained: number; pct_trips_retained: number; gtv_retained
   penalties_paid: number; penalties_avoided_vs_cancel: number; extra_cost_to_customers: number };
 export type ImpactReport = {
   claim: string; trips_total: number; trips_affected: number; gtv_at_risk: number; scenario: { seed: number; description: string };
-  policies: Record<"cancel_refund" | "manual_rebook" | "sutra_repair", Policy>;
+  policies: Record<"cancel_refund" | "manual_rebook" | "surely_repair", Policy>;
   time_to_proposal_s: { median: number; p95: number }; manual_time_to_quote_min: { assumed: number };
 };
 
@@ -48,8 +48,8 @@ function distinctRows(systems: BreakingReport["systems"]) {
   });
 }
 
-const SYSTEM_LABEL: Record<string, string> = { sutra: "Surely", llm_single: "LLM only (1 attempt)", llm_corrected: "LLM only (3 self-corrections)" };
-const POLICY_LABEL = { cancel_refund: "Cancel and refund", manual_rebook: "Manual rebook (assumed)", sutra_repair: "Surely repair" } as const;
+const SYSTEM_LABEL: Record<string, string> = { surely: "Surely", llm_single: "LLM only (1 attempt)", llm_corrected: "LLM only (3 self-corrections)" };
+const POLICY_LABEL = { cancel_refund: "Cancel and refund", manual_rebook: "Manual rebook (assumed)", surely_repair: "Surely repair" } as const;
 
 export function Metrics() {
   const breaking = useReport<BreakingReport>("breaking_test.json");
@@ -70,8 +70,8 @@ export function Metrics() {
           ) : (
             <tr key={k}><td>{k.startsWith("llm") ? "LLM only" : SYSTEM_LABEL[k] ?? k}</td><td colSpan={4}>Not run: {s.reason}</td></tr>))}</tbody>
         </table>
-        {breaking.data.systems.sutra?.latency_s && (
-          <p className="code note">Surely plan latency on this machine: median {breaking.data.systems.sutra.latency_s.median}s, p95 {breaking.data.systems.sutra.latency_s.p95}s (target 2s: {targetVerdict(breaking.data.systems.sutra.latency_s, 2)}).</p>)}
+        {breaking.data.systems.surely?.latency_s && (
+          <p className="code note">Surely plan latency on this machine: median {breaking.data.systems.surely.latency_s.median}s, p95 {breaking.data.systems.surely.latency_s.p95}s (target 2s: {targetVerdict(breaking.data.systems.surely.latency_s, 2)}).</p>)}
       </>}
 
       <h3>Impact simulation</h3>

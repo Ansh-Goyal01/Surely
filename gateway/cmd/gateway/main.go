@@ -18,18 +18,18 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"sutra/gateway/internal/agent"
-	"sutra/gateway/internal/api"
-	"sutra/gateway/internal/approval"
-	"sutra/gateway/internal/audit"
-	"sutra/gateway/internal/booking"
-	"sutra/gateway/internal/core"
-	"sutra/gateway/internal/intake"
-	"sutra/gateway/internal/llm"
-	"sutra/gateway/internal/mcpserver"
-	"sutra/gateway/internal/server"
-	"sutra/gateway/internal/solver"
-	"sutra/gateway/internal/trips"
+	"surely/gateway/internal/agent"
+	"surely/gateway/internal/api"
+	"surely/gateway/internal/approval"
+	"surely/gateway/internal/audit"
+	"surely/gateway/internal/booking"
+	"surely/gateway/internal/core"
+	"surely/gateway/internal/intake"
+	"surely/gateway/internal/llm"
+	"surely/gateway/internal/mcpserver"
+	"surely/gateway/internal/server"
+	"surely/gateway/internal/solver"
+	"surely/gateway/internal/trips"
 )
 
 const (
@@ -63,7 +63,7 @@ func main() {
 	app := core.New(&core.App{
 		Solver: sol, Trips: trips.New(sup, log), Intake: &intake.Service{LLM: client, Solver: sol},
 		Approvals: approval.NewIssuer(secret, approvalTTL), Audit: log, Supplier: sup,
-		Today: envOr("SUTRA_TODAY", defaultToday), ReportsDir: envOr("REPORTS_DIR", defaultReports), LLMName: client.Name(),
+		Today: envOr("SURELY_TODAY", defaultToday), ReportsDir: envOr("REPORTS_DIR", defaultReports), LLMName: client.Name(),
 		Agent: agent.FromEnv(os.Getenv, sol),
 	})
 	mcpSrv := mcpserver.New(app)

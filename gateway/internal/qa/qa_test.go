@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"sutra/gateway/internal/money"
-	"sutra/gateway/internal/qa"
-	"sutra/gateway/internal/trips"
+	"surely/gateway/internal/money"
+	"surely/gateway/internal/qa"
+	"surely/gateway/internal/trips"
 )
 
 func booking() trips.Booking {

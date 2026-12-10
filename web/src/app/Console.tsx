@@ -5,6 +5,8 @@ import { Board, boardRows, statusLabel } from "./Board";
 import { humanDate, humanLabel } from "./format";
 import { ProofCardView, Stamp } from "./ProofCard";
 
+const POLICY_NAMES: Record<string, string> = { cancel_refund: "Cancel and refund", naive_replan: "Re-plan from scratch", surely_repair: "Surely repair" };
+
 const message = (e: unknown) => (e instanceof ApiError ? e.message : "Something went wrong. Try again.");
 
 /** Idempotency keys are stable per action and resource, so a retry can never double-book. */
@@ -166,9 +168,9 @@ export function RepairDiff({ sim, booking, names, onApplied }: {
       </div>
       {sim.comparison && (
         <table className="compare code">
-          <thead><tr><th>POLICY</th><th>Trip kept</th><th>PENALTIES</th><th>Extra cost</th><th>Items changed</th></tr></thead>
+          <thead><tr><th>What happens</th><th>Trip kept</th><th>Penalties</th><th>Extra cost</th><th>Items changed</th></tr></thead>
           <tbody>{sim.comparison.map((c) => (
-            <tr key={c.name}><td>{c.name.replace("_", " ").toUpperCase()}</td><td>{c.trip_retained ? "YES" : "NO"}</td>
+            <tr key={c.name}><td>{POLICY_NAMES[c.name] ?? c.name.replace(/_/g, " ")}</td><td>{c.trip_retained ? "Yes" : "No"}</td>
               <td>{inr(c.penalties)}</td><td>{inr(c.extra_cost)}</td><td>{c.changed_items}</td></tr>))}</tbody>
         </table>
       )}

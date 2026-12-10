@@ -12,9 +12,9 @@ import (
 	"fmt"
 	"sync"
 
-	"sutra/gateway/internal/audit"
-	"sutra/gateway/internal/booking"
-	"sutra/gateway/internal/saga"
+	"surely/gateway/internal/audit"
+	"surely/gateway/internal/booking"
+	"surely/gateway/internal/saga"
 )
 
 const (

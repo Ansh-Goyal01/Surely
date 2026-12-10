@@ -255,7 +255,7 @@ function PortfolioPanel({ report }: { report: SimReport | null }) {
   if (!report) {
     return (
       <section className="panel"><div className="panel-head"><h2>At scale</h2></div>
-        <p className="small">Run <span className="code">uv run --package sutra-eval python -m watch_sim.run</span> to simulate a whole book of trips.</p></section>
+        <p className="small">Run <span className="code">uv run --package surely-eval python -m watch_sim.run</span> to simulate a whole book of trips.</p></section>
     );
   }
   const e = report.events;

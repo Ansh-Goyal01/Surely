@@ -6,8 +6,8 @@ import random
 from dataclasses import dataclass
 from datetime import date
 
-from sutra_models import TripSpec
-from sutra_solver.samples import make_spec
+from surely_models import TripSpec
+from surely_solver.samples import make_spec
 
 SEED = 20261107
 POOL = ["PAR", "ROM", "FLR", "BCN", "AMS", "PRG", "VIE", "IST"]

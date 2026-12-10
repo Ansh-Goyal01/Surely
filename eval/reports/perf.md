@@ -1,6 +1,6 @@
 # Plan and repair latency: before vs after
 
-All SIMULATED: synthetic inventory, the 50 breaking-test requests and 24 fixed bookings hit by "Paris closed 15-17 Jun 2027" (`eval/perf/repair_cases.json`). One request at a time on Windows-11-10.0.26300-SP0, 12 logical CPUs. Reproduce: `uv run --package sutra-eval python -m perf.run --label <name>`, then `python -m perf.compare before after`. Raw data: `eval/reports/perf_before.json`, `perf_after.json`.
+All SIMULATED: synthetic inventory, the 50 breaking-test requests and 24 fixed bookings hit by "Paris closed 15-17 Jun 2027" (`eval/perf/repair_cases.json`). One request at a time on Windows-11-10.0.26300-SP0, 12 logical CPUs. Reproduce: `uv run --package surely-eval python -m perf.run --label <name>`, then `python -m perf.compare before after`. Raw data: `eval/reports/perf_before.json`, `perf_after.json`.
 
 ## Headline
 

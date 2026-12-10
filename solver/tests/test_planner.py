@@ -1,8 +1,8 @@
 """Phase 1 gate: every planner output passes the independent checker; performance is measured."""
 
 import pytest
-from sutra_solver.planner import plan
-from sutra_solver.samples import make_spec
+from surely_solver.planner import plan
+from surely_solver.samples import make_spec
 
 REGRESSION_GUARD_S = 3.0
 

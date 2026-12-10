@@ -1,4 +1,4 @@
-/* /story, ported from handoff/sutra-story/story.html (the approved design, decision D-023).
+/* /story, ported from handoff/surely-story/story.html (the approved design, decision D-023).
    Every token stays in :root; every value and breakpoint (760px, 899/900px) is the reference's.
    Every selector is scoped under .story (or a class toggled only while /story is mounted), because this
    stylesheet stays loaded after visiting /story and must not leak into /app. */

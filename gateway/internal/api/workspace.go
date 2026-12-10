@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"sutra/gateway/internal/agent"
+	"surely/gateway/internal/agent"
 )
 
 // registerWorkspace mounts the Phase 7 routes. The language model is used only to translate a message into an Intent

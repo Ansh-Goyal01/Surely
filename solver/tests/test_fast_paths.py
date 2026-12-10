@@ -4,12 +4,12 @@ tied items and the cached disrupted inventory."""
 from datetime import date
 
 from ortools.sat.python import cp_model
-from sutra_solver.catalog import Catalog
-from sutra_solver.disruption import Disruption, affected_items, apply_disruption
-from sutra_solver.planner import PRUNED_ACTIVITIES, PRUNED_HOTELS, _Build, plan
-from sutra_solver.repair import WINDOW_MARGIN, affected_window, tied_items
-from sutra_solver.samples import make_spec
-from sutra_solver.utility import Weights
+from surely_solver.catalog import Catalog
+from surely_solver.disruption import Disruption, affected_items, apply_disruption
+from surely_solver.planner import PRUNED_ACTIVITIES, PRUNED_HOTELS, _Build, plan
+from surely_solver.repair import WINDOW_MARGIN, affected_window, tied_items
+from surely_solver.samples import make_spec
+from surely_solver.utility import Weights
 
 PARIS_CLOSED = Disruption(kind="city_closed", city="PAR", start=date(2027, 6, 15), end=date(2027, 6, 17),
                           at=date(2027, 6, 10))

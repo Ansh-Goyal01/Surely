@@ -1,5 +1,5 @@
 {
- "note": "Display names for activity slots. The inventory behind them is SYNTHETIC: prices, times and availability are not real. `closed` is the real weekly closing day (0 = Monday); a name is used only on a slot whose synthetic closing days include it, so SUTRA never shows an attraction on a day it is really closed. Museum closing days were checked against official pages on 2026-11-09; hours change, confirm before you go.",
+ "note": "Display names for activity slots. The inventory behind them is SYNTHETIC: prices, times and availability are not real. `closed` is the real weekly closing day (0 = Monday); a name is used only on a slot whose synthetic closing days include it, so Surely never shows an attraction on a day it is really closed. Museum closing days were checked against official pages on 2026-11-09; hours change, confirm before you go.",
  "last_checked": "2026-11-09",
  "cities": {
   "ROM": [

@@ -8,7 +8,7 @@ to run on the real ones.
 ## One seam
 
 Every supplier call after the solver goes through one class, `TBOClient` in
-[`solver/sutra_solver/watch/client.py`](../solver/sutra_solver/watch/client.py). The engine never builds a TBO request
+[`solver/surely_solver/watch/client.py`](../solver/surely_solver/watch/client.py). The engine never builds a TBO request
 itself. Going live means:
 
 1. Point `TBO_URL` at TBO's endpoints (one per product: Air, Hotel, Sightseeing).
@@ -20,7 +20,7 @@ The cadence, the risk score, the repair solver, the checker, the platform rules 
 
 ## The complete contract
 
-The table is generated from [`solver/sutra_solver/watch/contract.py`](../solver/sutra_solver/watch/contract.py), and
+The table is generated from [`solver/surely_solver/watch/contract.py`](../solver/surely_solver/watch/contract.py), and
 [`solver/tests/test_tbo_contract.py`](../solver/tests/test_tbo_contract.py) keeps it complete: it runs the whole
 post-booking journey (book, watch, a price-drop rebook, an upgrade, a traveller's activity, a cancelled flight and its
 fix) against the mock, records every supplier call, and fails if Surely calls a method, sends a field or reads a field
@@ -70,5 +70,5 @@ mapping goes in `TBOClient`.
 
 ```
 uv run --package surely-tbosim uvicorn surely_tbosim.app:app --port 8010
-uv run --package sutra-solver pytest solver/tests/test_tbo_contract.py
+uv run --package surely-solver pytest solver/tests/test_tbo_contract.py
 ```

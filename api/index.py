@@ -7,7 +7,7 @@ from pathlib import Path
 
 _SRC = Path(__file__).resolve().parent / "_src"
 sys.path.insert(0, str(_SRC))
-os.environ.setdefault("SUTRA_FACTS", str(_SRC / "facts"))
+os.environ.setdefault("SURELY_FACTS", str(_SRC / "facts"))
 os.environ.setdefault("REPORTS_DIR", str(_SRC / "reports"))
 
 from surely_hosted.app import app  # noqa: E402

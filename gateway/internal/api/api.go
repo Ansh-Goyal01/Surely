@@ -10,10 +10,10 @@ import (
 	"os"
 	"time"
 
-	"sutra/gateway/internal/core"
-	"sutra/gateway/internal/intake"
-	"sutra/gateway/internal/solver"
-	"sutra/gateway/internal/trips"
+	"surely/gateway/internal/core"
+	"surely/gateway/internal/intake"
+	"surely/gateway/internal/solver"
+	"surely/gateway/internal/trips"
 )
 
 const (
