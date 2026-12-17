@@ -1,9 +1,11 @@
-// The workspace store: one source of truth for the conversation and the trip, saved to localStorage and restored on
-// reload (spec 3.1). Actions are plain async functions over a module-level state, so a long planning call can never act
+// The workspace store: one source of truth for the conversation and the trip. It lives for one visit only: every open
+// or reload of the planner starts a fresh conversation. Bookings the traveller holds or makes are what outlast the visit;
+// they are saved on this device by ../../bookingStore and can be reopened from "Your bookings". Actions are plain async functions over a module-level state, so a long planning call can never act
 // on stale state. Everything the UI shows comes from server responses; nothing is computed here.
 import { useSyncExternalStore } from "react";
 
 import { api, ApiError, type Itinerary } from "../../api";
+import { getSaved, rememberQuote } from "../../bookingStore";
 import type { AgentMeta, Brief, Bundle, ChatMessage, DayEditOp, EditResult, Followup, Idea, TabId, TurnResult, WorkspacePlan } from "./types";
 import { ws } from "./wsApi";
 
@@ -16,32 +18,16 @@ export type WsState = {
   ready: boolean;
 };
 
-const KEY = "surely.workspace.v1";
-const PERSISTED: (keyof WsState)[] = ["messages", "brief", "plan", "options", "selected", "bundle", "followups", "pendingEdit", "tab", "mode"];
 const initial: WsState = {
   today: "2027-05-20", names: {}, messages: [], brief: null, plan: null, options: [], selected: null, bundle: null, followups: [],
   pendingEdit: null, busy: "idle", error: null, tab: "overview", mode: "traveller", agent: null, ready: false,
 };
 
-function load(): WsState {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) return { ...initial, ...JSON.parse(raw) };
-  } catch { /* private window or blocked storage: start fresh */ }
-  return { ...initial };
-}
-
-let state: WsState = load();
+let state: WsState = { ...initial };
 const listeners = new Set<() => void>();
 
 function set(patch: Partial<WsState> | ((s: WsState) => Partial<WsState>)) {
   state = { ...state, ...(typeof patch === "function" ? patch(state) : patch) };
-  try {
-    const keep: Record<string, unknown> = {};
-    for (const k of PERSISTED) keep[k] = state[k];
-    (keep.messages as ChatMessage[]) = state.messages.slice(-60);
-    localStorage.setItem(KEY, JSON.stringify(keep));
-  } catch { /* storage full or blocked: the workspace still works for this visit */ }
   listeners.forEach((l) => l());
 }
 
@@ -132,6 +118,7 @@ export async function runPlan(brief: Brief) {
       return;
     }
     const reg = await ws.register(plan.spec, plan.options.map((o) => o.itinerary));
+    reg.options.forEach((r) => rememberQuote(r.booking_id, r.seal, plan.brief, r.label));
     const options: PlannedOption[] = plan.options.map((o, i) => ({ label: o.itinerary.label, itinerary: o.itinerary, differs: o.differs, bookingId: reg.options[i]?.booking_id ?? null }));
     set({ plan, options, brief: plan.brief, busy: "idle" });
     patchMessage(pid, (m) => ({ ...m, text: `${options.length} valid trip${options.length === 1 ? "" : "s"} found in ${plan.seconds.toFixed(1)} s` }));
@@ -226,6 +213,7 @@ export async function applyEdit() {
     const itn = { ...e.itinerary, label };
     const bundle = await ws.workspace(e.brief, itn, s.today);
     const reg = await ws.register(bundle.spec, [itn]);
+    reg.options.forEach((r) => rememberQuote(r.booking_id, r.seal, e.brief, label));
     const planned: PlannedOption = { label, itinerary: itn, differs: ["Your edited trip"], bookingId: reg.options[0]?.booking_id ?? null };
     const comparison = await ws.compare(e.brief, [{ itinerary: itn, differs: planned.differs }], s.today);
     set({ brief: e.brief, options: [planned], selected: label, bundle, pendingEdit: null, busy: "idle", followups: [],
@@ -263,12 +251,26 @@ export async function answerFollowup(patch: Partial<Brief> | null, label: string
 export function setTab(tab: TabId) { set({ tab }); }
 export function setMode(mode: "traveller" | "agent") { set({ mode }); }
 
-export async function reset() {
-  try { localStorage.removeItem(KEY); } catch { /* ignore */ }
+/** Start a new trip: clears this visit's conversation. Saved bookings stay (they are on this device, not in the chat),
+    and the server is not reset, because on a shared server that would wipe other people's bookings too. */
+export function reset() {
   const keep = { today: state.today, names: state.names, agent: state.agent, ready: true, mode: state.mode };
   state = { ...initial, ...keep };
   listeners.forEach((l) => l());
-  await api.reset().catch(() => undefined);
+}
+
+/** Reopen a booking saved on this device: its trip becomes the open trip, on the Bookings tab. */
+export async function openSaved(id: string) {
+  const entry = getSaved(id);
+  if (!entry || state.busy !== "idle") return;
+  const label = entry.label || entry.booking.itinerary.label || "your_trip";
+  rememberQuote(id, entry.seal, entry.brief, label);
+  set({
+    brief: (entry.brief as Brief | null) ?? null, plan: null, followups: [], pendingEdit: null, bundle: null, error: null,
+    options: [{ label, itinerary: entry.booking.itinerary, differs: ["Your booked trip"], bookingId: id }], selected: label, tab: "bookings",
+  });
+  say(`Opened your booking ${id}.`);
+  await loadBundle();
 }
 
 export const agentLabel = (a: AgentMeta | undefined) =>

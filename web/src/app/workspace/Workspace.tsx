@@ -8,7 +8,7 @@ import { Overview } from "./Overview";
 import { ShareTab } from "./ShareTab";
 import { BookingsTab, LiveTab } from "./TripActions";
 import type { TabId } from "./types";
-import { init, setMode, setTab, titleOf, useWorkspace } from "./useWorkspace";
+import { init, reset, setMode, setTab, titleOf, useWorkspace } from "./useWorkspace";
 import "./workspace.css";
 
 const MapTab = lazy(() => import("./MapTab").then((m) => ({ default: m.MapTab }))); // Leaflet loads only with the map
@@ -51,6 +51,8 @@ export function Workspace() {
                 <button key={t.id} id={`tab-${t.id}`} type="button" role="tab" aria-selected={s.tab === t.id} aria-controls={`panel-${t.id}`}
                   tabIndex={s.tab === t.id ? 0 : -1} onClick={() => setTab(t.id)} onKeyDown={(e) => onTabKey(e, i)}>{t.label}</button>))}
             </div>
+            {(s.messages.length > 0 || s.selected) && (
+              <button type="button" className="link code new-trip" disabled={s.busy !== "idle"} onClick={() => reset()}>New trip</button>)}
             <div className="mode-toggle" role="group" aria-label="Who is using Surely">
               <button type="button" aria-pressed={s.mode === "traveller"} onClick={() => setMode("traveller")}>Traveller</button>
               <button type="button" aria-pressed={s.mode === "agent"} onClick={() => setMode("agent")}>Agent</button>

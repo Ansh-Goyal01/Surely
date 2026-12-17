@@ -2,14 +2,13 @@ import { useEffect, useState } from "react";
 
 import { Empty, SourceChip, Spinner, dayMonth } from "./Bits";
 import type { PackItem } from "./types";
-import { useWorkspace } from "./useWorkspace";
+import { getSaved, setPacked } from "../../bookingStore";
+import { selectedOption, useWorkspace } from "./useWorkspace";
 
-const KEY = "surely.packed.v1";
-const loadPacked = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? "[]"); } catch { return []; } };
-
-function PackingList({ items }: { items: PackItem[] }) {
-  const [done, setDone] = useState<string[]>(loadPacked);
-  useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch { /* storage blocked */ } }, [done]);
+/** Ticks last for this visit; for a trip that has been held or booked they are kept with the saved booking. */
+function PackingList({ items, bookingId }: { items: PackItem[]; bookingId: string | null }) {
+  const [done, setDone] = useState<string[]>(() => getSaved(bookingId)?.packed ?? []);
+  useEffect(() => { if (bookingId && getSaved(bookingId)) setPacked(bookingId, done); }, [done, bookingId]);
   return (
     <ul className="packing">{items.map((p) => (
       <li key={p.item}>
@@ -28,6 +27,7 @@ export function ByGoTab() {
   if (!s.selected) return <Empty title="Open a trip for its “no Googling” pack">Visa, weather, packing, money, safety and more, each with its source.</Empty>;
   if (!s.bundle) return <p className="plan-wait"><Spinner label="Gathering the facts…" /></p>;
   const b = s.bundle.bygo;
+  const bookingId = selectedOption(s)?.bookingId ?? null;
   return (
     <div className="bygo-tab">
       <header className="pane-head"><h2>Before you go</h2><span className="code">Every fact has a source and a date · rules change: confirm official sites</span></header>
@@ -48,7 +48,7 @@ export function ByGoTab() {
           <div className="table-wrap"><table className="cmp"><thead><tr><th scope="col">City</th><th scope="col">Dates</th><th scope="col">Usual high / low</th><th scope="col">Rainy days</th></tr></thead>
             <tbody>{b.weather.map((w) => <tr key={w.city}><th scope="row">{w.name}</th><td>{w.nights}</td><td>{Math.round(w.high_c)}° / {Math.round(w.low_c)}°C</td><td>{w.rainy_days_pct}%</td></tr>)}</tbody></table></div>
           <p className="code note">What is usual (2015 to 2024 averages for a grid cell near the city), not a forecast.</p></section>)}
-      <section aria-label="Packing list"><h3>What to pack</h3><PackingList items={b.packing} /></section>
+      <section aria-label="Packing list"><h3>What to pack</h3><PackingList key={bookingId ?? "none"} items={b.packing} bookingId={bookingId} /></section>
       {b.closures.length > 0 && (
         <section aria-label="Closures and holidays"><h3>Closures and holidays on your dates</h3>
           <ul className="facts">{b.closures.map((c) => <li key={c.date + c.name}><b>{dayMonth(c.date)}: {c.name} ({c.country})</b><p>{c.note}</p><SourceChip source={c.source} label="Nager.Date" /></li>)}</ul></section>)}

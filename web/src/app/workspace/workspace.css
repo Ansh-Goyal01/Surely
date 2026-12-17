@@ -490,3 +490,12 @@ table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 .leaflet-tooltip.lm-tip b { font-family: var(--font-display); font-weight: 500; font-size: 14px; margin-right: 4px; }
 .leaflet-tooltip.lm-tip i { font-style: normal; color: var(--muted); margin-left: 4px; }
 .leaflet-tooltip.lm-tip-quiet { color: var(--muted); }
+
+/* bookings saved on this device (the planner itself starts fresh every visit) */
+.saved-bookings { margin: 0 0 2rem; }
+.saved-bookings ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.saved-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.saved-main { display: grid; gap: 0.15rem; flex: 1 1 14rem; min-width: 0; }
+.saved-main small { color: var(--muted); }
+.saved-actions { display: inline-flex; align-items: center; gap: 0.8rem; }
+.ws-bar .new-trip { margin-left: auto; }

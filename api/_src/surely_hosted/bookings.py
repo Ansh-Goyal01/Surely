@@ -3,7 +3,14 @@
 This mirrors `gateway/internal/{trips,approval,booking,saga,qa}` closely enough for the planner's Bookings and
 Live trip tabs: a booking goes quoted -> held -> confirmed through a mock supplier, every hold, booking, cancellation
 and repair needs a one-use approval token bound to exactly one action on one resource, and a failed step rolls the
-earlier ones back. All state is in memory (one process), which is what a hosted demo needs.
+earlier ones back.
+
+State lives in memory, but a serverless host runs many short-lived instances, so memory alone loses bookings and mixes
+them up between instances. Every booking is therefore also returned as a *seal*: the whole record, compressed and
+signed with a secret every instance shares. The browser keeps the seal for the bookings it made; when a request lands
+on an instance that has never seen the booking, the browser hands the seal back and the instance restores the record
+exactly as it was (a forged or edited seal is refused). Booking ids and supplier references are random, so two
+instances never hand out the same id.
 """
 
 from __future__ import annotations
@@ -16,8 +23,9 @@ import os
 import secrets
 import threading
 import time
+import zlib
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime, timezone
 from typing import Any, Callable
 
 QUOTED, HELD, CONFIRMED, CANCELLED, PARTIAL = "quoted", "held", "confirmed", "cancelled", "partial"
@@ -44,10 +52,57 @@ def inr(n: int) -> str:
     return ("-" if n < 0 else "") + "₹" + ((head + "," + tail) if head else tail)
 
 
+def shared_secret() -> tuple[bytes, bool]:
+    """The signing secret for approvals and seals, and whether every instance of this deployment shares it.
+
+    APPROVAL_SECRET wins. On Vercel without it, the secret is derived from the project id, which every instance of the
+    project sees, so tokens and seals made on one instance verify on another. Locally (one process) a random secret is
+    fine."""
+    explicit = os.environ.get("APPROVAL_SECRET", "")
+    if explicit:
+        return explicit.encode(), True
+    stable = next((os.environ[k] for k in ("VERCEL_PROJECT_ID", "VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_GIT_REPO_ID")
+                   if os.environ.get(k)), "")
+    if stable:
+        return hashlib.sha256(b"surely-demo-secret:" + stable.encode()).digest(), True
+    return secrets.token_bytes(32), False
+
+
+SECRET, SECRET_SHARED = shared_secret()
+
+
+class BadSeal(Exception):
+    pass
+
+
+def seal(record: dict) -> str:
+    """A signed, compressed copy of a record that any instance with the shared secret can restore."""
+    raw = zlib.compress(json.dumps(record, separators=(",", ":"), sort_keys=True).encode(), 9)
+    body = base64.urlsafe_b64encode(raw).decode().rstrip("=")
+    return f"{body}.{hmac.new(SECRET, body.encode(), hashlib.sha256).hexdigest()}"
+
+
+def unseal(token: str) -> dict:
+    body, _, sig = (token or "").partition(".")
+    if not body or not sig or not hmac.compare_digest(sig, hmac.new(SECRET, body.encode(), hashlib.sha256).hexdigest()):
+        raise BadSeal("this saved booking could not be verified")
+    try:
+        out = json.loads(zlib.decompress(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4))))
+    except (ValueError, zlib.error) as exc:
+        raise BadSeal("this saved booking could not be read") from exc
+    if not isinstance(out, dict):
+        raise BadSeal("this saved booking could not be read")
+    return out
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
 # ---- approvals: one-use, scoped, signed tokens --------------------------------------------------------------------
 class Approvals:
     def __init__(self, secret: bytes | None = None, ttl_s: int = 600) -> None:
-        self.secret = secret or os.environ.get("APPROVAL_SECRET", "").encode() or secrets.token_bytes(32)
+        self.secret = secret or SECRET
         self.ttl = ttl_s
         self.spent: set[str] = set()
         self.lock = threading.Lock()
@@ -98,14 +153,15 @@ class Supplier:
             if key in self.done:
                 return self.done[key]
             self.seq += 1
-            self.done[key] = fmt % self.seq
+            # random, not a counter: a counter restarts on every serverless instance and would repeat references
+            self.done[key] = fmt % secrets.token_hex(3).upper()
             return self.done[key]
 
     def hold(self, key: str, item_id: str) -> str:
-        return self._next(key, "HOLD-%04d")
+        return self._next(key, "HOLD-%s")
 
     def confirm(self, key: str, hold_ref: str) -> str:
-        return self._next(key, "VCH-%04d")
+        return self._next(key, "VCH-%s")
 
     def cancel(self, key: str, item_id: str) -> None:
         return None
@@ -185,16 +241,37 @@ class Bookings:
         items, total = parse_items(itn)
         with self.lock:
             self.seq += 1
-            b = {"id": f"BK-{self.seq:04d}", "status": QUOTED, "spec": spec, "itinerary": itn, "items": items,
-                 "total": total, "synthetic": True}
+            bid = f"BK-{secrets.token_hex(4).upper()}"  # random: instances never collide, a stale id never matches
+            while bid in self.bookings:
+                bid = f"BK-{secrets.token_hex(4).upper()}"
+            b = {"id": bid, "status": QUOTED, "spec": spec, "itinerary": itn, "items": items,
+                 "total": total, "synthetic": True, "created_at": _now(), "rev": 1}
             self.bookings[b["id"]] = b
-            return json.loads(json.dumps(b))
+            return self.get(bid)
 
     def get(self, bid: str) -> dict:
+        """A copy of the booking with its seal attached, so the caller can keep it."""
         with self.lock:
             if bid not in self.bookings:
                 raise NotFound("booking not found")
-            return json.loads(json.dumps(self.bookings[bid]))
+            out = json.loads(json.dumps(self.bookings[bid]))
+            out["seal"] = seal(self.bookings[bid])
+            return out
+
+    def restore(self, token: str) -> dict:
+        """Load a sealed booking into this instance (keeping whichever copy is newer) and return it."""
+        rec = unseal(token)
+        if not isinstance(rec.get("id"), str) or not rec["id"].startswith("BK-") or not isinstance(rec.get("items"), list):
+            raise BadSeal("this saved booking is not a booking")
+        with self.lock:
+            have = self.bookings.get(rec["id"])
+            if have is None or int(have.get("rev", 0)) < int(rec.get("rev", 0)):
+                self.bookings[rec["id"]] = rec
+            return self.get(rec["id"])
+
+    def _bump(self, b: dict) -> None:
+        b["rev"] = int(b.get("rev", 0)) + 1
+        b["updated_at"] = _now()
 
     def live(self, bid: str) -> dict:
         if bid not in self.bookings:
@@ -208,6 +285,7 @@ class Bookings:
                 if it["id"] in policies:
                     it["policy"] = policies[it["id"]]
             b["policies_as_of"] = as_of
+            self._bump(b)
 
     def _key(self, saga: str) -> Callable[[str, str], str]:
         self.attempts[saga] = self.attempts.get(saga, 0) + 1
@@ -234,6 +312,9 @@ class Bookings:
                 steps.append(Step(f"hold {it['id']}", do, undo))
             res = run_saga(f"hold:{bid}:{key}", steps)
             refresh(b)
+            if b["status"] == HELD:
+                b["held_at"] = _now()
+            self._bump(b)
             return res, self.get(bid)
 
     def confirm(self, bid: str, key: str) -> tuple[dict, dict]:
@@ -252,6 +333,9 @@ class Bookings:
                 steps.append(Step(f"confirm {it['id']}", do, undo))
             res = run_saga(f"confirm:{bid}:{key}", steps)
             refresh(b)
+            if b["status"] == CONFIRMED:
+                b["booked_at"] = _now()
+            self._bump(b)
             return res, self.get(bid)
 
     def cancel_item(self, bid: str, item_id: str, key: str) -> tuple[dict, dict]:
@@ -271,6 +355,7 @@ class Bookings:
                 it["status"] = before
             res = run_saga(f"cancel:{bid}:{item_id}:{key}", [Step(f"cancel {item_id}", do, undo)])
             refresh(b)
+            self._bump(b)
             return res, self.get(bid)
 
     def apply_repair(self, bid: str, key: str, proposal: dict) -> tuple[dict, dict]:
@@ -307,6 +392,7 @@ class Bookings:
             steps.append(Step("commit", commit, uncommit))
             res = run_saga(f"repair:{bid}:{key}", steps)
             refresh(b)
+            self._bump(b)
             return res, self.get(bid)
 
     def reset(self) -> None:
