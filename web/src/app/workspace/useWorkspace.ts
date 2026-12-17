@@ -144,6 +144,26 @@ export async function selectOption(label: string) {
   await loadBundle();
 }
 
+/** How long a picked trip's card stays highlighted before its day-by-day plan opens. */
+export const OPEN_DELAY_MS = 1500;
+let openTimer: ReturnType<typeof setTimeout> | null = null;
+function cancelOpen() { if (openTimer) clearTimeout(openTimer); openTimer = null; }
+
+/** "Open this trip": highlight the card now, then open the trip's day-by-day plan. The plan is fetched during the highlight.
+    Nothing opens if the traveller picks another trip, moves to another tab or starts a new trip in the meantime. */
+export async function openOption(label: string) {
+  const opt = state.options.find((o) => o.label === label);
+  if (!opt) return;
+  cancelOpen();
+  const id = opt.itinerary.id;
+  openTimer = setTimeout(() => {
+    openTimer = null;
+    const s = state;
+    if (s.selected === label && s.tab === "overview" && selectedOption(s)?.itinerary.id === id) set({ tab: "day" });
+  }, OPEN_DELAY_MS);
+  await selectOption(label);
+}
+
 export async function loadBundle() {
   const s = state;
   const opt = selectedOption(s);
@@ -254,6 +274,7 @@ export function setMode(mode: "traveller" | "agent") { set({ mode }); }
 /** Start a new trip: clears this visit's conversation. Saved bookings stay (they are on this device, not in the chat),
     and the server is not reset, because on a shared server that would wipe other people's bookings too. */
 export function reset() {
+  cancelOpen();
   const keep = { today: state.today, names: state.names, agent: state.agent, ready: true, mode: state.mode };
   state = { ...initial, ...keep };
   listeners.forEach((l) => l());
@@ -275,3 +296,6 @@ export async function openSaved(id: string) {
 
 export const agentLabel = (a: AgentMeta | undefined) =>
   !a ? "" : a.source === "llm" ? `Read by ${a.provider ?? "AI"}${a.model ? ` (${a.model})` : ""}` : `Read by the offline parser${a.fallback ? ` · ${a.fallback}` : ""}`;
+
+/** Tests only: start from a known state. */
+export function _resetForTests(patch: Partial<WsState> = {}) { cancelOpen(); state = { ...initial, ...patch }; listeners.forEach((l) => l()); }
