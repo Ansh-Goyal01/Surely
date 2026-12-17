@@ -67,14 +67,13 @@ function fresh() {
   }
   forgotten.forEach((id) => { delete disk[id]; }); // removed here, even if storage refused to write the removal
   saved = disk;
-  let merged = false;
+  const merged: string[] = [];
   for (const [id, p] of pending) { // ticks made here on a quote that another tab has since held: add them to its copy
     if (!saved[id]) continue;
     saved = { ...saved, [id]: withProgress(saved[id], p) };
-    pending.delete(id);
-    merged = true;
+    merged.push(id);
   }
-  if (merged) commit();
+  if (merged.length && commit()) merged.forEach((id) => pending.delete(id)); // kept to merge again if storage refused
 }
 
 function withProgress(have: SavedBooking, p: Progress): SavedBooking {
@@ -96,11 +95,16 @@ function olderThan(a: Booking, aSeal: string | null, b: Booking, bSeal: string |
 const hadOnDisk = new Set<string>(Object.keys(saved)); // ids this tab saw on disk; gone later means another tab forgot it
 const forgotten = new Set<string>(); // ids removed in this tab
 
-function commit() {
+/** Writes the saved bookings; false when storage refused, so the change is kept for this visit only. */
+function commit(): boolean {
   list = sorted();
-  try { storage()?.setItem(KEY, JSON.stringify(saved)); Object.keys(saved).forEach((id) => hadOnDisk.add(id)); }
-  catch { /* storage full or blocked: kept for this visit only */ }
+  let wrote = false;
+  try {
+    const ls = storage();
+    if (ls) { ls.setItem(KEY, JSON.stringify(saved)); Object.keys(saved).forEach((id) => hadOnDisk.add(id)); wrote = true; }
+  } catch { /* storage full or blocked: kept for this visit only */ }
   listeners.forEach((l) => l());
+  return wrote;
 }
 
 // another tab booked or changed something: pick it up

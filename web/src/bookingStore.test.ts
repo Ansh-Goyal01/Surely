@@ -153,4 +153,18 @@ describe("bookings saved on this device", () => {
     expect(store.getSaved("BK-JJJJ0010")).toBeNull();
     expect(JSON.parse(ls.getItem("surely.bookings.v2")!)["BK-JJJJ0010"]).toBeUndefined();
   });
+  it("keeps quote ticks for this visit if saving their merge into another tab's copy fails", () => {
+    store.rememberQuote("BK-LLLL0012", "seal-l", null, "cheapest");
+    store.setPacked("BK-LLLL0012", ["Charger"]);
+    const disk = JSON.parse(ls.getItem("surely.bookings.v2")!);
+    const theirs = booking("BK-LLLL0012", "held", { rev: 1 } as Partial<Booking>);
+    disk["BK-LLLL0012"] = { id: theirs.id, booking: theirs, seal: theirs.seal, brief: null, label: "", savedAt: "2027-05-20T00:00:00Z", updatedAt: "2027-05-20T00:00:00Z" };
+    ls.setItem("surely.bookings.v2", JSON.stringify(disk)); // another tab held it
+    const real = ls.setItem.bind(ls);
+    ls.setItem = () => { throw new Error("quota"); };
+    try { store.sealOf("BK-LLLL0012"); } finally { ls.setItem = real; } // the merge is not written
+    store.sealOf("BK-LLLL0012"); // the next re-read starts from the disk copy again
+    expect(store.getSaved("BK-LLLL0012")!.packed).toEqual(["Charger"]);
+    expect(JSON.parse(ls.getItem("surely.bookings.v2")!)["BK-LLLL0012"].packed).toEqual(["Charger"]);
+  });
 });
