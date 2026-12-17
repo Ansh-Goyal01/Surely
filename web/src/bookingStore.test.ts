@@ -167,4 +167,17 @@ describe("bookings saved on this device", () => {
     expect(store.getSaved("BK-LLLL0012")!.packed).toEqual(["Charger"]);
     expect(JSON.parse(ls.getItem("surely.bookings.v2")!)["BK-LLLL0012"].packed).toEqual(["Charger"]);
   });
+  it("keeps quote ticks if this tab's own save of the held copy fails too", () => {
+    store.rememberQuote("BK-MMMM0013", "seal-m", null, "cheapest");
+    store.setDocs("BK-MMMM0013", { visa: "Done" });
+    const disk = JSON.parse(ls.getItem("surely.bookings.v2")!);
+    const theirs = booking("BK-MMMM0013", "held", { rev: 1 } as Partial<Booking>);
+    disk["BK-MMMM0013"] = { id: theirs.id, booking: theirs, seal: theirs.seal, brief: null, label: "", savedAt: "2027-05-20T00:00:00Z", updatedAt: "2027-05-20T00:00:00Z" };
+    ls.setItem("surely.bookings.v2", JSON.stringify(disk)); // another tab held it
+    const real = ls.setItem.bind(ls);
+    ls.setItem = () => { throw new Error("quota"); };
+    try { store.noteBooking(booking("BK-MMMM0013", "held", { rev: 1 } as Partial<Booking>)); } finally { ls.setItem = real; }
+    store.sealOf("BK-MMMM0013"); // storage works again: the next re-read starts from the disk copy
+    expect(store.getSaved("BK-MMMM0013")!.docs).toEqual({ visa: "Done" });
+  });
 });

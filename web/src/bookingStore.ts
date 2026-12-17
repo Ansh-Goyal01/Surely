@@ -142,13 +142,12 @@ export function noteBooking(b: Booking | null | undefined): void {
   if (have && olderThan(b, seal, have.booking, have.seal)) return; // another tab already saved a later copy: an older one never replaces it
   const ctx = context.get(b.id);
   const early = have ? {} : pending.get(b.id) ?? {};
-  pending.delete(b.id);
   forgotten.delete(b.id);
   saved = { ...saved, [b.id]: {
     ...(have ?? { id: b.id, savedAt: now(), brief: ctx?.brief ?? null, label: ctx?.label ?? b.itinerary?.label ?? "", ...early }),
     booking: strip(b), seal: seal ?? have?.seal ?? null, updatedAt: now(),
   } };
-  commit();
+  if (commit()) pending.delete(b.id); // quote ticks stay pending until a write that holds them succeeds
 }
 
 function patch(id: string, p: Progress) {
