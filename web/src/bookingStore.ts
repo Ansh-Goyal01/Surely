@@ -65,9 +65,36 @@ function fresh() {
   for (const [id, mine] of Object.entries(saved)) { // kept for this visit only if storage refused it
     if (!disk[id] && !hadOnDisk.has(id)) disk[id] = mine;
   }
+  forgotten.forEach((id) => { delete disk[id]; }); // removed here, even if storage refused to write the removal
   saved = disk;
+  let merged = false;
+  for (const [id, p] of pending) { // ticks made here on a quote that another tab has since held: add them to its copy
+    if (!saved[id]) continue;
+    saved = { ...saved, [id]: withProgress(saved[id], p) };
+    pending.delete(id);
+    merged = true;
+  }
+  if (merged) commit();
+}
+
+function withProgress(have: SavedBooking, p: Progress): SavedBooking {
+  const out = { ...have };
+  if (p.paid) out.paid = true;
+  if (p.docs) out.docs = { ...have.docs, ...p.docs };
+  if (p.packed) out.packed = [...new Set([...(have.packed ?? []), ...p.packed])];
+  return out;
+}
+
+/** The server's order for two copies of one booking (``_newer`` in hosted/surely_hosted/bookings.py): the later
+    revision, then the later change, then a fixed order on the seal, so every tab settles on the same copy. */
+function olderThan(a: Booking, aSeal: string | null, b: Booking, bSeal: string | null): boolean {
+  if (revOf(a) !== revOf(b)) return revOf(a) < revOf(b);
+  const ta = a.updated_at ?? "", tb = b.updated_at ?? "";
+  if (ta !== tb) return ta < tb;
+  return (aSeal ?? "") < (bSeal ?? "");
 }
 const hadOnDisk = new Set<string>(Object.keys(saved)); // ids this tab saw on disk; gone later means another tab forgot it
+const forgotten = new Set<string>(); // ids removed in this tab
 
 function commit() {
   list = sorted();
@@ -108,10 +135,11 @@ export function noteBooking(b: Booking | null | undefined): void {
   fresh();
   const have = saved[b.id];
   if (!have && b.status === "quoted") return; // a quote is not a booking yet
-  if (have && revOf(have.booking) > revOf(b)) return; // another tab already saved a later copy: an older one never replaces it
+  if (have && olderThan(b, seal, have.booking, have.seal)) return; // another tab already saved a later copy: an older one never replaces it
   const ctx = context.get(b.id);
   const early = have ? {} : pending.get(b.id) ?? {};
   pending.delete(b.id);
+  forgotten.delete(b.id);
   saved = { ...saved, [b.id]: {
     ...(have ?? { id: b.id, savedAt: now(), brief: ctx?.brief ?? null, label: ctx?.label ?? b.itinerary?.label ?? "", ...early }),
     booking: strip(b), seal: seal ?? have?.seal ?? null, updatedAt: now(),
@@ -139,6 +167,7 @@ export function forgetBooking(id: string) {
   if (!saved[id]) return;
   const { [id]: _gone, ...rest } = saved;
   saved = rest;
+  forgotten.add(id);
   commit();
 }
 
@@ -147,4 +176,4 @@ export function useSavedBookings(): SavedBooking[] {
 }
 
 /** For tests: start over with an empty store. */
-export function _resetForTests() { saved = {}; list = []; seals.clear(); context.clear(); pending.clear(); hadOnDisk.clear(); }
+export function _resetForTests() { saved = {}; list = []; seals.clear(); context.clear(); pending.clear(); hadOnDisk.clear(); forgotten.clear(); }

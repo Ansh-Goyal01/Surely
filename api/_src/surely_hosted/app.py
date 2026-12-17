@@ -179,7 +179,7 @@ def ensure(bid: str, token: str) -> None:
 
 def approve_on(bid: str, token: str, action: str, resource: str) -> None:
     """Spend an approval and record it inside the booking, so the seal it returns carries the spend to every instance."""
-    bookings.mark_spent(bid, approvals.check(token, action, resource)["n"])
+    bookings.mark_spent(bid, approvals.check(token, action, resource))
 
 
 @app.post("/api/approvals")

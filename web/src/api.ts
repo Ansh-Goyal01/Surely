@@ -43,7 +43,7 @@ export type Booking = {
   id: string; status: string; spec: Record<string, unknown>; itinerary: Itinerary; items: Item[]; total: number;
   synthetic: boolean; policies_as_of?: string;
   /** Hosted server only: a signed copy any instance can restore, and when it was held / booked. */
-  seal?: string; held_at?: string; booked_at?: string; created_at?: string; rev?: number;
+  seal?: string; held_at?: string; booked_at?: string; created_at?: string; updated_at?: string; rev?: number;
 };
 export type SagaResult = { status: string; error?: string; steps?: unknown[] };
 

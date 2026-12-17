@@ -148,3 +148,36 @@ def test_two_copies_at_the_same_revision_settle_on_the_same_one_everywhere():
     one.restore(seal(a)); one.restore(seal(b))
     two.restore(seal(b)); two.restore(seal(a))
     assert one.get(a["id"])["status"] == two.get(a["id"])["status"] == "confirmed"
+
+
+def test_every_unexpired_approval_stays_spent_however_many_were_used():
+    """A token is kept in the booking until it expires, not until 32 newer ones push it out (review finding)."""
+    import time
+
+    from surely_hosted.bookings import ApprovalRequired, Bookings
+    bid = "BK-SPENT001"
+    one = Bookings()
+    one.restore(seal({"id": bid, "items": [], "rev": 1, "updated_at": "2027-05-20T10:00:00+00:00", "status": "confirmed"}))
+    one.mark_spent(bid, {"n": "long-gone", "exp": int(time.time()) - 5})  # an expired approval needs no remembering
+    ap = Approvals()
+    toks = [ap.issue("apply_repair", bid, "t")[0] for _ in range(40)]
+    for t in toks:
+        one.mark_spent(bid, ap.check(t, "apply_repair", bid))
+    carried = unseal(one.get(bid)["seal"])["spent"]
+    assert len(carried) == 40 and "long-gone" not in str(carried)
+    cold = Approvals()
+    cold.seed(carried)
+    with pytest.raises(ApprovalRequired, match="already used"):
+        cold.check(toks[0], "apply_repair", bid)
+
+
+def test_spent_approvals_from_older_seals_are_still_honoured():
+    """Seals saved by the previous build carry bare nonces; they still count as spent."""
+    ap = Approvals()
+    tok = ap.issue("hold_trip", "BK-OLDSEAL1", "t")[0]
+    n = ap.check(tok, "hold_trip", "BK-OLDSEAL1")["n"]
+    cold = Approvals()
+    cold.seed([n])
+    from surely_hosted.bookings import ApprovalRequired
+    with pytest.raises(ApprovalRequired, match="already used"):
+        cold.check(tok, "hold_trip", "BK-OLDSEAL1")

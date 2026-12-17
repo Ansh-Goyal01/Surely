@@ -52,14 +52,14 @@ describe("bookings saved on this device", () => {
   });
 
   it("saves a held booking with its brief, and keeps the latest copy and seal as it changes", () => {
-    store.noteBooking(booking("BK-AAAA0001", "held", { held_at: "2027-05-20T10:00:00+00:00" }));
+    store.noteBooking(booking("BK-AAAA0001", "held", { held_at: "2027-05-20T10:00:00+00:00", rev: 1 } as Partial<Booking>));
     const held = store.getSaved("BK-AAAA0001")!;
     expect(held.booking.status).toBe("held");
     expect(held.brief).toEqual({ cities: ["ROM"] });
     expect(held.label).toBe("cheapest");
     expect((held.booking as Booking & { seal?: string }).seal).toBeUndefined(); // the seal is kept once, beside it
     store.markPaid("BK-AAAA0001");
-    store.noteBooking(booking("BK-AAAA0001", "confirmed"));
+    store.noteBooking(booking("BK-AAAA0001", "confirmed", { rev: 2 } as Partial<Booking>)); // every change bumps the revision
     const done = store.getSaved("BK-AAAA0001")!;
     expect(done.booking.status).toBe("confirmed");
     expect(done.seal).toBe("seal-BK-AAAA0001-confirmed");
@@ -119,5 +119,38 @@ describe("bookings saved on this device", () => {
     expect(held.packed).toEqual(["Passport"]);
     expect(held.docs).toEqual({ visa: "In progress" });
     expect(JSON.parse(ls.getItem("surely.bookings.v2")!)["BK-GGGG0007"].packed).toEqual(["Passport"]);
+  });
+  it("merges ticks made on a quote into the copy another tab held meanwhile", () => {
+    store.rememberQuote("BK-HHHH0008", "seal-h", null, "cheapest");
+    store.setPacked("BK-HHHH0008", ["Adapter"]);
+    store.setDocs("BK-HHHH0008", { visa: "In progress" });
+    const disk = JSON.parse(ls.getItem("surely.bookings.v2")!);
+    const theirs = booking("BK-HHHH0008", "held", { rev: 1 } as Partial<Booking>);
+    disk["BK-HHHH0008"] = { id: theirs.id, booking: theirs, seal: theirs.seal, brief: null, label: "", savedAt: "2027-05-20T00:00:00Z",
+      updatedAt: "2027-05-20T00:00:00Z", packed: ["Shoes"], docs: { passport: "Done" } };
+    ls.setItem("surely.bookings.v2", JSON.stringify(disk)); // the other tab held it first
+    store.noteBooking(booking("BK-HHHH0008", "held", { rev: 1 } as Partial<Booking>)); // this tab's own answer
+    const kept = store.getSaved("BK-HHHH0008")!;
+    expect(kept.packed).toEqual(expect.arrayContaining(["Shoes", "Adapter"]));
+    expect(kept.docs).toEqual({ passport: "Done", visa: "In progress" });
+    expect(JSON.parse(ls.getItem("surely.bookings.v2")!)["BK-HHHH0008"].packed).toEqual(expect.arrayContaining(["Adapter"]));
+  });
+
+  it("settles two copies at the same revision the way the server does", () => {
+    const at = (t: string, status: string) => booking("BK-IIII0009", status, { rev: 3, updated_at: t } as Partial<Booking>);
+    store.noteBooking(at("2027-05-20T10:00:05+00:00", "confirmed"));
+    store.noteBooking(at("2027-05-20T10:00:00+00:00", "held")); // same revision, earlier change: not newer
+    expect(store.getSaved("BK-IIII0009")!.booking.status).toBe("confirmed");
+    store.noteBooking(at("2027-05-20T10:00:09+00:00", "cancelled")); // same revision, later change: newer
+    expect(store.getSaved("BK-IIII0009")!.booking.status).toBe("cancelled");
+  });
+  it("keeps a booking forgotten for this visit even when storage refuses the write", () => {
+    store.noteBooking(booking("BK-JJJJ0010", "held"));
+    const real = ls.setItem.bind(ls);
+    ls.setItem = () => { throw new Error("quota"); };
+    try { store.forgetBooking("BK-JJJJ0010"); } finally { ls.setItem = real; }
+    store.noteBooking(booking("BK-KKKK0011", "held")); // the next change re-reads the disk, which still has it
+    expect(store.getSaved("BK-JJJJ0010")).toBeNull();
+    expect(JSON.parse(ls.getItem("surely.bookings.v2")!)["BK-JJJJ0010"]).toBeUndefined();
   });
 });

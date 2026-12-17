@@ -99,7 +99,6 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-SPENT_KEEP = 32  # approvals remembered per booking
 
 
 def _newer(a: dict, b: dict) -> bool:
@@ -154,7 +153,10 @@ class Approvals:
     def seed(self, nonces: list[str]) -> None:
         """Mark tokens as spent that another instance already accepted (carried inside a sealed booking)."""
         with self.lock:
-            self.spent.update(n for n in nonces if isinstance(n, str))
+            for n in nonces:  # {"n", "exp"} entries; bare strings from seals saved before expiries were kept
+                nonce = n.get("n") if isinstance(n, dict) else n
+                if isinstance(nonce, str):
+                    self.spent.add(nonce)
 
     def reset(self) -> None:
         with self.lock:
@@ -289,12 +291,16 @@ class Bookings:
                 self.bookings[rec["id"]] = rec
             return self.get(rec["id"])
 
-    def mark_spent(self, bid: str, nonce: str) -> None:
-        """Keep the approvals used on this booking inside it, so a cold instance that restores any later copy refuses
-        the same token again. (A replay against an older copy still needs shared storage to stop; see DECISIONS.)"""
+    def mark_spent(self, bid: str, claims: dict) -> None:
+        """Keep the approvals used on this booking inside it until they expire, so a cold instance that restores any
+        later copy refuses the same token again. An expired token is refused anyway, so it is dropped, which keeps the
+        list short without ever forgetting one that still works. (A replay against an older copy still needs shared
+        storage to stop; see DECISIONS.)"""
+        now = time.time()
         with self.lock:
             b = self.live(bid)
-            b["spent"] = (list(b.get("spent", [])) + [nonce])[-SPENT_KEEP:]
+            kept = [e for e in b.get("spent", []) if not isinstance(e, dict) or e.get("exp", 0) >= now]
+            b["spent"] = kept + [{"n": claims["n"], "exp": int(claims["exp"])}]
 
     def _bump(self, b: dict) -> None:
         b["rev"] = int(b.get("rev", 0)) + 1
