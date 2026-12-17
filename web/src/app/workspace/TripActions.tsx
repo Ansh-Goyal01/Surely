@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { api, ApiError, type Booking, type SimOut } from "../../api";
-import { getSaved, markPaid, setDocs, useSavedBookings } from "../../bookingStore";
+import { getSaved, markPaid, progressOf, setDocs, useSavedBookings } from "../../bookingStore";
 import { BookingPanel, DisruptionConsole, RepairDiff } from "../Console";
 import { Empty, SourceChip, Spinner, clock, inr } from "./Bits";
 import { SavedBookings } from "./SavedBookings";
@@ -33,7 +33,7 @@ const STEPS = ["Review", "Hold all items", "Pay (simulated)", "Confirm"];
 
 function Documents({ booking, bundle }: { booking: Booking; bundle: Bundle | null }) {
   // kept with the saved booking, so each trip has its own checklist
-  const [status, setStatus] = useState<Record<string, string>>(() => getSaved(booking.id)?.docs ?? {});
+  const [status, setStatus] = useState<Record<string, string>>(() => progressOf(booking.id).docs ?? {});
   const set = (k: string, v: string) => { const next = { ...status, [k]: v }; setStatus(next); setDocs(booking.id, next); };
   const rows = useMemo(() => {
     const out: { key: string; label: string; fact?: FactItem; auto?: string }[] = [];

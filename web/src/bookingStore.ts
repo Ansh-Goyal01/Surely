@@ -48,6 +48,9 @@ let list: SavedBooking[] = [];
 const listeners = new Set<() => void>();
 const seals = new Map<string, { seal: string; rev: number }>(); // every booking seen this visit, saved or not
 const context = new Map<string, { brief: unknown; label: string }>(); // what each quote was planned from
+type Progress = Pick<SavedBooking, "paid" | "docs" | "packed">;
+// ticks made on a quote (packing list, document checklist), kept for this visit and saved with it once it is held
+const pending = new Map<string, Progress>();
 
 function sorted() { return Object.values(saved).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)); }
 list = sorted();
@@ -107,21 +110,25 @@ export function noteBooking(b: Booking | null | undefined): void {
   if (!have && b.status === "quoted") return; // a quote is not a booking yet
   if (have && revOf(have.booking) > revOf(b)) return; // another tab already saved a later copy: an older one never replaces it
   const ctx = context.get(b.id);
+  const early = have ? {} : pending.get(b.id) ?? {};
+  pending.delete(b.id);
   saved = { ...saved, [b.id]: {
-    ...(have ?? { id: b.id, savedAt: now(), brief: ctx?.brief ?? null, label: ctx?.label ?? b.itinerary?.label ?? "" }),
+    ...(have ?? { id: b.id, savedAt: now(), brief: ctx?.brief ?? null, label: ctx?.label ?? b.itinerary?.label ?? "", ...early }),
     booking: strip(b), seal: seal ?? have?.seal ?? null, updatedAt: now(),
   } };
   commit();
 }
 
-function patch(id: string, p: Partial<SavedBooking>) {
+function patch(id: string, p: Progress) {
   fresh();
-  if (!saved[id]) return;
+  if (!saved[id]) { pending.set(id, { ...pending.get(id), ...p }); return; } // still a quote: kept until it is held
   saved = { ...saved, [id]: { ...saved[id], ...p } };
   commit();
 }
 
 export const getSaved = (id: string | null | undefined): SavedBooking | null => (id ? saved[id] ?? null : null);
+/** The traveller's own progress on a booking, saved or still a quote. */
+export const progressOf = (id: string | null | undefined): Progress => (id ? saved[id] ?? pending.get(id) ?? {} : {});
 export const markPaid = (id: string) => patch(id, { paid: true });
 export const setDocs = (id: string, docs: Record<string, string>) => patch(id, { docs });
 export const setPacked = (id: string, packed: string[]) => patch(id, { packed });
@@ -140,4 +147,4 @@ export function useSavedBookings(): SavedBooking[] {
 }
 
 /** For tests: start over with an empty store. */
-export function _resetForTests() { saved = {}; list = []; seals.clear(); context.clear(); hadOnDisk.clear(); }
+export function _resetForTests() { saved = {}; list = []; seals.clear(); context.clear(); pending.clear(); hadOnDisk.clear(); }

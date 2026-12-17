@@ -108,4 +108,16 @@ describe("bookings saved on this device", () => {
     store.noteBooking(booking("BK-FFFF0006", "held"));
     expect(store.getSaved("BK-DDDD0004")).toBeNull();
   });
+  it("keeps packing and checklist ticks made while it was a quote, once it is held", () => {
+    store.rememberQuote("BK-GGGG0007", "seal-g", null, "cheapest");
+    store.setPacked("BK-GGGG0007", ["Passport"]);
+    store.setDocs("BK-GGGG0007", { visa: "In progress" });
+    expect(store.getSaved("BK-GGGG0007")).toBeNull(); // still not saved as a booking
+    expect(store.progressOf("BK-GGGG0007").packed).toEqual(["Passport"]); // but the ticks are not lost
+    store.noteBooking(booking("BK-GGGG0007", "held"));
+    const held = store.getSaved("BK-GGGG0007")!;
+    expect(held.packed).toEqual(["Passport"]);
+    expect(held.docs).toEqual({ visa: "In progress" });
+    expect(JSON.parse(ls.getItem("surely.bookings.v2")!)["BK-GGGG0007"].packed).toEqual(["Passport"]);
+  });
 });
