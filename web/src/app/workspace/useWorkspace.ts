@@ -91,7 +91,7 @@ async function runActions(r: TurnResult) {
     else if (a.type === "propose_edit" && r.edit?.status === "ok") set({ pendingEdit: r.edit });
     else if (a.type === "set_brief" && state.brief) { set({ brief: a.brief as Brief }); if (state.selected) await loadBundle(); }
     else if (a.type === "select") await selectOption(a.label as string);
-    else if (a.type === "open_tab") set({ tab: a.tab as TabId });
+    else if (a.type === "open_tab") { cancelOpen(); set({ tab: a.tab as TabId }); }
   }
 }
 
@@ -162,13 +162,15 @@ export async function openOption(label: string) {
     if (s.selected === label && s.tab === "overview" && selectedOption(s)?.itinerary.id === id) set({ tab: "day" });
   }, OPEN_DELAY_MS);
   await selectOption(label);
+  const s = state;
+  if (s.selected === label && !s.bundle && s.error) cancelOpen(); // the plan did not load: stay on the Overview, where the error shows
 }
 
 export async function loadBundle() {
   const s = state;
   const opt = selectedOption(s);
   if (!opt || !s.brief) return;
-  set({ busy: "workspace" });
+  set({ busy: "workspace", error: null });
   try {
     const bundle = await ws.workspace(s.brief, opt.itinerary, s.today);
     set({ bundle, busy: "idle" });
@@ -228,7 +230,7 @@ export async function applyEdit() {
   const e = s.pendingEdit;
   if (!e?.itinerary) return;
   const label = s.selected ?? e.itinerary.label;
-  set({ busy: "workspace" });
+  set({ busy: "workspace", error: null });
   try {
     const itn = { ...e.itinerary, label };
     const bundle = await ws.workspace(e.brief, itn, s.today);
@@ -268,7 +270,7 @@ export async function answerFollowup(patch: Partial<Brief> | null, label: string
   else say("Okay, I kept it as it is.");
 }
 
-export function setTab(tab: TabId) { set({ tab }); }
+export function setTab(tab: TabId) { cancelOpen(); set({ tab }); } // the traveller chose where to go: a pending open never overrides it
 export function setMode(mode: "traveller" | "agent") { set({ mode }); }
 
 /** Start a new trip: clears this visit's conversation. Saved bookings stay (they are on this device, not in the chat),

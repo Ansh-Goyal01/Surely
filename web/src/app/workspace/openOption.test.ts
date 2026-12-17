@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("./wsApi", () => ({ ws: { workspace: vi.fn(() => new Promise(() => {})) } }));
 
+import { ws } from "./wsApi";
 import { OPEN_DELAY_MS, _resetForTests, getState, openOption, setTab } from "./useWorkspace";
 import type { PlannedOption } from "./useWorkspace";
 import type { Brief } from "./types";
@@ -21,8 +22,7 @@ describe("open this trip", () => {
     void openOption("balanced");
     expect(getState().selected).toBe("balanced");
     expect(getState().tab).toBe("overview");
-    expect(OPEN_DELAY_MS).toBeGreaterThanOrEqual(1000);
-    expect(OPEN_DELAY_MS).toBeLessThanOrEqual(2000);
+    expect(OPEN_DELAY_MS).toBe(1500);
     vi.advanceTimersByTime(OPEN_DELAY_MS - 1);
     expect(getState().tab).toBe("overview");
     vi.advanceTimersByTime(1);
@@ -51,5 +51,20 @@ describe("open this trip", () => {
     _resetForTests({ brief: {} as Brief, options: [], tab: "overview" });
     vi.advanceTimersByTime(OPEN_DELAY_MS);
     expect(getState().tab).toBe("overview");
+  });
+  it("stays on the Overview after a tab change even if the traveller comes back during the highlight", () => {
+    void openOption("cheapest");
+    setTab("map");
+    setTab("overview");
+    vi.advanceTimersByTime(OPEN_DELAY_MS);
+    expect(getState().tab).toBe("overview");
+  });
+
+  it("stays on the Overview when the day-by-day plan fails to load", async () => {
+    vi.mocked(ws.workspace).mockRejectedValueOnce(new Error("down"));
+    await openOption("cheapest");
+    vi.advanceTimersByTime(OPEN_DELAY_MS);
+    expect(getState().tab).toBe("overview");
+    expect(getState().error).not.toBeNull();
   });
 });

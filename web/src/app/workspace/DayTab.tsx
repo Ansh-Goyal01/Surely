@@ -2,7 +2,7 @@ import { useState, type DragEvent } from "react";
 
 import { Empty, SourceChip, Spinner, clock, dayMonth, inr, monthLong, weekday, weekdayLong } from "./Bits";
 import type { ActivityOptions, Block, Day, DayEditOp } from "./types";
-import { dayEdit, getState, proposeEdit, selectedOption, useWorkspace } from "./useWorkspace";
+import { dayEdit, getState, loadBundle, proposeEdit, selectedOption, useWorkspace } from "./useWorkspace";
 import { ws } from "./wsApi";
 
 const KIND: Record<Block["kind"], string> = {
@@ -125,6 +125,11 @@ function DayCard({ d, busy }: { d: Day; busy: boolean }) {
 export function DayTab() {
   const s = useWorkspace();
   if (!s.selected) return <Empty title="Open a trip to see it day by day">Choose one of the options on the Overview tab.</Empty>;
+  if (!s.bundle && s.busy === "idle" && s.error) return (
+    <Empty title="The day-by-day plan did not load">
+      <p>{s.error}</p>
+      <button type="button" className="btn" onClick={() => void loadBundle()}>Try again</button>
+    </Empty>);
   if (!s.bundle) return <p className="plan-wait"><Spinner label="Building the day-by-day plan…" /></p>;
   const plan = s.bundle.dayplan;
   return (
