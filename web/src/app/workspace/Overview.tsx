@@ -8,7 +8,7 @@ import Stack from "../../vendor/reactbits/Stack";
 import { CityPhoto, Spinner, inr } from "./Bits";
 import { SavedBookings } from "./SavedBookings";
 import type { Brief, Chip, OptionCard } from "./types";
-import { proposeEdit, selectOption, selectedOption, send, titleOf, useWorkspace } from "./useWorkspace";
+import { openOption, proposeEdit, selectedOption, send, titleOf, useWorkspace } from "./useWorkspace";
 
 const INTERESTS = ["museums", "food", "history", "architecture", "nightlife", "beaches", "temples", "nature", "shopping", "cooking"];
 const FOODS = ["vegetarian", "vegan", "jain", "halal", "no_beef", "egg_free"];
@@ -213,7 +213,7 @@ function OptionDeck({ cards, selected, busy }: { cards: OptionCard[]; selected: 
               <p className="opt-price">{inr(c.total)}<span className="code"> · {inr(c.per_person)} per person</span></p>
               <p className="route-line">{c.route.map((r) => `${r.name} ${r.nights}n`).join(" → ")}</p>
               <p className="opt-tag">{c.tagline}</p>
-              <button type="button" className="btn" disabled={busy} onPointerDown={(e) => e.stopPropagation()} onClick={() => void selectOption(c.label)}>
+              <button type="button" className="btn" disabled={busy} onPointerDown={(e) => e.stopPropagation()} onClick={() => void openOption(c.label)}>
                 {selected === c.label ? "Open ✓" : "Open this trip"}</button>
             </div>
           </article>))} />
@@ -236,6 +236,8 @@ export function Overview() {
 
   const cmp = s.plan?.comparison;
   const sel = selectedOption(s);
+  // A trip can be picked again while another trip's plan is loading (the newer pick wins), but not while an edit is being applied.
+  const pickBusy = s.busy !== "idle" && !(s.busy === "workspace" && !s.pendingEdit);
   return (
     <div className="overview" ref={root}>
       {!s.brief && !s.plan && <SavedBookings />}
@@ -258,9 +260,9 @@ export function Overview() {
                   <button type="button" aria-pressed={view === "deck"} onClick={() => setView("deck")}>As a deck</button>
                 </span>)}</header>
             {view === "deck" && cmp.cards.length > 1
-              ? <OptionDeck cards={cmp.cards} selected={s.selected} busy={s.busy !== "idle"} />
+              ? <OptionDeck cards={cmp.cards} selected={s.selected} busy={pickBusy} />
               : <div className="opt-grid">{cmp.cards.map((c) => (
-                <OptionCardView key={c.itinerary_id} c={c} selected={s.selected === c.label} busy={s.busy !== "idle"} onOpen={() => void selectOption(c.label)} />))}</div>}
+                <OptionCardView key={c.itinerary_id} c={c} selected={s.selected === c.label} busy={pickBusy} onOpen={() => void openOption(c.label)} />))}</div>}
           </section>
           {cmp.cards.length > 1 && (
             <section aria-label="Side by side comparison">

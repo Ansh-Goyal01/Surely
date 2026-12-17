@@ -91,12 +91,13 @@ async function runActions(r: TurnResult) {
     else if (a.type === "propose_edit" && r.edit?.status === "ok") set({ pendingEdit: r.edit });
     else if (a.type === "set_brief" && state.brief) { set({ brief: a.brief as Brief }); if (state.selected) await loadBundle(); }
     else if (a.type === "select") await selectOption(a.label as string);
-    else if (a.type === "open_tab") set({ tab: a.tab as TabId });
+    else if (a.type === "open_tab") { cancelOpen(); set({ tab: a.tab as TabId }); }
   }
 }
 
 // ---- planning -------------------------------------------------------------------------------------------------------------
 export async function runPlan(brief: Brief) {
+  ++loadSeq; // a plan load for the old trips must not land on the new ones
   set({ busy: "plan", brief, error: null, plan: null, options: [], selected: null, bundle: null, followups: [], pendingEdit: null, tab: "overview" });
   const pid = newId();
   push({ id: pid, role: "surely", kind: "progress", text: "Planning your trip", progress: [] });
@@ -144,16 +145,41 @@ export async function selectOption(label: string) {
   await loadBundle();
 }
 
+/** How long a picked trip's card stays highlighted before its day-by-day plan opens. */
+export const OPEN_DELAY_MS = 1500;
+let openTimer: ReturnType<typeof setTimeout> | null = null;
+function cancelOpen() { if (openTimer) clearTimeout(openTimer); openTimer = null; }
+
+/** "Open this trip": highlight the card now, then open the trip's day-by-day plan. The plan is fetched during the highlight.
+    Nothing opens if the traveller picks another trip, moves to another tab or starts a new trip in the meantime. */
+export async function openOption(label: string) {
+  const opt = state.options.find((o) => o.label === label);
+  if (!opt) return;
+  cancelOpen();
+  const id = opt.itinerary.id;
+  openTimer = setTimeout(() => {
+    openTimer = null;
+    const s = state;
+    if (s.selected === label && s.tab === "overview" && selectedOption(s)?.itinerary.id === id) set({ tab: "day" });
+  }, OPEN_DELAY_MS);
+  await selectOption(label);
+  const s = state;
+  if (s.selected === label && !s.bundle && s.error) cancelOpen(); // the plan did not load: stay on the Overview, where the error shows
+}
+
+/** Each plan load gets a number; only the newest one may write its result, so a slow load for an earlier pick can't replace the plan of the trip picked after it. */
+let loadSeq = 0;
 export async function loadBundle() {
   const s = state;
   const opt = selectedOption(s);
   if (!opt || !s.brief) return;
-  set({ busy: "workspace" });
+  const seq = ++loadSeq;
+  set({ busy: "workspace", error: null });
   try {
     const bundle = await ws.workspace(s.brief, opt.itinerary, s.today);
-    set({ bundle, busy: "idle" });
+    if (seq === loadSeq) set({ bundle, busy: "idle" });
   } catch (e) {
-    fail(e);
+    if (seq === loadSeq) fail(e);
   }
 }
 
@@ -208,7 +234,8 @@ export async function applyEdit() {
   const e = s.pendingEdit;
   if (!e?.itinerary) return;
   const label = s.selected ?? e.itinerary.label;
-  set({ busy: "workspace" });
+  ++loadSeq; // an earlier plan load that is still running must not replace the edited trip
+  set({ busy: "workspace", error: null });
   try {
     const itn = { ...e.itinerary, label };
     const bundle = await ws.workspace(e.brief, itn, s.today);
@@ -248,12 +275,14 @@ export async function answerFollowup(patch: Partial<Brief> | null, label: string
   else say("Okay, I kept it as it is.");
 }
 
-export function setTab(tab: TabId) { set({ tab }); }
+export function setTab(tab: TabId) { cancelOpen(); set({ tab }); } // the traveller chose where to go: a pending open never overrides it
 export function setMode(mode: "traveller" | "agent") { set({ mode }); }
 
 /** Start a new trip: clears this visit's conversation. Saved bookings stay (they are on this device, not in the chat),
     and the server is not reset, because on a shared server that would wipe other people's bookings too. */
 export function reset() {
+  cancelOpen();
+  ++loadSeq;
   const keep = { today: state.today, names: state.names, agent: state.agent, ready: true, mode: state.mode };
   state = { ...initial, ...keep };
   listeners.forEach((l) => l());
@@ -275,3 +304,6 @@ export async function openSaved(id: string) {
 
 export const agentLabel = (a: AgentMeta | undefined) =>
   !a ? "" : a.source === "llm" ? `Read by ${a.provider ?? "AI"}${a.model ? ` (${a.model})` : ""}` : `Read by the offline parser${a.fallback ? ` · ${a.fallback}` : ""}`;
+
+/** Tests only: start from a known state. */
+export function _resetForTests(patch: Partial<WsState> = {}) { cancelOpen(); ++loadSeq; state = { ...initial, ...patch }; listeners.forEach((l) => l()); }
