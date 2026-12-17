@@ -6,6 +6,7 @@ import { animate } from "motion/react";
 import ElectricBorder from "../../vendor/reactbits/ElectricBorder";
 import Stack from "../../vendor/reactbits/Stack";
 import { CityPhoto, Spinner, inr } from "./Bits";
+import { SavedBookings } from "./SavedBookings";
 import type { Brief, Chip, OptionCard } from "./types";
 import { proposeEdit, selectOption, selectedOption, send, titleOf, useWorkspace } from "./useWorkspace";
 
@@ -237,6 +238,7 @@ export function Overview() {
   const sel = selectedOption(s);
   return (
     <div className="overview" ref={root}>
+      {!s.brief && !s.plan && <SavedBookings />}
       {!s.brief && !s.plan && <Welcome busy={s.busy !== "idle"} />}
       <BriefCard />
       {s.busy === "plan" && <p className="plan-wait"><Spinner label="Building three trips…" /></p>}

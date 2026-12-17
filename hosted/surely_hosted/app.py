@@ -35,7 +35,8 @@ from surely_solver.watch.routes import build_watch_router  # noqa: E402
 from surely_solver.watch.store import Store  # noqa: E402
 
 from surely_hosted.agent import Agent  # noqa: E402
-from surely_hosted.bookings import ApprovalRequired, Approvals, Bookings, NotFound, WrongState, ask  # noqa: E402
+from surely_hosted.bookings import (  # noqa: E402
+    SECRET_SHARED, ApprovalRequired, Approvals, BadSeal, Bookings, NotFound, WrongState, ask, seal, unseal)
 
 TODAY = os.environ.get("SURELY_TODAY", "2027-05-20")  # the demo clock, as in the gateway
 _HERE = Path(__file__).resolve()
@@ -94,6 +95,11 @@ def _ws(_: Request, exc: WrongState) -> JSONResponse:
     return JSONResponse({"error": "wrong_state", "detail": str(exc)}, 409)
 
 
+@app.exception_handler(BadSeal)
+def _bs(_: Request, exc: BadSeal) -> JSONResponse:
+    return JSONResponse({"error": "bad_seal", "detail": str(exc)}, 400)
+
+
 @app.exception_handler(ApprovalRequired)
 def _ar(_: Request, exc: ApprovalRequired) -> JSONResponse:
     return JSONResponse({"error": "approval_required", "detail": str(exc)}, 403)
@@ -109,7 +115,7 @@ def hello() -> dict:
 @app.get("/api/meta")
 def meta() -> dict:
     return {"today": TODAY, "llm": "live" if agent.live else "mock", "synthetic": True,
-            "note": "all inventory, prices and bookings are SIMULATED", "hosted": True,
+            "note": "all inventory, prices and bookings are SIMULATED", "hosted": True, "shared_state": SECRET_SHARED,
             "agent": {"live": agent.live, "providers": agent.statuses()}}
 
 
@@ -151,6 +157,23 @@ class ActBody(BaseModel):
     approval_token: str = ""
     idempotency_key: str = ""
     item_id: str = ""
+    seal: str = ""  # the booking as the browser last saw it, in case this instance has never seen it
+    proposal_seal: str = ""  # the same for a repair proposal
+
+
+class RestoreBody(BaseModel):
+    seal: str
+
+
+def ensure(bid: str, token: str) -> None:
+    """Bring the booking up to date from the browser's sealed copy: this instance may never have seen it, or may hold
+    an older copy than the one another instance last returned (restore keeps whichever is newer)."""
+    if token:
+        if unseal(token).get("id") != bid:
+            raise BadSeal("the saved booking is for a different id")
+        b = bookings.restore(token)
+        if b["id"] != bid:
+            raise BadSeal("the saved booking is for a different id")
 
 
 @app.post("/api/approvals")
@@ -175,6 +198,13 @@ def list_trips() -> list[dict]:
     return [bookings.get(k) for k in sorted(bookings.bookings)]
 
 
+@app.post("/api/trips/restore")
+def restore_trip(body: RestoreBody) -> dict:
+    b = bookings.restore(body.seal)
+    record("gateway", "booking_restored", b["id"], b["status"])
+    return b
+
+
 @app.get("/api/trips/{bid}")
 def get_trip(bid: str) -> dict:
     return bookings.get(bid)
@@ -182,6 +212,7 @@ def get_trip(bid: str) -> dict:
 
 @app.post("/api/trips/{bid}/hold")
 def hold(bid: str, body: ActBody) -> dict:
+    ensure(bid, body.seal)
     approvals.verify(body.approval_token, "hold_trip", bid)
     saga, b = bookings.hold(bid, body.idempotency_key or "default")
     return {"saga": saga, "booking": b}
@@ -189,6 +220,7 @@ def hold(bid: str, body: ActBody) -> dict:
 
 @app.post("/api/trips/{bid}/book")
 def book(bid: str, body: ActBody) -> dict:
+    ensure(bid, body.seal)
     approvals.verify(body.approval_token, "book_trip", bid)
     saga, b = bookings.confirm(bid, body.idempotency_key or "default")
     if saga["status"] == "completed":
@@ -199,6 +231,7 @@ def book(bid: str, body: ActBody) -> dict:
 
 @app.post("/api/trips/{bid}/cancel")
 def cancel(bid: str, body: ActBody) -> dict:
+    ensure(bid, body.seal)
     approvals.verify(body.approval_token, "cancel_item", f"{bid}:{body.item_id}")
     saga, b = bookings.cancel_item(bid, body.item_id, body.idempotency_key or "default")
     return {"saga": saga, "booking": b}
@@ -206,29 +239,34 @@ def cancel(bid: str, body: ActBody) -> dict:
 
 class AskBody(BaseModel):
     question: str
+    seal: str = ""
 
 
 @app.post("/api/trips/{bid}/ask")
 def ask_trip(bid: str, body: AskBody) -> dict:
+    ensure(bid, body.seal)
     return ask(bookings.get(bid), body.question[:500])
 
 
 class DisruptBody(BaseModel):
     trip_id: str
     disruption: dict
+    seal: str = ""
 
 
 @app.post("/api/disruptions")
 def disrupt(body: DisruptBody) -> dict:
+    ensure(body.trip_id, body.seal)
     b = bookings.get(body.trip_id)
     d = {"at": TODAY} | body.disruption
     resp = solver("POST", "/repair", {"spec": b["spec"], "itinerary": b["itinerary"], "disruption": d, "keep": []})
     out = {k: resp.get(k) for k in ("status", "alert", "proposal", "comparison", "seconds", "note")}
     if resp.get("status") == "ok" and resp.get("proposal"):
         _seq["proposal"] += 1
-        pid = f"RP-{_seq['proposal']:04d}"
+        pid = f"RP-{secrets.token_hex(4).upper()}"
         proposals[pid] = {"booking_id": body.trip_id, "proposal": resp["proposal"]}
         out["proposal_id"] = pid
+        out["proposal_seal"] = seal({"pid": pid} | proposals[pid])
     record("gateway", f"repair_proposed_{resp.get('status')}", body.trip_id, out.get("proposal_id", ""))
     return out
 
@@ -237,8 +275,14 @@ def disrupt(body: DisruptBody) -> dict:
 def apply_repair(pid: str, body: ActBody) -> dict:
     approvals.verify(body.approval_token, "apply_repair", pid)
     p = proposals.get(pid)
+    if p is None and body.proposal_seal:
+        rec = unseal(body.proposal_seal)
+        if rec.get("pid") != pid:
+            raise BadSeal("the saved proposal is for a different id")
+        p = proposals[pid] = {"booking_id": rec["booking_id"], "proposal": rec["proposal"]}
     if p is None:
         raise NotFound("repair proposal not found")
+    ensure(p["booking_id"], body.seal)
     saga, b = bookings.apply_repair(p["booking_id"], f"{pid}:{body.idempotency_key or 'default'}", p["proposal"])
     if saga["status"] == "completed":
         attach_policies(p["booking_id"])
@@ -283,7 +327,8 @@ def register(body: RegisterBody) -> dict:
         itn = itn | {"proof": proof}
         b = bookings.create(body.spec, itn)
         attach_policies(b["id"])
-        out.append({"booking_id": b["id"], "label": itn.get("label", ""), "total_cost": itn.get("total_cost", 0),
+        b = bookings.get(b["id"])
+        out.append({"booking_id": b["id"], "seal": b["seal"], "label": itn.get("label", ""), "total_cost": itn.get("total_cost", 0),
                     "utility": itn.get("utility", 0), "free_cancellation_items": itn.get("free_cancellation_items", 0),
                     "checks_passed": passed, "checks_total": len(proof["checks"]), "itinerary": itn})
     return {"options": out}

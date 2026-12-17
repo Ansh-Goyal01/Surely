@@ -143,7 +143,7 @@ export function RepairDiff({ sim, booking, names, onApplied }: {
     setError(null);
     try {
       const { approval_token } = await api.approve("apply_repair", pid);
-      const out = await api.applyRepair(pid, approval_token, key(`repair-${pid}`));
+      const out = await api.applyRepair(pid, approval_token, key(`repair-${pid}`), booking.id, sim.proposal_seal);
       if (out.saga.status !== "completed") throw new ApiError(500, "saga", `Rolled back: ${out.saga.error ?? out.saga.status}`);
       onApplied(out.booking);
       setState("applied");

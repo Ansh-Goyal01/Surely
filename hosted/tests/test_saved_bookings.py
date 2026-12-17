@@ -1,0 +1,117 @@
+"""Bookings survive a serverless host: each request may land on a fresh instance with empty memory, so the browser keeps
+the sealed booking and hands it back. These tests wipe the app's memory between steps to act out exactly that."""
+
+import os
+import tempfile
+
+os.environ.setdefault("SURELY_STATE_DIR", tempfile.mkdtemp())
+os.environ["LLM_PROVIDER"] = "mock"
+
+import pytest  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+
+from surely_hosted import app as hosted  # noqa: E402
+from surely_hosted.bookings import Approvals, seal, shared_secret, unseal  # noqa: E402
+
+c = TestClient(hosted.app)
+REQUEST = "Paris and Rome, 6 nights, 2 adults, ₹3 lakh"
+
+
+def new_instance() -> None:
+    """A cold start: nothing this process remembered about bookings or proposals is left."""
+    hosted.bookings.bookings.clear()
+    hosted.proposals.clear()
+
+
+def approval(action: str, resource: str) -> str:
+    return c.post("/api/approvals", json={"action": action, "resource": resource}).json()["approval_token"]
+
+
+@pytest.fixture(scope="module")
+def option():
+    turn = c.post("/api/ws/turn", json={"message": REQUEST}).json()
+    plan = c.post("/api/ws/plan", json={"brief": turn["brief"], "today": "2027-05-20"}).json()
+    assert plan["status"] == "ok"
+    reg = c.post("/api/ws/register", json={"spec": plan["spec"], "itineraries": [o["itinerary"] for o in plan["options"]]})
+    assert reg.status_code == 200, reg.text
+    return reg.json()["options"]
+
+
+def test_ids_are_random_and_every_option_comes_with_a_seal(option):
+    ids = [o["booking_id"] for o in option]
+    assert len(set(ids)) == len(ids) and all(i.startswith("BK-") and i != "BK-0001" for i in ids)
+    assert all(unseal(o["seal"])["id"] == o["booking_id"] for o in option)
+
+
+def test_a_booking_is_held_and_booked_across_cold_starts(option):
+    bid, sealed = option[0]["booking_id"], option[0]["seal"]
+    new_instance()
+    assert c.get(f"/api/trips/{bid}").status_code == 404  # what happened before this fix
+    restored = c.post("/api/trips/restore", json={"seal": sealed})
+    assert restored.status_code == 200 and restored.json()["status"] == "quoted"
+
+    new_instance()
+    held = c.post(f"/api/trips/{bid}/hold", json={"approval_token": approval("hold_trip", bid), "idempotency_key": "h", "seal": sealed}).json()
+    assert held["saga"]["status"] == "completed" and held["booking"]["status"] == "held" and held["booking"]["held_at"]
+
+    new_instance()
+    booked = c.post(f"/api/trips/{bid}/book", json={"approval_token": approval("book_trip", bid), "idempotency_key": "b",
+                                                     "seal": held["booking"]["seal"]}).json()
+    assert booked["booking"]["status"] == "confirmed" and booked["booking"]["booked_at"]
+    assert all(i["voucher"].startswith("VCH-") for i in booked["booking"]["items"])
+
+    new_instance()
+    ans = c.post(f"/api/trips/{bid}/ask", json={"question": "What is the total?", "seal": booked["booking"]["seal"]}).json()
+    assert ans["grounded"] is True
+
+
+def test_an_older_copy_never_overwrites_a_newer_one(option):
+    bid, old = option[1]["booking_id"], option[1]["seal"]
+    new_instance()
+    held = c.post(f"/api/trips/{bid}/hold", json={"approval_token": approval("hold_trip", bid), "seal": old}).json()["booking"]
+    assert c.post("/api/trips/restore", json={"seal": old}).json()["status"] == "held"  # memory is newer: kept
+    new_instance()
+    c.post("/api/trips/restore", json={"seal": old})  # this instance only knew the quote
+    assert c.post("/api/trips/restore", json={"seal": held["seal"]}).json()["status"] == "held"  # browser's is newer
+
+
+def test_a_forged_or_mismatched_seal_is_refused(option):
+    rec = unseal(option[2]["seal"])
+    body, _, sig = option[2]["seal"].partition(".")
+    assert c.post("/api/trips/restore", json={"seal": body + "." + "0" * len(sig)}).status_code == 400
+    assert c.post("/api/trips/restore", json={"seal": "nonsense"}).status_code == 400
+    other = option[0]["booking_id"]
+    r = c.post(f"/api/trips/{other}/hold", json={"approval_token": approval("hold_trip", other), "seal": option[2]["seal"]})
+    assert r.status_code == 400 and rec["id"] != other
+
+
+def test_a_repair_proposal_survives_a_cold_start(option):
+    bid = option[2]["booking_id"]
+    new_instance()
+    b = c.post(f"/api/trips/{bid}/hold", json={"approval_token": approval("hold_trip", bid), "seal": option[2]["seal"]}).json()["booking"]
+    b = c.post(f"/api/trips/{bid}/book", json={"approval_token": approval("book_trip", bid), "seal": b["seal"]}).json()["booking"]
+    stay = b["itinerary"]["stays"][-1]
+    sim = c.post("/api/disruptions", json={"trip_id": bid, "seal": b["seal"], "disruption": {
+        "kind": "city_closed", "city": stay["city"], "start": stay["check_in"], "end": stay["check_out"]}}).json()
+    if sim["status"] != "ok":
+        pytest.skip(f"no repair for this trip: {sim.get('note')}")
+    pid = sim["proposal_id"]
+    new_instance()
+    out = c.post(f"/api/repairs/{pid}/apply", json={"approval_token": approval("apply_repair", pid), "seal": b["seal"],
+                                                    "proposal_seal": sim["proposal_seal"]}).json()
+    assert out["saga"]["status"] == "completed", out
+    assert all(s["city"] != stay["city"] for s in out["booking"]["itinerary"]["stays"])
+
+
+def test_tokens_and_seals_verify_on_every_instance_of_a_deployment(monkeypatch):
+    monkeypatch.delenv("APPROVAL_SECRET", raising=False)
+    monkeypatch.setenv("VERCEL_PROJECT_ID", "prj_test")
+    a, shared = shared_secret()
+    b, _ = shared_secret()
+    assert shared and a == b
+    tok, _ = Approvals(secret=a).issue("hold_trip", "BK-1", "advisor")
+    assert Approvals(secret=b).verify(tok, "hold_trip", "BK-1") == "advisor"
+    monkeypatch.setenv("APPROVAL_SECRET", "explicit")
+    assert shared_secret() == (b"explicit", True)
+    assert unseal(seal({"id": "BK-X"}))["id"] == "BK-X"
+    assert c.get("/api/meta").json()["shared_state"] in (True, False)
