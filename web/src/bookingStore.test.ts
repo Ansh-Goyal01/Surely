@@ -179,5 +179,6 @@ describe("bookings saved on this device", () => {
     try { store.noteBooking(booking("BK-MMMM0013", "held", { rev: 1 } as Partial<Booking>)); } finally { ls.setItem = real; }
     store.sealOf("BK-MMMM0013"); // storage works again: the next re-read starts from the disk copy
     expect(store.getSaved("BK-MMMM0013")!.docs).toEqual({ visa: "Done" });
+    expect(JSON.parse(ls.getItem("surely.bookings.v2")!)["BK-MMMM0013"].docs).toEqual({ visa: "Done" });
   });
 });
