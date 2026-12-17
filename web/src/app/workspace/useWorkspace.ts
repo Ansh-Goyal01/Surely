@@ -97,6 +97,7 @@ async function runActions(r: TurnResult) {
 
 // ---- planning -------------------------------------------------------------------------------------------------------------
 export async function runPlan(brief: Brief) {
+  ++loadSeq; // a plan load for the old trips must not land on the new ones
   set({ busy: "plan", brief, error: null, plan: null, options: [], selected: null, bundle: null, followups: [], pendingEdit: null, tab: "overview" });
   const pid = newId();
   push({ id: pid, role: "surely", kind: "progress", text: "Planning your trip", progress: [] });
@@ -166,16 +167,19 @@ export async function openOption(label: string) {
   if (s.selected === label && !s.bundle && s.error) cancelOpen(); // the plan did not load: stay on the Overview, where the error shows
 }
 
+/** Each plan load gets a number; only the newest one may write its result, so a slow load for an earlier pick can't replace the plan of the trip picked after it. */
+let loadSeq = 0;
 export async function loadBundle() {
   const s = state;
   const opt = selectedOption(s);
   if (!opt || !s.brief) return;
+  const seq = ++loadSeq;
   set({ busy: "workspace", error: null });
   try {
     const bundle = await ws.workspace(s.brief, opt.itinerary, s.today);
-    set({ bundle, busy: "idle" });
+    if (seq === loadSeq) set({ bundle, busy: "idle" });
   } catch (e) {
-    fail(e);
+    if (seq === loadSeq) fail(e);
   }
 }
 
@@ -230,6 +234,7 @@ export async function applyEdit() {
   const e = s.pendingEdit;
   if (!e?.itinerary) return;
   const label = s.selected ?? e.itinerary.label;
+  ++loadSeq; // an earlier plan load that is still running must not replace the edited trip
   set({ busy: "workspace", error: null });
   try {
     const itn = { ...e.itinerary, label };
@@ -277,6 +282,7 @@ export function setMode(mode: "traveller" | "agent") { set({ mode }); }
     and the server is not reset, because on a shared server that would wipe other people's bookings too. */
 export function reset() {
   cancelOpen();
+  ++loadSeq;
   const keep = { today: state.today, names: state.names, agent: state.agent, ready: true, mode: state.mode };
   state = { ...initial, ...keep };
   listeners.forEach((l) => l());
@@ -300,4 +306,4 @@ export const agentLabel = (a: AgentMeta | undefined) =>
   !a ? "" : a.source === "llm" ? `Read by ${a.provider ?? "AI"}${a.model ? ` (${a.model})` : ""}` : `Read by the offline parser${a.fallback ? ` · ${a.fallback}` : ""}`;
 
 /** Tests only: start from a known state. */
-export function _resetForTests(patch: Partial<WsState> = {}) { cancelOpen(); state = { ...initial, ...patch }; listeners.forEach((l) => l()); }
+export function _resetForTests(patch: Partial<WsState> = {}) { cancelOpen(); ++loadSeq; state = { ...initial, ...patch }; listeners.forEach((l) => l()); }

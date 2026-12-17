@@ -67,4 +67,45 @@ describe("open this trip", () => {
     expect(getState().tab).toBe("overview");
     expect(getState().error).not.toBeNull();
   });
+
+  it("keeps the plan of the last trip picked when an earlier plan arrives late", async () => {
+    let first!: (b: unknown) => void;
+    let second!: (b: unknown) => void;
+    vi.mocked(ws.workspace)
+      .mockImplementationOnce(() => new Promise((r) => { first = r; }) as never)
+      .mockImplementationOnce(() => new Promise((r) => { second = r; }) as never);
+    const a = openOption("cheapest");
+    const b = openOption("best_experience");
+    second({ id: "plan-best" });
+    await b;
+    first({ id: "plan-cheap" });
+    await a;
+    expect(getState()).toMatchObject({ selected: "best_experience", bundle: { id: "plan-best" }, busy: "idle" });
+    vi.advanceTimersByTime(OPEN_DELAY_MS);
+    expect(getState().tab).toBe("day");
+  });
+
+  it("stays busy until the last trip's plan arrives, even if an earlier one comes back first", async () => {
+    let first!: (b: unknown) => void;
+    vi.mocked(ws.workspace)
+      .mockImplementationOnce(() => new Promise((r) => { first = r; }) as never)
+      .mockImplementationOnce(() => new Promise(() => {}) as never);
+    const a = openOption("cheapest");
+    void openOption("balanced");
+    first({ id: "plan-cheap" });
+    await a;
+    expect(getState()).toMatchObject({ selected: "balanced", bundle: null, busy: "workspace" });
+  });
+
+  it("ignores an earlier trip's failed load after another trip is picked", async () => {
+    let fail1!: (e: unknown) => void;
+    vi.mocked(ws.workspace)
+      .mockImplementationOnce(() => new Promise((_, j) => { fail1 = j; }) as never)
+      .mockImplementationOnce(() => Promise.resolve({ id: "plan-bal" }) as never);
+    const a = openOption("cheapest");
+    await openOption("balanced");
+    fail1(new Error("down"));
+    await a;
+    expect(getState()).toMatchObject({ selected: "balanced", bundle: { id: "plan-bal" }, error: null });
+  });
 });

@@ -236,6 +236,8 @@ export function Overview() {
 
   const cmp = s.plan?.comparison;
   const sel = selectedOption(s);
+  // A trip can be picked again while another trip's plan is loading (the newer pick wins), but not while an edit is being applied.
+  const pickBusy = s.busy !== "idle" && !(s.busy === "workspace" && !s.pendingEdit);
   return (
     <div className="overview" ref={root}>
       {!s.brief && !s.plan && <SavedBookings />}
@@ -258,9 +260,9 @@ export function Overview() {
                   <button type="button" aria-pressed={view === "deck"} onClick={() => setView("deck")}>As a deck</button>
                 </span>)}</header>
             {view === "deck" && cmp.cards.length > 1
-              ? <OptionDeck cards={cmp.cards} selected={s.selected} busy={s.busy !== "idle"} />
+              ? <OptionDeck cards={cmp.cards} selected={s.selected} busy={pickBusy} />
               : <div className="opt-grid">{cmp.cards.map((c) => (
-                <OptionCardView key={c.itinerary_id} c={c} selected={s.selected === c.label} busy={s.busy !== "idle"} onOpen={() => void openOption(c.label)} />))}</div>}
+                <OptionCardView key={c.itinerary_id} c={c} selected={s.selected === c.label} busy={pickBusy} onOpen={() => void openOption(c.label)} />))}</div>}
           </section>
           {cmp.cards.length > 1 && (
             <section aria-label="Side by side comparison">
