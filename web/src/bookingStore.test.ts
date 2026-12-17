@@ -45,6 +45,7 @@ describe("bookings saved on this device", () => {
 
   it("does not save a quote, but remembers its seal for this visit", () => {
     store.rememberQuote("BK-AAAA0001", "seal-q", { cities: ["ROM"] }, "cheapest");
+    expect(store.sealOf("BK-AAAA0001")).toBe("seal-q");
     store.noteBooking(booking("BK-AAAA0001", "quoted"));
     expect(store.getSaved("BK-AAAA0001")).toBeNull();
     expect(store.sealOf("BK-AAAA0001")).toBe("seal-BK-AAAA0001-quoted");
@@ -73,8 +74,38 @@ describe("bookings saved on this device", () => {
     expect(store.getSaved("BK-AAAA0001")!.docs).toBeUndefined();
     expect(store.getSaved("BK-BBBB0002")!.docs).toEqual({ visa: "Done" });
     expect(store.getSaved("BK-BBBB0002")!.packed).toEqual(["Adapter"]);
+    expect(store.getSaved("BK-AAAA0001")!.packed).toBeUndefined();
     store.forgetBooking("BK-BBBB0002");
     expect(store.getSaved("BK-BBBB0002")).toBeNull();
     expect(store.getSaved("BK-AAAA0001")).not.toBeNull();
+  });
+
+  it("keeps a booking another tab saved meanwhile, instead of writing over it", () => {
+    const disk = JSON.parse(ls.getItem("surely.bookings.v2")!);
+    const other = booking("BK-CCCC0003", "held");
+    disk["BK-CCCC0003"] = { id: other.id, booking: other, seal: other.seal, brief: null, label: "", savedAt: "2027-05-20T00:00:00Z", updatedAt: "2027-05-20T00:00:00Z" };
+    ls.setItem("surely.bookings.v2", JSON.stringify(disk)); // the other tab's write; this tab has not heard of it yet
+    store.noteBooking(booking("BK-DDDD0004", "held"));
+    const now = JSON.parse(ls.getItem("surely.bookings.v2")!);
+    expect(Object.keys(now)).toEqual(expect.arrayContaining(["BK-AAAA0001", "BK-CCCC0003", "BK-DDDD0004"]));
+  });
+
+  it("reopens with the newest seal any tab saved, and never saves an older copy over a newer one", () => {
+    store.noteBooking(booking("BK-EEEE0005", "held", { rev: 2 } as Partial<Booking>));
+    const disk = JSON.parse(ls.getItem("surely.bookings.v2")!);
+    const later = booking("BK-EEEE0005", "confirmed", { rev: 3 } as Partial<Booking>);
+    disk["BK-EEEE0005"] = { ...disk["BK-EEEE0005"], booking: later, seal: later.seal };
+    ls.setItem("surely.bookings.v2", JSON.stringify(disk)); // another tab booked it
+    expect(store.sealOf("BK-EEEE0005")).toBe("seal-BK-EEEE0005-confirmed");
+    store.noteBooking(booking("BK-EEEE0005", "held", { rev: 2 } as Partial<Booking>)); // a stale answer arriving late
+    expect(store.getSaved("BK-EEEE0005")!.booking.status).toBe("confirmed");
+  });
+
+  it("forgets a booking another tab removed", () => {
+    const disk = JSON.parse(ls.getItem("surely.bookings.v2")!);
+    delete disk["BK-DDDD0004"];
+    ls.setItem("surely.bookings.v2", JSON.stringify(disk));
+    store.noteBooking(booking("BK-FFFF0006", "held"));
+    expect(store.getSaved("BK-DDDD0004")).toBeNull();
   });
 });

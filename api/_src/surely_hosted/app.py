@@ -174,6 +174,12 @@ def ensure(bid: str, token: str) -> None:
         b = bookings.restore(token)
         if b["id"] != bid:
             raise BadSeal("the saved booking is for a different id")
+        approvals.seed(unseal(token).get("spent", []) + b.get("spent", []))
+
+
+def approve_on(bid: str, token: str, action: str, resource: str) -> None:
+    """Spend an approval and record it inside the booking, so the seal it returns carries the spend to every instance."""
+    bookings.mark_spent(bid, approvals.check(token, action, resource)["n"])
 
 
 @app.post("/api/approvals")
@@ -213,7 +219,7 @@ def get_trip(bid: str) -> dict:
 @app.post("/api/trips/{bid}/hold")
 def hold(bid: str, body: ActBody) -> dict:
     ensure(bid, body.seal)
-    approvals.verify(body.approval_token, "hold_trip", bid)
+    approve_on(bid, body.approval_token, "hold_trip", bid)
     saga, b = bookings.hold(bid, body.idempotency_key or "default")
     return {"saga": saga, "booking": b}
 
@@ -221,7 +227,7 @@ def hold(bid: str, body: ActBody) -> dict:
 @app.post("/api/trips/{bid}/book")
 def book(bid: str, body: ActBody) -> dict:
     ensure(bid, body.seal)
-    approvals.verify(body.approval_token, "book_trip", bid)
+    approve_on(bid, body.approval_token, "book_trip", bid)
     saga, b = bookings.confirm(bid, body.idempotency_key or "default")
     if saga["status"] == "completed":
         attach_policies(bid)
@@ -232,7 +238,7 @@ def book(bid: str, body: ActBody) -> dict:
 @app.post("/api/trips/{bid}/cancel")
 def cancel(bid: str, body: ActBody) -> dict:
     ensure(bid, body.seal)
-    approvals.verify(body.approval_token, "cancel_item", f"{bid}:{body.item_id}")
+    approve_on(bid, body.approval_token, "cancel_item", f"{bid}:{body.item_id}")
     saga, b = bookings.cancel_item(bid, body.item_id, body.idempotency_key or "default")
     return {"saga": saga, "booking": b}
 
@@ -273,7 +279,6 @@ def disrupt(body: DisruptBody) -> dict:
 
 @app.post("/api/repairs/{pid}/apply")
 def apply_repair(pid: str, body: ActBody) -> dict:
-    approvals.verify(body.approval_token, "apply_repair", pid)
     p = proposals.get(pid)
     if p is None and body.proposal_seal:
         rec = unseal(body.proposal_seal)
@@ -283,6 +288,7 @@ def apply_repair(pid: str, body: ActBody) -> dict:
     if p is None:
         raise NotFound("repair proposal not found")
     ensure(p["booking_id"], body.seal)
+    approve_on(p["booking_id"], body.approval_token, "apply_repair", pid)
     saga, b = bookings.apply_repair(p["booking_id"], f"{pid}:{body.idempotency_key or 'default'}", p["proposal"])
     if saga["status"] == "completed":
         attach_policies(p["booking_id"])

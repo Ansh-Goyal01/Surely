@@ -2,13 +2,15 @@ import { useEffect, useState } from "react";
 
 import { Empty, SourceChip, Spinner, dayMonth } from "./Bits";
 import type { PackItem } from "./types";
-import { getSaved, setPacked } from "../../bookingStore";
+import { getSaved, setPacked, useSavedBookings } from "../../bookingStore";
 import { selectedOption, useWorkspace } from "./useWorkspace";
 
 /** Ticks last for this visit; for a trip that has been held or booked they are kept with the saved booking. */
 function PackingList({ items, bookingId }: { items: PackItem[]; bookingId: string | null }) {
   const [done, setDone] = useState<string[]>(() => getSaved(bookingId)?.packed ?? []);
-  useEffect(() => { if (bookingId && getSaved(bookingId)) setPacked(bookingId, done); }, [done, bookingId]);
+  // ticks made while it was still a quote are saved too, the moment it is held
+  const isSaved = useSavedBookings().some((x) => x.id === bookingId);
+  useEffect(() => { if (bookingId && isSaved) setPacked(bookingId, done); }, [done, bookingId, isSaved]);
   return (
     <ul className="packing">{items.map((p) => (
       <li key={p.item}>

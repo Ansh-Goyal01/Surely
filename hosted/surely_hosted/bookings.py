@@ -99,6 +99,17 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+SPENT_KEEP = 32  # approvals remembered per booking
+
+
+def _newer(a: dict, b: dict) -> bool:
+    """Whether copy ``a`` should replace copy ``b``: the higher revision; at the same revision (two instances changed
+    the same copy) the later change, then a fixed order, so every instance settles on the same copy."""
+    ka = (int(a.get("rev", 0)), str(a.get("updated_at", "")), seal(a))
+    kb = (int(b.get("rev", 0)), str(b.get("updated_at", "")), seal(b))
+    return ka > kb
+
+
 # ---- approvals: one-use, scoped, signed tokens --------------------------------------------------------------------
 class Approvals:
     def __init__(self, secret: bytes | None = None, ttl_s: int = 600) -> None:
@@ -117,6 +128,10 @@ class Approvals:
         return f"{payload}.{self._sign(payload)}", exp
 
     def verify(self, token: str, action: str, resource: str) -> str:
+        return self.check(token, action, resource)["by"]
+
+    def check(self, token: str, action: str, resource: str) -> dict:
+        """Verify a token and spend it; returns its claims (``n`` is the one-use nonce)."""
         if not token or not token.strip():
             raise ApprovalRequired("approval token required")
         payload, _, sig = token.partition(".")
@@ -134,7 +149,12 @@ class Approvals:
             if c["n"] in self.spent:
                 raise ApprovalRequired("approval token was already used")
             self.spent.add(c["n"])
-        return c["by"]
+        return c
+
+    def seed(self, nonces: list[str]) -> None:
+        """Mark tokens as spent that another instance already accepted (carried inside a sealed booking)."""
+        with self.lock:
+            self.spent.update(n for n in nonces if isinstance(n, str))
 
     def reset(self) -> None:
         with self.lock:
@@ -265,9 +285,16 @@ class Bookings:
             raise BadSeal("this saved booking is not a booking")
         with self.lock:
             have = self.bookings.get(rec["id"])
-            if have is None or int(have.get("rev", 0)) < int(rec.get("rev", 0)):
+            if have is None or _newer(rec, have):
                 self.bookings[rec["id"]] = rec
             return self.get(rec["id"])
+
+    def mark_spent(self, bid: str, nonce: str) -> None:
+        """Keep the approvals used on this booking inside it, so a cold instance that restores any later copy refuses
+        the same token again. (A replay against an older copy still needs shared storage to stop; see DECISIONS.)"""
+        with self.lock:
+            b = self.live(bid)
+            b["spent"] = (list(b.get("spent", [])) + [nonce])[-SPENT_KEEP:]
 
     def _bump(self, b: dict) -> None:
         b["rev"] = int(b.get("rev", 0)) + 1

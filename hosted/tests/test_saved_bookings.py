@@ -21,6 +21,7 @@ def new_instance() -> None:
     """A cold start: nothing this process remembered about bookings or proposals is left."""
     hosted.bookings.bookings.clear()
     hosted.proposals.clear()
+    hosted.approvals.reset()
 
 
 def approval(action: str, resource: str) -> str:
@@ -34,12 +35,20 @@ def option():
     assert plan["status"] == "ok"
     reg = c.post("/api/ws/register", json={"spec": plan["spec"], "itineraries": [o["itinerary"] for o in plan["options"]]})
     assert reg.status_code == 200, reg.text
-    return reg.json()["options"]
+    opts = reg.json()["options"]
+    for o in opts:  # kept so a test can register the same plan again on a cold instance
+        o["_spec"], o["_its"] = plan["spec"], [x["itinerary"] for x in plan["options"]]
+    return opts
 
 
 def test_ids_are_random_and_every_option_comes_with_a_seal(option):
     ids = [o["booking_id"] for o in option]
     assert len(set(ids)) == len(ids) and all(i.startswith("BK-") and i != "BK-0001" for i in ids)
+    # two cold instances registering the same plan must not hand out the same ids (a per-instance counter would)
+    spec, its = option[0]["_spec"], option[0]["_its"]
+    new_instance()
+    again = [o["booking_id"] for o in c.post("/api/ws/register", json={"spec": spec, "itineraries": its}).json()["options"]]
+    assert not set(again) & set(ids)
     assert all(unseal(o["seal"])["id"] == o["booking_id"] for o in option)
 
 
@@ -93,8 +102,9 @@ def test_a_repair_proposal_survives_a_cold_start(option):
     stay = b["itinerary"]["stays"][-1]
     sim = c.post("/api/disruptions", json={"trip_id": bid, "seal": b["seal"], "disruption": {
         "kind": "city_closed", "city": stay["city"], "start": stay["check_in"], "end": stay["check_out"]}}).json()
+    assert sim["status"] in ("ok", "infeasible"), sim  # an error from the solver fails the test
     if sim["status"] != "ok":
-        pytest.skip(f"no repair for this trip: {sim.get('note')}")
+        pytest.skip(f"no repair exists for this trip: {sim.get('note')}")
     pid = sim["proposal_id"]
     new_instance()
     out = c.post(f"/api/repairs/{pid}/apply", json={"approval_token": approval("apply_repair", pid), "seal": b["seal"],
@@ -114,4 +124,27 @@ def test_tokens_and_seals_verify_on_every_instance_of_a_deployment(monkeypatch):
     monkeypatch.setenv("APPROVAL_SECRET", "explicit")
     assert shared_secret() == (b"explicit", True)
     assert unseal(seal({"id": "BK-X"}))["id"] == "BK-X"
-    assert c.get("/api/meta").json()["shared_state"] in (True, False)
+    assert c.get("/api/meta").json()["shared_state"] is hosted.SECRET_SHARED
+
+
+def test_a_used_approval_cannot_be_replayed_on_a_cold_instance_with_a_later_seal(option):
+    bid = option[1]["booking_id"]
+    new_instance()
+    quote = c.post("/api/trips/restore", json={"seal": option[1]["seal"]}).json()
+    if quote["status"] != "quoted":
+        pytest.skip("this option was already held by another test")
+    tok = approval("hold_trip", bid)
+    held = c.post(f"/api/trips/{bid}/hold", json={"approval_token": tok, "seal": option[1]["seal"]}).json()["booking"]
+    new_instance()
+    r = c.post(f"/api/trips/{bid}/hold", json={"approval_token": tok, "seal": held["seal"]})
+    assert r.status_code == 403 and "already used" in r.json()["detail"]
+
+
+def test_two_copies_at_the_same_revision_settle_on_the_same_one_everywhere():
+    from surely_hosted.bookings import Bookings
+    a = {"id": "BK-TIE00001", "items": [], "rev": 3, "updated_at": "2027-05-20T10:00:00+00:00", "status": "held"}
+    b = dict(a, updated_at="2027-05-20T10:00:05+00:00", status="confirmed")
+    one, two = Bookings(), Bookings()
+    one.restore(seal(a)); one.restore(seal(b))
+    two.restore(seal(b)); two.restore(seal(a))
+    assert one.get(a["id"])["status"] == two.get(a["id"])["status"] == "confirmed"
