@@ -6,6 +6,7 @@ import { getSaved, markPaid, progressOf, setDocs, useSavedBookings } from "../..
 import { BookingPanel, DisruptionConsole, RepairDiff } from "../Console";
 import { Empty, SourceChip, Spinner, clock, inr } from "./Bits";
 import { SavedBookings } from "./SavedBookings";
+import { guardHeadline } from "./priceCount";
 import type { Bundle, FactItem } from "./types";
 import { selectedOption, useWorkspace } from "./useWorkspace";
 import { saveFile } from "./wsApi";
@@ -205,7 +206,7 @@ export function LiveTab() {
       <DisruptionConsole booking={booking} names={s.names} onSim={setSim} />
       {sim?.alert && (
         <p role="status" className={`alert alert-${sim.alert.severity}`}>
-          <span className="code">Guard · {sim.alert.severity}</span> {sim.alert.reasons.join(" ")} Money at risk: {inr(sim.alert.money_at_risk)}. Departure in {sim.alert.days_to_departure} days.
+          <span className="code">Guard · {sim.alert.severity}</span> {guardHeadline(sim.alert.reasons[0] ?? "", s.names)}. {inr(sim.alert.money_at_risk)} at risk, departure in {sim.alert.days_to_departure} days.
         </p>)}
       {sim && <RepairDiff key={sim.proposal_id ?? "none"} sim={sim} booking={booking} names={s.names} onApplied={setBooking} />}
     </div>

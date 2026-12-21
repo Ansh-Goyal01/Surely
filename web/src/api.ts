@@ -129,4 +129,4 @@ export const api = {
   reset: () => post<{ status: string }>("/api/demo/reset", {}),
 };
 
-export const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
+export const inr = (n: number) => (n < 0 ? "−" : "") + "₹" + Math.abs(Math.round(n)).toLocaleString("en-IN");

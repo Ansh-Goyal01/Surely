@@ -7,6 +7,7 @@ import ElectricBorder from "../../vendor/reactbits/ElectricBorder";
 import Stack from "../../vendor/reactbits/Stack";
 import { CityPhoto, Spinner, inr } from "./Bits";
 import { SavedBookings } from "./SavedBookings";
+import { markCounted, priceStart } from "./priceCount";
 import type { Brief, Chip, OptionCard } from "./types";
 import { openOption, proposeEdit, selectedOption, send, titleOf, useWorkspace } from "./useWorkspace";
 
@@ -191,11 +192,15 @@ function OptionCardView({ c, selected, onOpen, busy }: { c: OptionCard; selected
 
 /** Rupees with Indian grouping that count up once when a plan arrives. */
 function Price({ value }: { value: number }) {
-  const [shown, setShown] = useState(() => (fullMotion() ? Math.round(value * 0.86) : value));
+  const [shown, setShown] = useState(() => priceStart(value, fullMotion()));
   useEffect(() => {
-    if (!fullMotion()) { setShown(value); return; }
-    const c = animate(value * 0.86, value, { duration: 1.1, ease: [0.2, 0.7, 0.2, 1], onUpdate: (v) => setShown(Math.round(v / 10) * 10) });
-    return () => c.stop();
+    const from = priceStart(value, fullMotion());
+    if (from === value) { setShown(value); return; }
+    const c = animate(from, value, {
+      duration: 1.1, ease: [0.2, 0.7, 0.2, 1], onUpdate: (v) => setShown(Math.round(v / 10) * 10),
+      onComplete: () => { markCounted(value); setShown(value); },
+    });
+    return () => { c.stop(); markCounted(value); };
   }, [value]);
   return <>{inr(shown)}</>;
 }
