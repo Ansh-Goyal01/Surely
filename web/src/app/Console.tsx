@@ -174,6 +174,7 @@ export function RepairDiff({ sim, booking, names, onApplied }: {
               <td>{inr(c.penalties)}</td><td>{inr(c.extra_cost)}</td><td>{c.changed_items}</td></tr>))}</tbody>
         </table>
       )}
+      <p className="code note">A repair may cost up to 20% more than the original budget, so the budget rule (H5) checks against that limit.</p>
       <ProofCardView proof={p.proof} title="Repair proof" />
       {state === "applied" ? <p role="status" className="ok">Repair applied. New vouchers are on the booking.</p>
         : state === "rejected" ? <p role="status" className="note">Repair rejected. The booking is unchanged.</p> : (

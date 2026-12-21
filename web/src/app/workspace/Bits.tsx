@@ -7,7 +7,7 @@ import { usePhoto } from "../../views/usePhoto";
 const PHOTO: Record<string, string> = { PAR: "paris", ROM: "rome", FLR: "florence", BCN: "barcelona", AMS: "amsterdam", IST: "istanbul", DXB: "dubai", KYO: "kyoto" };
 
 /** Indian digit grouping, e.g. ₹4,00,000. */
-export const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
+export const inr = (n: number) => (n < 0 ? "−" : "") + "₹" + Math.abs(Math.round(n)).toLocaleString("en-IN");
 export const dayMonth = (iso: string) => new Date(iso + (iso.length === 10 ? "T00:00:00" : "")).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 export const weekday = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { weekday: "short" });
 export const clock = (iso: string) => iso.slice(11, 16);
